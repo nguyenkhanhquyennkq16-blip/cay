@@ -5981,6 +5981,18 @@
       margin-bottom: 6px;
     }
     .dict-stage-card.dark-mode .dict-trans-text { color: #e2e8f0; }
+    .dict-ref-note {
+      color: #ad1457;
+      background: rgba(236, 64, 122, 0.11);
+      padding: 0 5px;
+      border-radius: 6px;
+      font-size: 0.92em;
+      font-weight: 700;
+    }
+    .dict-stage-card.dark-mode .dict-ref-note {
+      color: #93c5fd;
+      background: rgba(96, 165, 250, 0.16);
+    }
 
     .dict-pron-card {
       background: #f9fbff;
@@ -6271,35 +6283,6 @@
       border-color: #3f485a;
     }
 
-
-    /* Thanh dịch tiếng Việt song song ngay trong lúc nghe chép (có thể bật/tắt) */
-    .dict-live-vi-banner {
-      display: none;
-      margin-bottom: 10px;
-      padding: 9px 12px;
-      border-radius: 12px;
-      background: linear-gradient(135deg, #fff7fa 0%, #fff0f6 100%);
-      border: 1.5px solid #f4c4d8;
-      color: #5d2b42;
-      font-size: 13.5px;
-      font-weight: 600;
-      line-height: 1.45;
-    }
-    .dict-live-vi-banner.show { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; }
-    .dict-stage-card.dark-mode .dict-live-vi-banner {
-      background: #252b37;
-      border-color: #3a4457;
-      color: #dbeafe;
-    }
-    .dict-live-vi-label {
-      font-size: 11px;
-      font-weight: 800;
-      color: #c2185b;
-      white-space: nowrap;
-      flex-shrink: 0;
-      margin-top: 1px;
-    }
-    .dict-stage-card.dark-mode .dict-live-vi-label { color: #93c5fd; }
 
     .dict-toggle-pill {
       border: 1.5px solid #f2bdd3;
@@ -8242,7 +8225,6 @@
           <button id="dictTabBtnTranscript" class="dict-mode-btn" onclick="switchDictView('transcript')">📜 Full Transcript</button>
         </div>
         <div class="dict-top-actions">
-          <button type="button" id="dictLiveViToggleBtn" class="dict-toggle-pill active" title="Bật/tắt hiển thị bản dịch tiếng Việt ngay khi đang chép" onclick="toggleDictLiveVi()">🇻🇳 Dịch Việt: Bật</button>
           <button type="button" id="dictEnterModeBtn" class="dict-toggle-pill" title="Chế độ phím Enter: Bấm để đổi giữa Chấm rồi qua câu hoặc Enter qua câu nhanh" onclick="toggleDictQuickEnter()">⏩ Enter: Chuẩn</button>
           <button type="button" id="dictThemeToggleBtn" class="btn-mini btn-mini-soft" onclick="toggleDictDarkMode()">🌙 Chế độ tối</button>
           <button type="button" class="btn-mini btn-mini-soft" onclick="openDictSettingsSheet()">⚙️ Cài đặt</button>
@@ -8306,12 +8288,6 @@
             </select>
           </div>
 
-          <!-- Bản dịch tiếng Việt cho câu hiện tại (dễ theo dõi mạch bài nghe) -->
-          <div id="dictLiveViBanner" class="dict-live-vi-banner">
-            <span class="dict-live-vi-label">🇻🇳 Nghĩa câu:</span>
-            <span id="dictLiveViText" style="flex:1;min-width:0;">Đang dịch sang tiếng Việt...</span>
-          </div>
-
           <!-- Ô nhập đáp án -->
           <div class="dict-input-wrap">
             <textarea
@@ -8333,6 +8309,7 @@
               <span id="dictCorrectTick" style="display:none;color:#22c55e;font-size:15px;font-weight:900;">✅ Chính xác!</span>
             </div>
             <div class="dict-actions-right">
+              <button id="dictBtnEditSeg" class="dict-btn dict-btn-ghost" style="display:none;" title="Chỉnh sửa chữ gốc hoặc mốc thời gian của câu này" onclick="openQuickTuneCurrentDictSeg()">✏️ Sửa chữ</button>
               <button id="dictBtnAddNote" class="dict-btn dict-btn-ghost" style="display:none;" onclick="toggleDictNoteEditor()">+ note</button>
               <button id="dictBtnReplay" class="dict-btn dict-btn-ghost" onclick="triggerDictCtrlRepeat()">🔁 Replay<kbd class="fc-kbd">Ctrl</kbd></button>
               <button id="dictBtnNextMain" class="dict-btn dict-btn-next" style="display:none;" onclick="goNextDictSegment()">Next →<kbd class="fc-kbd">Enter</kbd></button>
@@ -8343,7 +8320,10 @@
           <div id="dictFeedbackBox" class="dict-feedback-box">
             <div class="dict-fb-status">
               <span id="dictFbStatusTitle">⚠️ Incorrect</span>
-              <button class="dict-btn dict-btn-ghost" style="padding:4px 10px;font-size:11.5px;" onclick="skipDictationSegment()">Skip</button>
+              <div style="display:flex;gap:6px;align-items:center;">
+                <button type="button" class="dict-btn dict-btn-ghost" style="padding:4px 10px;font-size:11.5px;" title="Sửa chữ gốc nếu AI nghe nhầm (VD: 340 → 3:40)" onclick="openQuickTuneCurrentDictSeg()">✏️ Sửa đáp án</button>
+                <button type="button" class="dict-btn dict-btn-ghost" style="padding:4px 10px;font-size:11.5px;" onclick="skipDictationSegment()">Skip</button>
+              </div>
             </div>
             <div id="dictMaskedLine" class="dict-masked-line"></div>
             <div class="dict-fb-toggles">
@@ -14526,12 +14506,13 @@
       playbackRate: 1.0,
       autoPlayNext: true,
       showImmediate: true,
-      showLiveVi: true,        // Hiện bản dịch tiếng Việt ngay khi đang chép để dễ theo dõi
+      explainPronouns: true,   // Tự chú thích đại từ (his, her, their, they, it, that...) trong dấu ngoặc ()
       quickEnterNext: false,   // false: Enter chấm -> đúng/lần 2 chưa sửa qua câu; true: Enter qua câu nhanh
       darkMode: false,
       engine: 'whisper_local_en',
       groqKey: '',
-      openaiKey: ''
+      openaiKey: '',
+      geminiKey: ''
     };
     let dictLastWrongSnapshot = '';
     let dictBatchTranslateToken = 0;
@@ -14657,12 +14638,6 @@
       if (stage) stage.classList.toggle('dark-mode', !!dictPrefs.darkMode);
       if (themeBtn) themeBtn.textContent = dictPrefs.darkMode ? '🌸 Chế độ sáng' : '🌙 Chế độ tối';
 
-      const viBtn = document.getElementById('dictLiveViToggleBtn');
-      if (viBtn) {
-        const showVi = dictPrefs.showLiveVi !== false;
-        viBtn.classList.toggle('active', showVi);
-        viBtn.textContent = showVi ? '🇻🇳 Dịch Việt: Bật' : '🇻🇳 Dịch Việt: Ẩn';
-      }
       const entBtn = document.getElementById('dictEnterModeBtn');
       if (entBtn) {
         const qMode = !!dictPrefs.quickEnterNext;
@@ -14727,6 +14702,19 @@
             if (!dictState.exercises.some(function(e) { return e.id === dictState.activeId; })) {
               dictState.activeId = dictState.exercises[0].id;
             }
+            let fixedTimes = false;
+            dictState.exercises.forEach(function(ex) {
+              (ex.segments || []).forEach(function(sg) {
+                if (sg && sg.text) {
+                  const cleaned = formatSpokenTimesInText(sg.text);
+                  if (cleaned !== sg.text) {
+                    sg.text = cleaned;
+                    fixedTimes = true;
+                  }
+                }
+              });
+            });
+            if (fixedTimes) saveDictState();
             return dictState;
           }
         }
@@ -15395,6 +15383,45 @@
     // 2) Nếu 1 phát ngôn chứa >= 2 câu trọn vẹn và dài, tách đúng ranh giới câu & kéo vào thung lũng im lặng
     // 3) Bảo toàn 100% độ khớp vật lý giữa âm thanh [start, end] và chữ
     // =========================================================================
+    // =========================================================================
+    // TỰ ĐỘNG CHUẨN HÓA MỐC GIỜ BỊ WHISPER BỎ DẤU HAI CHẤM (VD: "a 340 start" -> "a 3:40 start")
+    // Chỉ sửa ở ngữ cảnh thời gian chắc chắn — không bao giờ chạm vào năm (1900–2099), giá tiền hay số lượng
+    // =========================================================================
+    function formatSpokenTimesInText(text) {
+      let s = String(text || '');
+      if (!s) return s;
+
+      // 1) "340 am", "730 p.m.", "1145 pm" -> "3:40 am", "7:30 p.m.", "11:45 pm"
+      s = s.replace(/\b([1-9]|1[0-2])([0-5]\d)(\s*(?:a\.?m\.?|p\.?m\.?)\b)/gi, '$1:$2$3');
+
+      // 2) "a 340 start", "the 930 train", "an 815 flight", "the 1045 bus", "a 730 finish"...
+      s = s.replace(
+        /(\b(?:a|an|the|for|our|your|their|this|next|that)\s+)([1-9]|1[0-2])([0-5]\d)(\s+(?:start|finish|end|departure|arrival|train|bus|coach|ferry|flight|show|performance|screening|session|meeting|class|lecture|appointment|booking|slot|service|tour|opening|closing|kick-?off|check-?in|check-?out)\b)/gi,
+        function(match, pre, hh, mm, post) {
+          // Tránh trường hợp "a 100 start" (không phải giờ) nếu phút là 00 và trước đó là "a/an" không đi kèm train/bus/flight/start... -> vẫn giữ 1:00/9:00 chỉ khi không giống số tròn 100/200/300? Thực ra "a 300 start" hiếm, nhưng 01..59 chắc chắn 100% là giờ!
+          if (mm === '00' && Number(hh) <= 9) return match;
+          return pre + hh + ':' + mm + post;
+        }
+      );
+
+      // 3) "from 930 to 1130", "between 815 and 945" (tránh cặp số tròn như "from 300 to 500")
+      s = s.replace(
+        /(\b(?:from|between)\s+)([1-9]|1[0-2])([0-5]\d)(\s+(?:to|until|till|and|-|–)\s+)([1-9]|1[0-2])([0-5]\d)\b/gi,
+        function(match, p1, h1, m1, p2, h2, m2) {
+          if (m1 === '00' && m2 === '00') return match;
+          return p1 + h1 + ':' + m1 + p2 + h2 + ':' + m2;
+        }
+      );
+
+      // 4) "at 340", "by 845", "until 530", "before 1015", "after 620" (chỉ khi phút 01..59 để tránh nhầm "at 500 meters")
+      s = s.replace(
+        /(\b(?:at|by|until|till|before|after)\s+)([1-9]|1[0-2])(0[1-9]|[1-5]\d)(?=\s*(?:[.,!?;:]|$|(?:sharp|ish|today|tomorrow|tonight|yesterday|morning|afternoon|evening|night|on|in|and|or|but|so|because|if|when|while|please|instead|again|now|then|sharp)\b))/gi,
+        '$1$2:$3'
+      );
+
+      return s;
+    }
+
     function buildSmartSegmentsFromUtterances(utteranceResults, totalDuration, env) {
       const cleanList = (utteranceResults || []).filter(function(u) {
         return u && String(u.text || '').trim().length > 0 &&
@@ -15403,7 +15430,7 @@
         return {
           start: Math.max(0, Number(u.start) || 0),
           end: Math.min(totalDuration, Math.max((Number(u.start) || 0) + 0.35, Number(u.end) || 0)),
-          text: String(u.text || '').replace(/\s+/g, ' ').trim()
+          text: formatSpokenTimesInText(String(u.text || '').replace(/\s+/g, ' ').trim())
         };
       });
 
@@ -15737,7 +15764,7 @@
       const built = [];
       for (let idx = 0; idx < finalTokenGroups.length; idx++) {
         const grp = finalTokenGroups[idx];
-        const rawText = grp.map(function(w) { return w.text; }).join(' ').replace(/\s+([.,!?;:])/g, '$1').trim();
+        const rawText = formatSpokenTimesInText(grp.map(function(w) { return w.text; }).join(' ').replace(/\s+([.,!?;:])/g, '$1').trim());
         if (!rawText) continue;
 
         const rawS = grp[0].start;
@@ -16768,6 +16795,8 @@
       document.getElementById('dictBtnCheck').style.display = 'inline-flex';
       document.getElementById('dictBtnSkip').style.display = 'inline-flex';
       document.getElementById('dictCorrectTick').style.display = 'none';
+      const edBtnHide = document.getElementById('dictBtnEditSeg');
+      if (edBtnHide) edBtnHide.style.display = 'none';
       document.getElementById('dictBtnAddNote').style.display = 'none';
       document.getElementById('dictBtnNextMain').style.display = 'none';
       document.getElementById('dictFeedbackBox').className = 'dict-feedback-box';
@@ -16777,19 +16806,9 @@
       if (chkFull) chkFull.checked = false;
       dictLastWrongSnapshot = '';
 
-      updateDictLiveViBanner(seg);
-
       if (autoPlay && dictPrefs.autoPlayNext) {
         setTimeout(function() { playDictSegmentPass(1); }, 140);
       }
-    }
-
-    function toggleDictLiveVi() {
-      dictPrefs.showLiveVi = !(dictPrefs.showLiveVi !== false);
-      saveDictPrefs();
-      applyDictPrefsToUI();
-      updateDictLiveViBanner(getCurrentDictSegment());
-      focusDictAnswerBoxSafe();
     }
 
     function toggleDictQuickEnter() {
@@ -16812,22 +16831,440 @@
       }
     }
 
-    function updateDictLiveViBanner(seg) {
-      const banner = document.getElementById('dictLiveViBanner');
-      const txtEl = document.getElementById('dictLiveViText');
-      if (!banner || !txtEl) return;
-      const showVi = dictPrefs.showLiveVi !== false;
-      if (!showVi || !seg) {
-        banner.classList.remove('show');
-        return;
+    // Tô nổi nhẹ các chú thích giải thích đại từ nằm trong dấu ngoặc (...)
+    function formatDictTranslationHtml(text) {
+      const safe = escapeHtml(String(text || ''));
+      return safe.replace(/\(([^()]{2,90})\)/g, '<span class="dict-ref-note">($1)</span>');
+    }
+
+    // =========================================================================
+    // HỆ THỐNG GIẢI THÍCH ĐẠI TỪ THEO NGỮ CẢNH (his, her, their, they, it, that...)
+    // - Tầng 1 (Nếu có Groq / OpenAI / Gemini API Key): AI đọc 5 câu trước + câu hiện tại, dịch kèm chú thích (...) siêu chuẩn
+    // - Tầng 2 (Miễn phí 100%, không cần API Key): Phân tích thực thể trong câu & 5 câu trước + Google Translate, tự chèn chú thích (...)
+    // =========================================================================
+    const DICT_MALE_NAMES = {
+      john:1, peter:1, paul:1, mark:1, david:1, tom:1, thomas:1, jack:1, james:1, mike:1, michael:1,
+      ben:1, sam:1, alex:1, luke:1, chris:1, daniel:1, dan:1, ryan:1, adam:1, kevin:1, robert:1,
+      rob:1, bob:1, richard:1, rick:1, william:1, will:1, bill:1, george:1, harry:1, henry:1,
+      oliver:1, charlie:1, charles:1, liam:1, noah:1, leo:1, max:1, matthew:1, matt:1, andrew:1,
+      andy:1, simon:1, stephen:1, steve:1, martin:1, tony:1, anthony:1, brian:1, alan:1, ian:1,
+      neil:1, colin:1, craig:1, gary:1, greg:1, tim:1, timothy:1, nick:1, nicholas:1, josh:1,
+      joshua:1, jason:1, justin:1, patrick:1, frank:1, edward:1, ed:1, joe:1, joseph:1, phil:1,
+      philip:1, graham:1, stuart:1, keith:1, barry:1, derek:1, roger:1, terry:1, trevor:1, carl:1,
+      eric:1, arthur:1, albert:1, gordon:1, malcolm:1, marcus:1, victor:1, nathan:1, owen:1, scott:1,
+      sean:1, ross:1, roy:1, ray:1, bruce:1, clive:1, dennis:1, donald:1, douglas:1, duncan:1,
+      elliot:1, gavin:1, geoff:1, gerald:1, glenn:1, grant:1, guy:1, howard:1, hugh:1, ivor:1,
+      jeremy:1, jim:1, jimmy:1, jonathan:1, julian:1, ken:1, kenneth:1, lance:1, lawrence:1,
+      leonard:1, lewis:1, lloyd:1, miles:1, nigel:1, norman:1, oscar:1, percy:1, ralph:1,
+      raymond:1, robin:1, ronald:1, rupert:1, russell:1, sebastian:1, shane:1, stanley:1, ted:1,
+      toby:1, vincent:1, walter:1, warren:1, wayne:1
+    };
+
+    const DICT_FEMALE_NAMES = {
+      mary:1, anna:1, anne:1, annie:1, sarah:1, sara:1, emma:1, emily:1, lucy:1, kate:1, katie:1,
+      catherine:1, katherine:1, lisa:1, jane:1, janet:1, laura:1, lauren:1, helen:1, helena:1,
+      claire:1, clare:1, amy:1, hannah:1, sophie:1, sophia:1, chloe:1, grace:1, alice:1, rachel:1,
+      rebecca:1, jessica:1, jess:1, olivia:1, mia:1, lily:1, ella:1, susan:1, sue:1, linda:1,
+      karen:1, carol:1, julia:1, julie:1, jenny:1, jennifer:1, fiona:1, louise:1, marie:1, maria:1,
+      margaret:1, maggie:1, megan:1, molly:1, nicola:1, nicole:1, natalie:1, patricia:1, paula:1,
+      penny:1, rosie:1, rose:1, ruth:1, sally:1, samantha:1, sandra:1, sharon:1, stephanie:1,
+      tina:1, tracey:1, wendy:1, victoria:1, vicki:1, zoe:1, caroline:1, charlotte:1, diane:1,
+      donna:1, eleanor:1, elizabeth:1, beth:1, liz:1, evelyn:1, frances:1, georgia:1, gillian:1,
+      heather:1, holly:1, irene:1, isabel:1, jackie:1, joanne:1, josephine:1, joy:1, judith:1,
+      kay:1, kelly:1, kim:1, kirsty:1, lesley:1, lorna:1, lorraine:1, lynne:1, mandy:1, marion:1,
+      maureen:1, melanie:1, michelle:1, miriam:1, monica:1, naomi:1, pamela:1, pauline:1, sheila:1,
+      shirley:1, sonia:1, sylvia:1, teresa:1, valerie:1, vanessa:1, abigail:1, amanda:1, angela:1,
+      barbara:1, brenda:1, bridget:1, cindy:1, debbie:1, deborah:1, denise:1, dorothy:1, elaine:1,
+      esther:1, eva:1, harriet:1, hazel:1, jean:1, joan:1, joyce:1, june:1, kathleen:1, lydia:1,
+      martha:1, nancy:1, nina:1, nora:1, olive:1, phoebe:1, rita:1, ruby:1, stella:1, vera:1
+    };
+
+    const DICT_NON_PLURAL_NOUNS = {
+      is:1, was:1, has:1, does:1, goes:1, says:1, means:1, comes:1, makes:1, takes:1, gives:1,
+      sees:1, looks:1, seems:1, wants:1, needs:1, knows:1, gets:1, thinks:1, starts:1, ends:1,
+      opens:1, closes:1, costs:1, includes:1, offers:1, runs:1, works:1, lives:1, likes:1, loves:1,
+      brings:1, keeps:1, holds:1, stays:1, plays:1, uses:1, shows:1, tells:1, asks:1, helps:1,
+      leaves:1, arrives:1, happens:1, depends:1, matters:1, sounds:1, feels:1, appears:1, becomes:1,
+      this:1, thus:1, plus:1, yes:1, less:1, unless:1, across:1, always:1, perhaps:1, sometimes:1,
+      towards:1, upwards:1, downwards:1, besides:1, afterwards:1, upstairs:1, downstairs:1,
+      ourselves:1, themselves:1, yourselves:1, its:1, his:1, hers:1, ours:1, yours:1, theirs:1,
+      yours:1, news:1, series:1, species:1, business:1, address:1, class:1, glass:1, grass:1,
+      pass:1, bus:1, gas:1, plus:1, campus:1, focus:1, status:1, bonus:1, minus:1, tennis:1,
+      fitness:1, illness:1, darkness:1, kindness:1, happiness:1, awareness:1, access:1, process:1,
+      progress:1, success:1, stress:1, dress:1, press:1, mess:1, guess:1, chess:1, loss:1, boss:1,
+      cross:1, moss:1
+    };
+
+    function extractContextEntities(text) {
+      const s = String(text || '');
+      const list = [];
+      if (!s.trim()) return list;
+
+      const pushEnt = function(type, raw, index) {
+        const cleaned = String(raw || '').replace(/^[.,;:!?\s]+|[.,;:!?\s]+$/g, '').replace(/\s+/g, ' ').trim();
+        if (!cleaned || cleaned.length < 2) return;
+        list.push({ type: type, text: cleaned, index: index || 0 });
+      };
+
+      let m;
+      // 1. Male title + name (Mr. Brown, Sir David)
+      const reMr = /\b(?:Mr\.?|Sir)\s+([A-Z][a-z]+(?:\s+[A-Z][a-z]+)?)\b/g;
+      while ((m = reMr.exec(s)) !== null) pushEnt('male', m[0], m.index);
+
+      // 2. Female title + name (Mrs. Smith, Ms. Green, Miss Anna)
+      const reMrs = /\b(?:Mrs\.?|Ms\.?|Miss)\s+([A-Z][a-z]+(?:\s+[A-Z][a-z]+)?)\b/g;
+      while ((m = reMrs.exec(s)) !== null) pushEnt('female', m[0], m.index);
+
+      // 3. Neutral title + name (Dr. / Prof.)
+      const reDr = /\b(?:Dr\.?|Prof\.?|Professor)\s+([A-Z][a-z]+(?:\s+[A-Z][a-z]+)?)\b/g;
+      while ((m = reDr.exec(s)) !== null) pushEnt('person', m[0], m.index);
+
+      // 4. Conjoined names (Tom and Sarah, Jack and Jill)
+      const rePair = /\b([A-Z][a-z]{2,14})\s+and\s+([A-Z][a-z]{2,14})\b/g;
+      while ((m = rePair.exec(s)) !== null) {
+        const w1 = m[1].toLowerCase(), w2 = m[2].toLowerCase();
+        if (DICT_MALE_NAMES[w1] || DICT_FEMALE_NAMES[w1] || DICT_MALE_NAMES[w2] || DICT_FEMALE_NAMES[w2]) {
+          pushEnt('plural_people', m[0], m.index);
+        }
       }
-      banner.classList.add('show');
-      if (seg.translation) {
-        txtEl.textContent = seg.translation;
-      } else {
-        txtEl.textContent = '⏳ Đang dịch câu này sang tiếng Việt...';
-        translateSingleDictSegmentQuiet(seg);
+
+      // 5. Standalone male / female first names
+      const reCap = /\b([A-Z][a-z]{2,14})\b/g;
+      while ((m = reCap.exec(s)) !== null) {
+        const lw = m[1].toLowerCase();
+        if (DICT_MALE_NAMES[lw]) pushEnt('male', m[1], m.index);
+        else if (DICT_FEMALE_NAMES[lw]) pushEnt('female', m[1], m.index);
       }
+
+      // 6. Male role phrases
+      const reMaleRole = /\b(?:(?:my|our|your|his|her|their|the|a|an|that|this|old|young|elder|older|younger|next-door|local)\s+){0,2}(?:father|dad|daddy|brother|son|husband|boyfriend|uncle|grandfather|granddad|grandpa|nephew|man|boy|guy|gentleman|waiter|actor|host|king|prince|policeman|businessman|chairman|spokesman|headmaster)(?:\s+[A-Z][a-z]+)?\b/gi;
+      while ((m = reMaleRole.exec(s)) !== null) pushEnt('male', m[0], m.index);
+
+      // 7. Female role phrases
+      const reFemaleRole = /\b(?:(?:my|our|your|his|her|their|the|a|an|that|this|old|young|elder|older|younger|next-door|local)\s+){0,2}(?:mother|mum|mom|mummy|sister|daughter|wife|girlfriend|aunt|auntie|grandmother|grandma|granny|niece|woman|girl|lady|waitress|actress|hostess|queen|princess|policewoman|businesswoman|headmistress)(?:\s+[A-Z][a-z]+)?\b/gi;
+      while ((m = reFemaleRole.exec(s)) !== null) pushEnt('female', m[0], m.index);
+
+      // 8. Neutral singular person roles
+      const rePersonRole = /\b(?:(?:my|our|your|the|a|an|that|this|new|local|main|head)\s+){1,2}(?:friend|manager|teacher|tutor|lecturer|professor|doctor|dentist|driver|guide|owner|boss|colleague|neighbour|neighbor|partner|coach|trainer|instructor|organiser|organizer|speaker|presenter|artist|author|writer|singer|director|chef|receptionist|librarian|assistant|officer|agent|client|customer|visitor|guest|student|member|volunteer|coordinator|advisor|adviser|specialist|consultant|scientist|researcher|expert|mayor|pilot|captain|architect|designer|photographer|vet)(?:\s+[A-Z][a-z]+)?\b/gi;
+      while ((m = rePersonRole.exec(s)) !== null) pushEnt('person', m[0], m.index);
+
+      // 9. Plural people / groups
+      const rePlPeople = /\b(?:(?:my|our|your|his|her|their|the|some|many|several|two|three|four|five|both|all|most|few|these|those|other|local|new|young|older|international|overseas|visiting)\s+){0,2}(?:visitors|guests|friends|students|children|kids|parents|people|members|customers|clients|tourists|passengers|workers|staff|teachers|tutors|lecturers|players|organisers|organizers|neighbours|neighbors|relatives|family members|colleagues|volunteers|participants|applicants|residents|citizens|locals|audiences|spectators|performers|musicians|artists|runners|cyclists|swimmers|walkers|hikers|campers|riders|drivers|families|couples|groups|teams|boys|girls|men|women|brothers|sisters|sons|daughters|cousins|grandchildren|employees|managers|experts|researchers|scientists|doctors|farmers|villagers|shoppers|buyers|sellers|attendees)\b/gi;
+      while ((m = rePlPeople.exec(s)) !== null) pushEnt('plural_people', m[0], m.index);
+
+      // 10. Plural things / animals / items (very common in IELTS Listening: bikes, dogs, chairs, tents, tickets...)
+      const rePlThing = /\b(?:(?:my|our|your|his|her|their|the|some|many|several|two|three|both|all|these|those|own|free|extra|new|old|special|different|local|various)\s+){0,2}(?:[a-z]{3,11}\s+)?(?:bikes|bicycles|cars|buses|trains|tickets|dogs|cats|pets|animals|horses|birds|chairs|tables|tents|bags|suitcases|books|maps|cameras|phones|laptops|shoes|boots|clothes|coats|jackets|helmets|gloves|instruments|toys|games|snacks|drinks|meals|lunches|picnics|bottles|cups|plates|boxes|keys|passes|cards|forms|documents|leaflets|brochures|photos|pictures|paintings|plants|flowers|trees|seeds|rooms|flats|apartments|houses|hotels|cottages|cabins|boats|kayaks|canoes|boards|skis|balls|rackets|tools|machines|computers|devices|items|things|products|goods|services|facilities|activities|events|classes|courses|lessons|workshops|sessions|tours|trips|walks|exhibitions|shows|concerts|performances|films|movies|parks|gardens|beaches|pools|shops|cafes|restaurants|museums|galleries|libraries|buildings|streets|roads|paths|routes|tracks|trails|signs|notices|rules|fees|prices|costs|discounts|prizes|awards|gifts|presents|souvenirs)\b/gi;
+      while ((m = rePlThing.exec(s)) !== null) pushEnt('plural_thing', m[0], m.index);
+
+      // Generic plural noun fallback ("their own X-s", "the X-s")
+      const reGenPl = /\b(?:the|my|our|your|some|many|several|own|free|special)\s+([a-z]{4,14}s)\b/gi;
+      while ((m = reGenPl.exec(s)) !== null) {
+        const w = m[1].toLowerCase();
+        if (!DICT_NON_PLURAL_NOUNS[w] && !/(?:ss|us|is)$/.test(w)) {
+          pushEnt('plural_thing', m[0], m.index);
+        }
+      }
+
+      // 11. Singular concrete things / places / events
+      const reSingThing = /\b(?:(?:the|a|an|my|our|your|this|that)\s+)(?:(?:new|old|main|local|special|free|big|small|large|annual|weekly|monthly|first|second|next|last|nearest|best|good|great|public|private|outdoor|indoor|guided|extra|whole|entire|online|mobile)\s+)?(?:festival|concert|show|performance|play|film|movie|exhibition|tour|trip|visit|walk|race|match|game|competition|event|party|meeting|session|class|course|workshop|lecture|talk|seminar|conference|programme|program|activity|sport|club|centre|center|hall|theatre|theater|cinema|museum|gallery|library|park|garden|zoo|farm|beach|lake|river|pool|gym|stadium|rink|court|pitch|field|area|zone|section|room|building|house|hotel|hostel|campsite|site|place|location|venue|spot|shop|store|market|cafe|café|restaurant|bar|pub|office|station|stop|airport|port|car park|parking|bus|train|coach|ferry|boat|bike|bicycle|car|van|ticket|pass|card|leaflet|brochure|map|guide|book|magazine|website|app|phone|email|form|application|booking|reservation|fee|price|cost|discount|offer|deal|menu|meal|lunch|dinner|breakfast|picnic|drink|coffee|tea|cake|dog|cat|pet|bird|animal|plant|tree|flower|project|plan|idea|system|service|facility|equipment|schedule|timetable|start|finish|time|date|day|weekend|holiday|break|weather|rain|bridge|path|trail|route|road|street|hill|mountain|forest|wood|island|castle|church|school|college|university|hospital|clinic|bank|post office)\b/gi;
+      while ((m = reSingThing.exec(s)) !== null) pushEnt('singular_thing', m[0], m.index);
+
+      return list;
+    }
+
+    function isDummyItOccurrence(text, matchIdx) {
+      const tail = text.slice(matchIdx).toLowerCase();
+      if (/^it(?:'s|’s|\s+is|\s+was|\s+will\s+be|\s+might\s+be|\s+could\s+be|\s+would\s+be)\s+(?:a|an|very|really|quite|so|too|pretty|hard|easy|difficult|important|possible|impossible|necessary|great|good|nice|better|best|true|clear|obvious|fine|okay|ok|raining|snowing|cold|hot|warm|sunny|windy|dark|late|early|time|worth|about|around|always|usually|often|not|no|\d)/.test(tail)) {
+        return true;
+      }
+      if (/^it\s+(?:takes|took|seems|seemed|appears|appeared|looks\s+like|sounds\s+like|does\s+say|says|said|turns\s+out|depends|doesn't\s+matter|does\s+not\s+matter|matters|happens)\b/.test(tail)) {
+        return true;
+      }
+      if (/^it\s+(?:is|was)\s+[a-z]+ed\s+that\b/.test(tail)) return true;
+      return false;
+    }
+
+    function isStandaloneDemonstrative(text, matchIdx, wordLen) {
+      const before = text.slice(0, matchIdx).trim().toLowerCase();
+      const after = text.slice(matchIdx + wordLen).trim().toLowerCase();
+      const word = text.slice(matchIdx, matchIdx + wordLen).toLowerCase();
+
+      // Skip conjunction / relative pronoun "that"
+      if (word === 'that') {
+        if (/\b(?:say|says|said|think|thinks|thought|know|knows|knew|see|saw|hear|heard|believe|hope|sure|so|in|fact|tickets|means|mean|tell|told|show|shows|found|find|remember|forget|realise|realize|notice|noticed|feel|felt|guess|suppose|suggest|explain|note|mention|mentioned|confirm|check|ensure|decide|decided|agree|agreed|understand|heard)\s*$/.test(before)) {
+          return false;
+        }
+        // Only treat "that" as demonstrative if at start of sentence/clause before a verb, or after preposition at end of clause
+        const atClauseStart = (!before || /[.!?;,]$/.test(before) || /\b(?:and|but|so|or|because|well|oh|yes|no|actually|yeah)$/.test(before));
+        const beforeVerb = /^(?:'s|’s|is|was|could|would|will|might|may|can|should|must|sounds|looks|seems|means|makes|depends|helps|works|takes|costs|includes|gives|has|had|does|did|won't|wouldn't|can't|couldn't|isn't|wasn't|doesn't|didn't)\b/.test(after);
+        const atEndAfterPrep = /\b(?:about|for|with|like|of|from|to|after|before|do|doing|did|done|try|tried|check|love|hate|prefer|want|need)\s*$/.test(before) &&
+          (!after || /^[.,!?;:]/.test(after) || /^(?:and|but|or|so|too|as\s+well|you\s+see|though|please|actually)\b/.test(after));
+        return (atClauseStart && beforeVerb) || atEndAfterPrep;
+      }
+
+      // For this / these / those: must NOT be immediately followed by a noun/adjective phrase; must precede a verb or clause punctuation
+      const followedByVerbOrPunct = (!after || /^[.,!?;:]/.test(after) ||
+        /^(?:'s|’s|is|are|was|were|will|would|could|can|might|may|should|must|have|has|had|do|does|did|sounds|looks|seems|means|includes|works|helps|takes|costs|come|comes|go|goes|are|aren't|isn't|wasn't|weren't)\b/.test(after));
+      return followedByVerbOrPunct;
+    }
+
+    function resolvePronounReferencesFromContext(ex, segIdx) {
+      if (!ex || !Array.isArray(ex.segments) || !ex.segments[segIdx]) return [];
+      const curText = String(ex.segments[segIdx].text || '');
+      if (!curText.trim()) return [];
+
+      // Collect entities from previous 5 segments (nearest first)
+      const prevEntities = [];
+      for (let p = segIdx - 1; p >= Math.max(0, segIdx - 5); p--) {
+        const pText = String(ex.segments[p].text || '');
+        const ents = extractContextEntities(pText);
+        // Reverse within segment so nearest to end of previous sentence comes first
+        for (let k = ents.length - 1; k >= 0; k--) {
+          prevEntities.push(Object.assign({}, ents[k], { dist: segIdx - p }));
+        }
+      }
+      const curEntities = extractContextEntities(curText);
+
+      const findBestAntecedent = function(allowedTypes, beforeCharIdx, excludeTextLower) {
+        // 1. First search earlier in the SAME segment (before the pronoun!)
+        const localMatches = curEntities.filter(function(e) {
+          return e.index + e.text.length <= beforeCharIdx &&
+                 allowedTypes.indexOf(e.type) !== -1 &&
+                 (!excludeTextLower || e.text.toLowerCase() !== excludeTextLower);
+        });
+        if (localMatches.length > 0) {
+          return localMatches[localMatches.length - 1];
+        }
+        // 2. Then search previous segments by priority of allowedTypes (closer segment wins)
+        for (let tIdx = 0; tIdx < allowedTypes.length; tIdx++) {
+          const wantType = allowedTypes[tIdx];
+          for (let i = 0; i < prevEntities.length; i++) {
+            const pe = prevEntities[i];
+            if (pe.type === wantType && (!excludeTextLower || pe.text.toLowerCase() !== excludeTextLower)) {
+              return pe;
+            }
+          }
+        }
+        return null;
+      };
+
+      const resolved = [];
+      const seenSlots = {};
+      const pronRe = /\b(he|him|his|himself|she|her|hers|herself|they|them|their|theirs|themselves|it|its|itself|this|that|these|those)\b/gi;
+      let m;
+      while ((m = pronRe.exec(curText)) !== null) {
+        const rawW = m[1];
+        const lw = rawW.toLowerCase();
+        const pos = m.index;
+        const afterStr = curText.slice(pos + rawW.length).trim();
+
+        let slot = '';
+        let enAntecedent = '';
+        let ownedObjectEn = '';
+
+        if (lw === 'he' || lw === 'him' || lw === 'himself') {
+          slot = 'male_subj';
+          const ant = findBestAntecedent(['male', 'person'], pos);
+          if (ant) enAntecedent = ant.text;
+        } else if (lw === 'his') {
+          const isStandalone = !afterStr || /^[.,!?;:]/.test(afterStr) || /^(?:and|but|or|too|as\s+well|you\s+see|though)\b/i.test(afterStr);
+          slot = isStandalone ? 'male_poss_pron' : 'male_poss';
+          const ant = findBestAntecedent(['male', 'person'], pos);
+          if (ant) enAntecedent = ant.text;
+          if (isStandalone) {
+            const obj = findBestAntecedent(['plural_thing', 'singular_thing'], pos, enAntecedent.toLowerCase());
+            if (obj) ownedObjectEn = obj.text;
+          }
+        } else if (lw === 'she' || lw === 'herself') {
+          slot = 'female_subj';
+          const ant = findBestAntecedent(['female', 'person'], pos);
+          if (ant) enAntecedent = ant.text;
+        } else if (lw === 'her' || lw === 'hers') {
+          const isStandalone = lw === 'hers' || !afterStr || /^[.,!?;:]/.test(afterStr) || /^(?:and|but|or|too|as\s+well|you\s+see|though)\b/i.test(afterStr);
+          slot = lw === 'hers' ? 'female_poss_pron' : (isStandalone ? 'female_subj' : 'female_poss');
+          const ant = findBestAntecedent(['female', 'person'], pos);
+          if (ant) enAntecedent = ant.text;
+          if (lw === 'hers') {
+            const obj = findBestAntecedent(['plural_thing', 'singular_thing'], pos, enAntecedent.toLowerCase());
+            if (obj) ownedObjectEn = obj.text;
+          }
+        } else if (lw === 'they' || lw === 'them' || lw === 'themselves') {
+          slot = 'plural_subj';
+          const ant = findBestAntecedent(['plural_people', 'plural_thing'], pos);
+          if (ant) enAntecedent = ant.text;
+        } else if (lw === 'their') {
+          slot = 'plural_poss';
+          const ant = findBestAntecedent(['plural_people', 'plural_thing'], pos);
+          if (ant) enAntecedent = ant.text;
+        } else if (lw === 'theirs') {
+          slot = 'plural_poss_pron';
+          const ant = findBestAntecedent(['plural_people', 'plural_thing'], pos);
+          if (ant) enAntecedent = ant.text;
+          // Tìm vật/đối tượng bị lược bỏ sau "theirs" (VD: bikes, dogs, chairs, tents...)
+          const obj = findBestAntecedent(['plural_thing', 'singular_thing'], pos, enAntecedent.toLowerCase());
+          if (obj) ownedObjectEn = obj.text;
+        } else if (lw === 'it' || lw === 'its' || lw === 'itself') {
+          if (lw === 'it' && isDummyItOccurrence(curText, pos)) continue;
+          slot = lw === 'its' ? 'it_poss' : 'it_subj';
+          const ant = findBestAntecedent(['singular_thing'], pos);
+          if (ant) enAntecedent = ant.text;
+        } else if (lw === 'that' || lw === 'this') {
+          if (!isStandaloneDemonstrative(curText, pos, rawW.length)) continue;
+          slot = lw === 'this' ? 'demo_this' : 'demo_that';
+          const ant = findBestAntecedent(['singular_thing', 'plural_thing'], pos);
+          if (ant) enAntecedent = ant.text;
+        } else if (lw === 'these' || lw === 'those') {
+          if (!isStandaloneDemonstrative(curText, pos, rawW.length)) continue;
+          slot = 'demo_plural';
+          const ant = findBestAntecedent(['plural_thing', 'plural_people'], pos);
+          if (ant) enAntecedent = ant.text;
+        }
+
+        if (enAntecedent && !seenSlots[slot]) {
+          seenSlots[slot] = true;
+          resolved.push({
+            slot: slot,
+            pronoun: lw,
+            enAntecedent: enAntecedent,
+            ownedObjectEn: ownedObjectEn
+          });
+        }
+      }
+      return resolved;
+    }
+
+    function cleanViAntecedentPhrase(viPhrase) {
+      let s = String(viPhrase || '').trim().replace(/^[.,;:!?'"\s]+|[.,;:!?'"\s]+$/g, '');
+      // Viết thường chữ đầu nếu không phải tên riêng (VD: "Những vị khách của tôi" -> "những vị khách của tôi")
+      if (s.length > 2 && /^[A-ZÀ-Ỹ][a-zà-ỹ]/.test(s) && s.indexOf(' ') !== -1) {
+        const firstWord = s.split(/\s+/)[0].toLowerCase();
+        if (!DICT_MALE_NAMES[firstWord] && !DICT_FEMALE_NAMES[firstWord] && !/^(mr|mrs|ms|miss|dr|prof)\.?$/i.test(firstWord)) {
+          s = s.charAt(0).toLowerCase() + s.slice(1);
+        }
+      }
+      return s;
+    }
+
+    function injectVietnamesePronounNotes(viText, resolvedWithVi) {
+      let out = String(viText || '').trim();
+      if (!out || !Array.isArray(resolvedWithVi) || resolvedWithVi.length === 0) return out;
+
+      // Chèn (chú thích) ngay sau đại từ tiếng Việt tương ứng, tránh chèn trùng bên trong dấu ngoặc ()
+      const insertOnceAfterRegex = function(str, regex, noteText, forbidAfterCua) {
+        const cleanNote = String(noteText || '').trim();
+        if (!cleanNote) return { text: str, matched: false };
+        let replaced = false;
+        const gFlags = regex.flags.indexOf('g') === -1 ? (regex.flags + 'g') : regex.flags;
+        const gRegex = new RegExp(regex.source, gFlags);
+        const next = str.replace(gRegex, function(match) {
+          const offset = arguments[arguments.length - 2];
+          const fullStr = arguments[arguments.length - 1];
+          if (replaced) return match;
+          const before = fullStr.slice(0, offset);
+          if (forbidAfterCua && /của\s*$/i.test(before)) return match;
+          const opens = (before.match(/\(/g) || []).length;
+          const closes = (before.match(/\)/g) || []).length;
+          if (opens > closes) return match;
+          const after = fullStr.slice(offset + match.length);
+          if (/^\s*\(/.test(after)) return match;
+          replaced = true;
+          return match + ' (' + cleanNote + ')';
+        });
+        return { text: next, matched: replaced };
+      };
+
+      const SLOT_VI_PATTERNS = {
+        male_poss_pron: [/(của\s+(?:anh|ông|cậu|chú|bác)\s+(?:ấy|ta|đó))/i],
+        male_poss: [/(của\s+(?:anh|ông|cậu|chú|bác)\s+(?:ấy|ta|đó))/i, /((?:anh|ông|cậu)\s+(?:ấy|ta))/i],
+        male_subj: [/((?:anh|ông|cậu)\s+(?:ấy|ta))/i],
+        female_poss_pron: [/(của\s+(?:cô|bà|chị|em)\s+(?:ấy|ta|đó))/i],
+        female_poss: [/(của\s+(?:cô|bà|chị|em)\s+(?:ấy|ta|đó))/i, /((?:cô|bà|chị)\s+(?:ấy|ta))/i],
+        female_subj: [/((?:cô|bà|chị)\s+(?:ấy|ta))/i],
+        plural_poss_pron: [/(của\s+(?:họ|chúng))/i],
+        plural_poss: [/(của\s+(?:họ|chúng))/i],
+        it_poss: [/(của\s+nó)/i],
+        demo_that: [/(điều\s+đó|việc\s+đó|cái\s+đó|chuyện\s+đó|thứ\s+đó)/i],
+        demo_this: [/(điều\s+này|việc\s+này|cái\s+này|chuyện\s+này|thứ\s+này)/i],
+        demo_plural: [/(những\s+(?:cái|điều|thứ|người)\s+(?:này|đó))/i]
+      };
+
+      // Ưu tiên khớp cụm dài trước ("của họ" trước "họ")
+      const orderPriority = [
+        'plural_poss_pron', 'plural_poss', 'plural_subj',
+        'male_poss_pron', 'male_poss', 'male_subj',
+        'female_poss_pron', 'female_poss', 'female_subj',
+        'it_poss', 'it_subj', 'demo_that', 'demo_this', 'demo_plural'
+      ];
+      const sorted = resolvedWithVi.slice().sort(function(a, b) {
+        return orderPriority.indexOf(a.slot) - orderPriority.indexOf(b.slot);
+      });
+
+      const unmatchedNotes = [];
+      sorted.forEach(function(item) {
+        let noteLabel = item.viAntecedent;
+        if (item.slot === 'plural_poss_pron' || item.slot === 'male_poss_pron' || item.slot === 'female_poss_pron') {
+          if (item.viOwnedObject) {
+            noteLabel = item.viOwnedObject + ' của ' + item.viAntecedent;
+          } else {
+            noteLabel = 'đồ của ' + item.viAntecedent;
+          }
+        }
+        if (!noteLabel) return;
+
+        // Xử lý riêng cho plural_subj & it_subj để giữ nguyên ký tự khoảng trắng trước từ khớp
+        let didMatch = false;
+        if (item.slot === 'plural_subj') {
+          const mPl = /(^|[\s,.;:!?])(họ|chúng\s+nó)(?=[\s,.;:!?]|$)/gi;
+          let hit = false;
+          out = out.replace(mPl, function(full, pre, word, offset, fullStr) {
+            if (hit) return full;
+            const beforeAll = fullStr.slice(0, offset + pre.length);
+            if (/của\s*$/i.test(beforeAll)) return full;
+            const opens = (beforeAll.match(/\(/g) || []).length;
+            const closes = (beforeAll.match(/\)/g) || []).length;
+            if (opens > closes) return full;
+            if (/^\s*\(/.test(fullStr.slice(offset + full.length))) return full;
+            hit = true;
+            return pre + word + ' (' + noteLabel + ')';
+          });
+          didMatch = hit;
+        } else if (item.slot === 'it_subj') {
+          const mIt = /(^|[\s,.;:!?])(nó)(?=[\s,.;:!?]|$)/gi;
+          let hit = false;
+          out = out.replace(mIt, function(full, pre, word, offset, fullStr) {
+            if (hit) return full;
+            const beforeAll = fullStr.slice(0, offset + pre.length);
+            if (/của\s*$/i.test(beforeAll)) return full;
+            const opens = (beforeAll.match(/\(/g) || []).length;
+            const closes = (beforeAll.match(/\)/g) || []).length;
+            if (opens > closes) return full;
+            if (/^\s*\(/.test(fullStr.slice(offset + full.length))) return full;
+            hit = true;
+            return pre + word + ' (' + noteLabel + ')';
+          });
+          didMatch = hit;
+        } else {
+          const pats = SLOT_VI_PATTERNS[item.slot] || [];
+          const forbidCua = (item.slot === 'male_subj' || item.slot === 'female_subj');
+          for (let p = 0; p < pats.length; p++) {
+            const r = insertOnceAfterRegex(out, pats[p], noteLabel, forbidCua);
+            if (r.matched) {
+              out = r.text;
+              didMatch = true;
+              break;
+            }
+          }
+        }
+
+        if (!didMatch) {
+          unmatchedNotes.push(item.pronoun + ' = ' + noteLabel);
+        }
+      });
+
+      if (unmatchedNotes.length > 0) {
+        out = out + ' (' + unmatchedNotes.join('; ') + ')';
+      }
+      return out;
     }
 
     async function translateTextToVietnameseApi(text) {
@@ -16874,20 +17311,149 @@
       return out;
     }
 
-    async function translateSingleDictSegmentQuiet(seg) {
-      if (!seg || !seg.text) return;
-      const snapId = seg.id;
-      const tr = await translateTextToVietnameseApi(seg.text);
-      if (!tr) return;
-      seg.translation = tr;
-      saveDictState();
-      const cur = getCurrentDictSegment();
-      if (cur && cur.id === snapId) {
-        const liveEl = document.getElementById('dictLiveViText');
-        if (liveEl) liveEl.textContent = tr;
-        const postEl = document.getElementById('dictTransText');
-        if (postEl && dictSegmentSolved) postEl.textContent = tr;
+    // Tầng AI ngữ cảnh (nếu người dùng đã điền Groq / Gemini / OpenAI API Key): giải thích đại từ chuẩn như giáo viên!
+    async function translateSegmentWithAiContext(ex, segIdx) {
+      const seg = ex && ex.segments ? ex.segments[segIdx] : null;
+      if (!seg || !seg.text) return '';
+
+      const groqKey = String(dictPrefs.groqKey || '').trim();
+      const geminiKey = String(dictPrefs.geminiKey || '').trim();
+      const openaiKey = String(dictPrefs.openaiKey || '').trim();
+      if (!groqKey && !geminiKey && !openaiKey) return '';
+
+      const ctxLines = [];
+      for (let p = Math.max(0, segIdx - 5); p < segIdx; p++) {
+        if (ex.segments[p] && ex.segments[p].text) {
+          ctxLines.push((p + 1) + '. ' + ex.segments[p].text);
+        }
       }
+
+      const sysPrompt =
+        'Bạn là trợ lý dịch tiếng Anh sang tiếng Việt cho người luyện IELTS Listening. ' +
+        'Hãy dịch câu mục tiêu sang tiếng Việt tự nhiên, dễ hiểu. ' +
+        'QUAN TRỌNG: Nếu câu mục tiêu có đại từ hoặc từ thay thế như he, him, his, she, her, hers, they, them, their, theirs, it, its, this, that, these, those, one, ones..., ' +
+        'hãy dựa vào ngữ cảnh các câu trước đó và thêm chú thích NGẮN GỌN trong dấu ngoặc đơn (...) ngay sau từ đó trong bản dịch để nói rõ là anh nào / cô nào / ai / vật gì ' +
+        '(Ví dụ: "Họ (những vị khách của tôi) đang mang theo của họ (xe đạp của các vị khách), bạn thấy đấy." hoặc "của anh ấy (John)"). ' +
+        'Không thêm ngoặc đơn cho đại từ giả (như it trong "trời mưa"). Chỉ trả về duy nhất 1 dòng bản dịch tiếng Việt, không kèm lời giải thích bên ngoài.';
+
+      const userPrompt =
+        (ctxLines.length > 0 ? ('Ngữ cảnh các câu trước:\n' + ctxLines.join('\n') + '\n\n') : '') +
+        'Câu cần dịch:\n' + seg.text;
+
+      try {
+        if (geminiKey) {
+          const res = await fetch('https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key=' + encodeURIComponent(geminiKey), {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              contents: [{ parts: [{ text: sysPrompt + '\n\n' + userPrompt }] }],
+              generationConfig: { temperature: 0.2, maxOutputTokens: 220 }
+            })
+          });
+          if (res.ok) {
+            const d = await res.json();
+            const txt = d && d.candidates && d.candidates[0] && d.candidates[0].content && d.candidates[0].content.parts && d.candidates[0].content.parts[0] && d.candidates[0].content.parts[0].text;
+            if (txt && txt.trim()) return txt.trim().replace(/^["“]|["”]$/g, '');
+          }
+        }
+        if (groqKey) {
+          const res = await fetch('https://api.groq.com/openai/v1/chat/completions', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + groqKey },
+            body: JSON.stringify({
+              model: 'llama-3.3-70b-versatile',
+              temperature: 0.2,
+              max_tokens: 220,
+              messages: [
+                { role: 'system', content: sysPrompt },
+                { role: 'user', content: userPrompt }
+              ]
+            })
+          });
+          if (res.ok) {
+            const d = await res.json();
+            const txt = d && d.choices && d.choices[0] && d.choices[0].message && d.choices[0].message.content;
+            if (txt && txt.trim()) return txt.trim().replace(/^["“]|["”]$/g, '');
+          }
+        }
+        if (openaiKey) {
+          const res = await fetch('https://api.openai.com/openai/v1/chat/completions', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + openaiKey },
+            body: JSON.stringify({
+              model: 'gpt-4o-mini',
+              temperature: 0.2,
+              max_tokens: 220,
+              messages: [
+                { role: 'system', content: sysPrompt },
+                { role: 'user', content: userPrompt }
+              ]
+            })
+          });
+          if (res.ok) {
+            const d = await res.json();
+            const txt = d && d.choices && d.choices[0] && d.choices[0].message && d.choices[0].message.content;
+            if (txt && txt.trim()) return txt.trim().replace(/^["“]|["”]$/g, '');
+          }
+        }
+      } catch (e) {}
+      return '';
+    }
+
+    // Bộ dịch tổng hợp cho 1 câu: AI ngữ cảnh (nếu có key) -> Google Translate + Tự chú thích đại từ (...) miễn phí
+    async function translateDictSegmentWithContext(ex, segIdx) {
+      const seg = ex && ex.segments ? ex.segments[segIdx] : null;
+      if (!seg || !seg.text) return { text: '', source: '' };
+
+      const wantRefs = dictPrefs.explainPronouns !== false;
+
+      // 1. Thử dịch bằng AI theo ngữ cảnh nếu có API Key
+      if (wantRefs && (dictPrefs.geminiKey || dictPrefs.groqKey || dictPrefs.openaiKey)) {
+        const aiRes = await translateSegmentWithAiContext(ex, segIdx);
+        if (aiRes) {
+          return { text: aiRes, source: '✨ Dịch ngữ cảnh AI (có chú thích đại từ)' };
+        }
+      }
+
+      // 2. Miễn phí hoàn toàn: Google Translate + Bộ phân tích ngữ cảnh đại từ tự động
+      const resolved = wantRefs ? resolvePronounReferencesFromContext(ex, segIdx) : [];
+      if (resolved.length === 0) {
+        const plain = await translateTextToVietnameseApi(seg.text);
+        return { text: plain, source: '🌐 Bản dịch tự động' };
+      }
+
+      // Gộp câu gốc + các thực thể đại từ vào 1 lượt dịch nhanh duy nhất
+      const toTranslate = [seg.text];
+      const mapIndices = [];
+      resolved.forEach(function(item) {
+        const antIdx = toTranslate.length;
+        toTranslate.push(item.enAntecedent);
+        let objIdx = -1;
+        if (item.ownedObjectEn) {
+          objIdx = toTranslate.length;
+          toTranslate.push(item.ownedObjectEn);
+        }
+        mapIndices.push({ item: item, antIdx: antIdx, objIdx: objIdx });
+      });
+
+      const translatedList = await translateBatchToVietnamese(toTranslate);
+      const baseVi = translatedList[0] || '';
+      if (!baseVi) return { text: '', source: '' };
+
+      const resolvedWithVi = mapIndices.map(function(m) {
+        return {
+          slot: m.item.slot,
+          pronoun: m.item.pronoun,
+          viAntecedent: cleanViAntecedentPhrase(translatedList[m.antIdx] || m.item.enAntecedent),
+          viOwnedObject: m.objIdx >= 0 ? cleanViAntecedentPhrase(translatedList[m.objIdx] || m.item.ownedObjectEn) : ''
+        };
+      });
+
+      const annotated = injectVietnamesePronounNotes(baseVi, resolvedWithVi);
+      return {
+        text: annotated,
+        source: '🧠 Dịch tự động + chú thích đại từ theo ngữ cảnh'
+      };
     }
 
     async function translateExerciseSegmentsInBackground(exId, showProgressToast) {
@@ -16895,51 +17461,54 @@
       const ex = (dictState && dictState.exercises || []).find(function(e) { return e.id === exId; });
       if (!ex || !Array.isArray(ex.segments)) return;
 
-      const missing = ex.segments.filter(function(s) {
-        return s.text && s.text.indexOf('(Đoạn ') !== 0 && !String(s.translation || '').trim();
-      });
-      if (missing.length === 0) {
-        if (showProgressToast) showNotice('✅ Tất cả các câu trong bài này đã có bản dịch tiếng Việt rồi!', 'success');
+      const wantRefs = dictPrefs.explainPronouns !== false;
+      const targetIndices = [];
+      for (let idx = 0; idx < ex.segments.length; idx++) {
+        const s = ex.segments[idx];
+        if (!s || !s.text || s.text.indexOf('(Đoạn ') === 0 || s.translationEdited) continue;
+        if (!String(s.translation || '').trim() || (wantRefs && !s.translationHasRefs)) {
+          targetIndices.push(idx);
+        }
+      }
+      if (targetIndices.length === 0) {
+        if (showProgressToast) showNotice('✅ Tất cả các câu trong bài này đã có bản dịch tiếng Việt kèm chú thích rồi!', 'success');
         return;
       }
 
       const btn = document.getElementById('btnDictTranslateAll');
-      if (btn) { btn.disabled = true; btn.textContent = '⏳ Đang dịch 0/' + missing.length + '...'; }
+      if (btn) { btn.disabled = true; btn.textContent = '⏳ Đang dịch 0/' + targetIndices.length + '...'; }
 
-      const batchSize = 8;
       let doneCount = 0;
-      for (let i = 0; i < missing.length; i += batchSize) {
+      for (let i = 0; i < targetIndices.length; i++) {
         if (myToken !== dictBatchTranslateToken) break;
-        const batch = missing.slice(i, i + batchSize);
-        const texts = batch.map(function(s) { return s.text; });
-        const translatedList = await translateBatchToVietnamese(texts);
-        for (let j = 0; j < batch.length; j++) {
-          if (translatedList[j]) {
-            batch[j].translation = translatedList[j];
-          }
+        const segIdx = targetIndices[i];
+        const res = await translateDictSegmentWithContext(ex, segIdx);
+        if (res && res.text) {
+          ex.segments[segIdx].translation = res.text;
+          ex.segments[segIdx].translationHasRefs = wantRefs;
         }
-        doneCount += batch.length;
-        saveDictState();
-
-        if (btn) btn.textContent = '⏳ Đang dịch ' + Math.min(doneCount, missing.length) + '/' + missing.length + '...';
-        const activeEx = getActiveDictExercise();
-        if (activeEx && activeEx.id === exId) {
-          const curSeg = getCurrentDictSegment();
-          if (curSeg && curSeg.translation) {
-            const liveEl = document.getElementById('dictLiveViText');
-            if (liveEl) liveEl.textContent = curSeg.translation;
-            const postEl = document.getElementById('dictTransText');
-            if (postEl && dictSegmentSolved) postEl.textContent = curSeg.translation;
-          }
-          if (dictViewMode === 'transcript') {
-            renderDictFullTranscript();
+        doneCount += 1;
+        if (doneCount % 3 === 0 || doneCount === targetIndices.length) {
+          saveDictState();
+          if (btn) btn.textContent = '⏳ Đang dịch ' + doneCount + '/' + targetIndices.length + '...';
+          const activeEx = getActiveDictExercise();
+          if (activeEx && activeEx.id === exId) {
+            const curSeg = getCurrentDictSegment();
+            if (curSeg && curSeg.translation && dictSegmentSolved) {
+              const postEl = document.getElementById('dictTransText');
+              if (postEl) postEl.innerHTML = formatDictTranslationHtml(curSeg.translation);
+            }
+            if (dictViewMode === 'transcript') {
+              renderDictFullTranscript();
+            }
           }
         }
       }
 
+      saveDictState();
       if (btn) { btn.disabled = false; btn.textContent = '🌐 Dịch toàn bộ tiếng Việt'; }
       if (showProgressToast) {
-        showNotice('🇻🇳 Đã dịch xong toàn bộ ' + doneCount + ' câu sang tiếng Việt!', 'success');
+        showNotice('🇻🇳 Đã dịch xong ' + doneCount + ' câu tiếng Việt kèm chú thích đại từ!', 'success');
       }
     }
 
@@ -17005,8 +17574,35 @@
         .toLowerCase()
         .replace(/[’‘`´]/g, "'")
         .replace(/^[^a-z0-9'\u00C0-\u024F\u4e00-\u9fff\uac00-\ud7af\u0400-\u04ff]+|[^a-z0-9'\u00C0-\u024F\u4e00-\u9fff\uac00-\ud7af\u0400-\u04ff]+$/gi, '');
+      if (s === 'a.m' || s === 'a.m.') s = 'am';
+      else if (s === 'p.m' || s === 'p.m.') s = 'pm';
+      else if (s === 'oclock') s = "o'clock";
       if (DICT_UK_US_EQUIV[s]) s = DICT_UK_US_EQUIV[s];
       return s;
+    }
+
+    // Chuyển dạng giờ (3:40, 3.40, 03:40, 340) về chuỗi chuẩn "h:mm" để so khớp linh hoạt
+    function parseFlexibleClockTime(normStr) {
+      const s = String(normStr || '').trim();
+      let m = s.match(/^0?(\d{1,2})[:.]([0-5]\d)$/);
+      if (m) {
+        const h = Number(m[1]);
+        if (h >= 0 && h <= 23) return h + ':' + m[2];
+      }
+      m = s.match(/^0?([1-9]|1\d|2[0-3])([0-5]\d)$/);
+      if (m) {
+        return Number(m[1]) + ':' + m[2];
+      }
+      return null;
+    }
+
+    function areDictTokensEquivalent(uNorm, tNorm) {
+      if (uNorm === tNorm) return true;
+      // Chấp nhận 3:40 == 3.40 == 340 == 03:40 (khi ít nhất 1 bên có định dạng giờ hợp lệ)
+      const uTime = parseFlexibleClockTime(uNorm);
+      const tTime = parseFlexibleClockTime(tNorm);
+      if (uTime && tTime && uTime === tTime) return true;
+      return false;
     }
 
     function tokenizeWithPositions(str) {
@@ -17029,7 +17625,7 @@
       let firstDiffIdx = -1;
       const minLen = Math.min(tTokens.length, uTokens.length);
       for (let i = 0; i < minLen; i++) {
-        if (uTokens[i].norm !== tTokens[i].norm) {
+        if (!areDictTokensEquivalent(uTokens[i].norm, tTokens[i].norm)) {
           firstDiffIdx = i;
           break;
         }
@@ -17149,6 +17745,8 @@
       const tick = document.getElementById('dictCorrectTick');
       tick.style.display = 'inline-block';
       tick.textContent = wasSkipped ? '⏭ Đã hiện đáp án' : '✅ Chính xác!';
+      const edBtnShow = document.getElementById('dictBtnEditSeg');
+      if (edBtnShow) edBtnShow.style.display = 'inline-flex';
       document.getElementById('dictBtnAddNote').style.display = 'inline-flex';
       document.getElementById('dictBtnNextMain').style.display = 'inline-flex';
       document.getElementById('dictFeedbackBox').className = 'dict-feedback-box';
@@ -17163,59 +17761,47 @@
         savedNoteEl.style.display = 'none';
       }
 
-      // Dịch nghĩa tiếng Việt & tra phiên âm IPA từng từ
-      if (seg.translation) {
-        document.getElementById('dictTransText').textContent = seg.translation;
-        document.getElementById('dictTransMeta').textContent = '✨ Bản dịch đã lưu';
+      // Dịch nghĩa tiếng Việt (kèm chú thích đại từ trong ngoặc đơn) & tra phiên âm IPA từng từ
+      const needUpgradeRefs = dictPrefs.explainPronouns !== false && !seg.translationHasRefs && !seg.translationEdited;
+      if (seg.translation && !needUpgradeRefs) {
+        document.getElementById('dictTransText').innerHTML = formatDictTranslationHtml(seg.translation);
+        document.getElementById('dictTransMeta').textContent = seg.translationEdited
+          ? '✏️ Bản dịch bạn đã chỉnh sửa'
+          : (seg.translationHasRefs ? '🧠 Bản dịch đã lưu (có chú thích đại từ)' : '✨ Bản dịch đã lưu');
       } else {
-        autoTranslateCurrentDictSegment(false);
+        autoTranslateCurrentDictSegment(needUpgradeRefs);
       }
       renderDictPronunciationChips(seg.text);
       ta.focus();
     }
 
     async function autoTranslateCurrentDictSegment(forceRefresh) {
+      const ex = getActiveDictExercise();
       const seg = getCurrentDictSegment();
       const txtEl = document.getElementById('dictTransText');
       const metaEl = document.getElementById('dictTransMeta');
-      if (!seg || !txtEl) return;
-      if (!forceRefresh && seg.translation) {
-        txtEl.textContent = seg.translation;
+      if (!ex || !seg || !txtEl) return;
+      if (!forceRefresh && seg.translation && (seg.translationHasRefs || seg.translationEdited || dictPrefs.explainPronouns === false)) {
+        txtEl.innerHTML = formatDictTranslationHtml(seg.translation);
         return;
       }
-      txtEl.textContent = '⏳ Đang dịch sang tiếng Việt...';
-      if (metaEl) metaEl.textContent = '🌐 Đang kết nối...';
+      const snapId = seg.id;
+      const segIdx = ex.currentIndex || 0;
+      txtEl.textContent = '⏳ Đang dịch & phân tích ngữ cảnh đại từ (his, her, their, they...)...';
+      if (metaEl) metaEl.textContent = '🧠 Đang đọc ngữ cảnh các câu trước...';
 
-      let translated = '';
-      try {
-        const url = 'https://translate.googleapis.com/translate_a/single?client=gtx&sl=auto&tl=vi&dt=t&q=' + encodeURIComponent(seg.text);
-        const res = await fetch(url);
-        if (res.ok) {
-          const data = await res.json();
-          if (Array.isArray(data) && Array.isArray(data[0])) {
-            translated = data[0].map(function(part) { return part[0] || ''; }).join('').trim();
-          }
-        }
-      } catch (e) {}
-
-      if (!translated) {
-        try {
-          const res2 = await fetch('https://api.mymemory.translated.net/get?q=' + encodeURIComponent(seg.text) + '&langpair=en|vi');
-          if (res2.ok) {
-            const d2 = await res2.json();
-            if (d2 && d2.responseData && d2.responseData.translatedText) {
-              translated = String(d2.responseData.translatedText).trim();
-            }
-          }
-        } catch (e) {}
-      }
-
-      if (translated) {
-        seg.translation = translated;
+      const res = await translateDictSegmentWithContext(ex, segIdx);
+      const curNow = getCurrentDictSegment();
+      if (res && res.text) {
+        seg.translation = res.text;
+        seg.translationHasRefs = dictPrefs.explainPronouns !== false;
+        seg.translationEdited = false;
         saveDictState();
-        txtEl.textContent = translated;
-        if (metaEl) metaEl.textContent = '🌐 Bản dịch tự động (bấm ✏️ để chỉnh sửa)';
-      } else {
+        if (curNow && curNow.id === snapId) {
+          txtEl.innerHTML = formatDictTranslationHtml(res.text);
+          if (metaEl) metaEl.textContent = (res.source || '🌐 Bản dịch tự động') + ' (bấm ✏️ để sửa)';
+        }
+      } else if (curNow && curNow.id === snapId) {
         txtEl.textContent = 'Chưa dịch tự động được (bấm ✏️ Sửa bản dịch để tự nhập).';
         if (metaEl) metaEl.textContent = '📝 Ngoại tuyến';
       }
@@ -17227,8 +17813,12 @@
       const next = prompt('Chỉnh sửa bản dịch tiếng Việt cho câu này:', seg.translation || '');
       if (next === null) return;
       seg.translation = next.trim();
+      seg.translationEdited = true;
+      seg.translationHasRefs = true;
       saveDictState();
-      document.getElementById('dictTransText').textContent = seg.translation || '(Chưa có bản dịch)';
+      document.getElementById('dictTransText').innerHTML = seg.translation
+        ? formatDictTranslationHtml(seg.translation)
+        : '(Chưa có bản dịch)';
       document.getElementById('dictTransMeta').textContent = '✏️ Đã chỉnh sửa bởi bạn';
     }
 
@@ -17346,7 +17936,7 @@
             '<div style="flex:1;min-width:0;">' +
               '<div style="font-size:13.5px;font-weight:700;color:#202124;line-height:1.42;word-break:break-word;">' + escapeHtml(seg.text) + '</div>' +
               (seg.translation
-                ? '<div style="font-size:12.5px;color:#6d3b52;margin-top:3px;line-height:1.4;">🇻🇳 ' + escapeHtml(seg.translation) + '</div>'
+                ? '<div style="font-size:12.5px;color:#6d3b52;margin-top:3px;line-height:1.4;">🇻🇳 ' + formatDictTranslationHtml(seg.translation) + '</div>'
                 : '<div style="font-size:11px;color:#a08090;margin-top:2px;font-style:italic;">🇻🇳 Chưa dịch — bấm "🌐 Dịch toàn bộ" ở trên</div>') +
               (seg.note ? '<div style="font-size:11.5px;color:#c2185b;margin-top:2px;">📝 ' + escapeHtml(seg.note) + '</div>' : '') +
             '</div>' +
@@ -17561,8 +18151,8 @@
             '<span>▶️ Tự động phát băng khi chuyển sang câu mới</span>' +
           '</label>' +
           '<label style="display:flex;align-items:center;gap:8px;margin:0;cursor:pointer;">' +
-            '<input type="checkbox" ' + (dictPrefs.showLiveVi !== false ? 'checked' : '') + ' onchange="dictPrefs.showLiveVi=this.checked; saveDictPrefs(); applyDictPrefsToUI(); updateDictLiveViBanner(getCurrentDictSegment());" />' +
-            '<span>🇻🇳 Luôn hiện bản dịch tiếng Việt ngay khi đang chép</span>' +
+            '<input type="checkbox" ' + (dictPrefs.explainPronouns !== false ? 'checked' : '') + ' onchange="dictPrefs.explainPronouns=this.checked; saveDictPrefs();" />' +
+            '<span>🧠 Chú thích đại từ (his, her, their, they, it, that...) trong ngoặc đơn (...) khi dịch</span>' +
           '</label>' +
           '<label style="display:flex;align-items:center;gap:8px;margin:0;cursor:pointer;">' +
             '<input type="checkbox" ' + (dictPrefs.quickEnterNext ? 'checked' : '') + ' onchange="dictPrefs.quickEnterNext=this.checked; saveDictPrefs(); applyDictPrefsToUI();" />' +
@@ -17572,6 +18162,11 @@
             '<input type="checkbox" ' + (dictPrefs.darkMode ? 'checked' : '') + ' onchange="dictPrefs.darkMode=this.checked; saveDictPrefs(); applyDictPrefsToUI();" />' +
             '<span>🌙 Giao diện nền tối tập trung (giống DailyDictation)</span>' +
           '</label>' +
+        '</div>' +
+        '<div style="margin-bottom:11px;padding:9px 10px;border-radius:11px;background:#fff6f9;border:1px dashed #f4a4c0;">' +
+          '<label style="margin-bottom:4px;">✨ (Tùy chọn) AI dịch ngữ cảnh nâng cao — Gemini / Groq Key</label>' +
+          '<div style="font-size:11px;color:#7b5d6b;margin-bottom:6px;line-height:1.4;">Không cần key web vẫn tự chú thích đại từ miễn phí. Nếu dán thêm Gemini API Key miễn phí (hoặc đã dùng Groq Key), AI sẽ đọc trọn 5 câu trước để giải thích chuẩn từng chữ!</div>' +
+          '<input type="password" value="' + escapeHtml(dictPrefs.geminiKey || '') + '" placeholder="Dán Gemini API Key (AIza...) nếu muốn..." onchange="dictPrefs.geminiKey=this.value.trim(); saveDictPrefs();" />' +
         '</div>' +
         '<button class="btn btn-start" onclick="closeBottomSheet()">✓ Xong</button>';
       showBottomSheet(html);
