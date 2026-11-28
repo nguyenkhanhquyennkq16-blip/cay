@@ -9420,13 +9420,14 @@
       initFlashcardSession(false);
     }
 
-    function flipCurrentFlashcard() {
+    function flipCurrentFlashcard(forceSpeak) {
       fcFlipped = !fcFlipped;
       const cardEl = document.getElementById('fcCardInner');
       if (cardEl) cardEl.classList.toggle('flipped', fcFlipped);
       const cur = fcQueue[fcIndex];
-      if (cur && vocabPrefs.autoSpeak && fcSwapFrontBack && fcFlipped) {
-        speakVocabWord(cur.term);
+      if (!cur) return;
+      if (forceSpeak || (vocabPrefs.autoSpeak && fcSwapFrontBack && fcFlipped)) {
+        speakVocabWord(cur.term, document.getElementById('fcMainSpeakBtn'));
       }
     }
 
@@ -9521,7 +9522,7 @@
                 : '') +
               '<div class="fc-main-word">' + escapeHtml(frontMain) + '</div>' +
               (!fcSwapFrontBack && cur.ipa ? '<div class="fc-ipa">' + escapeHtml(cur.ipa) + '</div>' : '') +
-              '<div class="fc-tap-hint">👆 Chạm vào thẻ để lật xem đáp án <kbd class="fc-kbd">Space</kbd></div>' +
+              '<div class="fc-tap-hint">👆 Chạm vào thẻ để lật xem đáp án <kbd class="fc-kbd">Space • Lật & Đọc</kbd></div>' +
             '</div>' +
             '<div class="fc-face fc-back">' +
               '<span class="fc-face-tag">' + backTag + '</span>' +
@@ -9546,8 +9547,8 @@
         '</div>' +
         '<div class="fc-shortcut-legend">' +
           '⌨️ Phím tắt nhanh: ' +
-          '<kbd>Space</kbd> Lật thẻ • ' +
-          '<kbd>M</kbd> Phát âm • ' +
+          '<kbd>Space</kbd> Lật thẻ & Phát âm • ' +
+          '<kbd>M</kbd> Phát âm lại • ' +
           '<kbd>Enter</kbd> Đã thuộc • ' +
           '<kbd>Shift</kbd> Chưa nhớ • ' +
           '<kbd>←</kbd> Thẻ trước • ' +
@@ -10689,8 +10690,9 @@
 
         if (e.code === 'Space' || e.key === ' ') {
           e.preventDefault();
+          if (e.repeat) return;
           blurFocusedButton();
-          flipCurrentFlashcard();
+          flipCurrentFlashcard(true);
         } else if (e.key === 'Enter' || e.code === 'Enter' || e.code === 'NumpadEnter') {
           e.preventDefault();
           blurFocusedButton();
