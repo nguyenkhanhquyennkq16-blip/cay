@@ -7588,6 +7588,7 @@
         <input type="date" id="timelineDatePicker" onchange="loadTimeline()" />
         <span id="yptTotalTag" class="ypt-total-tag">⏱️ 0:00</span>
         <span id="yptBreakTag" class="ypt-break-tag">☕ 0p</span>
+        <button type="button" id="yptDayStartBadge" class="ypt-break-tag" style="border:1px solid #f2bdd3;background:#fff6f9;color:#ad1457;cursor:pointer;" title="Giờ bắt đầu ngày mới — Bấm để thay đổi" onclick="openConfigSheet()">🌅 5 AM</button>
         <button class="btn-icon" title="Làm mới Timeline" onclick="loadTimeline()">↻</button>
       </div>
 
@@ -8852,17 +8853,38 @@
     }
 
     function openConfigSheet() {
+      const curDayStart = getDayStartHour();
+      const dayStartBlock =
+        '<div style="margin-bottom:13px;padding:10px 11px;border-radius:12px;background:#fff6f9;border:1.5px solid #f4c2d7;">' +
+          '<label for="cfgDayStartSelect" style="margin-bottom:4px;">🌅 Giờ bắt đầu ngày mới (giống YPT)</label>' +
+          '<div style="font-size:11px;color:#7b5d6b;margin-bottom:7px;line-height:1.4;">' +
+            'Nếu đặt <b>5:00 AM</b>, mọi phiên học từ 0:00 đến 4:59 sáng vẫn tính vào ngày hôm trước và Timeline chạy từ <b>5 AM → 4 AM</b>.' +
+          '</div>' +
+          '<div style="display:flex;gap:6px;align-items:center;">' +
+            '<select id="cfgDayStartSelect" style="flex:1;" onchange="applyNewDayStartHour(this.value, true)">' +
+              buildDayStartSelectOptionsHtml(curDayStart) +
+            '</select>' +
+          '</div>' +
+        '</div>';
+
       if (isGasEmbedded) {
-        showNotice('Đang kết nối trực tiếp bên trong Google Sheets ✅', 'success');
+        const gasHtml =
+          '<h3 class="ypt-detail-title" style="font-size:18px;color:#880e4f;">⚙️ Cài đặt chung</h3>' +
+          '<div class="ypt-detail-range" style="font-size:12px;margin-bottom:12px;">Đang kết nối trực tiếp bên trong Google Sheets ✅</div>' +
+          dayStartBlock +
+          '<button class="btn btn-start" onclick="closeBottomSheet()">✓ Xong</button>';
+        showBottomSheet(gasHtml);
         return;
       }
+
       const magicLink = apiUrl
         ? (window.location.origin + window.location.pathname + '#url=' + encodeURIComponent(apiUrl) + '&key=' + encodeURIComponent(apiKey))
         : '';
 
       const html =
-        '<h3 class="ypt-detail-title" style="font-size:18px;">🔗 Kết nối Google Sheets</h3>' +
-        '<div class="ypt-detail-range" style="font-size:12px; margin-bottom:12px;">Dán link Ứng dụng web (/exec) từ Apps Script của bạn</div>' +
+        '<h3 class="ypt-detail-title" style="font-size:18px;color:#880e4f;">⚙️ Cài đặt & Kết nối</h3>' +
+        '<div class="ypt-detail-range" style="font-size:12px; margin-bottom:12px;">Cài đặt giờ bắt đầu ngày mới & liên kết Google Sheets</div>' +
+        dayStartBlock +
         '<div style="margin-bottom:8px;">' +
           '<label>1. Link Web App (đuôi /exec)</label>' +
           '<input type="text" id="cfgUrlInput" value="' + escapeHtml(apiUrl) + '" placeholder="https://script.google.com/macros/s/.../exec" />' +
@@ -9022,7 +9044,108 @@
     let breakTargetMinutes = 10;
     let saveConfigTimer = null;
 
-    const TIMELINE_START_HOUR = 0;
+    const DAY_START_HOUR_KEY = 'POMO_DAY_START_HOUR_V1';
+    let dayStartHour = (function() {
+      const raw = localStorage.getItem(DAY_START_HOUR_KEY);
+      if (raw === null) return 5; // Mặc định bắt đầu ngày mới lúc 5:00 AM
+      const n = parseInt(raw, 10);
+      return (!isNaN(n) && n >= 0 && n <= 12) ? n : 5;
+    })();
+    let lastKnownStudyDayIso = '';
+
+    function getDayStartHour() {
+      return Math.max(0, Math.min(12, Number(dayStartHour) || 0));
+    }
+
+    function formatDayStartShort(h) {
+      const hr = Math.max(0, Math.min(12, Number(h) || 0));
+      if (hr === 0) return '12 AM';
+      if (hr === 12) return '12 PM';
+      return hr + ' AM';
+    }
+
+    function getStudyDateIsoFromMs(ms) {
+      const ts = (typeof ms === 'number' && isFinite(ms)) ? ms : Date.now();
+      const shifted = new Date(ts - getDayStartHour() * 3600000);
+      return shifted.getFullYear() + '-' + pad(shifted.getMonth() + 1) + '-' + pad(shifted.getDate());
+    }
+
+    function clockMinToAxisMin(clockMin) {
+      const startMin = getDayStartHour() * 60;
+      const m = Number(clockMin) || 0;
+      if (startMin <= 0) return Math.max(0, Math.min(1440, m));
+      if (m < startMin) return Math.min(1440, m + 1440 - startMin);
+      return Math.min(1440, m - startMin);
+    }
+
+    function applyNewDayStartHour(newHour, showToast) {
+      const h = Math.max(0, Math.min(12, parseInt(newHour, 10)));
+      if (isNaN(h)) return;
+      dayStartHour = h;
+      try { localStorage.setItem(DAY_START_HOUR_KEY, String(h)); } catch (e) {}
+
+      const todayIso = getLocalTodayIso();
+      lastKnownStudyDayIso = todayIso;
+
+      // Đồng bộ toàn bộ date picker & giao diện sang ngày học mới
+      const tp = document.getElementById('timelineDatePicker');
+      if (tp) tp.value = todayIso;
+      const dp = document.getElementById('diaryDatePicker');
+      if (dp) dp.value = todayIso;
+      const tdP = document.getElementById('todoDatePicker');
+      if (tdP) tdP.value = todayIso;
+      const srP = document.getElementById('srStudyDateInput');
+      if (srP) srP.value = todayIso;
+      const pnP = document.getElementById('pomoNotesDatePicker');
+      if (pnP) pnP.value = todayIso;
+
+      const badge = document.getElementById('yptDayStartBadge');
+      if (badge) badge.textContent = '🌅 ' + formatDayStartShort(h);
+
+      renderGamifyUI();
+      renderProfileUI();
+      renderTodoList();
+      updateSpacedPreview();
+      renderSpacedRepetition();
+      updateVocabSrsBadges();
+      renderPomoNotesList();
+      updateDiaryDateBarUI(todayIso);
+      applyLocalDiaryToForm(todayIso);
+      renderPastDiariesList();
+      if (document.getElementById('panelStats') && document.getElementById('panelStats').classList.contains('active')) {
+        renderCurrentStatsSubtab();
+      }
+      if (isGasEmbedded || apiUrl) {
+        fetchTodayStatsForProfile();
+        loadTimeline();
+      } else if (currentTimelineData) {
+        renderTimelineCanvas(currentTimelineData, true);
+      }
+
+      if (showToast) {
+        showNotice(
+          h === 0
+            ? '🌅 Đã đặt bắt đầu ngày mới lúc 0:00 (nửa đêm). Ngày học hiện tại: ' + formatFullDDMMYYYY(todayIso)
+            : '🌅 Đã đặt bắt đầu ngày mới lúc ' + pad(h) + ':00 (' + formatDayStartShort(h) + '). Trước ' + h + 'h sáng vẫn tính vào ngày ' + formatFullDDMMYYYY(todayIso) + '!',
+          'success'
+        );
+      }
+    }
+
+    function buildDayStartSelectOptionsHtml(selectedHour) {
+      const sel = Math.max(0, Math.min(12, Number(selectedHour) || 0));
+      let opts = '';
+      for (let h = 0; h <= 12; h++) {
+        const lbl = h === 0
+          ? '00:00 (12:00 AM — Nửa đêm chuẩn)'
+          : (h === 12
+              ? '12:00 (12:00 PM — Trưa)'
+              : (pad(h) + ':00 (' + h + ':00 AM' + (h === 5 ? ' — Khuyên dùng' : '') + ')'));
+        opts += '<option value="' + h + '"' + (h === sel ? ' selected' : '') + '>' + lbl + '</option>';
+      }
+      return opts;
+    }
+
     const TIMELINE_TOTAL_HOURS = 24;
     let pxPerHour = (function() {
       const saved = Number(localStorage.getItem('TIMELINE_PX_PER_HOUR') || 96);
@@ -9904,10 +10027,7 @@
     }
 
     function getOffsetDateIso(daysOffset) {
-      const d = new Date();
-      d.setHours(12, 0, 0, 0);
-      d.setDate(d.getDate() + (daysOffset || 0));
-      return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate());
+      return offsetIsoDate(getLocalTodayIso(), daysOffset || 0);
     }
 
     function xpNeededForLevel(lvl) {
@@ -20089,7 +20209,7 @@
     function fetchTodayStatsForProfile() {
       if (!isGasEmbedded && !apiUrl) return;
       const todayIso = getLocalTodayIso();
-      callApi('getTimelineData', { dateIso: todayIso })
+      fetchStudyDayTimelineData(todayIso)
         .then(function(data) {
           syncProfileStatsFromTimelineData(data);
           syncDayToAnalyticsFromTimeline(data);
@@ -20214,7 +20334,8 @@
       const todayIso = getLocalTodayIso();
       const goalH = Math.max(0.5, Number(p.dailyGoalHours) || 8);
       const goalHText = (goalH % 1 === 0) ? (goalH + 'h') : (goalH.toFixed(1) + 'h');
-      metaEl.textContent = '🗓️ ' + formatFullDDMMYYYY(todayIso) + ' • Mục tiêu: ' + goalHText;
+      const dsH = getDayStartHour();
+      metaEl.textContent = '🗓️ ' + formatFullDDMMYYYY(todayIso) + ' • Mục tiêu: ' + goalHText + (dsH > 0 ? (' • Ngày mới: ' + formatDayStartShort(dsH)) : '');
 
       updateProfileLiveStats();
       updateProfileQuickHub();
@@ -20402,9 +20523,15 @@
           '</div>' +
         '</div>' +
 
-        '<div style="margin-bottom:13px;">' +
-          '<label>⏱️ Mục tiêu giờ học mỗi ngày (giờ)</label>' +
-          '<input type="number" id="editProfGoalHours" min="0.5" max="20" step="0.5" value="' + escapeHtml(String(p.dailyGoalHours || 8)) + '" />' +
+        '<div class="btn-row" style="margin-bottom:13px;">' +
+          '<div>' +
+            '<label>⏱️ Mục tiêu mỗi ngày (giờ)</label>' +
+            '<input type="number" id="editProfGoalHours" min="0.5" max="20" step="0.5" value="' + escapeHtml(String(p.dailyGoalHours || 8)) + '" />' +
+          '</div>' +
+          '<div>' +
+            '<label>🌅 Bắt đầu ngày mới</label>' +
+            '<select id="editProfDayStartHour">' + buildDayStartSelectOptionsHtml(getDayStartHour()) + '</select>' +
+          '</div>' +
         '</div>' +
 
         '<button class="btn btn-start" onclick="saveProfileEditForm()">💾 Lưu Trang cá nhân</button>';
@@ -20455,9 +20582,16 @@
       if (coverUrl && coverUrl.startsWith('http')) p.coverData = coverUrl;
       if (avatarUrl && avatarUrl.startsWith('http')) p.avatarData = avatarUrl;
 
+      const dsSel = document.getElementById('editProfDayStartHour');
+      const prevDs = getDayStartHour();
+      const nextDs = dsSel ? parseInt(dsSel.value, 10) : prevDs;
       if (saveUserProfile()) {
         closeBottomSheet();
-        renderProfileUI();
+        if (!isNaN(nextDs) && nextDs !== prevDs) {
+          applyNewDayStartHour(nextDs, false);
+        } else {
+          renderProfileUI();
+        }
         showNotice('🌸 Đã lưu thông tin Trang cá nhân thành công!', 'success');
       }
     }
@@ -21335,6 +21469,11 @@
       applyLocalDiaryToForm(getLocalTodayIso());
       renderPastDiariesList();
       renderProfileUI();
+      lastKnownStudyDayIso = getLocalTodayIso();
+      const dsBadge = document.getElementById('yptDayStartBadge');
+      if (dsBadge) dsBadge.textContent = '🌅 ' + formatDayStartShort(getDayStartHour());
+      const tpInit = document.getElementById('timelineDatePicker');
+      if (tpInit && !tpInit.value) tpInit.value = lastKnownStudyDayIso;
       updateZoomButtonsUI();
       refreshIdleTimerLabels();
       updateCurrentClockLabel();
@@ -21389,16 +21528,12 @@
     }
 
     function getLocalTodayIso() {
-      const now = new Date();
-      return now.getFullYear() + '-' + pad(now.getMonth() + 1) + '-' + pad(now.getDate());
+      return getStudyDateIsoFromMs(Date.now());
     }
 
     function isSameLocalDay(msA, msB) {
       if (!msA || !msB) return false;
-      const a = new Date(msA), b = new Date(msB);
-      return a.getFullYear() === b.getFullYear() &&
-             a.getMonth() === b.getMonth() &&
-             a.getDate() === b.getDate();
+      return getStudyDateIsoFromMs(msA) === getStudyDateIsoFromMs(msB);
     }
 
     function formatBreakDurationVi(totalSeconds) {
@@ -21425,7 +21560,9 @@
       const h = parseInt(tParts[0], 10);
       const m = parseInt(tParts[1], 10);
       if (isNaN(h) || isNaN(m)) return 0;
-      return new Date(Number(dParts[0]), Number(dParts[1]) - 1, Number(dParts[2]), h, m, 0).getTime();
+      // Nếu giờ nhỏ hơn giờ bắt đầu ngày mới (VD: 00:00–04:59 khi ngày mới bắt đầu lúc 5:00 AM), thuộc sáng hôm sau của ngày học đó
+      const dayAdd = (h < getDayStartHour()) ? 1 : 0;
+      return new Date(Number(dParts[0]), Number(dParts[1]) - 1, Number(dParts[2]) + dayAdd, h, m, 0).getTime();
     }
 
     function getModalChosenRangeMs() {
@@ -21486,19 +21623,19 @@
       executeStartStudy();
     }
 
-    function openManualTimeModal(presetStartMin, presetEndMin) {
+    function openManualTimeModal(presetStartAxisMin, presetEndAxisMin) {
       const dateIso = (currentTimelineData && currentTimelineData.dateIso)
         || document.getElementById('timelineDatePicker').value
         || getLocalTodayIso();
 
       let sMs, eMs;
-      if (typeof presetStartMin === 'number' && typeof presetEndMin === 'number') {
-        sMs = dateIsoMinToMs(dateIso, presetStartMin);
-        eMs = dateIsoMinToMs(dateIso, Math.min(23 * 60 + 59, presetEndMin));
+      if (typeof presetStartAxisMin === 'number' && typeof presetEndAxisMin === 'number') {
+        sMs = dateIsoMinToMs(dateIso, presetStartAxisMin);
+        eMs = dateIsoMinToMs(dateIso, Math.min(24 * 60 - 1, presetEndAxisMin));
       } else {
         const now = new Date();
-        const curMin = now.getHours() * 60 + now.getMinutes();
-        const defaultEnd = Math.min(23 * 60 + 55, curMin);
+        const curAxisMin = clockMinToAxisMin(now.getHours() * 60 + now.getMinutes());
+        const defaultEnd = Math.min(24 * 60 - 5, curAxisMin);
         const defaultStart = Math.max(0, defaultEnd - 30);
         sMs = dateIsoMinToMs(dateIso, defaultStart);
         eMs = dateIsoMinToMs(dateIso, Math.max(defaultStart + 15, defaultEnd));
@@ -22136,8 +22273,8 @@
             refreshIdleTimerLabels();
           }
 
-          if (data.todayIso && !document.getElementById('timelineDatePicker').value) {
-            document.getElementById('timelineDatePicker').value = data.todayIso;
+          if (!document.getElementById('timelineDatePicker').value) {
+            document.getElementById('timelineDatePicker').value = getLocalTodayIso();
           }
           if (!isRunning && data.interruptedSession && data.interruptedSession.sessionStartMs) {
             showRecoveryBanner(data.interruptedSession);
@@ -22175,6 +22312,21 @@
 
     function tickLiveTimeline() {
       updateCurrentClockLabel();
+      const curStudyIso = getLocalTodayIso();
+      if (lastKnownStudyDayIso && curStudyIso !== lastKnownStudyDayIso) {
+        lastKnownStudyDayIso = curStudyIso;
+        renderProfileUI();
+        renderGamifyUI();
+        renderTodoList();
+        renderSpacedRepetition();
+        updateVocabSrsBadges();
+        renderPomoNotesList();
+        if (document.getElementById('timelineDatePicker') && document.getElementById('timelineDatePicker').value !== curStudyIso) {
+          document.getElementById('timelineDatePicker').value = curStudyIso;
+          if (isGasEmbedded || apiUrl) loadTimeline();
+        }
+        return;
+      }
       if (currentTimelineData) updateNowLinePosition(false);
     }
 
@@ -22186,19 +22338,113 @@
       return days[d.getDay()] + ', ' + parts[2] + '/' + parts[1];
     }
 
-    function dateIsoMinToMs(dateIso, minOfDay) {
-      const parts = String(dateIso || '').split('-');
+    function dateIsoMinToMs(dateIso, axisMin) {
+      const parts = String(dateIso || getLocalTodayIso()).split('-');
       if (parts.length !== 3) return Date.now();
-      const totalSec = Math.round(minOfDay * 60);
-      const h = Math.floor(totalSec / 3600);
-      const m = Math.floor((totalSec % 3600) / 60);
-      const s = totalSec % 60;
-      return new Date(Number(parts[0]), Number(parts[1]) - 1, Number(parts[2]), h, m, s).getTime();
+      const totalSec = Math.round((getDayStartHour() * 60 + (Number(axisMin) || 0)) * 60);
+      return new Date(Number(parts[0]), Number(parts[1]) - 1, Number(parts[2]), 0, 0, totalSec).getTime();
+    }
+
+    // Tự động ghép dữ liệu ngày học (VD: 5:00 sáng ngày D -> 4:59 sáng ngày D+1) từ Google Sheets
+    async function fetchStudyDayTimelineData(dateIso) {
+      const targetIso = dateIso || getLocalTodayIso();
+      const startH = getDayStartHour();
+      const startCutMin = startH * 60;
+
+      if (startH === 0) {
+        const d0 = await callApi('getTimelineData', { dateIso: targetIso });
+        return d0;
+      }
+
+      const nextIso = offsetIsoDate(targetIso, 1);
+      const results = await Promise.all([
+        callApi('getTimelineData', { dateIso: targetIso }),
+        callApi('getTimelineData', { dateIso: nextIso }).catch(function() { return null; })
+      ]);
+
+      const dCur = results[0] || { dateIso: targetIso, studyBlocks: [], breakBlocks: [], entries: [] };
+      const dNext = results[1];
+
+      const mapBlocksForWindow = function(listCur, listNext) {
+        const out = [];
+        (listCur || []).forEach(function(blk) {
+          const s = Number(blk.startMin) || 0;
+          const e = Number(blk.endMin) || s;
+          if (e <= startCutMin) return; // Thuộc rạng sáng của ngày học hôm trước
+          const clampedS = Math.max(startCutMin, s);
+          const axisS = clampedS - startCutMin;
+          const axisE = Math.max(axisS + 0.2, e - startCutMin);
+          out.push(Object.assign({}, blk, {
+            startMin: axisS,
+            endMin: axisE,
+            minutes: (clampedS > s) ? Math.max(0.2, Number(((e - clampedS)).toFixed(2))) : blk.minutes
+          }));
+        });
+        (listNext || []).forEach(function(blk) {
+          const s = Number(blk.startMin) || 0;
+          const e = Number(blk.endMin) || s;
+          if (s >= startCutMin) return; // Thuộc ngày học hôm sau (từ 5:00 sáng trở đi)
+          const clampedE = Math.min(startCutMin, e);
+          const axisS = s + (1440 - startCutMin);
+          const axisE = Math.max(axisS + 0.2, clampedE + (1440 - startCutMin));
+          out.push(Object.assign({}, blk, {
+            startMin: axisS,
+            endMin: axisE,
+            minutes: (clampedE < e) ? Math.max(0.2, Number(((clampedE - s)).toFixed(2))) : blk.minutes
+          }));
+        });
+        return out;
+      };
+
+      const mergedStudy = mapBlocksForWindow(dCur.studyBlocks, dNext && dNext.studyBlocks);
+      const mergedBreak = mapBlocksForWindow(dCur.breakBlocks, dNext && dNext.breakBlocks);
+
+      // Ghép ảnh & ghi chú check-in (giữ cả check-in sau 0h nếu lưu dưới targetIso lẫn nextIso, tránh trùng)
+      const mergedEntries = [];
+      const seenEntry = {};
+      (dCur.entries || []).forEach(function(ent) {
+        const rawM = Number(ent.minOfDay) || 0;
+        const axisM = clockMinToAxisMin(rawM);
+        const key = (ent.timeStr || '') + '|' + (ent.noteText || '') + '|' + (ent.thumbUrl || '');
+        if (!seenEntry[key]) {
+          seenEntry[key] = true;
+          mergedEntries.push(Object.assign({}, ent, { minOfDay: axisM }));
+        }
+      });
+      if (dNext && Array.isArray(dNext.entries)) {
+        dNext.entries.forEach(function(ent) {
+          const rawM = Number(ent.minOfDay) || 0;
+          if (rawM >= startCutMin) return;
+          const axisM = rawM + (1440 - startCutMin);
+          const key = (ent.timeStr || '') + '|' + (ent.noteText || '') + '|' + (ent.thumbUrl || '');
+          if (!seenEntry[key]) {
+            seenEntry[key] = true;
+            mergedEntries.push(Object.assign({}, ent, { minOfDay: axisM }));
+          }
+        });
+      }
+      mergedEntries.sort(function(a, b) { return (a.minOfDay || 0) - (b.minOfDay || 0); });
+
+      const totalStudyMin = Math.round(mergedStudy.reduce(function(acc, b) {
+        return acc + Math.max(0, Number(b.minutes) || ((Number(b.endMin) || 0) - (Number(b.startMin) || 0)));
+      }, 0));
+      const totalBreakMin = Math.round(mergedBreak.reduce(function(acc, b) {
+        return acc + Math.max(0, Number(b.minutes) || ((Number(b.endMin) || 0) - (Number(b.startMin) || 0)));
+      }, 0));
+
+      return Object.assign({}, dCur, {
+        dateIso: targetIso,
+        studyBlocks: mergedStudy,
+        breakBlocks: mergedBreak,
+        entries: mergedEntries,
+        totalStudyMinutes: totalStudyMin,
+        totalBreakMinutes: totalBreakMin
+      });
     }
 
     function loadTimeline() {
-      const dateIso = document.getElementById('timelineDatePicker').value || '';
-      callApi('getTimelineData', { dateIso: dateIso })
+      const dateIso = document.getElementById('timelineDatePicker').value || getLocalTodayIso();
+      fetchStudyDayTimelineData(dateIso)
         .then(function(data) {
           currentTimelineData = data;
           document.getElementById('timelineDatePicker').value = data.dateIso;
@@ -22284,10 +22530,10 @@
       const now = new Date();
       const todayIso = getLocalTodayIso();
       if (dateIso === todayIso && !(isRunning && mode === 'study')) {
-        const nowMin = now.getHours() * 60 + now.getMinutes() + now.getSeconds() / 60;
+        const nowAxisMin = clockMinToAxisMin(now.getHours() * 60 + now.getMinutes() + now.getSeconds() / 60);
         const lastEnd = merged[merged.length - 1].end;
-        if (nowMin - lastEnd >= 5) {
-          gaps.push({ startMin: lastEnd, endMin: nowMin });
+        if (nowAxisMin - lastEnd >= 5) {
+          gaps.push({ startMin: lastEnd, endMin: nowAxisMin });
         }
       }
 
@@ -22371,24 +22617,31 @@
       canvas.innerHTML = '';
       activeTimelineEl = null;
 
-      for (let h = TIMELINE_START_HOUR; h < TIMELINE_START_HOUR + TIMELINE_TOTAL_HOURS; h++) {
+      const startH = getDayStartHour();
+      for (let idxH = 0; idxH < TIMELINE_TOTAL_HOURS; idxH++) {
+        const realH = (startH + idxH) % 24;
+        const isNextDayHour = (startH > 0) && (startH + idxH >= 24);
         const row = document.createElement('div');
         row.className = 'hour-row';
-        row.style.top = ((h - TIMELINE_START_HOUR) * pxPerHour) + 'px';
+        row.style.top = (idxH * pxPerHour) + 'px';
         row.style.height = pxPerHour + 'px';
+        if (isNextDayHour && realH === 0) {
+          row.style.borderTop = '1.5px dashed #f48fb1';
+        }
 
         const lbl = document.createElement('div');
         lbl.className = 'hour-label';
-        lbl.textContent = formatHourAxisLabel(h);
+        lbl.textContent = formatHourAxisLabel(realH);
+        if (isNextDayHour) lbl.style.color = '#c2185b';
 
         const trk = document.createElement('div');
         trk.className = 'hour-track';
-        trk.title = 'Nhấn để ghi giờ học / giải lao trong khung ' + formatHourAxisLabel(h);
-        (function(hourVal) {
+        trk.title = 'Nhấn để ghi giờ học / giải lao trong khung ' + formatHourAxisLabel(realH) + (isNextDayHour ? ' (rạng sáng hôm sau)' : '');
+        (function(axisHourIdx) {
           trk.onclick = function() {
-            openManualTimeModal(hourVal * 60, Math.min(23 * 60 + 59, hourVal * 60 + 30));
+            openManualTimeModal(axisHourIdx * 60, Math.min(24 * 60 - 1, axisHourIdx * 60 + 30));
           };
-        })(h);
+        })(idxH);
 
         const half = document.createElement('div');
         half.className = 'hour-half-line';
@@ -22406,8 +22659,8 @@
 
       const gaps = computeUnloggedGaps(data.studyBlocks || [], data.breakBlocks || [], data.dateIso);
       gaps.forEach(function(gap) {
-        const startOff = Math.max(0, gap.startMin - TIMELINE_START_HOUR * 60);
-        const endOff = Math.max(startOff, gap.endMin - TIMELINE_START_HOUR * 60);
+        const startOff = Math.max(0, gap.startMin);
+        const endOff = Math.max(startOff, gap.endMin);
         const topPx = startOff * pxPerMin;
         const heightPx = Math.max(14, (endOff - startOff) * pxPerMin - 2);
         const gapMins = Math.round(gap.endMin - gap.startMin);
@@ -22435,8 +22688,8 @@
 
       positioned.forEach(function(item) {
         const blk = item.raw;
-        const startOff = Math.max(0, blk.startMin - TIMELINE_START_HOUR * 60);
-        const endOff = Math.max(startOff, blk.endMin - TIMELINE_START_HOUR * 60);
+        const startOff = Math.max(0, blk.startMin);
+        const endOff = Math.max(startOff, blk.endMin);
         const topPx = startOff * pxPerMin;
         const exactHeight = (endOff - startOff) * pxPerMin;
         const heightPx = Math.max(8, exactHeight > 10 ? exactHeight - 1.5 : exactHeight);
@@ -22497,7 +22750,7 @@
       const clusters = buildPhotoClusters(data.entries || []);
       let lastPinBottom = -10;
       clusters.forEach(function(cluster) {
-        const naturalTop = Math.max(0, (cluster.anchorMin - TIMELINE_START_HOUR * 60) * pxPerMin);
+        const naturalTop = Math.max(0, cluster.anchorMin * pxPerMin);
         const topPx = Math.max(naturalTop, lastPinBottom + 6);
         lastPinBottom = topPx + 44;
 
@@ -22766,15 +23019,15 @@
       }
 
       wrap.style.display = 'block';
-      const nowMinutes = now.getHours() * 60 + now.getMinutes();
+      const nowAxisMin = clockMinToAxisMin(now.getHours() * 60 + now.getMinutes());
       const maxTop = TIMELINE_TOTAL_HOURS * pxPerHour - 5;
-      const topPx = Math.max(0, Math.min(maxTop, (nowMinutes - TIMELINE_START_HOUR * 60) * pxPerMin));
+      const topPx = Math.max(0, Math.min(maxTop, nowAxisMin * pxPerMin));
       wrap.style.top = topPx.toFixed(1) + 'px';
 
       document.getElementById('nowPill').textContent = pad(now.getHours()) + ':' + pad(now.getMinutes());
 
-      const bedMin = currentTimelineData.bedtimeMinutes || (23 * 60 + 59);
-      const diff = bedMin - nowMinutes;
+      const bedAxisMin = clockMinToAxisMin(currentTimelineData.bedtimeMinutes || (23 * 60 + 59));
+      const diff = bedAxisMin - nowAxisMin;
       const bedNote = document.getElementById('bedtimeNote');
       if (diff > 0) {
         bedNote.textContent = 'Còn ' + Math.floor(diff / 60) + ' giờ ' + (diff % 60) + ' phút đến giờ ngủ';
