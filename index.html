@@ -2985,6 +2985,61 @@
       border-color: #ec407a;
       animation: speakPulse 0.6s ease infinite;
     }
+    .fc-pron-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-bottom: 8px;
+    }
+    .fc-accent-btn {
+      border: 1px solid #f2bdd3;
+      background: #ffffff;
+      color: #880e4f;
+      border-radius: 999px;
+      height: 29px;
+      padding: 0 10px;
+      font-size: 11.5px;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      transition: all 0.14s;
+    }
+    .fc-accent-btn:hover { background: #fce4ec; border-color: #ec407a; }
+    .fc-accent-btn.active-acc {
+      background: #fff0f5;
+      border-color: #ec407a;
+      color: #c2185b;
+    }
+    .fc-accent-btn.speaking {
+      background: #ec407a;
+      color: #ffffff;
+      border-color: #ec407a;
+      animation: speakPulse 0.6s ease infinite;
+    }
+    .vocab-audio-source-tag {
+      font-size: 10.5px;
+      font-weight: 700;
+      color: #7b5d6b;
+      background: #fff6f9;
+      border: 1px solid #f4c8db;
+      padding: 2px 8px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+    .vocab-audio-source-tag.studio {
+      background: #e8f5e9;
+      border-color: #a5d6a7;
+      color: #2e7d32;
+    }
+    .vocab-audio-source-tag.neural {
+      background: #eef2ff;
+      border-color: #c5cae9;
+      color: #2c4373;
+    }
     @keyframes speakPulse {
       0%, 100% { transform: scale(1); }
       50% { transform: scale(1.08); }
@@ -3278,6 +3333,85 @@
       font-weight: 700;
       padding: 1px 5px;
       border-radius: 4px;
+    }
+    .vimg-chips-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+      margin-bottom: 8px;
+      align-items: center;
+    }
+    .vimg-chip {
+      border: 1px solid #f2bdd3;
+      background: #fff6f9;
+      color: #880e4f;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3.5px 9px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.14s;
+    }
+    .vimg-chip:hover, .vimg-chip.active {
+      background: #ec407a;
+      color: #ffffff;
+      border-color: #ec407a;
+    }
+    .vimg-tools-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 9px;
+    }
+    .vimg-tool-btn {
+      flex: 1 1 auto;
+      border: 1.5px solid #f2bdd3;
+      background: #fffbfd;
+      color: #880e4f;
+      font-size: 11.5px;
+      font-weight: 800;
+      padding: 7px 9px;
+      border-radius: 10px;
+      cursor: pointer;
+      text-align: center;
+      white-space: nowrap;
+      transition: all 0.15s;
+    }
+    .vimg-tool-btn:hover { background: #fce4ec; border-color: #ec407a; }
+    .vimg-tool-btn.ai-btn {
+      background: linear-gradient(135deg, #f3e5f5 0%, #fce4ec 100%);
+      border-color: #ce93d8;
+      color: #6a1b9a;
+    }
+    .vimg-tool-btn.ai-btn:hover {
+      background: linear-gradient(135deg, #e1bee7 0%, #f8bbd0 100%);
+    }
+    .vimg-ai-card {
+      background: linear-gradient(135deg, #faf5ff 0%, #fff4f8 100%);
+      border: 1.5px solid #ce93d8;
+      border-radius: 13px;
+      padding: 10px;
+      text-align: center;
+      margin-bottom: 10px;
+    }
+    .vimg-ai-card img {
+      max-width: 100%;
+      max-height: 205px;
+      border-radius: 10px;
+      border: 1.5px solid #f4c2d7;
+      background: #ffffff;
+      display: block;
+      margin: 0 auto 8px auto;
+    }
+    .vimg-paste-hint {
+      font-size: 11px;
+      color: #7b5d6b;
+      background: #fff8fb;
+      border: 1px dashed #f2bdd3;
+      border-radius: 9px;
+      padding: 6px 9px;
+      text-align: center;
+      margin-bottom: 8px;
     }
     .fc-card {
       width: 100%;
@@ -6775,6 +6909,7 @@
           </select>
           <div class="vocab-tts-controls">
             <button id="vocabSpeedBtn" class="vocab-speed-btn" onclick="toggleVocabSpeechRate()" title="Đổi tốc độ đọc">🔊 1.0x</button>
+            <button id="vocabVoiceCfgBtn" class="vocab-speed-btn" onclick="openVocabSpeechSettingsSheet()" title="Cài đặt giọng phát âm chuẩn từ điển & tự điền IPA">⚙️ Giọng</button>
             <label class="vocab-auto-lbl" for="chkVocabAutoSpeak">
               <input type="checkbox" id="chkVocabAutoSpeak" checked onchange="saveVocabSpeechPrefs()" />
               <span>Tự đọc</span>
@@ -6852,8 +6987,9 @@
             <button id="vListFilterSrsDue" class="todo-filter-chip" onclick="setVocabListFilter('srs_due')">🧠 Đến hạn SRS</button>
           </div>
           <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
-            <button id="btnAutoFillDeckImgs" class="btn-link-tag" onclick="autoFillMissingImagesForActiveDeck()" title="Tự tìm ảnh minh họa cho tất cả từ chưa có ảnh trong bộ này">🖼️ Tự tìm ảnh thiếu</button>
-            <button class="btn-link-tag" onclick="switchVocabSubtab('import')">📥 Nhập kiểu Quizlet ▸</button>
+            <button id="btnAutoFillDeckImgs" class="btn-link-tag" onclick="autoFillMissingImagesForActiveDeck(false)" title="Tự tìm ảnh minh họa cho các từ chưa có ảnh">🖼️ Tìm ảnh thiếu</button>
+            <button class="btn-link-tag" onclick="openVocabImageSettingsSheet()" title="Cài nguồn ảnh Pixabay/Pexels hoặc chế độ Vẽ AI chuẩn nghĩa">⚙️ Nguồn ảnh</button>
+            <button class="btn-link-tag" onclick="switchVocabSubtab('import')">📥 Nhập Quizlet ▸</button>
           </div>
         </div>
 
@@ -6913,10 +7049,13 @@
             <span>Tự động bỏ qua các từ đã tồn tại trong bộ này</span>
           </label>
 
-          <label style="display:flex; align-items:center; gap:6px; font-size:11.5px; color:#880e4f; font-weight:700; margin:2px 0 6px 0; cursor:pointer;">
-            <input type="checkbox" id="chkVocabAutoImages" checked />
-            <span>🖼️ Tự động tìm &amp; gắn ảnh minh họa cho các thẻ mới</span>
-          </label>
+          <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap; margin:2px 0 7px 0;">
+            <label style="display:flex; align-items:center; gap:6px; font-size:11.5px; color:#880e4f; font-weight:700; margin:0; cursor:pointer;">
+              <input type="checkbox" id="chkVocabAutoImages" checked />
+              <span>🖼️ Tự động gắn ảnh minh họa cho thẻ mới</span>
+            </label>
+            <button type="button" class="btn-link-tag" onclick="openVocabImageSettingsSheet()">⚙️ Chọn nguồn ảnh / AI</button>
+          </div>
 
           <div id="vocabImportPreviewBox" class="vocab-preview-box">
             Chưa có dữ liệu — hãy dán danh sách từ vào ô phía trên để xem trước ngay!
@@ -7149,6 +7288,7 @@
   </div>
 
   <audio id="customAudioPlayer" preload="auto"></audio>
+  <audio id="vocabAudioPlayer" preload="auto"></audio>
 
   <script>
     // =========================================================================
@@ -9769,7 +9909,7 @@
     let vocabState = null;
     let vocabSubtab = 'list';
     let vocabListFilter = 'all';
-    let vocabPrefs = { lang: 'en-GB', rate: 1.0, autoSpeak: true };
+    let vocabPrefs = { lang: 'en-GB', rate: 1.0, autoSpeak: true, engine: 'studio', voiceURI: '' };
 
     // Flashcard state
     let fcQueue = [];
@@ -9818,8 +9958,15 @@
     let tfState = null;
     let tfTimerInt = null;
 
-    // Web Speech API voice cache
+    // =========================================================================
+    // HỆ THỐNG PHÁT ÂM CHUẨN TỪ ĐIỂN (STUDIO MP3 + NEURAL TTS + WEB SPEECH NÂNG CAO)
+    // =========================================================================
     let cachedSpeechVoices = [];
+    const vocabDictAudioCache = {}; // wordLower -> { uk, us, au, any, ipaUk, ipaUs, ipaAny }
+    let vocabSpeakToken = 0;
+    let vocabAutoSpeakTimer = null;
+    let lastVocabAudioSourceInfo = { label: '🎧 Chuẩn Từ điển', cls: 'studio' };
+
     function refreshSpeechVoices() {
       try {
         if ('speechSynthesis' in window) {
@@ -9837,7 +9984,7 @@
         const raw = localStorage.getItem(VOCAB_PREFS_KEY);
         if (raw) {
           const p = JSON.parse(raw);
-          vocabPrefs = Object.assign({ lang: 'en-GB', rate: 1.0, autoSpeak: true }, p || {});
+          vocabPrefs = Object.assign({ lang: 'en-GB', rate: 1.0, autoSpeak: true, engine: 'studio', voiceURI: '' }, p || {});
         }
       } catch (e) {}
       const langSel = document.getElementById('vocabLangSelect');
@@ -9850,9 +9997,18 @@
     function saveVocabSpeechPrefs() {
       const langSel = document.getElementById('vocabLangSelect');
       const autoChk = document.getElementById('chkVocabAutoSpeak');
-      if (langSel) vocabPrefs.lang = langSel.value || 'en-GB';
+      if (langSel) {
+        vocabPrefs.lang = langSel.value || 'en-GB';
+        const deck = getActiveVocabDeck();
+        if (deck) {
+          deck.lang = vocabPrefs.lang;
+          saveVocabState();
+        }
+      }
       if (autoChk) vocabPrefs.autoSpeak = !!autoChk.checked;
       try { localStorage.setItem(VOCAB_PREFS_KEY, JSON.stringify(vocabPrefs)); } catch (e) {}
+      if (vocabSubtab === 'flashcard') renderFlashcardUI(false);
+      else if (vocabSubtab === 'srs') renderVocabSrsUI(false);
     }
 
     function toggleVocabSpeechRate() {
@@ -9870,42 +10026,549 @@
       btn.classList.toggle('slow', !!isSlow);
     }
 
-    function speakVocabWord(text, btnEl, overrideLang) {
-      const clean = String(text || '').trim();
-      if (!clean) return;
-      if (!('speechSynthesis' in window)) {
-        showNotice('Trình duyệt của bạn chưa hỗ trợ phát âm trực tiếp (Web Speech API).', 'warning');
-        return;
+    // Làm sạch văn bản trước khi đọc: loại ký hiệu từ loại (n)/(v)/(adj), phiên âm /.../, và đọc chuẩn sb/sth
+    function sanitizeTextForSpeech(rawText, langCode) {
+      let s = String(rawText || '').trim();
+      if (!s) return '';
+
+      // Bỏ phần phiên âm IPA nếu bị gõ lẫn trong ô từ vựng
+      s = s.replace(/\/[^\/\n]{2,40}\//g, ' ');
+
+      // Bỏ các nhãn từ loại tiếng Anh/Việt trong ngoặc đơn hoặc ngoặc vuông
+      s = s.replace(/\(\s*(n|v|vt|vi|adj|adv|prep|conj|pron|det|excl|phr|phr\.?\s*v\.?|idm|idiom|collocation|c|u|pl|sing|formal|informal|uk|us|au|bre|ame|slang|old-fashioned|noun|verb|adjective|adverb)\.?\s*\)/gi, ' ');
+      s = s.replace(/\[\s*(n|v|adj|adv|c|u|pl|uk|us|formal|informal)\.?\s*\]/gi, ' ');
+
+      if (String(langCode || 'en').toLowerCase().startsWith('en')) {
+        // Mở rộng các từ viết tắt hay gặp trong sổ từ IELTS
+        s = s.replace(/\bsb\s*\/\s*sth\b/gi, 'somebody or something');
+        s = s.replace(/\bsth\s*\/\s*sb\b/gi, 'something or somebody');
+        s = s.replace(/\b(?:s\.?th\.?|smth)\b/gi, 'something');
+        s = s.replace(/\b(?:s\.?b\.?|smb)\b/gi, 'somebody');
+        s = s.replace(/\be\.g\.?\b/gi, 'for example');
+        s = s.replace(/\bi\.e\.?\b/gi, 'that is');
+        // Xử lý dấu gạch chéo giữa 2 từ lựa chọn (VD: make/take -> make, take)
+        s = s.replace(/([a-zA-Z])\s*\/\s*([a-zA-Z])/g, '$1, $2');
       }
+
+      // Làm sạch ký tự trang trí
+      s = s.replace(/[•·→⇒★☆*_~`|]+/g, ' ').replace(/\s+/g, ' ').trim();
+      return s;
+    }
+
+    function stopCurrentVocabAudio() {
+      clearTimeout(vocabAutoSpeakTimer);
+      const vAudio = document.getElementById('vocabAudioPlayer');
+      if (vAudio) {
+        try {
+          vAudio.pause();
+          vAudio.currentTime = 0;
+          vAudio.onended = null;
+          vAudio.onerror = null;
+        } catch (e) {}
+      }
+      if ('speechSynthesis' in window) {
+        try { window.speechSynthesis.cancel(); } catch (e) {}
+      }
+    }
+
+    function scheduleVocabAutoSpeak(text, btnId) {
+      clearTimeout(vocabAutoSpeakTimer);
+      vocabAutoSpeakTimer = setTimeout(function() {
+        const btn = btnId ? document.getElementById(btnId) : null;
+        speakVocabWord(text, btn);
+      }, 130);
+    }
+
+    function updateVocabAudioSourceBadge(label, cls) {
+      lastVocabAudioSourceInfo = { label: label, cls: cls || '' };
+      ['fcAudioSourceTag', 'srsAudioSourceTag'].forEach(function(id) {
+        const el = document.getElementById(id);
+        if (el) {
+          el.textContent = label;
+          el.className = 'vocab-audio-source-tag' + (cls ? (' ' + cls) : '');
+        }
+      });
+    }
+
+    // Tra âm thanh phòng thu (Oxford/Wiktionary) + phiên âm IPA chuẩn từ Free Dictionary API
+    async function lookupEnglishDictionaryEntry(word) {
+      const clean = String(word || '').trim().toLowerCase();
+      if (!clean || !/^[a-z][a-z'-]{0,36}$/.test(clean)) return null;
+      if (vocabDictAudioCache[clean] !== undefined) return vocabDictAudioCache[clean];
+
+      try {
+        const ctrl = typeof AbortController !== 'undefined' ? new AbortController() : null;
+        const tid = ctrl ? setTimeout(function() { try { ctrl.abort(); } catch (e) {} }, 2600) : null;
+        const res = await fetch(
+          'https://api.dictionaryapi.dev/api/v2/entries/en/' + encodeURIComponent(clean),
+          ctrl ? { signal: ctrl.signal } : undefined
+        );
+        if (tid) clearTimeout(tid);
+        if (!res.ok) {
+          vocabDictAudioCache[clean] = null;
+          return null;
+        }
+        const data = await res.json();
+        const entry = Array.isArray(data) && data[0];
+        if (!entry) {
+          vocabDictAudioCache[clean] = null;
+          return null;
+        }
+
+        const out = { uk: '', us: '', au: '', any: '', ipaUk: '', ipaUs: '', ipaAny: entry.phonetic || '' };
+        const phonetics = Array.isArray(entry.phonetics) ? entry.phonetics : [];
+        phonetics.forEach(function(ph) {
+          if (!ph) return;
+          const a = String(ph.audio || '').trim();
+          const t = String(ph.text || '').trim();
+          if (t && !out.ipaAny) out.ipaAny = t;
+          if (a) {
+            const fullUrl = a.startsWith('//') ? ('https:' + a) : a;
+            if (/[-_\/]uk[\.\-_]/i.test(fullUrl)) {
+              if (!out.uk) out.uk = fullUrl;
+              if (t && !out.ipaUk) out.ipaUk = t;
+            } else if (/[-_\/]us[\.\-_]/i.test(fullUrl)) {
+              if (!out.us) out.us = fullUrl;
+              if (t && !out.ipaUs) out.ipaUs = t;
+            } else if (/[-_\/]au[\.\-_]/i.test(fullUrl)) {
+              if (!out.au) out.au = fullUrl;
+            }
+            if (!out.any) out.any = fullUrl;
+          }
+        });
+
+        vocabDictAudioCache[clean] = out;
+        return out;
+      } catch (e) {
+        return null;
+      }
+    }
+
+    function pickBestDictAudioUrl(dictEntry, targetLang) {
+      if (!dictEntry) return null;
+      const lc = String(targetLang || 'en-GB').toLowerCase();
+      if (lc === 'en-gb') {
+        if (dictEntry.uk) return { url: dictEntry.uk, label: '🎧 Từ điển UK' };
+        if (dictEntry.au) return { url: dictEntry.au, label: '🎧 Từ điển AU' };
+        if (dictEntry.us) return { url: dictEntry.us, label: '🎧 Từ điển US' };
+        if (dictEntry.any) return { url: dictEntry.any, label: '🎧 Từ điển EN' };
+      } else if (lc === 'en-us') {
+        if (dictEntry.us) return { url: dictEntry.us, label: '🎧 Từ điển US' };
+        if (dictEntry.any) return { url: dictEntry.any, label: '🎧 Từ điển EN' };
+        if (dictEntry.uk) return { url: dictEntry.uk, label: '🎧 Từ điển UK' };
+      } else if (lc === 'en-au') {
+        if (dictEntry.au) return { url: dictEntry.au, label: '🎧 Từ điển AU' };
+        if (dictEntry.uk) return { url: dictEntry.uk, label: '🎧 Từ điển UK' };
+        if (dictEntry.us) return { url: dictEntry.us, label: '🎧 Từ điển US' };
+        if (dictEntry.any) return { url: dictEntry.any, label: '🎧 Từ điển EN' };
+      }
+      return null;
+    }
+
+    // Tạo danh sách URL giọng đọc Neural chuẩn (hoạt động mượt cho cả cụm từ dài, collocations & câu ví dụ)
+    function buildNeuralTtsUrls(cleanText, targetLang) {
+      if (!cleanText || cleanText.length > 185) return [];
+      const lc = String(targetLang || 'en-GB').toLowerCase();
+      const q = encodeURIComponent(cleanText);
+      const urls = [];
+
+      if (lc === 'en-gb') {
+        urls.push({ url: 'https://dict.youdao.com/dictvoice?audio=' + q + '&type=1', label: '🎙️ Giọng chuẩn UK' });
+        urls.push({ url: 'https://translate.google.com/translate_tts?ie=UTF-8&client=tw-ob&tl=en-GB&q=' + q, label: '🎙️ Neural UK' });
+      } else if (lc === 'en-us') {
+        urls.push({ url: 'https://dict.youdao.com/dictvoice?audio=' + q + '&type=2', label: '🎙️ Giọng chuẩn US' });
+        urls.push({ url: 'https://translate.google.com/translate_tts?ie=UTF-8&client=tw-ob&tl=en-US&q=' + q, label: '🎙️ Neural US' });
+      } else if (lc === 'en-au') {
+        urls.push({ url: 'https://translate.google.com/translate_tts?ie=UTF-8&client=tw-ob&tl=en-AU&q=' + q, label: '🎙️ Neural AU' });
+        urls.push({ url: 'https://dict.youdao.com/dictvoice?audio=' + q + '&type=1', label: '🎙️ Giọng chuẩn UK' });
+      } else {
+        const tlMap = { 'fr-fr': 'fr', 'zh-cn': 'zh-CN', 'ko-kr': 'ko', 'ru-ru': 'ru' };
+        const tl = tlMap[lc] || targetLang.slice(0, 2);
+        const langTag = { 'fr-fr': 'FR', 'zh-cn': 'ZH', 'ko-kr': 'KO', 'ru-ru': 'RU' }[lc] || tl.toUpperCase();
+        urls.push({ url: 'https://translate.google.com/translate_tts?ie=UTF-8&client=tw-ob&tl=' + encodeURIComponent(tl) + '&q=' + q, label: '🎙️ Neural ' + langTag });
+      }
+      return urls;
+    }
+
+    function playVocabAudioUrl(url, playbackRate, token, btnEl) {
+      return new Promise(function(resolve) {
+        const vAudio = document.getElementById('vocabAudioPlayer');
+        if (!vAudio || token !== vocabSpeakToken) {
+          resolve(false);
+          return;
+        }
+        let settled = false;
+        const finish = function(ok) {
+          if (settled) return;
+          settled = true;
+          clearTimeout(loadTimer);
+          resolve(ok);
+        };
+        const clearBtn = function() {
+          if (btnEl) btnEl.classList.remove('speaking');
+        };
+
+        const loadTimer = setTimeout(function() {
+          if (!settled) {
+            try { vAudio.pause(); } catch (e) {}
+            finish(false);
+          }
+        }, 3200);
+
+        vAudio.oncanplay = function() {
+          if (token !== vocabSpeakToken) {
+            try { vAudio.pause(); } catch (e) {}
+            finish(false);
+            return;
+          }
+          try { vAudio.playbackRate = playbackRate || 1.0; } catch (e) {}
+        };
+        vAudio.onplaying = function() {
+          if (btnEl && token === vocabSpeakToken) btnEl.classList.add('speaking');
+          finish(true);
+        };
+        vAudio.onended = function() {
+          clearBtn();
+          finish(true);
+        };
+        vAudio.onerror = function() {
+          clearBtn();
+          finish(false);
+        };
+
+        try {
+          vAudio.pause();
+          vAudio.src = url;
+          vAudio.playbackRate = playbackRate || 1.0;
+          const p = vAudio.play();
+          if (p && typeof p.catch === 'function') {
+            p.catch(function() {
+              clearBtn();
+              finish(false);
+            });
+          }
+        } catch (err) {
+          clearBtn();
+          finish(false);
+        }
+      });
+    }
+
+    // Chấm điểm giọng đọc trình duyệt thông minh (ưu tiên Microsoft Online Natural, Google, Apple Siri/Enhanced)
+    function scoreBrowserVoice(voice, targetLang) {
+      if (!voice || !voice.lang) return -1;
+      const vLang = voice.lang.replace('_', '-').toLowerCase();
+      const tLang = String(targetLang || 'en-GB').replace('_', '-').toLowerCase();
+      const tPrefix = tLang.slice(0, 2);
+      if (!vLang.startsWith(tPrefix)) return -1;
+
+      let score = 0;
+      if (vLang === tLang) score += 120;
+      else score += 50;
+
+      const name = String(voice.name || '');
+      if (/online\s*\(natural\)/i.test(name)) score += 105;
+      else if (/natural/i.test(name)) score += 85;
+      if (/google/i.test(name)) score += 80;
+      if (/(enhanced|premium|siri)/i.test(name)) score += 78;
+      if (/\b(sonia|libby|ryan|aria|jenny|guy|daniel|serena|kate|oliver|samantha|ava|zoe|karen|thomas|amelie|yuna|tingting)\b/i.test(name)) score += 45;
+      if (/(espeak|compact|desktop)/i.test(name)) score -= 45;
+      return score;
+    }
+
+    function pickBestBrowserVoice(targetLang, preferredURI) {
+      refreshSpeechVoices();
+      if (!cachedSpeechVoices || cachedSpeechVoices.length === 0) return null;
+
+      const tPrefix = String(targetLang || 'en-GB').slice(0, 2).toLowerCase();
+      if (preferredURI) {
+        const manual = cachedSpeechVoices.find(function(v) {
+          return v.voiceURI === preferredURI && v.lang && v.lang.toLowerCase().startsWith(tPrefix);
+        });
+        if (manual) return manual;
+      }
+
+      let bestVoice = null;
+      let bestScore = -1;
+      cachedSpeechVoices.forEach(function(v) {
+        const sc = scoreBrowserVoice(v, targetLang);
+        if (sc > bestScore) {
+          bestScore = sc;
+          bestVoice = v;
+        }
+      });
+      return bestVoice;
+    }
+
+    function speakWithBrowserTTS(cleanText, targetLang, rate, token, btnEl) {
+      if (!('speechSynthesis' in window) || token !== vocabSpeakToken) return false;
       try {
         window.speechSynthesis.cancel();
-        refreshSpeechVoices();
-        const utt = new SpeechSynthesisUtterance(clean);
-        const targetLang = overrideLang || vocabPrefs.lang || 'en-GB';
-        utt.lang = targetLang;
-        utt.rate = vocabPrefs.rate || 1.0;
+        const voice = pickBestBrowserVoice(targetLang, vocabPrefs.voiceURI);
+        const utt = new SpeechSynthesisUtterance(cleanText);
+        utt.lang = (voice && voice.lang) || targetLang;
+        utt.rate = rate || 1.0;
+        if (voice) utt.voice = voice;
 
-        if (cachedSpeechVoices.length > 0) {
-          const langPrefix = targetLang.slice(0, 2).toLowerCase();
-          let voice = cachedSpeechVoices.find(function(v) {
-            return v.lang && v.lang.toLowerCase() === targetLang.toLowerCase() && /google|samantha|daniel|arthur|serena|natural|enhanced/i.test(v.name);
-          }) || cachedSpeechVoices.find(function(v) {
-            return v.lang && v.lang.toLowerCase() === targetLang.toLowerCase();
-          }) || cachedSpeechVoices.find(function(v) {
-            return v.lang && v.lang.toLowerCase().startsWith(langPrefix);
-          });
-          if (voice) utt.voice = voice;
-        }
+        const shortVoiceName = voice
+          ? voice.name.replace(/Microsoft |Google |Apple /i, '').split(/[-–(]/)[0].trim().slice(0, 14)
+          : targetLang;
+        updateVocabAudioSourceBadge('🗣️ ' + shortVoiceName, '');
 
         if (btnEl) {
           btnEl.classList.add('speaking');
           const clearCls = function() { btnEl.classList.remove('speaking'); };
           utt.onend = clearCls;
           utt.onerror = clearCls;
-          setTimeout(clearCls, 3500);
+          setTimeout(clearCls, 4500);
         }
-        window.speechSynthesis.speak(utt);
-      } catch (e) {}
+
+        // Độ trễ nhẹ 35ms tránh lỗi Chrome nuốt âm ngay sau speechSynthesis.cancel()
+        setTimeout(function() {
+          if (token !== vocabSpeakToken) return;
+          try { window.speechSynthesis.speak(utt); } catch (e) {}
+        }, 35);
+        return true;
+      } catch (e) {
+        return false;
+      }
+    }
+
+    // Nếu thẻ hiện tại chưa có IPA, tự động điền IPA chuẩn từ điển khi tra phát âm
+    function maybeAutoSaveIpaFromDict(rawTerm, dictEntry, targetLang) {
+      if (!dictEntry || !vocabState) return;
+      const isUs = String(targetLang || '').toLowerCase() === 'en-us';
+      const ipa = (isUs ? (dictEntry.ipaUs || dictEntry.ipaAny) : (dictEntry.ipaUk || dictEntry.ipaAny)) || '';
+      if (!ipa) return;
+      const deck = getActiveVocabDeck();
+      if (!deck || !Array.isArray(deck.cards)) return;
+      const targetLower = String(rawTerm || '').trim().toLowerCase();
+      let updated = false;
+      deck.cards.forEach(function(c) {
+        if (!c.ipa && String(c.term || '').trim().toLowerCase() === targetLower) {
+          c.ipa = ipa;
+          updated = true;
+        }
+      });
+      if (updated) {
+        saveVocabState();
+        const liveIpaEl = document.getElementById('fcLiveIpa') || document.getElementById('srsLiveIpa');
+        if (liveIpaEl && !liveIpaEl.textContent.trim()) {
+          liveIpaEl.textContent = ipa;
+          liveIpaEl.style.display = 'block';
+        }
+      }
+    }
+
+    // Tải trước âm thanh từ điển cho thẻ kế tiếp để lật thẻ là phát tức thì không chờ
+    function prefetchDictAudioForCard(card) {
+      if (!card || !card.term) return;
+      const lang = vocabPrefs.lang || 'en-GB';
+      if (vocabPrefs.engine === 'browser' || !lang.toLowerCase().startsWith('en')) return;
+      const clean = sanitizeTextForSpeech(card.term, lang);
+      if (clean && /^[a-z][a-z'-]{0,36}$/i.test(clean)) {
+        lookupEnglishDictionaryEntry(clean).then(function(entry) {
+          if (entry) maybeAutoSaveIpaFromDict(card.term, entry, lang);
+        });
+      }
+    }
+
+    async function speakVocabWord(text, btnEl, overrideLang, overrideRate) {
+      const targetLang = overrideLang || vocabPrefs.lang || 'en-GB';
+      const clean = sanitizeTextForSpeech(text, targetLang);
+      if (!clean) return;
+
+      const effectiveRate = overrideRate || vocabPrefs.rate || 1.0;
+      const myToken = ++vocabSpeakToken;
+      stopCurrentVocabAudio();
+
+      if (btnEl) btnEl.classList.add('speaking');
+
+      // Nếu người dùng chọn chế độ chỉ dùng giọng hệ thống (Offline)
+      if (vocabPrefs.engine === 'browser') {
+        speakWithBrowserTTS(clean, targetLang, effectiveRate, myToken, btnEl);
+        return;
+      }
+
+      // Tầng 1: Âm thanh phòng thu người thật từ Từ điển (với từ đơn tiếng Anh)
+      const isEnglish = String(targetLang).toLowerCase().startsWith('en');
+      const isSingleEnWord = isEnglish && /^[a-z][a-z'-]{0,36}$/i.test(clean);
+      if (isSingleEnWord) {
+        const dictEntry = await lookupEnglishDictionaryEntry(clean);
+        if (myToken !== vocabSpeakToken) {
+          if (btnEl) btnEl.classList.remove('speaking');
+          return;
+        }
+        if (dictEntry) {
+          maybeAutoSaveIpaFromDict(text, dictEntry, targetLang);
+          const picked = pickBestDictAudioUrl(dictEntry, targetLang);
+          if (picked && picked.url) {
+            const ok = await playVocabAudioUrl(picked.url, effectiveRate, myToken, btnEl);
+            if (ok) {
+              updateVocabAudioSourceBadge(picked.label + (effectiveRate < 0.9 ? ' • 0.75x' : ''), 'studio');
+              return;
+            }
+          }
+        }
+      }
+
+      if (myToken !== vocabSpeakToken) {
+        if (btnEl) btnEl.classList.remove('speaking');
+        return;
+      }
+
+      // Tầng 2: Giọng Neural trực tuyến (Youdao UK/US & Google Neural) cho cụm từ, collocations, câu ví dụ & ngoại ngữ khác
+      const neuralCandidates = buildNeuralTtsUrls(clean, targetLang);
+      for (let i = 0; i < neuralCandidates.length; i++) {
+        if (myToken !== vocabSpeakToken) {
+          if (btnEl) btnEl.classList.remove('speaking');
+          return;
+        }
+        const ok = await playVocabAudioUrl(neuralCandidates[i].url, effectiveRate, myToken, btnEl);
+        if (ok) {
+          updateVocabAudioSourceBadge(neuralCandidates[i].label + (effectiveRate < 0.9 ? ' • 0.75x' : ''), 'neural');
+          return;
+        }
+      }
+
+      // Tầng 3: Dự phòng Web Speech API đã tối ưu điểm giọng đọc (hoạt động kể cả khi mất mạng)
+      if (myToken === vocabSpeakToken) {
+        const spoke = speakWithBrowserTTS(clean, targetLang, effectiveRate, myToken, btnEl);
+        if (!spoke && btnEl) btnEl.classList.remove('speaking');
+      }
+    }
+
+    // Thanh nút so sánh giọng Anh-Anh / Anh-Mỹ + Nghe chậm ngay dưới Flashcard & SRS
+    function buildFlashcardPronControlsHtml(term, mainBtnId, badgeId) {
+      const isEn = String(vocabPrefs.lang || 'en-GB').toLowerCase().startsWith('en');
+      const curLang = String(vocabPrefs.lang || 'en-GB').toLowerCase();
+      const safeTerm = escapeJs(term);
+      let html = '<div class="fc-pron-row">';
+      if (isEn) {
+        html +=
+          '<button class="fc-accent-btn' + (curLang === 'en-gb' ? ' active-acc' : '') + '" title="Nghe giọng Anh - Anh (UK IELTS)" onclick="this.blur(); speakVocabWord(\'' + safeTerm + '\', this, \'en-GB\')">🇬🇧 UK</button>' +
+          '<button class="fc-accent-btn' + (curLang === 'en-us' ? ' active-acc' : '') + '" title="Nghe giọng Anh - Mỹ (US)" onclick="this.blur(); speakVocabWord(\'' + safeTerm + '\', this, \'en-US\')">🇺🇸 US</button>';
+      }
+      html +=
+        '<button class="fc-accent-btn" title="Nghe chậm 0.75x để nhại âm (Shadowing)" onclick="this.blur(); speakVocabWord(\'' + safeTerm + '\', this, null, 0.75)">🐢 Nghe chậm</button>' +
+        '<span id="' + badgeId + '" class="vocab-audio-source-tag' + (lastVocabAudioSourceInfo.cls ? (' ' + lastVocabAudioSourceInfo.cls) : '') + '" title="Nguồn phát âm đang dùng">' + escapeHtml(lastVocabAudioSourceInfo.label) + '</span>' +
+      '</div>';
+      return html;
+    }
+
+    // Bottom Sheet Cài đặt Giọng phát âm & Tự điền IPA chuẩn từ điển
+    function openVocabSpeechSettingsSheet() {
+      refreshSpeechVoices();
+      const targetLang = vocabPrefs.lang || 'en-GB';
+      const prefix = targetLang.slice(0, 2).toLowerCase();
+      const matchingVoices = (cachedSpeechVoices || [])
+        .filter(function(v) { return v.lang && v.lang.toLowerCase().startsWith(prefix); })
+        .sort(function(a, b) { return scoreBrowserVoice(b, targetLang) - scoreBrowserVoice(a, targetLang); });
+
+      let voiceOpts = '<option value="">✨ Tự động chọn giọng hay nhất (Natural / Google / Siri)</option>';
+      matchingVoices.forEach(function(v) {
+        const sel = vocabPrefs.voiceURI === v.voiceURI ? ' selected' : '';
+        voiceOpts += '<option value="' + escapeHtml(v.voiceURI) + '"' + sel + '>' + escapeHtml(v.name + ' (' + v.lang + ')') + '</option>';
+      });
+
+      const deck = getActiveVocabDeck();
+      const missingIpaCount = deck ? (deck.cards || []).filter(function(c) { return !c.ipa; }).length : 0;
+
+      const html =
+        '<h3 class="ypt-detail-title" style="font-size:18px; color:#880e4f;">🔊 Cài đặt Phát âm Chuẩn</h3>' +
+        '<div class="ypt-detail-range" style="font-size:12px; margin-bottom:12px;">Tối ưu âm thanh người bản xứ &amp; phiên âm IPA cho Flashcard</div>' +
+        '<div style="margin-bottom:10px;">' +
+          '<label>1. Nguồn phát âm ưu tiên</label>' +
+          '<select id="vSpeechEngineSel">' +
+            '<option value="studio"' + (vocabPrefs.engine !== 'browser' ? ' selected' : '') + '>🎧 Chuẩn Từ điển bản xứ + Giọng Neural tự nhiên (Khuyên dùng)</option>' +
+            '<option value="browser"' + (vocabPrefs.engine === 'browser' ? ' selected' : '') + '>🗣️ Chỉ dùng giọng trình duyệt (Chạy nhanh khi Offline)</option>' +
+          '</select>' +
+        '</div>' +
+        '<div style="margin-bottom:10px;">' +
+          '<label>2. Giọng trình duyệt dự phòng (' + escapeHtml(targetLang) + ' — có ' + matchingVoices.length + ' giọng)</label>' +
+          '<select id="vSpeechVoiceSel">' + voiceOpts + '</select>' +
+          '<div style="font-size:11px;color:#7b5d6b;margin-top:4px;line-height:1.4;">💡 Dùng trên <b>Microsoft Edge</b> có sẵn giọng <i>Sonia / Libby / Ryan Online (Natural)</i> đọc như người thật; chế độ 🎧 phía trên tự động phát âm thanh phòng thu từ điển cho mọi trình duyệt.</div>' +
+        '</div>' +
+        '<div class="btn-row" style="margin-bottom:12px;">' +
+          '<button class="btn btn-start" onclick="saveVocabSpeechSettingsFromSheet()">💾 Lưu giọng đọc</button>' +
+          '<button class="btn btn-pause" onclick="testVocabSpeechFromSheet(this)">🔊 Nghe thử câu mẫu</button>' +
+        '</div>' +
+        '<div style="border-top:1px dashed #f2bdd3;padding-top:11px;">' +
+          '<label>🔤 Tự động điền phiên âm IPA chuẩn từ điển</label>' +
+          '<div style="font-size:11.5px;color:#6b5360;margin-bottom:7px;">Bộ <b>' + escapeHtml(deck ? deck.name : '') + '</b> đang có <b>' + missingIpaCount + '</b> từ chưa có phiên âm IPA.</div>' +
+          '<button class="btn btn-mini-soft" style="width:100%;padding:10px;" onclick="autoFillMissingIpaForActiveDeck()">🔤 Tự điền IPA chuẩn cho các từ còn thiếu</button>' +
+        '</div>';
+
+      showBottomSheet(html);
+    }
+
+    function saveVocabSpeechSettingsFromSheet() {
+      const engEl = document.getElementById('vSpeechEngineSel');
+      const vEl = document.getElementById('vSpeechVoiceSel');
+      if (engEl) vocabPrefs.engine = engEl.value || 'studio';
+      if (vEl) vocabPrefs.voiceURI = vEl.value || '';
+      saveVocabSpeechPrefs();
+      closeBottomSheet();
+      showNotice('🔊 Đã lưu cài đặt phát âm (' + (vocabPrefs.engine === 'studio' ? 'Chuẩn Từ điển + Neural' : 'Giọng trình duyệt') + ')!', 'success');
+    }
+
+    function testVocabSpeechFromSheet(btnEl) {
+      const engEl = document.getElementById('vSpeechEngineSel');
+      const vEl = document.getElementById('vSpeechVoiceSel');
+      if (engEl) vocabPrefs.engine = engEl.value || 'studio';
+      if (vEl) vocabPrefs.voiceURI = vEl.value || '';
+      const lang = vocabPrefs.lang || 'en-GB';
+      const samples = {
+        'en-GB': 'ubiquitous',
+        'en-US': 'ubiquitous',
+        'en-AU': 'ubiquitous',
+        'fr-FR': 'bonjour, comment allez-vous',
+        'zh-CN': '你好，很高兴认识你',
+        'ko-KR': '안녕하세요, 반갑습니다',
+        'ru-RU': 'привет, как дела'
+      };
+      speakVocabWord(samples[lang] || 'ubiquitous', btnEl, lang);
+    }
+
+    async function autoFillMissingIpaForActiveDeck() {
+      const deck = getActiveVocabDeck();
+      if (!deck || !Array.isArray(deck.cards)) return;
+      const missing = deck.cards.filter(function(c) { return !c.ipa; });
+      if (missing.length === 0) {
+        showNotice('✨ Tất cả thẻ trong bộ này đều đã có phiên âm IPA rồi!', 'success');
+        return;
+      }
+      closeBottomSheet();
+      showNotice('🔤 Đang tra phiên âm IPA chuẩn từ điển cho ' + missing.length + ' từ...', 'goal');
+
+      let filled = 0;
+      const isUs = String(vocabPrefs.lang || 'en-GB').toLowerCase() === 'en-us';
+      for (let i = 0; i < missing.length; i += 4) {
+        const chunk = missing.slice(i, i + 4);
+        await Promise.all(chunk.map(async function(card) {
+          const clean = sanitizeTextForSpeech(card.term, 'en-GB');
+          if (!/^[a-z][a-z'-]{0,36}$/i.test(clean)) return;
+          const entry = await lookupEnglishDictionaryEntry(clean);
+          if (entry) {
+            const ipa = (isUs ? (entry.ipaUs || entry.ipaAny) : (entry.ipaUk || entry.ipaAny)) || '';
+            if (ipa) {
+              card.ipa = ipa;
+              filled += 1;
+            }
+          }
+        }));
+      }
+
+      saveVocabState();
+      if (vocabSubtab === 'list') renderVocabList();
+      else if (vocabSubtab === 'flashcard') renderFlashcardUI(false);
+      else if (vocabSubtab === 'srs') renderVocabSrsUI(false);
+
+      if (filled > 0) {
+        showNotice('🔤 Đã tự động điền phiên âm IPA chuẩn cho ' + filled + '/' + missing.length + ' từ!', 'success');
+      } else {
+        showNotice('Không tìm thấy thêm IPA từ điển cho các cụm từ này (API từ điển hỗ trợ tốt nhất cho từ đơn tiếng Anh).', 'warning');
+      }
     }
 
     function loadVocabRecords() {
@@ -10492,7 +11155,7 @@
               '</div>' +
               (!srsSwapFrontBack ? srsImgHtml : '') +
               '<div class="fc-main-word">' + escapeHtml(frontMain) + '</div>' +
-              (!srsSwapFrontBack && cur.ipa ? '<div class="fc-ipa">' + escapeHtml(cur.ipa) + '</div>' : '') +
+              (!srsSwapFrontBack ? '<div id="srsLiveIpa" class="fc-ipa"' + (cur.ipa ? '' : ' style="display:none;"') + '>' + escapeHtml(cur.ipa || '') + '</div>' : '') +
               '<div class="fc-tap-hint">👆 Chạm để lật xem đáp án <kbd class="fc-kbd">Space • Lật & Đọc</kbd></div>' +
             '</div>' +
             '<div class="fc-face fc-back">' +
@@ -10529,6 +11192,7 @@
             '<span class="vsrs-rate-sub">+' + easyDays + ' ngày</span>' +
           '</button>' +
         '</div>' +
+        buildFlashcardPronControlsHtml(cur.term, 'srsMainSpeakBtn', 'srsAudioSourceTag') +
         '<div class="fc-nav-row">' +
           '<button class="btn-mini btn-mini-soft" onclick="this.blur(); moveSrsCard(-1)">‹ Thẻ trước<kbd class="fc-kbd">←</kbd></button>' +
           '<button id="srsMainSpeakBtn" class="btn-speak" onclick="this.blur(); speakVocabWord(\'' + escapeJs(cur.term) + '\', this)">🔊 Nghe phát âm<kbd class="fc-kbd">M</kbd></button>' +
@@ -10546,59 +11210,304 @@
         '</div>' +
         buildSrsSettingsDetailsHtml();
 
+      if (srsQueue[srsIndex + 1] && srsQueue[srsIndex + 1].card) prefetchDictAudioForCard(srsQueue[srsIndex + 1].card);
       if (shouldAutoSpeak && vocabPrefs.autoSpeak && !srsSwapFrontBack) {
-        setTimeout(function() { speakVocabWord(cur.term); }, 120);
+        scheduleVocabAutoSpeak(cur.term, 'srsMainSpeakBtn');
+      } else {
+        prefetchDictAudioForCard(cur);
       }
     }
 
 
-    // ==================== TỰ ĐỘNG TÌM & GẮN ẢNH MINH HỌA TỪ VỰNG ====================
+    // ==================== HỆ THỐNG TÌM & VẼ ẢNH MINH HỌA TỪ VỰNG CHUẨN NGHĨA ====================
+    const VOCAB_IMG_SETTINGS_KEY = 'POMO_VOCAB_IMG_SETTINGS_V1';
     const vocabImageSearchCache = {};
+    const vocabConceptCache = {};
     let vocabBatchImgAbort = false;
     let vocabBatchImgRunning = false;
+    let activeImgPickerCtx = null;
+
+    let vocabImgSettings = {
+      mode: 'smart',          // 'smart' | 'ai'
+      pixabayKey: '',         // Free key từ pixabay.com/api/docs/ (ảnh chụp & tranh minh họa siêu chuẩn)
+      pexelsKey: '',          // Free key từ pexels.com/api/
+      pixabayType: 'all'      // 'all' | 'illustration' | 'photo'
+    };
+
+    function loadVocabImgSettings() {
+      try {
+        const raw = localStorage.getItem(VOCAB_IMG_SETTINGS_KEY);
+        if (raw) {
+          const p = JSON.parse(raw);
+          vocabImgSettings = Object.assign({ mode: 'smart', pixabayKey: '', pexelsKey: '', pixabayType: 'all' }, p || {});
+        }
+      } catch (e) {}
+      return vocabImgSettings;
+    }
+
+    function saveVocabImgSettings() {
+      try {
+        localStorage.setItem(VOCAB_IMG_SETTINGS_KEY, JSON.stringify(vocabImgSettings));
+      } catch (e) {}
+    }
+
+    // Ánh xạ thông minh từ tiếng Việt trong phần Nghĩa -> Từ khóa hình ảnh trực quan tiếng Anh
+    const VI_VISUAL_CONCEPT_HINTS = [
+      { re: /ô nhiễm|khói bụi|rác thải|khí thải/i, en: 'air pollution smog' },
+      { re: /biến đổi khí hậu|trái đất|môi trường|thiên nhiên/i, en: 'climate change nature earth' },
+      { re: /trồng cây|rừng|cây xanh/i, en: 'planting trees forest' },
+      { re: /giao thông|kẹt xe|tắc đường|xe cộ/i, en: 'traffic jam city road' },
+      { re: /giáo dục|học tập|trường học|sinh viên|học sinh/i, en: 'students classroom study' },
+      { re: /sức khỏe|bệnh|đau đớn|thuốc|chữa|y tế/i, en: 'medical health care relief' },
+      { re: /giấc ngủ|ngủ|mệt mỏi|nghỉ ngơi/i, en: 'sleeping peaceful rest' },
+      { re: /kinh tế|tài chính|tiền|ngân sách|thuế/i, en: 'economy finance growth chart' },
+      { re: /công nghệ|điện thoại|mạng|internet|kỹ thuật số/i, en: 'smartphone technology digital' },
+      { re: /hợp tác|làm việc nhóm|đồng đội|sáng tạo/i, en: 'teamwork collaboration idea' },
+      { re: /nguy hiểm|đe dọa|có hại|tổn hại|rủi ro/i, en: 'danger warning caution' },
+      { re: /ngăn chặn|kiềm chế|cấm|hạn chế/i, en: 'stop barrier protection' },
+      { re: /giảm nhẹ|giảm bớt|làm dịu|xoa dịu/i, en: 'calm relief balance scale' },
+      { re: /xua tan|làm tan biến|nghi ngờ|hiểu lầm/i, en: 'clarity sunlight clouds clearing' },
+      { re: /phổ biến|khắp nơi|toàn cầu|thế giới/i, en: 'global network crowd everywhere' },
+      { re: /then chốt|quan trọng|quyết định|cốt lõi/i, en: 'key cornerstone puzzle piece' },
+      { re: /thúc đẩy|nuôi dưỡng|phát triển|tăng trưởng/i, en: 'sprout plant growing progress' },
+      { re: /thành phố|đô thị|tòa nhà|kiến trúc/i, en: 'modern city architecture' },
+      { re: /văn hóa|truyền thống|lịch sử|di sản/i, en: 'cultural heritage architecture' },
+      { re: /tội phạm|bạo lực|pháp luật|chính phủ/i, en: 'justice law courthouse' },
+      { re: /thể thao|vận động|sức bền/i, en: 'sports athlete running' },
+      { re: /gia đình|trẻ em|cha mẹ/i, en: 'happy family children' },
+      { re: /cạnh tranh|tham vọng|thành công|mục tiêu/i, en: 'mountain peak trophy target' }
+    ];
+
+    // Từ điển ánh xạ trực tiếp một số từ học thuật IELTS trừu tượng hay gặp -> cảnh trực quan dễ nhớ
+    const ABSTRACT_TERM_VISUAL_MAP = {
+      'dispel': 'sunlight breaking through dark clouds',
+      'mitigate': 'umbrella protecting from storm rain',
+      'alleviate': 'soothing relief medical care',
+      'ubiquitous': 'people holding smartphones city crowd',
+      'pivotal': 'golden key puzzle piece center',
+      'foster': 'hands watering young green sprout',
+      'detrimental': 'warning hazard broken damage',
+      'curb': 'stop sign traffic barrier control',
+      'menace': 'storm clouds warning danger',
+      'exacerbate': 'wildfire spreading getting worse',
+      'proliferate': 'rapid growth multiplying plants',
+      'dwindle': 'shrinking hourglass sand running out',
+      'bolster': 'strong pillar bridge support',
+      'undermine': 'cracking foundation erosion',
+      'scrutinize': 'magnifying glass inspection',
+      'resilient': 'flower growing through concrete crack',
+      'ephemeral': 'soap bubble morning dew sunset',
+      'pragmatic': 'blueprint tools practical planning',
+      'ambiguous': 'crossroads fork in road question',
+      'lucrative': 'gold coins growing profit chart'
+    };
+
+    const COMMON_EN_STOPWORDS = {
+      the:1, a:1, an:1, to:1, of:1, in:1, on:1, at:1, for:1, with:1, by:1, from:1, into:1,
+      onto:1, upon:1, and:1, or:1, but:1, is:1, are:1, was:1, were:1, be:1, been:1, being:1,
+      have:1, has:1, had:1, can:1, could:1, will:1, would:1, should:1, must:1, may:1, might:1,
+      this:1, that:1, these:1, those:1, it:1, its:1, they:1, them:1, their:1, we:1, our:1, you:1,
+      your:1, he:1, she:1, his:1, her:1, about:1, helps:1, help:1, make:1, makes:1, made:1,
+      become:1, became:1, play:1, plays:1, role:1, very:1, more:1, most:1, some:1, many:1, much:1,
+      such:1, than:1, also:1, only:1, just:1, lack:1, impact:1, effect:1, effects:1, common:1, needed:1
+    };
 
     function cleanVocabImageQuery(rawTerm) {
-      let q = String(rawTerm || '')
+      return String(rawTerm || '')
         .replace(/\([^)]*\)/g, ' ')
         .replace(/\[[^\]]*\]/g, ' ')
         .replace(/[\/\\|•·,;:"“”?!]+/g, ' ')
         .replace(/\s+/g, ' ')
         .trim();
-      return q;
     }
 
-    function extractFallbackKeyword(cleanTerm) {
-      const stopWords = {
-        the: 1, a: 1, an: 1, to: 1, of: 1, in: 1, on: 1, at: 1, for: 1, with: 1,
-        by: 1, from: 1, into: 1, onto: 1, upon: 1, and: 1, or: 1, but: 1, is: 1, are: 1
-      };
-      const words = String(cleanTerm || '').split(/\s+/).filter(function(w) {
-        return w.length >= 3 && !stopWords[w.toLowerCase()];
-      });
-      if (words.length <= 1) return '';
-      // Ưu tiên danh từ / từ khóa dài nhất ở cuối cụm
-      let best = words[words.length - 1];
+    function extractConcreteNounsFromText(text, excludeLower) {
+      const words = cleanVocabImageQuery(text).split(/\s+/);
+      const out = [];
+      const seen = {};
       words.forEach(function(w) {
-        if (w.length > best.length) best = w;
+        const lw = w.toLowerCase().replace(/^[^a-z]+|[^a-z]+$/g, '');
+        if (lw.length < 4) return;
+        if (COMMON_EN_STOPWORDS[lw]) return;
+        if (excludeLower && excludeLower.indexOf(lw) !== -1) return;
+        if (!seen[lw]) {
+          seen[lw] = true;
+          out.push(lw);
+        }
       });
-      return best.toLowerCase() !== cleanTerm.toLowerCase() ? best : '';
+      return out;
     }
 
-    function isValidPhotoUrl(url) {
+    // Tạo danh sách từ khóa gợi ý trực quan (kết hợp Từ + Nghĩa + Ví dụ + Từ điển trực quan)
+    function buildLocalVisualSuggestions(card) {
+      const termClean = cleanVocabImageQuery(card && card.term);
+      const termLower = termClean.toLowerCase();
+      const meaning = String((card && card.meaning) || '');
+      const example = String((card && card.example) || '');
+
+      const list = [];
+      const seen = {};
+      const pushQ = function(q) {
+        const c = String(q || '').trim();
+        if (!c) return;
+        const k = c.toLowerCase();
+        if (!seen[k]) {
+          seen[k] = true;
+          list.push(c);
+        }
+      };
+
+      // 1. Ánh xạ sẵn cho từ học thuật trừu tượng
+      if (ABSTRACT_TERM_VISUAL_MAP[termLower]) {
+        pushQ(ABSTRACT_TERM_VISUAL_MAP[termLower]);
+      } else {
+        const termTokens = termLower.split(/\s+/);
+        for (let i = 0; i < termTokens.length; i++) {
+          if (ABSTRACT_TERM_VISUAL_MAP[termTokens[i]]) {
+            pushQ(ABSTRACT_TERM_VISUAL_MAP[termTokens[i]]);
+            break;
+          }
+        }
+      }
+
+      // 2. Bắt ngữ cảnh trực quan từ câu ví dụ (nếu có) — cực sát với cách dùng của từ!
+      if (example) {
+        const exWords = extractConcreteNounsFromText(example, termLower);
+        if (exWords.length >= 2) {
+          pushQ(exWords.slice(-2).join(' '));
+          pushQ(exWords.slice(0, 2).join(' '));
+        } else if (exWords.length === 1) {
+          pushQ(exWords[0]);
+        }
+      }
+
+      // 3. Bắt ngữ cảnh trực quan từ nghĩa tiếng Việt
+      for (let i = 0; i < VI_VISUAL_CONCEPT_HINTS.length; i++) {
+        if (VI_VISUAL_CONCEPT_HINTS[i].re.test(meaning)) {
+          pushQ(VI_VISUAL_CONCEPT_HINTS[i].en);
+          break;
+        }
+      }
+
+      // 4. Từ gốc & danh từ cốt lõi trong cụm
+      if (termClean) {
+        pushQ(termClean);
+        const coreWords = extractConcreteNounsFromText(termClean, '');
+        if (coreWords.length > 1) {
+          pushQ(coreWords[coreWords.length - 1]);
+        }
+      }
+
+      return list.slice(0, 6);
+    }
+
+    // Gọi Datamuse API miễn phí (không cần key) để tìm danh từ/khái niệm cụ thể gắn với từ trừu tượng
+    async function fetchVisualTriggersFromDatamuse(rawTerm) {
+      const clean = cleanVocabImageQuery(rawTerm).toLowerCase();
+      if (!clean) return [];
+      if (vocabConceptCache[clean]) return vocabConceptCache[clean];
+
+      try {
+        const [mlRes, trgRes] = await Promise.all([
+          fetch('https://api.datamuse.com/words?ml=' + encodeURIComponent(clean) + '&md=p&max=8'),
+          fetch('https://api.datamuse.com/words?rel_trg=' + encodeURIComponent(clean) + '&md=p&max=6')
+        ]);
+        const mlData = mlRes.ok ? await mlRes.json() : [];
+        const trgData = trgRes.ok ? await trgRes.json() : [];
+        const nouns = [];
+        const seen = {};
+
+        const collect = function(arr) {
+          (Array.isArray(arr) ? arr : []).forEach(function(item) {
+            const w = item && item.word;
+            const tags = Array.isArray(item && item.tags) ? item.tags : [];
+            if (!w || w.length < 3 || w.indexOf(' ') !== -1) return;
+            // Ưu tiên danh từ cụ thể (tag 'n') vì danh từ chụp/vẽ hình chính xác hơn nhiều so với động từ/tính từ
+            if (tags.indexOf('n') !== -1 && !COMMON_EN_STOPWORDS[w] && !seen[w]) {
+              seen[w] = true;
+              nouns.push(w);
+            }
+          });
+        };
+        collect(trgData);
+        collect(mlData);
+        const out = nouns.slice(0, 4);
+        vocabConceptCache[clean] = out;
+        return out;
+      } catch (e) {
+        return [];
+      }
+    }
+
+    // Bộ lọc ảnh rác: loại bỏ cờ, bản đồ, chân dung người nổi tiếng, bìa sách, file scan PDF, biểu tượng logo
+    const JUNK_WIKI_DESC_RE = /\b(born \d|actor|actress|singer|musician|rapper|politician|footballer|basketball|baseball|cricketer|swimmer|athlete|coach|author|writer|novelist|poet|journalist|director|producer|composer|painter|sculptor|scientist|physicist|biologist|diplomat|general|admiral|bishop|saint|king|queen|prince|princess|emperor|album|song|single|ep|film|movie|television|tv series|sitcom|episode|video game|novel|comic|band|duo|trio|municipality|village|commune|county|township|district|parish|barony|census-designated|unincorporated|surname|given name|family name|disambiguation|wikimedia|airport|railway station|football club|basketball team)\b/i;
+    const JUNK_FILE_URL_RE = /(\.svg|flag_of_|coat_of_arms|locator_map|location_map|map_of_|commons-logo|symbol_|disambig|portrait|headshot|signature|autograph|grave|tombstone|banknote|postage_stamp|title_page|book_cover|frontispiece|\.djvu|\.pdf|newspaper_clipping|mugshot)/i;
+
+    function isValidPhotoUrl(url, titleHint) {
       const u = String(url || '').toLowerCase();
       if (!u || !u.startsWith('http')) return false;
-      if (u.indexOf('.svg') !== -1 || u.indexOf('flag_of_') !== -1 || u.indexOf('commons-logo') !== -1 || u.indexOf('symbol_') !== -1) {
-        return false;
-      }
+      if (JUNK_FILE_URL_RE.test(u)) return false;
+      if (titleHint && JUNK_FILE_URL_RE.test(String(titleHint).toLowerCase())) return false;
       return true;
     }
 
+    // 1. NGUỒN PIXABAY (Chuẩn Stock Photo & Tranh minh họa Vector — cực chính xác!)
+    async function fetchPixabayImages(query, limit) {
+      const key = (vocabImgSettings.pixabayKey || '').trim();
+      if (!key) return [];
+      try {
+        const imgType = vocabImgSettings.pixabayType || 'all';
+        const url = 'https://pixabay.com/api/?key=' + encodeURIComponent(key) +
+          '&q=' + encodeURIComponent(query) +
+          '&image_type=' + encodeURIComponent(imgType) +
+          '&orientation=horizontal&safesearch=true&order=popular&per_page=' + (limit || 9);
+        const res = await fetch(url);
+        if (!res.ok) return [];
+        const data = await res.json();
+        const hits = (data && Array.isArray(data.hits)) ? data.hits : [];
+        return hits.map(function(h) {
+          return {
+            url: h.webformatURL || h.previewURL,
+            title: h.tags || query,
+            source: h.type === 'illustration' || h.type === 'vector/svg' ? 'Pixabay 🎨' : 'Pixabay'
+          };
+        }).filter(function(x) { return !!x.url; });
+      } catch (e) {
+        return [];
+      }
+    }
+
+    // 2. NGUỒN PEXELS (Ảnh chụp chất lượng cao, sát chủ đề)
+    async function fetchPexelsImages(query, limit) {
+      const key = (vocabImgSettings.pexelsKey || '').trim();
+      if (!key) return [];
+      try {
+        const url = 'https://api.pexels.com/v1/search?query=' + encodeURIComponent(query) +
+          '&orientation=landscape&per_page=' + (limit || 9);
+        const res = await fetch(url, { headers: { Authorization: key } });
+        if (!res.ok) return [];
+        const data = await res.json();
+        const photos = (data && Array.isArray(data.photos)) ? data.photos : [];
+        return photos.map(function(p) {
+          return {
+            url: (p.src && (p.src.medium || p.src.small)) || '',
+            title: p.alt || query,
+            source: 'Pexels'
+          };
+        }).filter(function(x) { return !!x.url; });
+      } catch (e) {
+        return [];
+      }
+    }
+
+    // 3. NGUỒN WIKIPEDIA (Đã nâng cấp bộ lọc chống ra ảnh người nổi tiếng / địa danh / album)
     async function fetchWikipediaImages(query, limit) {
       try {
+        const isProperNoun = /^[A-Z][a-z]+(\s+[A-Z][a-z]+)*$/.test(String(query || '').trim());
         const url = 'https://en.wikipedia.org/w/api.php?action=query&generator=search' +
           '&gsrsearch=' + encodeURIComponent(query) +
-          '&gsrlimit=' + (limit || 5) +
-          '&prop=pageimages&piprop=thumbnail&pithumbsize=480&format=json&origin=*';
+          '&gsrlimit=' + (limit || 8) +
+          '&prop=pageimages|description&piprop=thumbnail&pithumbsize=480&format=json&origin=*';
         const res = await fetch(url);
         if (!res.ok) return [];
         const data = await res.json();
@@ -10606,9 +11515,20 @@
         pages.sort(function(a, b) { return (a.index || 99) - (b.index || 99); });
         const out = [];
         pages.forEach(function(p) {
-          const thumb = p && p.thumbnail && p.thumbnail.source;
-          if (isValidPhotoUrl(thumb)) {
-            out.push({ url: thumb, title: p.title || query, source: 'Wikipedia' });
+          const desc = String(p && p.description || '');
+          const title = String(p && p.title || '');
+          // Nếu từ vựng là từ thường (không viết hoa tên riêng) -> chặn các bài tiểu sử/phim/nhạc/địa danh!
+          if (!isProperNoun && (JUNK_WIKI_DESC_RE.test(desc) || /\((film|album|song|band|surname|disambiguation|given name)\)/i.test(title))) {
+            return;
+          }
+          const thumbObj = p && p.thumbnail;
+          const thumb = thumbObj && thumbObj.source;
+          // Tránh ảnh quá dọc (bìa sách / chân dung đứng)
+          if (thumbObj && thumbObj.height && thumbObj.width && (thumbObj.height > thumbObj.width * 1.45)) {
+            return;
+          }
+          if (isValidPhotoUrl(thumb, title)) {
+            out.push({ url: thumb, title: title + (desc ? (' — ' + desc) : ''), source: 'Wiki' });
           }
         });
         return out;
@@ -10617,12 +11537,13 @@
       }
     }
 
+    // 4. NGUỒN WIKIMEDIA COMMONS (Đã lọc kỹ tỷ lệ khung hình & tên file rác)
     async function fetchWikimediaCommonsImages(query, limit) {
       try {
         const url = 'https://commons.wikimedia.org/w/api.php?action=query&generator=search' +
           '&gsrsearch=' + encodeURIComponent('filetype:bitmap ' + query) +
-          '&gsrnamespace=6&gsrlimit=' + (limit || 6) +
-          '&prop=imageinfo&iiprop=url&iiurlwidth=480&format=json&origin=*';
+          '&gsrnamespace=6&gsrlimit=' + (limit || 8) +
+          '&prop=imageinfo&iiprop=url|size&iiurlwidth=480&format=json&origin=*';
         const res = await fetch(url);
         if (!res.ok) return [];
         const data = await res.json();
@@ -10631,9 +11552,11 @@
         const out = [];
         pages.forEach(function(p) {
           const info = p && Array.isArray(p.imageinfo) && p.imageinfo[0];
+          const title = (p.title || '').replace(/^File:/i, '');
           const thumb = info && (info.thumburl || info.url);
-          if (isValidPhotoUrl(thumb)) {
-            out.push({ url: thumb, title: (p.title || '').replace(/^File:/i, ''), source: 'Commons' });
+          if (info && info.height && info.width && (info.height > info.width * 1.45)) return;
+          if (isValidPhotoUrl(thumb, title)) {
+            out.push({ url: thumb, title: title, source: 'Commons' });
           }
         });
         return out;
@@ -10642,9 +11565,11 @@
       }
     }
 
+    // 5. NGUỒN OPENVERSE (Kho ảnh Creative Commons rộng, ít rác bách khoa hơn)
     async function fetchOpenverseImages(query, limit) {
       try {
-        const url = 'https://api.openverse.org/v1/images/?q=' + encodeURIComponent(query) + '&page_size=' + (limit || 6);
+        const url = 'https://api.openverse.org/v1/images/?q=' + encodeURIComponent(query) +
+          '&aspect_ratio=wide,square&page_size=' + (limit || 8);
         const res = await fetch(url);
         if (!res.ok) return [];
         const data = await res.json();
@@ -10652,7 +11577,7 @@
         const out = [];
         results.forEach(function(r) {
           const thumb = r && (r.thumbnail || r.url);
-          if (isValidPhotoUrl(thumb)) {
+          if (isValidPhotoUrl(thumb, r && r.title)) {
             out.push({ url: thumb, title: r.title || query, source: 'Openverse' });
           }
         });
@@ -10662,58 +11587,85 @@
       }
     }
 
-    async function searchVocabCandidateImages(rawTerm) {
-      const clean = cleanVocabImageQuery(rawTerm);
+    // 6. TẠO ẢNH MINH HỌA AI THEO ĐÚNG TỪ + NGHĨA + VÍ DỤ (Miễn phí, chuẩn 100% cho từ trừu tượng)
+    function buildAiVocabIllustrationUrl(card, customPrompt, seedNum) {
+      const term = cleanVocabImageQuery(card && card.term) || 'vocabulary';
+      const example = cleanVocabImageQuery(card && card.example);
+      const localHints = buildLocalVisualSuggestions(card || { term: term });
+      const visualCue = customPrompt
+        ? cleanVocabImageQuery(customPrompt)
+        : (localHints[0] && localHints[0].toLowerCase() !== term.toLowerCase() ? localHints[0] : term);
+
+      let promptText = 'clean flat vector educational flashcard illustration clearly showing the concept of ' +
+        visualCue + ' (' + term + ')';
+      if (example && !customPrompt) {
+        promptText += ', scene inspired by: ' + example.slice(0, 90);
+      }
+      promptText += ', cute pastel minimal modern style, crisp focus, high contrast, no text, no letters, no words, no watermark';
+
+      const seed = seedNum || (Math.abs(term.split('').reduce(function(a, c) { return ((a << 5) - a) + c.charCodeAt(0); }, 7)) % 99999);
+      return 'https://image.pollinations.ai/prompt/' + encodeURIComponent(promptText) +
+        '?width=480&height=340&nologo=true&seed=' + seed;
+    }
+
+    // Tìm ảnh tổng hợp thông minh theo thứ tự ưu tiên: Pixabay -> Pexels -> Openverse -> Wiki/Commons (đã lọc rác)
+    async function searchVocabCandidateImages(rawQuery, cardCtx) {
+      loadVocabImgSettings();
+      const clean = cleanVocabImageQuery(rawQuery);
       if (!clean) return [];
-      const cacheKey = clean.toLowerCase();
+
+      const hasStockKey = !!((vocabImgSettings.pixabayKey || '').trim() || (vocabImgSettings.pexelsKey || '').trim());
+      const cacheKey = (hasStockKey ? 'sk_' : 'op_') + (vocabImgSettings.pixabayType || 'all') + '_' + clean.toLowerCase();
       if (vocabImageSearchCache[cacheKey]) {
         return vocabImageSearchCache[cacheKey];
       }
 
-      const [wikiList, commonsList] = await Promise.all([
-        fetchWikipediaImages(clean, 5),
-        fetchWikimediaCommonsImages(clean, 6)
-      ]);
-
-      let combined = [];
+      const combined = [];
       const seen = {};
-      // Đan xen kết quả Wikipedia (rất sát nghĩa khái niệm) và Wikimedia Commons (ảnh chụp thực tế)
-      const maxLen = Math.max(wikiList.length, commonsList.length);
-      for (let i = 0; i < maxLen; i++) {
-        if (wikiList[i] && !seen[wikiList[i].url]) {
-          seen[wikiList[i].url] = true;
-          combined.push(wikiList[i]);
-        }
-        if (commonsList[i] && !seen[commonsList[i].url]) {
-          seen[commonsList[i].url] = true;
-          combined.push(commonsList[i]);
-        }
-      }
-
-      if (combined.length < 4) {
-        const ovList = await fetchOpenverseImages(clean, 6);
-        ovList.forEach(function(item) {
-          if (!seen[item.url]) {
+      const pushList = function(arr) {
+        (arr || []).forEach(function(item) {
+          if (item && item.url && !seen[item.url]) {
             seen[item.url] = true;
             combined.push(item);
           }
         });
+      };
+
+      // Nếu người dùng đã dán API key miễn phí (Pixabay / Pexels) -> ưu tiên tuyệt đối nguồn stock chuyên nghiệp
+      if (hasStockKey) {
+        const [pxList, pexList] = await Promise.all([
+          fetchPixabayImages(clean, 9),
+          fetchPexelsImages(clean, 9)
+        ]);
+        pushList(pxList);
+        pushList(pexList);
       }
 
-      // Nếu là cụm từ dài chưa ra kết quả, thử tìm tiếp bằng từ khóa cốt lõi bên trong cụm
-      if (combined.length === 0) {
-        const kw = extractFallbackKeyword(clean);
-        if (kw) {
-          const [w2, c2] = await Promise.all([
-            fetchWikipediaImages(kw, 3),
-            fetchWikimediaCommonsImages(kw, 4)
+      // Nguồn mở không cần key: ưu tiên Openverse (ảnh chụp thực) + Wikipedia/Commons (đã lọc bỏ chân dung/bản đồ)
+      if (combined.length < 6) {
+        const [ovList, wikiList, commonsList] = await Promise.all([
+          fetchOpenverseImages(clean, 6),
+          fetchWikipediaImages(clean, 7),
+          fetchWikimediaCommonsImages(clean, 6)
+        ]);
+        pushList(ovList);
+        pushList(wikiList);
+        pushList(commonsList);
+      }
+
+      // Nếu chưa đủ ảnh (hay gặp với động từ/tính từ trừu tượng), tự động mở rộng bằng Datamuse triggers
+      if (combined.length < 3) {
+        const triggers = await fetchVisualTriggersFromDatamuse(clean);
+        if (triggers.length > 0) {
+          const fallbackQ = triggers.slice(0, 2).join(' ');
+          const [px2, ov2, w2] = await Promise.all([
+            hasStockKey ? fetchPixabayImages(fallbackQ, 5) : Promise.resolve([]),
+            fetchOpenverseImages(fallbackQ, 5),
+            fetchWikipediaImages(triggers[0], 4)
           ]);
-          w2.concat(c2).forEach(function(item) {
-            if (!seen[item.url]) {
-              seen[item.url] = true;
-              combined.push(item);
-            }
-          });
+          pushList(px2);
+          pushList(ov2);
+          pushList(w2);
         }
       }
 
@@ -10724,16 +11676,37 @@
       return finalResults;
     }
 
-    async function fetchBestVocabImage(rawTerm) {
-      const list = await searchVocabCandidateImages(rawTerm);
-      return (list && list.length > 0) ? list[0].url : '';
+    async function fetchBestVocabImageForCard(card) {
+      loadVocabImgSettings();
+      if (!card) return '';
+
+      // Nếu người dùng chọn chế độ Vẽ Minh Họa AI -> tạo ngay ảnh AI bám sát Từ + Nghĩa + Ví dụ
+      if (vocabImgSettings.mode === 'ai') {
+        return buildAiVocabIllustrationUrl(card, '', 0);
+      }
+
+      // Chế độ Tìm ảnh thông minh: ưu tiên từ khóa ngữ cảnh trực quan thay vì gõ cứng từ trừu tượng
+      const suggestions = buildLocalVisualSuggestions(card);
+      for (let i = 0; i < Math.min(2, suggestions.length); i++) {
+        const list = await searchVocabCandidateImages(suggestions[i], card);
+        if (list && list.length > 0) return list[0].url;
+      }
+
+      // Nếu từ quá trừu tượng không tìm được ảnh sạch từ kho ảnh -> hỏi Datamuse lấy danh từ trực quan
+      const triggers = await fetchVisualTriggersFromDatamuse(card.term);
+      if (triggers.length > 0) {
+        const list2 = await searchVocabCandidateImages(triggers[0], card);
+        if (list2 && list2.length > 0) return list2[0].url;
+      }
+
+      return '';
     }
 
     function cancelVocabBatchImageFetch() {
       vocabBatchImgAbort = true;
     }
 
-    async function autoPopulateCardsImages(cardIds, deckId) {
+    async function autoPopulateCardsImages(cardIds, deckId, overwriteExisting) {
       if (!Array.isArray(cardIds) || cardIds.length === 0) return;
       if (vocabBatchImgRunning) {
         vocabBatchImgAbort = true;
@@ -10761,11 +11734,11 @@
           if (vocabBatchImgAbort) return;
           const deck = vocabState.decks.find(function(d) { return d.id === deckId; });
           const card = deck && (deck.cards || []).find(function(c) { return c.id === cid; });
-          if (!card || card.imageUrl) {
+          if (!card || (!overwriteExisting && card.imageUrl)) {
             processed += 1;
             return;
           }
-          const imgUrl = await fetchBestVocabImage(card.term);
+          const imgUrl = await fetchBestVocabImageForCard(card);
           processed += 1;
           if (imgUrl && !vocabBatchImgAbort) {
             card.imageUrl = imgUrl;
@@ -10775,7 +11748,10 @@
 
         saveVocabState();
         const pct = Math.min(100, Math.round((processed / total) * 100));
-        if (txt) txt.textContent = '🖼️ Đang tự tìm ảnh minh họa: ' + processed + '/' + total + ' từ (đã gắn ' + foundCount + ' ảnh)...';
+        if (txt) {
+          txt.textContent = (vocabImgSettings.mode === 'ai' ? '✨ Đang tạo tranh minh họa AI: ' : '🖼️ Đang tìm ảnh chuẩn nghĩa: ') +
+            processed + '/' + total + ' từ (đã gắn ' + foundCount + ' ảnh)...';
+        }
         if (fill) fill.style.width = pct + '%';
 
         if (vocabSubtab === 'list') renderVocabList();
@@ -10788,65 +11764,243 @@
       if (fill) fill.style.width = '0%';
 
       if (vocabBatchImgAbort) {
-        showNotice('⏹ Đã dừng tìm ảnh tự động (đã gắn ' + foundCount + ' ảnh).', 'warning');
+        showNotice('⏹ Đã dừng gắn ảnh tự động (đã cập nhật ' + foundCount + ' ảnh).', 'warning');
       } else if (foundCount > 0) {
-        showNotice('🖼️ Đã tự động gắn ảnh minh họa cho ' + foundCount + '/' + total + ' thẻ từ vựng!', 'success');
+        showNotice('🖼️ Đã gắn ảnh minh họa mới cho ' + foundCount + '/' + total + ' thẻ từ vựng!', 'success');
       } else {
-        showNotice('Không tìm thấy ảnh phù hợp cho các từ này — bạn có thể bấm 🖼️ trên thẻ để tự nhập từ khóa tìm ảnh nhé!', 'warning');
+        showNotice('Chưa tìm được ảnh sạch phù hợp — bạn có thể bấm 🖼️ trên thẻ để dùng ✨ Vẽ ảnh AI hoặc cài key Pixabay miễn phí nhé!', 'warning');
       }
     }
 
-    function autoFillMissingImagesForActiveDeck() {
+    function autoFillMissingImagesForActiveDeck(overwriteAll) {
       const deck = getActiveVocabDeck();
       if (!deck || !deck.cards || deck.cards.length === 0) {
         showNotice('Bộ từ hiện đang trống.', 'warning');
         return;
       }
-      const missingIds = deck.cards.filter(function(c) { return !c.imageUrl; }).map(function(c) { return c.id; });
-      if (missingIds.length === 0) {
-        showNotice('✨ Tất cả từ trong bộ này đều đã có ảnh minh họa rồi!', 'success');
+      const targetIds = overwriteAll
+        ? deck.cards.map(function(c) { return c.id; })
+        : deck.cards.filter(function(c) { return !c.imageUrl; }).map(function(c) { return c.id; });
+      if (targetIds.length === 0) {
+        if (confirm('Tất cả từ trong bộ này đều đã có ảnh. Bạn có muốn tìm lại toàn bộ ảnh mới bằng bộ lọc thông minh / nguồn ảnh hiện tại không?')) {
+          autoFillMissingImagesForActiveDeck(true);
+        }
         return;
       }
-      autoPopulateCardsImages(missingIds, deck.id);
+      autoPopulateCardsImages(targetIds, deck.id, !!overwriteAll);
     }
 
-    // ==================== BOTTOM SHEET CHỌN / ĐỔI ẢNH MINH HỌA ====================
-    let activeImgPickerCtx = null;
+    // ==================== CÀI ĐẶT NGUỒN ẢNH CHẤT LƯỢNG CAO (PIXABAY / PEXELS / AI) ====================
+    function openVocabImageSettingsSheet() {
+      loadVocabImgSettings();
+      const html =
+        '<h3 class="ypt-detail-title" style="font-size:18px; color:#880e4f;">⚙️ Cải thiện độ chính xác ảnh từ vựng</h3>' +
+        '<div class="ypt-detail-range" style="font-size:12px; margin-bottom:12px;">Chọn nguồn ảnh chuyên dụng (Pixabay / Pexels) hoặc chế độ Vẽ AI theo đúng nghĩa</div>' +
+        '<div style="margin-bottom:10px;">' +
+          '<label>1. Chế độ tự động gắn ảnh khi nhập hàng loạt</label>' +
+          '<select id="vimgModeSelect">' +
+            '<option value="smart"' + (vocabImgSettings.mode === 'smart' ? ' selected' : '') + '>🔍 Tìm ảnh thông minh (Ưu tiên Pixabay/Pexels → Kho mở đã lọc rác)</option>' +
+            '<option value="ai"' + (vocabImgSettings.mode === 'ai' ? ' selected' : '') + '>✨ Vẽ tranh minh họa AI theo đúng Từ + Nghĩa + Ví dụ (Rất chuẩn từ trừu tượng!)</option>' +
+          '</select>' +
+        '</div>' +
+        '<div class="card" style="padding:11px;background:#fff8fb;margin-bottom:10px;">' +
+          '<label style="margin-bottom:3px;">2. Pixabay API Key (Miễn phí • Có ảnh chụp &amp; tranh minh họa giống Quizlet)</label>' +
+          '<div style="font-size:11px;color:#7b5d6b;margin-bottom:6px;line-height:1.4;">Đăng nhập miễn phí tại <a href="https://pixabay.com/api/docs/" target="_blank" style="color:#c2185b;font-weight:700;">pixabay.com/api/docs</a> (30 giây là có key ngay ở đầu trang).</div>' +
+          '<input type="text" id="vimgPixabayKeyInput" value="' + escapeHtml(vocabImgSettings.pixabayKey || '') + '" placeholder="Dán Pixabay API key (tùy chọn)..." style="margin-bottom:7px;" />' +
+          '<label style="font-size:11px;">Kiểu ảnh ưu tiên trên Pixabay:</label>' +
+          '<select id="vimgPixabayTypeSelect">' +
+            '<option value="all"' + (vocabImgSettings.pixabayType === 'all' ? ' selected' : '') + '>✨ Cả Ảnh chụp &amp; Tranh minh họa</option>' +
+            '<option value="illustration"' + (vocabImgSettings.pixabayType === 'illustration' ? ' selected' : '') + '>🎨 Chỉ Tranh minh họa (Illustration — rất hợp Flashcard!)</option>' +
+            '<option value="photo"' + (vocabImgSettings.pixabayType === 'photo' ? ' selected' : '') + '>📸 Chỉ Ảnh chụp thực tế (Photo)</option>' +
+          '</select>' +
+        '</div>' +
+        '<div style="margin-bottom:12px;">' +
+          '<label style="margin-bottom:3px;">3. Hoặc Pexels API Key (Miễn phí)</label>' +
+          '<div style="font-size:11px;color:#7b5d6b;margin-bottom:5px;">Lấy miễn phí tại <a href="https://www.pexels.com/api/" target="_blank" style="color:#c2185b;font-weight:700;">pexels.com/api</a></div>' +
+          '<input type="text" id="vimgPexelsKeyInput" value="' + escapeHtml(vocabImgSettings.pexelsKey || '') + '" placeholder="Dán Pexels API key (tùy chọn)..." />' +
+        '</div>' +
+        '<div class="btn-row">' +
+          '<button class="btn btn-start" onclick="saveVocabImageSettingsFromUI(false)">💾 Lưu cài đặt</button>' +
+          '<button class="btn btn-break" onclick="saveVocabImageSettingsFromUI(true)">🔄 Lưu &amp; Tìm lại ảnh bộ này</button>' +
+        '</div>';
+      showBottomSheet(html);
+    }
+
+    function saveVocabImageSettingsFromUI(refreshActiveDeckNow) {
+      vocabImgSettings.mode = (document.getElementById('vimgModeSelect') && document.getElementById('vimgModeSelect').value) || 'smart';
+      vocabImgSettings.pixabayKey = ((document.getElementById('vimgPixabayKeyInput') && document.getElementById('vimgPixabayKeyInput').value) || '').trim();
+      vocabImgSettings.pixabayType = (document.getElementById('vimgPixabayTypeSelect') && document.getElementById('vimgPixabayTypeSelect').value) || 'all';
+      vocabImgSettings.pexelsKey = ((document.getElementById('vimgPexelsKeyInput') && document.getElementById('vimgPexelsKeyInput').value) || '').trim();
+      saveVocabImgSettings();
+
+      // Xóa cache tìm kiếm cũ để áp dụng ngay nguồn ảnh mới
+      Object.keys(vocabImageSearchCache).forEach(function(k) { delete vocabImageSearchCache[k]; });
+
+      closeBottomSheet();
+      showNotice('✅ Đã lưu cài đặt nguồn ảnh minh họa!', 'success');
+      if (refreshActiveDeckNow) {
+        autoFillMissingImagesForActiveDeck(true);
+      }
+    }
+
+    // ==================== BOTTOM SHEET CHỌN / VẼ AI / DÁN ẢNH (CTRL+V) ====================
 
     function openVocabImagePickerSheet(cardId, overrideDeckId) {
+      loadVocabImgSettings();
       const deckId = overrideDeckId || (getActiveVocabDeck() && getActiveVocabDeck().id);
       const deck = vocabState.decks.find(function(d) { return d.id === deckId; });
       const card = deck && (deck.cards || []).find(function(c) { return c.id === cardId; });
       if (!card) return;
 
-      activeImgPickerCtx = { deckId: deck.id, cardId: card.id };
-      const initialQuery = cleanVocabImageQuery(card.term) || card.term;
+      activeImgPickerCtx = { deckId: deck.id, cardId: card.id, aiSeed: Math.floor(Math.random() * 90000) + 100 };
+      const suggestions = buildLocalVisualSuggestions(card);
+      const initialQuery = suggestions[0] || cleanVocabImageQuery(card.term) || card.term;
+      const hasStockKey = !!((vocabImgSettings.pixabayKey || '').trim() || (vocabImgSettings.pexelsKey || '').trim());
+
+      let chipsHtml = '';
+      suggestions.forEach(function(q, idx) {
+        chipsHtml += '<button type="button" class="vimg-chip' + (idx === 0 ? ' active' : '') + '" onclick="pickVocabSuggestionChip(this, \'' + escapeJs(q) + '\')">' + escapeHtml(q) + '</button>';
+      });
+
+      const googleUrl = 'https://www.google.com/search?tbm=isch&q=' + encodeURIComponent(card.term + ' illustration meaning');
 
       const html =
-        '<h3 class="ypt-detail-title" style="font-size:17px; color:#880e4f;">🖼️ Chọn ảnh minh họa</h3>' +
-        '<div class="ypt-detail-range" style="font-size:12.5px; margin-bottom:10px;"><b>' + escapeHtml(card.term) + '</b> — ' + escapeHtml(card.meaning) + '</div>' +
+        '<h3 class="ypt-detail-title" style="font-size:17px; color:#880e4f;">🖼️ Chọn / Vẽ ảnh minh họa chuẩn nghĩa</h3>' +
+        '<div class="ypt-detail-range" style="font-size:12.5px; margin-bottom:8px;"><b>' + escapeHtml(card.term) + '</b> — ' + escapeHtml(card.meaning) + '</div>' +
         (card.imageUrl
-          ? '<div style="text-align:center;margin-bottom:9px;">' +
-              '<img src="' + escapeHtml(card.imageUrl) + '" style="max-height:115px;border-radius:11px;border:1.5px solid #f4c2d7;" onerror="this.style.display=\'none\'" />' +
-              '<div style="margin-top:4px;"><button class="btn-link-tag" style="color:#c62828;" onclick="clearPickedVocabImage()">🗑️ Gỡ ảnh khỏi thẻ này</button></div>' +
+          ? '<div style="text-align:center;margin-bottom:8px;">' +
+              '<img src="' + escapeHtml(card.imageUrl) + '" style="max-height:110px;border-radius:11px;border:1.5px solid #f4c2d7;" onerror="this.style.display=\'none\'" />' +
+              '<div style="margin-top:3px;"><button class="btn-link-tag" style="color:#c62828;" onclick="clearPickedVocabImage()">🗑️ Gỡ ảnh khỏi thẻ này</button></div>' +
             '</div>'
           : '') +
-        '<div class="todo-add-row" style="margin-top:0;margin-bottom:8px;">' +
-          '<input type="text" id="vimgSearchQueryInput" value="' + escapeHtml(initialQuery) + '" placeholder="Gõ từ khóa tiếng Anh để tìm ảnh..." onkeydown="if(event.key===\'Enter\'){ event.preventDefault(); runVocabImagePickerSearch(); }" />' +
-          '<button class="btn-mini btn-mini-primary" style="white-space:nowrap;" onclick="runVocabImagePickerSearch()">🔍 Tìm ảnh</button>' +
+        '<div class="vimg-tools-row">' +
+          '<button type="button" class="vimg-tool-btn ai-btn" onclick="generateAiPreviewInPicker()">✨ Vẽ ảnh AI chuẩn nghĩa</button>' +
+          '<button type="button" class="vimg-tool-btn" onclick="document.getElementById(\'vimgLocalUploadInp\').click()">📂 Ảnh từ máy</button>' +
+          '<button type="button" class="vimg-tool-btn" onclick="window.open(\'' + escapeJs(googleUrl) + '\', \'_blank\')">🔎 Google Ảnh</button>' +
+          '<button type="button" class="vimg-tool-btn" onclick="openVocabImageSettingsSheet()">' + (hasStockKey ? '✅ Stock Key' : '🔑 Cài Pixabay') + '</button>' +
+          '<input type="file" id="vimgLocalUploadInp" accept="image/*" style="display:none;" onchange="handleVocabLocalImageUpload(event)" />' +
         '</div>' +
-        '<div id="vimgCandidatesBox" style="min-height:120px;text-align:center;font-size:12px;color:#8d6374;padding:12px 0;">⏳ Đang tìm ảnh minh họa...</div>' +
+        '<div class="vimg-paste-hint">💡 Mẹo siêu nhanh: Copy bất kỳ ảnh nào từ Google Ảnh rồi bấm <b>Ctrl + V</b> ngay tại đây để dán thẳng vào thẻ!</div>' +
+        '<div id="vimgAiPreviewBox"></div>' +
+        '<div class="todo-add-row" style="margin-top:0;margin-bottom:7px;">' +
+          '<input type="text" id="vimgSearchQueryInput" value="' + escapeHtml(initialQuery) + '" placeholder="Gõ từ khóa tiếng Anh mô tả cảnh (VD: traffic jam, relief)..." onkeydown="if(event.key===\'Enter\'){ event.preventDefault(); runVocabImagePickerSearch(); }" />' +
+          '<button class="btn-mini btn-mini-primary" style="white-space:nowrap;" onclick="runVocabImagePickerSearch()">🔍 Tìm</button>' +
+        '</div>' +
+        '<div id="vimgSuggestionChips" class="vimg-chips-row"><span style="font-size:10.5px;font-weight:700;color:#8d6374;">Gợi ý sát nghĩa:</span> ' + chipsHtml + '</div>' +
+        '<div id="vimgCandidatesBox" style="min-height:115px;text-align:center;font-size:12px;color:#8d6374;padding:10px 0;">⏳ Đang tìm ảnh minh họa...</div>' +
         '<div style="border-top:1px dashed #f2bdd3;padding-top:9px;margin-top:6px;">' +
           '<label style="font-size:11px;">Hoặc dán trực tiếp đường link ảnh (URL):</label>' +
           '<div class="todo-add-row" style="margin-top:4px;">' +
-            '<input type="text" id="vimgCustomUrlInput" value="' + escapeHtml(card.imageUrl || '') + '" placeholder="https://..." />' +
+            '<input type="text" id="vimgCustomUrlInput" value="' + escapeHtml(card.imageUrl && card.imageUrl.startsWith('http') ? card.imageUrl : '') + '" placeholder="https://..." />' +
             '<button class="btn-mini btn-mini-soft" style="white-space:nowrap;" onclick="applyCustomVocabImageUrl()">💾 Lưu link</button>' +
           '</div>' +
         '</div>';
 
       showBottomSheet(html);
       runVocabImagePickerSearch();
+
+      // Bổ sung thêm chip từ khóa trực quan từ Datamuse chạy nền
+      fetchVisualTriggersFromDatamuse(card.term).then(function(triggers) {
+        const chipRow = document.getElementById('vimgSuggestionChips');
+        if (!chipRow || !triggers || triggers.length === 0) return;
+        const existingText = chipRow.textContent.toLowerCase();
+        triggers.forEach(function(tr) {
+          if (existingText.indexOf(tr.toLowerCase()) === -1) {
+            const btn = document.createElement('button');
+            btn.type = 'button';
+            btn.className = 'vimg-chip';
+            btn.textContent = tr;
+            btn.onclick = function() { pickVocabSuggestionChip(btn, tr); };
+            chipRow.appendChild(btn);
+          }
+        });
+      });
     }
+
+    function pickVocabSuggestionChip(btnEl, queryText) {
+      const inp = document.getElementById('vimgSearchQueryInput');
+      if (inp) inp.value = queryText;
+      document.querySelectorAll('#vimgSuggestionChips .vimg-chip').forEach(function(b) {
+        b.classList.toggle('active', b === btnEl);
+      });
+      runVocabImagePickerSearch();
+    }
+
+    function generateAiPreviewInPicker() {
+      if (!activeImgPickerCtx) return;
+      const deck = vocabState.decks.find(function(d) { return d.id === activeImgPickerCtx.deckId; });
+      const card = deck && (deck.cards || []).find(function(c) { return c.id === activeImgPickerCtx.cardId; });
+      const box = document.getElementById('vimgAiPreviewBox');
+      if (!card || !box) return;
+
+      activeImgPickerCtx.aiSeed = Math.floor(Math.random() * 99999) + 1;
+      const customInp = document.getElementById('vimgSearchQueryInput');
+      const customQ = customInp ? customInp.value.trim() : '';
+      const aiUrl = buildAiVocabIllustrationUrl(card, customQ !== cleanVocabImageQuery(card.term) ? customQ : '', activeImgPickerCtx.aiSeed);
+
+      box.innerHTML =
+        '<div class="vimg-ai-card">' +
+          '<div id="vimgAiLoadMsg" style="font-size:11.5px;font-weight:700;color:#6a1b9a;margin-bottom:6px;">✨ AI đang vẽ tranh minh họa cho "<b>' + escapeHtml(card.term) + '</b>" (chờ 3–6 giây)...</div>' +
+          '<img src="' + escapeHtml(aiUrl) + '" alt="AI Illustration" ' +
+            'onload="var m=document.getElementById(\'vimgAiLoadMsg\'); if(m) m.textContent=\'✨ Ảnh minh họa AI đã vẽ xong!\';" ' +
+            'onerror="var m=document.getElementById(\'vimgAiLoadMsg\'); if(m) m.textContent=\'⚠️ Máy chủ vẽ AI đang bận, hãy bấm Vẽ bản khác hoặc dùng Google Ảnh + Ctrl+V nhé!\';" />' +
+          '<div class="btn-row">' +
+            '<button type="button" class="btn-mini btn-mini-primary" onclick="applyPickedVocabImage(\'' + escapeJs(aiUrl) + '\')">✅ Dùng ảnh AI này</button>' +
+            '<button type="button" class="btn-mini btn-mini-soft" onclick="generateAiPreviewInPicker()">🎲 Vẽ bản khác</button>' +
+          '</div>' +
+        '</div>';
+    }
+
+    function compressImageFileToVocabDataUrl(file, callback) {
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function(ev) {
+        const img = new Image();
+        img.onload = function() {
+          const maxDim = 420;
+          let w = img.width, h = img.height;
+          if (w > maxDim || h > maxDim) {
+            if (w >= h) { h = Math.round(h * (maxDim / w)); w = maxDim; }
+            else { w = Math.round(w * (maxDim / h)); h = maxDim; }
+          }
+          const c = document.createElement('canvas');
+          c.width = w; c.height = h;
+          c.getContext('2d').drawImage(img, 0, 0, w, h);
+          const dataUrl = c.toDataURL('image/jpeg', 0.78);
+          callback(dataUrl);
+        };
+        img.src = ev.target.result;
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function handleVocabLocalImageUpload(event) {
+      const file = event && event.target && event.target.files && event.target.files[0];
+      if (!file) return;
+      compressImageFileToVocabDataUrl(file, function(dataUrl) {
+        applyPickedVocabImage(dataUrl);
+      });
+    }
+
+    // Hỗ trợ bấm Ctrl + V dán ảnh trực tiếp vào thẻ khi bảng chọn ảnh đang mở!
+    document.addEventListener('paste', function(e) {
+      if (!activeImgPickerCtx) return;
+      const sheet = document.getElementById('bottomSheet');
+      if (!sheet || !sheet.classList.contains('open')) return;
+      const items = (e.clipboardData && e.clipboardData.items) || [];
+      for (let i = 0; i < items.length; i++) {
+        if (items[i].type && items[i].type.indexOf('image') === 0) {
+          e.preventDefault();
+          const blob = items[i].getAsFile();
+          if (blob) {
+            compressImageFileToVocabDataUrl(blob, function(dataUrl) {
+              applyPickedVocabImage(dataUrl);
+            });
+          }
+          return;
+        }
+      }
+    });
 
     async function runVocabImagePickerSearch() {
       const box = document.getElementById('vimgCandidatesBox');
@@ -10856,15 +12010,19 @@
       const q = (inp.value || '').trim();
       if (!q) return;
 
-      box.innerHTML = '⏳ Đang tìm ảnh minh họa cho "<b>' + escapeHtml(q) + '</b>"...';
-      const candidates = await searchVocabCandidateImages(q);
-
       const deck = vocabState.decks.find(function(d) { return d.id === activeImgPickerCtx.deckId; });
       const card = deck && (deck.cards || []).find(function(c) { return c.id === activeImgPickerCtx.cardId; });
       const curUrl = (card && card.imageUrl) || '';
 
+      box.innerHTML = '⏳ Đang lọc ảnh sát nghĩa cho "<b>' + escapeHtml(q) + '</b>"...';
+      const candidates = await searchVocabCandidateImages(q, card);
+
       if (!candidates || candidates.length === 0) {
-        box.innerHTML = 'Chưa tìm thấy ảnh cho từ khóa này. Bạn thử gõ một danh từ cụ thể hơn (VD: <i>nature, city, book, study...</i>) nhé!';
+        box.innerHTML =
+          '<div style="padding:8px 4px;line-height:1.5;">' +
+            'Kho ảnh mở chưa có ảnh sạch cho từ này.<br/>' +
+            '👉 Hãy bấm nút <b>✨ Vẽ ảnh AI chuẩn nghĩa</b> ở trên, bấm <b>🔎 Google Ảnh</b> rồi <b>Ctrl+V</b>, hoặc cài <b>🔑 Pixabay Key miễn phí</b> nhé!' +
+          '</div>';
         return;
       }
 
@@ -10889,6 +12047,7 @@
 
       card.imageUrl = String(url || '').trim();
       saveVocabState();
+      activeImgPickerCtx = null;
       closeBottomSheet();
       if (vocabSubtab === 'list') renderVocabList();
       else if (vocabSubtab === 'flashcard') renderFlashcardUI(false);
@@ -10915,6 +12074,7 @@
 
       card.imageUrl = '';
       saveVocabState();
+      activeImgPickerCtx = null;
       closeBottomSheet();
       if (vocabSubtab === 'list') renderVocabList();
       else if (vocabSubtab === 'flashcard') renderFlashcardUI(false);
@@ -10924,6 +12084,7 @@
 
     function initVocabModule() {
       loadVocabPrefs();
+      loadVocabImgSettings();
       loadVocabState();
       migrateMasteredCardsToSrs();
       renderVocabDeckBar();
@@ -11115,7 +12276,7 @@
       document.getElementById('vAddTerm').focus();
 
       if (autoImg) {
-        fetchBestVocabImage(term).then(function(url) {
+        fetchBestVocabImageForCard({ term: term, meaning: meaning, example: example }).then(function(url) {
           if (!url) return;
           const dNow = vocabState.decks.find(function(x) { return x.id === deck.id; });
           const cNow = dNow && (dNow.cards || []).find(function(x) { return x.id === newId; });
@@ -11652,7 +12813,7 @@
               '</div>' +
               (!fcSwapFrontBack ? imgTagHtml : '') +
               '<div class="fc-main-word">' + escapeHtml(frontMain) + '</div>' +
-              (!fcSwapFrontBack && cur.ipa ? '<div class="fc-ipa">' + escapeHtml(cur.ipa) + '</div>' : '') +
+              (!fcSwapFrontBack ? '<div id="fcLiveIpa" class="fc-ipa"' + (cur.ipa ? '' : ' style="display:none;"') + '>' + escapeHtml(cur.ipa || '') + '</div>' : '') +
               '<div class="fc-tap-hint">👆 Chạm vào thẻ để lật xem đáp án <kbd class="fc-kbd">Space • Lật & Đọc</kbd></div>' +
             '</div>' +
             '<div class="fc-face fc-back">' +
@@ -11675,6 +12836,7 @@
           '<button class="btn btn-pause" onclick="this.blur(); rateFlashcard(false)">🔄 Chưa nhớ (Ôn lại)<kbd class="fc-kbd">Shift</kbd></button>' +
           '<button class="btn btn-break" onclick="this.blur(); rateFlashcard(true)">✅ Đã thuộc<kbd class="fc-kbd">Enter</kbd></button>' +
         '</div>' +
+        buildFlashcardPronControlsHtml(cur.term, 'fcMainSpeakBtn', 'fcAudioSourceTag') +
         '<div class="fc-nav-row">' +
           '<button class="btn-mini btn-mini-soft" onclick="this.blur(); moveFlashcard(-1)">‹ Thẻ trước<kbd class="fc-kbd">←</kbd></button>' +
           '<button id="fcMainSpeakBtn" class="btn-speak" onclick="this.blur(); speakVocabWord(\'' + escapeJs(cur.term) + '\', this)">🔊 Nghe phát âm<kbd class="fc-kbd">M</kbd></button>' +
@@ -11690,8 +12852,11 @@
           '<kbd>→</kbd> Thẻ sau' +
         '</div>';
 
+      if (fcQueue[fcIndex + 1]) prefetchDictAudioForCard(fcQueue[fcIndex + 1]);
       if (shouldAutoSpeak && vocabPrefs.autoSpeak && !fcSwapFrontBack) {
-        setTimeout(function() { speakVocabWord(cur.term); }, 120);
+        scheduleVocabAutoSpeak(cur.term, 'fcMainSpeakBtn');
+      } else {
+        prefetchDictAudioForCard(cur);
       }
     }
 
