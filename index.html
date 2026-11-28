@@ -5405,6 +5405,674 @@
       border: 1px solid #c5cae9;
     }
 
+
+    /* ============================================================
+       TAB NGHE CHÉP CHÍNH TẢ (DICTATION STUDIO — DAILYDICTATION STYLE)
+       ============================================================ */
+    .dict-top-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+    }
+    .dict-mode-tabs {
+      display: inline-flex;
+      background: #fce4ec;
+      padding: 3.5px;
+      border-radius: 12px;
+      gap: 3px;
+    }
+    .dict-mode-btn {
+      border: none;
+      background: transparent;
+      color: #880e4f;
+      font-size: 12px;
+      font-weight: 800;
+      padding: 6px 13px;
+      border-radius: 9px;
+      cursor: pointer;
+      transition: all 0.16s;
+      white-space: nowrap;
+    }
+    .dict-mode-btn.active {
+      background: #ffffff;
+      color: #d81b60;
+      box-shadow: 0 2px 6px rgba(216, 27, 96, 0.14);
+    }
+    .dict-top-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    /* Khu vực Tải Audio & Tự động tạo phụ đề AI */
+    .dict-upload-drop {
+      border: 2px dashed #f49ab6;
+      background: linear-gradient(145deg, #fffbfd 0%, #fff1f6 100%);
+      border-radius: 16px;
+      padding: 16px 14px;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.18s;
+      margin-bottom: 10px;
+    }
+    .dict-upload-drop:hover,
+    .dict-upload-drop.dragover {
+      border-color: #ec407a;
+      background: #fce4ec;
+      transform: translateY(-1px);
+    }
+    .dict-upload-ico { font-size: 30px; line-height: 1.1; margin-bottom: 4px; }
+    .dict-upload-title { font-size: 14px; font-weight: 800; color: #880e4f; margin-bottom: 3px; }
+    .dict-upload-sub { font-size: 11.5px; color: #7b5d6b; line-height: 1.4; }
+    .dict-selected-file-pill {
+      display: none;
+      margin-top: 8px;
+      padding: 6px 11px;
+      border-radius: 999px;
+      background: #ffffff;
+      border: 1px solid #f48fb1;
+      color: #ad1457;
+      font-size: 12px;
+      font-weight: 800;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .dict-selected-file-pill.show { display: inline-flex; }
+
+    .dict-engine-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 8px;
+      margin-bottom: 9px;
+    }
+    .dict-progress-card {
+      display: none;
+      background: #fff6f9;
+      border: 1.5px solid #f4a4c0;
+      border-radius: 13px;
+      padding: 10px 12px;
+      margin-top: 9px;
+    }
+    .dict-progress-card.show { display: block; }
+    .dict-progress-text {
+      font-size: 12px;
+      font-weight: 800;
+      color: #880e4f;
+      margin-bottom: 6px;
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    /* Thanh thư viện bài nghe đã tạo */
+    .dict-library-strip {
+      display: flex;
+      gap: 7px;
+      overflow-x: auto;
+      padding-bottom: 4px;
+      scrollbar-width: thin;
+    }
+    .dict-ex-chip {
+      flex: 0 0 auto;
+      min-width: 165px;
+      max-width: 245px;
+      border: 1.5px solid #f2c6da;
+      background: #ffffff;
+      border-radius: 13px;
+      padding: 8px 11px;
+      cursor: pointer;
+      text-align: left;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      transition: all 0.15s;
+    }
+    .dict-ex-chip:hover { border-color: #ec407a; background: #fff7fa; }
+    .dict-ex-chip.active {
+      background: linear-gradient(135deg, #ec407a 0%, #c2185b 100%);
+      border-color: #ad1457;
+      color: #ffffff;
+      box-shadow: 0 4px 12px rgba(216, 27, 96, 0.22);
+    }
+    .dict-ex-chip-name {
+      font-size: 12.5px;
+      font-weight: 800;
+      color: #880e4f;
+      overflow: hidden;
+      white-space: nowrap;
+      text-overflow: ellipsis;
+    }
+    .dict-ex-chip.active .dict-ex-chip-name { color: #ffffff; }
+    .dict-ex-chip-meta {
+      font-size: 10.5px;
+      font-weight: 700;
+      color: #7b5d6b;
+      display: flex;
+      justify-content: space-between;
+      gap: 6px;
+    }
+    .dict-ex-chip.active .dict-ex-chip-meta { color: rgba(255, 255, 255, 0.9); }
+
+    /* Sân khấu luyện nghe chép chính tả (hỗ trợ cả Sakura Light & Dark Focus giống DailyDictation) */
+    .dict-stage-card {
+      background: #ffffff;
+      border: 1.5px solid #f4c2d7;
+      border-radius: 20px;
+      padding: 16px;
+      box-shadow: 0 8px 26px rgba(236, 64, 122, 0.09);
+      transition: background 0.2s, border-color 0.2s, color 0.2s;
+    }
+    .dict-stage-card.dark-mode {
+      background: #22262e;
+      border-color: #363c48;
+      color: #e8ecf2;
+      box-shadow: 0 10px 30px rgba(15, 18, 25, 0.35);
+    }
+
+    .dict-nav-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 12px;
+      flex-wrap: wrap;
+    }
+    .dict-nav-group {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .dict-nav-arrow {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      border: 1.5px solid #f2bdd3;
+      background: #fff6f9;
+      color: #880e4f;
+      font-size: 16px;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.14s;
+    }
+    .dict-nav-arrow:hover:not(:disabled) { background: #fce4ec; border-color: #ec407a; }
+    .dict-nav-arrow:disabled { opacity: 0.35; cursor: not-allowed; }
+    .dict-stage-card.dark-mode .dict-nav-arrow {
+      background: #2c313c;
+      border-color: #3e4554;
+      color: #d6dce6;
+    }
+    .dict-stage-card.dark-mode .dict-nav-arrow:hover:not(:disabled) {
+      background: #383f4d;
+      border-color: #5b8def;
+    }
+
+    .dict-counter-btn {
+      border: 1.5px solid #f4c2d7;
+      background: #fffbfd;
+      color: #880e4f;
+      font-family: 'SF Mono', 'Consolas', 'Courier New', monospace;
+      font-size: 13.5px;
+      font-weight: 800;
+      padding: 6px 12px;
+      border-radius: 10px;
+      cursor: pointer;
+    }
+    .dict-stage-card.dark-mode .dict-counter-btn {
+      background: #2c313c;
+      border-color: #3e4554;
+      color: #f1f5f9;
+    }
+
+    /* Thanh chọn nhanh số lần lặp (5x / 3x / 1x) */
+    .dict-repeat-pills {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      background: #fce4ec;
+      padding: 3px;
+      border-radius: 10px;
+    }
+    .dict-stage-card.dark-mode .dict-repeat-pills {
+      background: #2c313c;
+    }
+    .dict-rep-chip {
+      border: none;
+      background: transparent;
+      color: #880e4f;
+      font-size: 11px;
+      font-weight: 800;
+      padding: 4px 8px;
+      border-radius: 7px;
+      cursor: pointer;
+      transition: all 0.14s;
+      white-space: nowrap;
+    }
+    .dict-rep-chip.active {
+      background: #ec407a;
+      color: #ffffff;
+      box-shadow: 0 1px 5px rgba(236, 64, 122, 0.3);
+    }
+    .dict-stage-card.dark-mode .dict-rep-chip { color: #b6c0d0; }
+    .dict-stage-card.dark-mode .dict-rep-chip.active {
+      background: #3b82f6;
+      color: #ffffff;
+    }
+
+    /* Trình phát đoạn băng audio giống DailyDictation */
+    .dict-player-bar {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      background: #fff6f9;
+      border: 1.5px solid #f4c8db;
+      border-radius: 14px;
+      padding: 10px 12px;
+      margin-bottom: 13px;
+    }
+    .dict-stage-card.dark-mode .dict-player-bar {
+      background: #2b303a;
+      border-color: #3b4252;
+    }
+    .dict-play-btn {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      border: none;
+      background: linear-gradient(135deg, #ec407a 0%, #c2185b 100%);
+      color: #ffffff;
+      font-size: 15px;
+      font-weight: 900;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      box-shadow: 0 3px 10px rgba(236, 64, 122, 0.3);
+      transition: transform 0.12s;
+    }
+    .dict-play-btn:active { transform: scale(0.92); }
+    .dict-stage-card.dark-mode .dict-play-btn {
+      background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%);
+      box-shadow: 0 3px 10px rgba(37, 99, 235, 0.35);
+    }
+    .dict-time-readout {
+      font-family: 'SF Mono', 'Consolas', 'Courier New', monospace;
+      font-size: 12px;
+      font-weight: 800;
+      color: #880e4f;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .dict-stage-card.dark-mode .dict-time-readout { color: #d6dce6; }
+
+    .dict-scrubber-wrap {
+      flex: 1;
+      min-width: 70px;
+      display: flex;
+      align-items: center;
+    }
+    .dict-scrubber {
+      width: 100%;
+      accent-color: #ec407a;
+      cursor: pointer;
+      height: 5px;
+    }
+    .dict-stage-card.dark-mode .dict-scrubber { accent-color: #60a5fa; }
+
+    .dict-repeat-live-badge {
+      display: none;
+      font-family: 'SF Mono', 'Consolas', 'Courier New', monospace;
+      font-size: 11px;
+      font-weight: 800;
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: #fce4ec;
+      color: #c2185b;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .dict-repeat-live-badge.show { display: inline-flex; align-items: center; gap: 3px; }
+    .dict-stage-card.dark-mode .dict-repeat-live-badge {
+      background: rgba(59, 130, 246, 0.22);
+      color: #93c5fd;
+    }
+
+    .dict-speed-select {
+      width: auto !important;
+      padding: 4px 7px !important;
+      font-size: 12px !important;
+      font-weight: 800;
+      border-radius: 8px !important;
+      flex-shrink: 0;
+    }
+    .dict-stage-card.dark-mode .dict-speed-select {
+      background: #1f232b;
+      border-color: #414858;
+      color: #e8ecf2;
+    }
+
+    /* Ô gõ đáp án (Type what you hear...) */
+    .dict-input-wrap {
+      position: relative;
+      margin-bottom: 12px;
+    }
+    .dict-textarea {
+      width: 100%;
+      min-height: 104px;
+      padding: 14px 15px;
+      border-radius: 14px;
+      border: 2px solid #f2bdd3;
+      background: #fffbfd;
+      color: #202124;
+      font-size: 17px;
+      font-weight: 600;
+      line-height: 1.5;
+      resize: vertical;
+      outline: none;
+      transition: border-color 0.16s, box-shadow 0.16s, background 0.16s;
+    }
+    .dict-textarea:focus {
+      border-color: #ec407a;
+      box-shadow: 0 0 0 3px rgba(236, 64, 122, 0.14);
+      background: #ffffff;
+    }
+    .dict-textarea.state-correct {
+      border-color: #2e7d32 !important;
+      box-shadow: 0 0 0 3px rgba(46, 125, 50, 0.16) !important;
+      background: #f4fbf5 !important;
+      color: #1b5e20 !important;
+    }
+    .dict-textarea.state-wrong {
+      border-color: #ef6c00 !important;
+      box-shadow: 0 0 0 3px rgba(239, 108, 0, 0.14) !important;
+    }
+    .dict-stage-card.dark-mode .dict-textarea {
+      background: #1b1f27;
+      border-color: #3e4656;
+      color: #f1f5f9;
+    }
+    .dict-stage-card.dark-mode .dict-textarea:focus {
+      border-color: #3b82f6;
+      box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.22);
+      background: #181c23;
+    }
+    .dict-stage-card.dark-mode .dict-textarea.state-correct {
+      border-color: #22c55e !important;
+      box-shadow: 0 0 0 3px rgba(34, 197, 94, 0.22) !important;
+      background: #17271f !important;
+      color: #dcfce7 !important;
+    }
+    .dict-stage-card.dark-mode .dict-textarea.state-wrong {
+      border-color: #f59e0b !important;
+      box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.2) !important;
+    }
+
+    /* Hàng nút Check / Skip / Replay / Next */
+    .dict-actions-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+    }
+    .dict-actions-left, .dict-actions-right {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      flex-wrap: wrap;
+    }
+    .dict-btn {
+      border: 1.5px solid transparent;
+      border-radius: 10px;
+      padding: 9px 15px;
+      font-size: 13px;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      transition: all 0.14s;
+    }
+    .dict-btn:active { transform: scale(0.96); }
+    .dict-btn-check {
+      background: linear-gradient(135deg, #ec407a 0%, #d81b60 100%);
+      color: #ffffff;
+      box-shadow: 0 3px 10px rgba(216, 27, 96, 0.25);
+    }
+    .dict-stage-card.dark-mode .dict-btn-check {
+      background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%);
+      box-shadow: 0 3px 10px rgba(37, 99, 235, 0.3);
+    }
+    .dict-btn-next {
+      background: linear-gradient(135deg, #2e7d32 0%, #1b5e20 100%);
+      color: #ffffff;
+      box-shadow: 0 3px 10px rgba(46, 125, 50, 0.28);
+    }
+    .dict-btn-ghost {
+      background: #fff4f8;
+      border-color: #f2bdd3;
+      color: #880e4f;
+    }
+    .dict-btn-ghost:hover { background: #fce4ec; }
+    .dict-stage-card.dark-mode .dict-btn-ghost {
+      background: #2c313c;
+      border-color: #414959;
+      color: #e2e8f0;
+    }
+    .dict-stage-card.dark-mode .dict-btn-ghost:hover { background: #363d4b; }
+
+    /* Khu vực chấm điểm từng từ kiểu DailyDictation (⚠️ Incorrect + từ xanh + *****) */
+    .dict-feedback-box {
+      display: none;
+      margin-top: 10px;
+      padding: 13px 14px;
+      border-radius: 14px;
+      background: #fff9f2;
+      border: 1.5px solid #ffd199;
+    }
+    .dict-feedback-box.show { display: block; }
+    .dict-feedback-box.ok-box {
+      background: #f2fbf3;
+      border-color: #a5d6a7;
+    }
+    .dict-stage-card.dark-mode .dict-feedback-box {
+      background: #272b34;
+      border-color: #4b4232;
+    }
+    .dict-stage-card.dark-mode .dict-feedback-box.ok-box {
+      background: #1b2a22;
+      border-color: #2e593e;
+    }
+    .dict-fb-status {
+      font-size: 13.5px;
+      font-weight: 800;
+      color: #e65100;
+      margin-bottom: 7px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .dict-feedback-box.ok-box .dict-fb-status { color: #2e7d32; }
+    .dict-stage-card.dark-mode .dict-fb-status { color: #fbbf24; }
+    .dict-stage-card.dark-mode .dict-feedback-box.ok-box .dict-fb-status { color: #4ade80; }
+
+    .dict-masked-line {
+      font-size: 16.5px;
+      font-weight: 700;
+      line-height: 1.6;
+      letter-spacing: 0.2px;
+      color: #202124;
+      margin-bottom: 10px;
+      word-break: break-word;
+    }
+    .dict-stage-card.dark-mode .dict-masked-line { color: #e2e8f0; }
+    .dict-w-hint {
+      color: #16a34a;
+      background: rgba(22, 163, 74, 0.14);
+      padding: 1px 6px;
+      border-radius: 6px;
+      font-weight: 900;
+    }
+    .dict-stage-card.dark-mode .dict-w-hint {
+      color: #4ade80;
+      background: rgba(74, 222, 128, 0.18);
+    }
+    .dict-w-mask {
+      color: #9aa0a6;
+      letter-spacing: 1px;
+      font-family: 'SF Mono', 'Consolas', 'Courier New', monospace;
+    }
+    .dict-fb-toggles {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+      font-size: 12px;
+      font-weight: 700;
+      color: #5d4037;
+    }
+    .dict-fb-toggles label {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      margin: 0;
+      cursor: pointer;
+      color: inherit;
+    }
+    .dict-stage-card.dark-mode .dict-fb-toggles { color: #cbd5e1; }
+
+    /* Hộp Dịch nghĩa, Ghi chú & Phiên âm IPA sau khi đúng câu */
+    .dict-post-box {
+      display: none;
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1px dashed #f0c9db;
+    }
+    .dict-post-box.show { display: block; }
+    .dict-stage-card.dark-mode .dict-post-box { border-top-color: #3d4554; }
+
+    .dict-trans-card {
+      background: #fff7fa;
+      border: 1px solid #f4d0e0;
+      border-radius: 12px;
+      padding: 10px 12px;
+      margin-bottom: 10px;
+    }
+    .dict-stage-card.dark-mode .dict-trans-card {
+      background: #292e39;
+      border-color: #3c4353;
+    }
+    .dict-trans-text {
+      font-size: 14px;
+      font-weight: 600;
+      color: #2d1f26;
+      line-height: 1.48;
+      margin-bottom: 6px;
+    }
+    .dict-stage-card.dark-mode .dict-trans-text { color: #e2e8f0; }
+
+    .dict-pron-card {
+      background: #f9fbff;
+      border: 1px solid #dbe4f8;
+      border-radius: 12px;
+      padding: 10px 12px;
+      margin-bottom: 10px;
+    }
+    .dict-stage-card.dark-mode .dict-pron-card {
+      background: #252b36;
+      border-color: #394254;
+    }
+    .dict-pron-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 6px;
+    }
+    .dict-pron-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 5px 9px;
+      border-radius: 999px;
+      background: #ffffff;
+      border: 1px solid #e2d1df;
+      font-size: 12px;
+      cursor: pointer;
+      transition: all 0.14s;
+    }
+    .dict-pron-chip:hover { border-color: #ec407a; background: #fff0f6; }
+    .dict-stage-card.dark-mode .dict-pron-chip {
+      background: #1c2028;
+      border-color: #3f485a;
+      color: #e2e8f0;
+    }
+    .dict-stage-card.dark-mode .dict-pron-chip:hover {
+      border-color: #60a5fa;
+      background: #2a3242;
+    }
+    .dict-pron-word { font-weight: 800; color: #880e4f; }
+    .dict-stage-card.dark-mode .dict-pron-word { color: #93c5fd; }
+    .dict-pron-ipa { font-size: 11px; color: #6b5360; }
+    .dict-stage-card.dark-mode .dict-pron-ipa { color: #94a3b8; }
+
+    /* Full Transcript View */
+    .dict-transcript-list {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      max-height: 540px;
+      overflow-y: auto;
+      padding-right: 3px;
+    }
+    .dict-tr-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 9px;
+      background: #fffbfd;
+      border: 1.5px solid #f4d6e3;
+      border-left: 4px solid #f48fb1;
+      border-radius: 12px;
+      padding: 9px 11px;
+      cursor: pointer;
+      transition: all 0.14s;
+    }
+    .dict-tr-row:hover { background: #fff2f7; border-color: #ec407a; }
+    .dict-tr-row.current {
+      background: #fce4ec;
+      border-color: #ec407a;
+      border-left-color: #ad1457;
+    }
+    .dict-tr-row.done { border-left-color: #43a047; }
+    .dict-tr-idx {
+      font-family: 'SF Mono', 'Consolas', 'Courier New', monospace;
+      font-size: 11px;
+      font-weight: 800;
+      color: #ad1457;
+      background: #ffffff;
+      border: 1px solid #f2bdd3;
+      border-radius: 7px;
+      padding: 2px 6px;
+      flex-shrink: 0;
+    }
+    .dict-tr-time {
+      font-family: 'SF Mono', 'Consolas', 'Courier New', monospace;
+      font-size: 10.5px;
+      font-weight: 700;
+      color: #8d6374;
+      margin-top: 2px;
+    }
+
     @media (min-width: 768px) {
       body {
         padding: 20px 28px;
@@ -6014,6 +6682,23 @@
       }
       .srec-table { font-size: 13px; }
       .srec-table th, .srec-table td { padding: 10px 10px; }
+
+      /* ---------- TAB NGHE CHÉP CHÍNH TẢ BẢN DESKTOP ---------- */
+      .dict-engine-grid {
+        grid-template-columns: 1.15fr 1fr;
+        gap: 12px;
+      }
+      .dict-stage-card {
+        padding: 22px 24px;
+        max-width: 960px;
+        margin: 0 auto 14px auto;
+      }
+      .dict-textarea {
+        min-height: 126px;
+        font-size: 19px;
+        padding: 16px 18px;
+      }
+      .dict-masked-line { font-size: 18px; }
     }
 
     /* Màn hình laptop / màn hình rộng >= 1060px: tinh chỉnh thêm độ thoáng & nhiều cột */
@@ -6054,6 +6739,7 @@
         <button id="tabBtnStats" class="tab-btn" onclick="switchTab('stats')"><span class="tab-ico">📊</span><span>Thống kê</span></button>
         <button id="tabBtnPomo" class="tab-btn" onclick="switchTab('pomo')"><span class="tab-ico">⏱️</span><span>Pomo</span></button>
         <button id="tabBtnRecord" class="tab-btn" onclick="switchTab('record')"><span class="tab-ico">📂</span><span>Bộ đề</span></button>
+        <button id="tabBtnDictation" class="tab-btn" onclick="switchTab('dictation')"><span class="tab-ico">🎧</span><span>Nghe chép</span></button>
         <button id="tabBtnVocab" class="tab-btn" onclick="switchTab('vocab')">
           <span class="tab-ico">📖</span><span>Từ vựng</span>
           <span id="vocabDueBadge" class="tab-due-badge">0</span>
@@ -7125,6 +7811,268 @@
       <!-- Khu vực 3: Chi tiết Bộ đề đang chọn (KPI, Biểu đồ điểm, Bảng / Thẻ) -->
       <div id="srecSetDetailContainer"></div>
     </div>
+
+    <!-- =========================================================
+         TAB 10: NGHE CHÉP CHÍNH TẢ (TỰ TẠO PHỤ ĐỀ TỪ FILE AUDIO + DAILYDICTATION)
+         ========================================================= -->
+    <div id="panelDictation" class="tab-panel">
+      <!-- Khu vực 1: Tải file Audio & Tự động tạo phụ đề + Thư viện bài đã tạo -->
+      <div class="card">
+        <details id="dictUploadDetails" open>
+          <summary>
+            <span>🎵 Tải file Audio mới & Tự động tạo phụ đề chép chính tả</span>
+            <span id="dictUploadToggleLbl" style="font-size:11.5px; color:#c2185b;">Thu gọn ▾</span>
+          </summary>
+          <div class="ringtone-body">
+            <div
+              id="dictUploadDrop"
+              class="dict-upload-drop"
+              onclick="document.getElementById('dictAudioFileInput').click()"
+              ondragover="event.preventDefault(); this.classList.add('dragover');"
+              ondragleave="this.classList.remove('dragover');"
+              ondrop="handleDictationAudioDrop(event)"
+            >
+              <div class="dict-upload-ico">🎧✨</div>
+              <div class="dict-upload-title">Chọn hoặc kéo thả file Audio (.mp3, .wav, .m4a, .ogg...)</div>
+              <div class="dict-upload-sub">Web tự động nhận diện giọng nói, tách từng câu 3–8 giây có mốc thời gian chuẩn & lưu vào máy để luyện chép chính tả ngay!</div>
+              <div id="dictSelectedFilePill" class="dict-selected-file-pill"></div>
+              <input type="file" id="dictAudioFileInput" accept="audio/*" onchange="handleDictationAudioPicked(event)" />
+            </div>
+
+            <div class="dict-engine-grid">
+              <div>
+                <label for="dictExTitleInput">Tên bài nghe chép chính tả</label>
+                <input type="text" id="dictExTitleInput" placeholder="VD: IELTS Listening Cam 18 - Test 1 Part 1..." />
+              </div>
+              <div>
+                <label for="dictEngineSelect">Chế độ tạo phụ đề tự động</label>
+                <select id="dictEngineSelect" onchange="onDictEngineChange()">
+                  <option value="whisper_local_en">🤖 AI Whisper miễn phí trên trình duyệt (Tiếng Anh • Nhanh ~40MB)</option>
+                  <option value="whisper_local_base_en">🤖 AI Whisper Base trên trình duyệt (IELTS chuẩn hơn ~75MB)</option>
+                  <option value="whisper_local_multi">🌍 AI Whisper Đa ngôn ngữ trên trình duyệt (Anh/Pháp/Trung/Hàn/Nga)</option>
+                  <option value="groq_api">⚡ Groq Whisper Large v3 Turbo (Siêu chuẩn ~2 giây • Cần API key miễn phí)</option>
+                  <option value="openai_api">⚡ OpenAI Whisper API (Cần OpenAI API key)</option>
+                  <option value="manual_srt">📝 Tự nhập phụ đề (.srt / .vtt) hoặc dán Transcript để cắt tự động</option>
+                </select>
+              </div>
+            </div>
+
+            <!-- Ô nhập API key nếu chọn Groq hoặc OpenAI -->
+            <div id="dictApiKeyBox" style="display:none; margin-bottom:8px;">
+              <label id="dictApiKeyLabel" for="dictApiKeyInput">API Key (lưu an toàn trên trình duyệt của bạn)</label>
+              <div class="ipa-input-wrap">
+                <input type="password" id="dictApiKeyInput" placeholder="Dán Groq key (gsk_...) hoặc OpenAI key (sk-...)..." oninput="saveDictApiKeyInput()" />
+                <select id="dictApiLangSelect" style="width:auto; min-width:110px;">
+                  <option value="en">🇬🇧 Tiếng Anh</option>
+                  <option value="fr">🇫🇷 Tiếng Pháp</option>
+                  <option value="zh">🇨🇳 Tiếng Trung</option>
+                  <option value="ko">🇰🇷 Tiếng Hàn</option>
+                  <option value="ru">🇷🇺 Tiếng Nga</option>
+                  <option value="">🌍 Tự nhận diện</option>
+                </select>
+              </div>
+            </div>
+
+            <!-- Ô tải file .srt/.vtt hoặc dán transcript thủ công -->
+            <div id="dictManualSubBox" style="display:none; margin-bottom:8px;">
+              <div style="display:flex;align-items:center;justify-content:space-between;gap:6px;margin-bottom:5px;">
+                <label style="margin:0;">Dán nội dung .SRT / .VTT hoặc văn bản Transcript (mỗi câu 1 dòng)</label>
+                <label class="btn-mini btn-mini-soft" style="margin:0;cursor:pointer;" for="dictSubFileInput">📄 Chọn file .srt/.vtt</label>
+                <input type="file" id="dictSubFileInput" accept=".srt,.vtt,.txt" onchange="handleDictSubFilePicked(event)" />
+              </div>
+              <textarea id="dictManualSubTextarea" style="min-height:95px;font-family:monospace;font-size:12px;" placeholder="Dán phụ đề .srt/.vtt có mốc giờ, hoặc dán transcript thường (web sẽ tự dò khoảng lặng trong file audio để khớp từng câu)..."></textarea>
+            </div>
+
+            <div class="btn-row">
+              <button id="btnStartDictTranscribe" class="btn btn-start" onclick="generateDictationFromAudio()">
+                ✨ Tự tạo phụ đề & Bắt đầu chép
+              </button>
+              <button class="btn btn-pause" onclick="toggleDictManualSubOption()">
+                📄 Có sẵn .SRT / Transcript?
+              </button>
+            </div>
+
+            <div id="dictProgressCard" class="dict-progress-card">
+              <div class="dict-progress-text">
+                <span id="dictProgressMsg">⏳ Đang khởi tạo...</span>
+                <span id="dictProgressPct">0%</span>
+              </div>
+              <div class="todo-progress-track">
+                <div id="dictProgressFill" class="todo-progress-fill"></div>
+              </div>
+            </div>
+          </div>
+        </details>
+      </div>
+
+      <!-- Khu vực 2: Thư viện bài nghe chép chính tả -->
+      <div class="card">
+        <div class="srec-section-head" style="margin-bottom:7px;">
+          <span class="srec-section-title">📚 Thư viện bài nghe của bạn (<span id="dictLibCount">0</span>)</span>
+          <div class="srec-head-actions">
+            <button class="btn-mini btn-mini-soft" onclick="exportActiveDictationSrt()" title="Tải file phụ đề .srt">⬇️ Xuất .SRT</button>
+            <button class="btn-mini btn-mini-soft" style="color:#c62828;" onclick="deleteActiveDictationExercise()" title="Xóa bài nghe đang chọn">🗑️ Xóa bài</button>
+          </div>
+        </div>
+        <div id="dictLibraryStrip" class="dict-library-strip"></div>
+      </div>
+
+      <!-- Khu vực 3: Sân khấu luyện chép chính tả (Dictation | Full Transcript) -->
+      <div class="dict-top-bar">
+        <div class="dict-mode-tabs">
+          <button id="dictTabBtnPractice" class="dict-mode-btn active" onclick="switchDictView('practice')">🎧 Dictation</button>
+          <button id="dictTabBtnTranscript" class="dict-mode-btn" onclick="switchDictView('transcript')">📜 Full Transcript</button>
+        </div>
+        <div class="dict-top-actions">
+          <button id="dictThemeToggleBtn" class="btn-mini btn-mini-soft" onclick="toggleDictDarkMode()">🌙 Chế độ tối</button>
+          <button class="btn-mini btn-mini-soft" onclick="openDictSettingsSheet()">⚙️ Cài đặt lặp</button>
+        </div>
+      </div>
+
+      <!-- View 1: Dictation Practice -->
+      <div id="dictPracticeView">
+        <div id="dictStageCard" class="dict-stage-card">
+          <div class="dict-nav-header">
+            <div class="dict-nav-group">
+              <button id="dictBtnPrev" class="dict-nav-arrow" title="Câu trước (Alt + ←)" onclick="moveDictSegment(-1)">←</button>
+              <button id="dictCounterBtn" class="dict-counter-btn" title="Bấm để nhảy tới câu bất kỳ" onclick="jumpToDictSegmentPrompt()">1 / 1</button>
+              <button id="dictBtnNextNav" class="dict-nav-arrow" title="Câu tiếp (Alt + →)" onclick="moveDictSegment(1)">→</button>
+            </div>
+
+            <div class="dict-nav-group">
+              <span style="font-size:11px;font-weight:800;opacity:0.75;">Phím Ctrl lặp:</span>
+              <div class="dict-repeat-pills" title="Số lần lặp lại đoạn băng mỗi khi bấm phím Control">
+                <button id="dictRepBtn1" class="dict-rep-chip" onclick="setDictRepeatCount(1)">1 lần</button>
+                <button id="dictRepBtn3" class="dict-rep-chip" onclick="setDictRepeatCount(3)">3 lần</button>
+                <button id="dictRepBtn5" class="dict-rep-chip active" onclick="setDictRepeatCount(5)">5 lần</button>
+              </div>
+              <button class="dict-nav-arrow" title="Cài đặt nghe chép" onclick="openDictSettingsSheet()">⚙️</button>
+            </div>
+          </div>
+
+          <!-- Trình phát đoạn băng -->
+          <div class="dict-player-bar">
+            <button id="dictPlayBtn" class="dict-play-btn" title="Phát / Tạm dừng (hoặc bấm phím Ctrl để lặp)" onclick="toggleDictSegmentPlay()">▶</button>
+            <span id="dictTimeReadout" class="dict-time-readout">0:00 / 0:00</span>
+            <div class="dict-scrubber-wrap">
+              <input type="range" id="dictScrubber" class="dict-scrubber" min="0" max="1000" value="0" oninput="onDictScrubInput(this.value)" />
+            </div>
+            <span id="dictRepeatLiveBadge" class="dict-repeat-live-badge">🔁 1/5</span>
+            <select id="dictSpeedSelect" class="dict-speed-select" onchange="onDictSpeedChange()" title="Tốc độ phát">
+              <option value="0.5">0.5x</option>
+              <option value="0.75">0.75x</option>
+              <option value="0.85">0.85x</option>
+              <option value="1" selected>1x</option>
+              <option value="1.25">1.25x</option>
+              <option value="1.5">1.5x</option>
+            </select>
+          </div>
+
+          <!-- Ô nhập đáp án -->
+          <div class="dict-input-wrap">
+            <textarea
+              id="dictAnswerInput"
+              class="dict-textarea"
+              placeholder="Type what you hear... (Bấm Ctrl để nghe lặp đoạn băng • Bấm Enter để kiểm tra & qua câu mới)"
+              spellcheck="false"
+              autocomplete="off"
+              autocorrect="off"
+              autocapitalize="off"
+            ></textarea>
+          </div>
+
+          <!-- Nút Check / Skip / + note / Replay / Next -->
+          <div class="dict-actions-row">
+            <div class="dict-actions-left">
+              <button id="dictBtnCheck" class="dict-btn dict-btn-check" onclick="checkDictationAnswer()">✓ Check<kbd class="fc-kbd">Enter</kbd></button>
+              <button id="dictBtnSkip" class="dict-btn dict-btn-ghost" onclick="skipDictationSegment()">Skip</button>
+              <span id="dictCorrectTick" style="display:none;color:#22c55e;font-size:15px;font-weight:900;">✅ Chính xác!</span>
+            </div>
+            <div class="dict-actions-right">
+              <button id="dictBtnAddNote" class="dict-btn dict-btn-ghost" style="display:none;" onclick="toggleDictNoteEditor()">+ note</button>
+              <button id="dictBtnReplay" class="dict-btn dict-btn-ghost" onclick="triggerDictCtrlRepeat()">🔁 Replay<kbd class="fc-kbd">Ctrl</kbd></button>
+              <button id="dictBtnNextMain" class="dict-btn dict-btn-next" style="display:none;" onclick="goNextDictSegment()">Next →<kbd class="fc-kbd">Enter</kbd></button>
+            </div>
+          </div>
+
+          <!-- Khung chấm lỗi từ sai màu xanh + ***** giống hệt DailyDictation -->
+          <div id="dictFeedbackBox" class="dict-feedback-box">
+            <div class="dict-fb-status">
+              <span id="dictFbStatusTitle">⚠️ Incorrect</span>
+              <button class="dict-btn dict-btn-ghost" style="padding:4px 10px;font-size:11.5px;" onclick="skipDictationSegment()">Skip</button>
+            </div>
+            <div id="dictMaskedLine" class="dict-masked-line"></div>
+            <div class="dict-fb-toggles">
+              <label for="chkDictShowImmediate">
+                <input type="checkbox" id="chkDictShowImmediate" checked onchange="saveDictPrefs(); updateDictFeedbackDisplay();" />
+                <span>Show answer immediately</span>
+              </label>
+              <label for="chkDictShowFull">
+                <input type="checkbox" id="chkDictShowFull" onchange="updateDictFeedbackDisplay()" />
+                <span>Show full answer</span>
+              </label>
+            </div>
+          </div>
+
+          <!-- Khung Dịch nghĩa + Ghi chú + Phát âm IPA sau khi đúng câu -->
+          <div id="dictPostBox" class="dict-post-box">
+            <div id="dictNoteBox" style="display:none; margin-bottom:10px;">
+              <label style="font-size:11.5px;">📝 Ghi chú riêng cho câu này</label>
+              <div style="display:flex;gap:6px;">
+                <input type="text" id="dictSegNoteInput" placeholder="VD: Nối âm who've /huːv/, sailed /seɪld/..." onkeydown="if(event.key==='Enter'){ event.preventDefault(); saveDictSegNote(); }" />
+                <button class="btn-mini btn-mini-primary" onclick="saveDictSegNote()">💾 Lưu</button>
+              </div>
+            </div>
+            <div id="dictSavedNoteDisplay" style="display:none; font-size:12px; font-weight:700; color:#c2185b; margin-bottom:9px;"></div>
+
+            <div class="dict-trans-card">
+              <div id="dictTransText" class="dict-trans-text">Đang tải bản dịch tiếng Việt...</div>
+              <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;font-size:11px;opacity:0.8;">
+                <span id="dictTransMeta">🌐 Bản dịch tự động</span>
+                <div style="display:flex;gap:8px;">
+                  <button class="btn-link-tag" onclick="editDictTranslation()">✏️ Sửa bản dịch</button>
+                  <button class="btn-link-tag" onclick="autoTranslateCurrentDictSegment(true)">🔄 Dịch lại</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="dict-pron-card">
+              <div style="display:flex;align-items:center;justify-content:space-between;gap:6px;">
+                <span style="font-size:12px;font-weight:800;">🔊 Pronunciation (Chạm từ để nghe • Bấm + để lưu vào Từ vựng)</span>
+              </div>
+              <div id="dictPronChips" class="dict-pron-chips"></div>
+            </div>
+          </div>
+
+          <div class="fc-shortcut-legend" style="margin-top:12px;">
+            ⌨️ Phím tắt Nghe chép:
+            <kbd>Ctrl</kbd> Lặp đoạn băng (<span id="dictLegendRepVal">5</span> lần) •
+            <kbd>Enter</kbd> Gửi đáp án (Check) → Đúng bấm <kbd>Enter</kbd> qua đoạn mới •
+            <kbd>Alt</kbd>+<kbd>←</kbd>/<kbd>→</kbd> Chuyển câu
+          </div>
+        </div>
+      </div>
+
+      <!-- View 2: Full Transcript -->
+      <div id="dictTranscriptView" style="display:none;">
+        <div class="card">
+          <div class="srec-section-head">
+            <span id="dictFullTrTitle" class="srec-section-title">📜 Toàn bộ phụ đề bài nghe</span>
+            <div class="srec-head-actions">
+              <button class="btn-mini btn-mini-soft" onclick="openAddDictSegmentSheet()">＋ Thêm đoạn</button>
+              <button class="btn-mini btn-mini-soft" onclick="exportActiveDictationSrt()">⬇️ Tải .SRT</button>
+            </div>
+          </div>
+          <div style="font-size:11.5px;color:#8d6374;margin-bottom:9px;">
+            👆 Chạm vào bất kỳ câu nào để nhảy tới luyện chép ngay • Bấm ✏️ để chỉnh sửa chữ hoặc mốc thời gian nếu AI nhận diện lệch.
+          </div>
+          <div id="dictFullTranscriptList" class="dict-transcript-list"></div>
+        </div>
+      </div>
+
+      <audio id="dictAudioPlayer" preload="auto"></audio>
+    </div>
+
 
   </div>
 
@@ -13216,6 +14164,1706 @@
     });
 
 
+
+    // =========================================================================
+    // MODULE NGHE CHÉP CHÍNH TẢ (DICTATION STUDIO — DAILYDICTATION WORKFLOW)
+    // =========================================================================
+    const DICT_STORAGE_KEY = 'POMO_DICTATION_EXERCISES_V1';
+    const DICT_PREFS_KEY = 'POMO_DICTATION_PREFS_V1';
+    const DICT_DB_NAME = 'POMO_DICTATION_AUDIO_DB';
+    const DICT_DB_STORE = 'audio_blobs';
+
+    let dictState = null;
+    let dictPrefs = {
+      repeatCount: 5,          // Mặc định bấm Ctrl lặp lại 5 lần (tùy chọn 5 / 3 / 1)
+      repeatGapMs: 700,        // Khoảng nghỉ giữa các lần lặp (ms)
+      playbackRate: 1.0,
+      autoPlayNext: true,
+      showImmediate: true,
+      darkMode: false,
+      engine: 'whisper_local_en',
+      groqKey: '',
+      openaiKey: ''
+    };
+    let dictViewMode = 'practice'; // 'practice' | 'transcript'
+    let dictPendingAudioFile = null;
+    let dictCurrentObjectUrl = null;
+    let dictCurrentAudioLoadedId = '';
+
+    // Playback & Repeat Loop State
+    let dictLoopActive = false;
+    let dictLoopRemaining = 0;
+    let dictLoopTotal = 5;
+    let dictLoopGapTimer = null;
+    let dictRafMonitorId = null;
+    let dictTtsLoopToken = 0;
+    let dictCtrlPressedAlone = false;
+    let dictSegmentSolved = false;
+    let dictHasCheckedOnce = false;
+    let dictLastCheckResult = null;
+    let dictWhisperPipelines = {};
+
+    function openDictAudioDB() {
+      return new Promise(function(resolve, reject) {
+        if (!('indexedDB' in window)) {
+          reject(new Error('Trình duyệt không hỗ trợ IndexedDB'));
+          return;
+        }
+        const req = indexedDB.open(DICT_DB_NAME, 1);
+        req.onupgradeneeded = function(ev) {
+          const db = ev.target.result;
+          if (!db.objectStoreNames.contains(DICT_DB_STORE)) {
+            db.createObjectStore(DICT_DB_STORE);
+          }
+        };
+        req.onsuccess = function() { resolve(req.result); };
+        req.onerror = function() { reject(req.error || new Error('Lỗi mở IndexedDB')); };
+      });
+    }
+
+    async function saveDictAudioBlob(exId, blob) {
+      try {
+        const db = await openDictAudioDB();
+        return await new Promise(function(resolve, reject) {
+          const tx = db.transaction(DICT_DB_STORE, 'readwrite');
+          tx.objectStore(DICT_DB_STORE).put(blob, exId);
+          tx.oncomplete = function() { resolve(true); };
+          tx.onerror = function() { reject(tx.error); };
+        });
+      } catch (e) {
+        return false;
+      }
+    }
+
+    async function loadDictAudioBlob(exId) {
+      try {
+        const db = await openDictAudioDB();
+        return await new Promise(function(resolve, reject) {
+          const tx = db.transaction(DICT_DB_STORE, 'readonly');
+          const req = tx.objectStore(DICT_DB_STORE).get(exId);
+          req.onsuccess = function() { resolve(req.result || null); };
+          req.onerror = function() { reject(req.error); };
+        });
+      } catch (e) {
+        return null;
+      }
+    }
+
+    async function deleteDictAudioBlob(exId) {
+      try {
+        const db = await openDictAudioDB();
+        return await new Promise(function(resolve) {
+          const tx = db.transaction(DICT_DB_STORE, 'readwrite');
+          tx.objectStore(DICT_DB_STORE).delete(exId);
+          tx.oncomplete = function() { resolve(true); };
+          tx.onerror = function() { resolve(false); };
+        });
+      } catch (e) { return false; }
+    }
+
+    function loadDictPrefs() {
+      try {
+        const raw = localStorage.getItem(DICT_PREFS_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          dictPrefs = Object.assign(dictPrefs, parsed || {});
+        }
+      } catch (e) {}
+      if ([1, 3, 5].indexOf(Number(dictPrefs.repeatCount)) === -1) dictPrefs.repeatCount = 5;
+      applyDictPrefsToUI();
+    }
+
+    function saveDictPrefs() {
+      const chkImm = document.getElementById('chkDictShowImmediate');
+      if (chkImm) dictPrefs.showImmediate = !!chkImm.checked;
+      try { localStorage.setItem(DICT_PREFS_KEY, JSON.stringify(dictPrefs)); } catch (e) {}
+    }
+
+    function applyDictPrefsToUI() {
+      [1, 3, 5].forEach(function(n) {
+        const b = document.getElementById('dictRepBtn' + n);
+        if (b) b.classList.toggle('active', Number(dictPrefs.repeatCount) === n);
+      });
+      const legVal = document.getElementById('dictLegendRepVal');
+      if (legVal) legVal.textContent = String(dictPrefs.repeatCount);
+
+      const spd = document.getElementById('dictSpeedSelect');
+      if (spd) spd.value = String(dictPrefs.playbackRate || 1);
+
+      const chkImm = document.getElementById('chkDictShowImmediate');
+      if (chkImm) chkImm.checked = dictPrefs.showImmediate !== false;
+
+      const stage = document.getElementById('dictStageCard');
+      const themeBtn = document.getElementById('dictThemeToggleBtn');
+      if (stage) stage.classList.toggle('dark-mode', !!dictPrefs.darkMode);
+      if (themeBtn) themeBtn.textContent = dictPrefs.darkMode ? '🌸 Chế độ sáng' : '🌙 Chế độ tối';
+
+      const engSel = document.getElementById('dictEngineSelect');
+      if (engSel && dictPrefs.engine) engSel.value = dictPrefs.engine;
+      onDictEngineChange();
+    }
+
+    function getDefaultDictationSeed() {
+      return {
+        activeId: 'dict_sample_sailing',
+        exercises: [
+          {
+            id: 'dict_sample_sailing',
+            title: 'IELTS Listening — Sailing Club Intro (Mẫu thử ngay)',
+            hasAudioBlob: false,
+            lang: 'en-GB',
+            currentIndex: 0,
+            createdAt: Date.now(),
+            segments: [
+              {
+                id: 'ds_1', start: 0, end: 3.5,
+                text: "So these are for people who've never sailed before,",
+                translation: 'Vậy những khóa học này dành cho những người chưa bao giờ đi thuyền buồm trước đây,',
+                note: '', done: false
+              },
+              {
+                id: 'ds_2', start: 3.5, end: 9.5,
+                text: "it's basically an introduction to sailing to find out whether you enjoy it and want to carry on with it.",
+                translation: 'Về cơ bản đây là buổi giới thiệu chèo thuyền buồm để xem bạn có thích và muốn tiếp tục theo học hay không.',
+                note: '', done: false
+              },
+              {
+                id: 'ds_3', start: 9.5, end: 14.5,
+                text: 'All the essential safety equipment is provided free of charge by the club.',
+                translation: 'Tất cả thiết bị an toàn thiết yếu đều được câu lạc bộ cung cấp miễn phí.',
+                note: '', done: false
+              },
+              {
+                id: 'ds_4', start: 14.5, end: 19.5,
+                text: 'You only need to bring comfortable clothes and a spare pair of shoes.',
+                translation: 'Bạn chỉ cần mang theo quần áo thoải mái và một đôi giày dự phòng.',
+                note: '', done: false
+              }
+            ]
+          }
+        ]
+      };
+    }
+
+    function loadDictState() {
+      try {
+        const raw = localStorage.getItem(DICT_STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (parsed && Array.isArray(parsed.exercises) && parsed.exercises.length > 0) {
+            dictState = parsed;
+            if (!dictState.exercises.some(function(e) { return e.id === dictState.activeId; })) {
+              dictState.activeId = dictState.exercises[0].id;
+            }
+            return dictState;
+          }
+        }
+      } catch (e) {}
+      dictState = getDefaultDictationSeed();
+      saveDictState();
+      return dictState;
+    }
+
+    function saveDictState() {
+      try { localStorage.setItem(DICT_STORAGE_KEY, JSON.stringify(dictState)); } catch (e) {}
+    }
+
+    function getActiveDictExercise() {
+      if (!dictState) loadDictState();
+      return dictState.exercises.find(function(e) { return e.id === dictState.activeId; }) || dictState.exercises[0];
+    }
+
+    function getCurrentDictSegment() {
+      const ex = getActiveDictExercise();
+      if (!ex || !Array.isArray(ex.segments) || ex.segments.length === 0) return null;
+      const idx = Math.max(0, Math.min(ex.segments.length - 1, Number(ex.currentIndex) || 0));
+      ex.currentIndex = idx;
+      return ex.segments[idx];
+    }
+
+    function initDictationModule() {
+      loadDictPrefs();
+      loadDictState();
+      const details = document.getElementById('dictUploadDetails');
+      if (details) {
+        details.addEventListener('toggle', function() {
+          const lbl = document.getElementById('dictUploadToggleLbl');
+          if (lbl) lbl.textContent = details.open ? 'Thu gọn ▾' : 'Mở ▾';
+        });
+      }
+      renderDictLibraryStrip();
+      loadActiveDictExerciseIntoPlayer(false);
+    }
+
+    // ==================== UPLOAD AUDIO & AUTO SUBTITLE GENERATION ====================
+
+    function onDictEngineChange() {
+      const sel = document.getElementById('dictEngineSelect');
+      if (!sel) return;
+      dictPrefs.engine = sel.value;
+      saveDictPrefs();
+
+      const apiBox = document.getElementById('dictApiKeyBox');
+      const apiLbl = document.getElementById('dictApiKeyLabel');
+      const apiInp = document.getElementById('dictApiKeyInput');
+      const manBox = document.getElementById('dictManualSubBox');
+
+      if (sel.value === 'groq_api') {
+        if (apiBox) apiBox.style.display = 'block';
+        if (apiLbl) apiLbl.textContent = '⚡ Groq API Key (lấy miễn phí tại console.groq.com — chạy Whisper Large v3 cực chuẩn)';
+        if (apiInp) apiInp.value = dictPrefs.groqKey || '';
+        if (manBox) manBox.style.display = 'none';
+      } else if (sel.value === 'openai_api') {
+        if (apiBox) apiBox.style.display = 'block';
+        if (apiLbl) apiLbl.textContent = '⚡ OpenAI API Key (sk-...)';
+        if (apiInp) apiInp.value = dictPrefs.openaiKey || '';
+        if (manBox) manBox.style.display = 'none';
+      } else if (sel.value === 'manual_srt') {
+        if (apiBox) apiBox.style.display = 'none';
+        if (manBox) manBox.style.display = 'block';
+      } else {
+        if (apiBox) apiBox.style.display = 'none';
+        if (manBox) manBox.style.display = 'none';
+      }
+    }
+
+    function saveDictApiKeyInput() {
+      const eng = document.getElementById('dictEngineSelect') && document.getElementById('dictEngineSelect').value;
+      const val = (document.getElementById('dictApiKeyInput') && document.getElementById('dictApiKeyInput').value || '').trim();
+      if (eng === 'groq_api') dictPrefs.groqKey = val;
+      else if (eng === 'openai_api') dictPrefs.openaiKey = val;
+      saveDictPrefs();
+    }
+
+    function toggleDictManualSubOption() {
+      const sel = document.getElementById('dictEngineSelect');
+      if (sel) {
+        sel.value = 'manual_srt';
+        onDictEngineChange();
+      }
+      const ta = document.getElementById('dictManualSubTextarea');
+      if (ta) ta.focus();
+    }
+
+    function handleDictationAudioDrop(ev) {
+      ev.preventDefault();
+      const drop = document.getElementById('dictUploadDrop');
+      if (drop) drop.classList.remove('dragover');
+      const f = ev.dataTransfer && ev.dataTransfer.files && ev.dataTransfer.files[0];
+      if (f) setDictPendingAudioFile(f);
+    }
+
+    function handleDictationAudioPicked(ev) {
+      const f = ev.target && ev.target.files && ev.target.files[0];
+      if (f) setDictPendingAudioFile(f);
+    }
+
+    function setDictPendingAudioFile(file) {
+      if (!file) return;
+      dictPendingAudioFile = file;
+      const pill = document.getElementById('dictSelectedFilePill');
+      const mb = (file.size / (1024 * 1024)).toFixed(2);
+      if (pill) {
+        pill.innerHTML = '🎵 ' + escapeHtml(file.name) + ' <span>(' + mb + ' MB)</span>';
+        pill.classList.add('show');
+      }
+      const titleInp = document.getElementById('dictExTitleInput');
+      if (titleInp && !titleInp.value.trim()) {
+        titleInp.value = file.name.replace(/\.[^.]+$/, '').replace(/[_-]+/g, ' ').trim();
+      }
+    }
+
+    function handleDictSubFilePicked(ev) {
+      const f = ev.target && ev.target.files && ev.target.files[0];
+      if (!f) return;
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        const ta = document.getElementById('dictManualSubTextarea');
+        if (ta) ta.value = String(e.target.result || '');
+        showNotice('📄 Đã nạp file phụ đề "' + f.name + '"!', 'success');
+      };
+      reader.readAsText(f, 'utf-8');
+    }
+
+    function setDictProgress(show, msg, pct) {
+      const card = document.getElementById('dictProgressCard');
+      const msgEl = document.getElementById('dictProgressMsg');
+      const pctEl = document.getElementById('dictProgressPct');
+      const fill = document.getElementById('dictProgressFill');
+      if (!card) return;
+      card.classList.toggle('show', !!show);
+      if (msgEl && msg !== undefined) msgEl.textContent = msg;
+      const p = Math.max(0, Math.min(100, Math.round(Number(pct) || 0)));
+      if (pctEl) pctEl.textContent = p + '%';
+      if (fill) fill.style.width = p + '%';
+    }
+
+    async function decodeAudioFileTo16kMono(file) {
+      const arrayBuf = await file.arrayBuffer();
+      const Ctx = window.AudioContext || window.webkitAudioContext;
+      const tmpCtx = new Ctx();
+      const decoded = await tmpCtx.decodeAudioData(arrayBuf.slice(0));
+      const duration = decoded.duration;
+      try { await tmpCtx.close(); } catch (e) {}
+
+      const targetRate = 16000;
+      const frameCount = Math.max(1, Math.ceil(duration * targetRate));
+      const OffCtx = window.OfflineAudioContext || window.webkitOfflineAudioContext;
+      const offCtx = new OffCtx(1, frameCount, targetRate);
+      const src = offCtx.createBufferSource();
+      src.buffer = decoded;
+      src.connect(offCtx.destination);
+      src.start(0);
+      const rendered = await offCtx.startRendering();
+      return { pcm16k: rendered.getChannelData(0), duration: duration };
+    }
+
+    function splitWordChunksIntoSentences(chunks, totalDuration) {
+      const valid = (chunks || []).filter(function(c) {
+        return c && String(c.text || '').trim().length > 0;
+      });
+      if (valid.length === 0) return [];
+
+      // Phát hiện xem Whisper trả về chunk cấp từ (word) hay cấp câu (segment)
+      const avgWords = valid.reduce(function(acc, c) {
+        return acc + String(c.text || '').trim().split(/\s+/).length;
+      }, 0) / valid.length;
+
+      const rawSegments = [];
+      if (avgWords <= 1.8) {
+        // Gom các từ thành câu chép chính tả 3–8 giây tự nhiên
+        let curWords = [];
+        let curStart = null;
+        let curEnd = 0;
+
+        for (let i = 0; i < valid.length; i++) {
+          const item = valid[i];
+          const txt = String(item.text || '').trim();
+          const ts = Array.isArray(item.timestamp) ? item.timestamp : [curEnd, curEnd + 0.35];
+          const wStart = (typeof ts[0] === 'number' && !isNaN(ts[0])) ? ts[0] : curEnd;
+          const wEnd = (typeof ts[1] === 'number' && !isNaN(ts[1])) ? ts[1] : Math.min(totalDuration, wStart + 0.35);
+
+          if (curStart === null) curStart = wStart;
+          const gapBefore = curWords.length > 0 ? (wStart - curEnd) : 0;
+
+          if (curWords.length >= 4 && gapBefore >= 0.65) {
+            rawSegments.push({ start: curStart, end: curEnd, text: curWords.join(' ').replace(/\s+([.,!?;:])/g, '$1') });
+            curWords = [];
+            curStart = wStart;
+          }
+
+          curWords.push(txt);
+          curEnd = Math.max(wEnd, curStart + 0.4);
+          const segDur = curEnd - curStart;
+          const endsStrong = /[.!?]["']?$/.test(txt);
+          const endsClause = /[,;:]$/.test(txt);
+
+          if ((endsStrong && (curWords.length >= 4 || segDur >= 2.2)) ||
+              (endsClause && (segDur >= 5.2 || curWords.length >= 11)) ||
+              curWords.length >= 16 || segDur >= 8.0) {
+            rawSegments.push({ start: curStart, end: curEnd, text: curWords.join(' ').replace(/\s+([.,!?;:])/g, '$1') });
+            curWords = [];
+            curStart = null;
+          }
+        }
+        if (curWords.length > 0) {
+          rawSegments.push({ start: curStart || 0, end: Math.min(totalDuration, curEnd), text: curWords.join(' ').replace(/\s+([.,!?;:])/g, '$1') });
+        }
+      } else {
+        // Chunk đã ở cấp câu / mệnh đề — chia nhỏ nếu đoạn quá dài (> 18 từ hoặc > 9s)
+        valid.forEach(function(item) {
+          const txt = String(item.text || '').trim();
+          const ts = Array.isArray(item.timestamp) ? item.timestamp : [0, totalDuration];
+          const s = (typeof ts[0] === 'number' && !isNaN(ts[0])) ? ts[0] : 0;
+          const e = (typeof ts[1] === 'number' && !isNaN(ts[1])) ? ts[1] : totalDuration;
+          const dur = Math.max(0.6, e - s);
+          const subSentences = txt.match(/[^.!?]+[.!?]+|[^.!?]+$/g) || [txt];
+
+          if (subSentences.length > 1 && dur >= 4.5) {
+            const totalChars = subSentences.reduce(function(a, b) { return a + b.trim().length; }, 0) || 1;
+            let cursor = s;
+            subSentences.forEach(function(sub) {
+              const cleanSub = sub.trim();
+              if (!cleanSub) return;
+              const partDur = dur * (cleanSub.length / totalChars);
+              rawSegments.push({ start: cursor, end: Math.min(totalDuration, cursor + partDur), text: cleanSub });
+              cursor += partDur;
+            });
+          } else {
+            rawSegments.push({ start: s, end: Math.min(totalDuration, e), text: txt });
+          }
+        });
+      }
+
+      // Chuẩn hóa thời gian & thêm đệm 0.12s đầu/cuối để âm không bị cụt chữ
+      return rawSegments.filter(function(r) { return r.text && r.text.trim().length > 0; }).map(function(r, idx) {
+        const start = Math.max(0, Number((r.start - 0.12).toFixed(2)));
+        const end = Math.min(totalDuration, Math.max(start + 0.8, Number((r.end + 0.18).toFixed(2))));
+        return {
+          id: 'ds_' + Date.now() + '_' + idx,
+          start: start,
+          end: end,
+          text: r.text.trim(),
+          translation: '',
+          note: '',
+          done: false
+        };
+      });
+    }
+
+    async function transcribeWithBrowserWhisper(file, engineId) {
+      setDictProgress(true, '🔊 Đang giải mã âm thanh 16kHz...', 8);
+      const decoded = await decodeAudioFileTo16kMono(file);
+
+      let modelId = 'Xenova/whisper-tiny.en';
+      let isMulti = false;
+      if (engineId === 'whisper_local_base_en') modelId = 'Xenova/whisper-base.en';
+      else if (engineId === 'whisper_local_multi') { modelId = 'Xenova/whisper-tiny'; isMulti = true; }
+
+      setDictProgress(true, '🤖 Đang nạp thư viện Whisper AI trên trình duyệt...', 18);
+      const tfModule = await import('https://cdn.jsdelivr.net/npm/@huggingface/transformers@3.0.2');
+      if (tfModule.env) {
+        tfModule.env.allowLocalModels = false;
+      }
+
+      if (!dictWhisperPipelines[modelId]) {
+        setDictProgress(true, '📥 Đang tải mô hình ' + modelId.split('/')[1] + ' (chỉ tải 1 lần, tự lưu cache)...', 24);
+        dictWhisperPipelines[modelId] = await tfModule.pipeline('automatic-speech-recognition', modelId, {
+          progress_callback: function(info) {
+            if (info && typeof info.progress === 'number') {
+              const pct = 24 + Math.round(info.progress * 0.48);
+              const fname = info.file ? (' (' + info.file.split('/').pop() + ')') : '';
+              setDictProgress(true, '📥 Đang tải AI Whisper' + fname + '...', pct);
+            }
+          }
+        });
+      }
+
+      setDictProgress(true, '✨ AI đang nghe & tạo phụ đề có mốc thời gian chuẩn...', 78);
+      const transcriber = dictWhisperPipelines[modelId];
+      const opts = {
+        chunk_length_s: 30,
+        stride_length_s: 5,
+        return_timestamps: 'word'
+      };
+      if (isMulti) {
+        opts.task = 'transcribe';
+      }
+
+      let output = null;
+      try {
+        output = await transcriber(decoded.pcm16k, opts);
+      } catch (e) {
+        opts.return_timestamps = true;
+        output = await transcriber(decoded.pcm16k, opts);
+      }
+
+      setDictProgress(true, '✂️ Đang chia đoạn bài tập chép chính tả...', 94);
+      let segments = splitWordChunksIntoSentences(output && output.chunks, decoded.duration);
+      if (segments.length === 0 && output && output.text) {
+        segments = alignPlainTranscriptWithAudio(output.text, decoded.pcm16k, decoded.duration);
+      }
+      return segments;
+    }
+
+    async function transcribeWithRemoteWhisperApi(file, provider) {
+      const apiKeyVal = (provider === 'groq_api' ? dictPrefs.groqKey : dictPrefs.openaiKey) || '';
+      if (!apiKeyVal) {
+        throw new Error('Bạn chưa nhập API Key cho ' + (provider === 'groq_api' ? 'Groq' : 'OpenAI') + '!');
+      }
+      const langVal = (document.getElementById('dictApiLangSelect') && document.getElementById('dictApiLangSelect').value) || '';
+      setDictProgress(true, '🚀 Đang gửi file audio tới ' + (provider === 'groq_api' ? 'Groq Whisper Large v3' : 'OpenAI Whisper') + '...', 35);
+
+      const endpoint = provider === 'groq_api'
+        ? 'https://api.groq.com/openai/v1/audio/transcriptions'
+        : 'https://api.openai.com/v1/audio/transcriptions';
+      const modelName = provider === 'groq_api' ? 'whisper-large-v3-turbo' : 'whisper-1';
+
+      const form = new FormData();
+      form.append('file', file, file.name || 'audio.mp3');
+      form.append('model', modelName);
+      form.append('response_format', 'verbose_json');
+      form.append('timestamp_granularities[]', 'segment');
+      if (langVal) form.append('language', langVal);
+
+      const res = await fetch(endpoint, {
+        method: 'POST',
+        headers: { 'Authorization': 'Bearer ' + apiKeyVal },
+        body: form
+      });
+      if (!res.ok) {
+        const errTxt = await res.text().catch(function() { return ''; });
+        throw new Error('API trả lỗi (' + res.status + '): ' + errTxt.slice(0, 140));
+      }
+      setDictProgress(true, '✂️ Đang chia nhỏ các câu luyện chép...', 82);
+      const data = await res.json();
+      const totalDur = Number(data.duration) || 60;
+      const chunks = (data.segments || []).map(function(s) {
+        return { timestamp: [Number(s.start) || 0, Number(s.end) || 0], text: String(s.text || '').trim() };
+      });
+      return splitWordChunksIntoSentences(chunks, totalDur);
+    }
+
+    function parseSrtOrVttTime(str) {
+      const clean = String(str || '').trim().replace(',', '.');
+      const parts = clean.split(':');
+      if (parts.length === 3) {
+        return Number(parts[0]) * 3600 + Number(parts[1]) * 60 + Number(parts[2]);
+      }
+      if (parts.length === 2) {
+        return Number(parts[0]) * 60 + Number(parts[1]);
+      }
+      return 0;
+    }
+
+    function parseSrtOrVttSubtitles(rawText) {
+      const txt = String(rawText || '').replace(/\r/g, '').trim();
+      if (!txt) return [];
+      const blocks = txt.split(/\n\s*\n/);
+      const segs = [];
+      const tsRe = /(\d{1,2}:?\d{2}:\d{2}[.,]\d{1,3})\s*-->\s*(\d{1,2}:?\d{2}:\d{2}[.,]\d{1,3})/;
+
+      blocks.forEach(function(b, idx) {
+        const lines = b.split('\n').map(function(x) { return x.trim(); }).filter(Boolean);
+        let tsLineIdx = -1;
+        let m = null;
+        for (let i = 0; i < lines.length; i++) {
+          m = lines[i].match(tsRe);
+          if (m) { tsLineIdx = i; break; }
+        }
+        if (tsLineIdx !== -1 && m) {
+          const start = parseSrtOrVttTime(m[1]);
+          const end = parseSrtOrVttTime(m[2]);
+          const textLines = lines.slice(tsLineIdx + 1).join(' ').replace(/<[^>]+>/g, '').trim();
+          if (textLines) {
+            segs.push({
+              id: 'ds_' + Date.now() + '_' + idx,
+              start: Math.max(0, Number(start.toFixed(2))),
+              end: Math.max(start + 0.5, Number(end.toFixed(2))),
+              text: textLines,
+              translation: '',
+              note: '',
+              done: false
+            });
+          }
+        }
+      });
+      return segs;
+    }
+
+    // Dò các khoảng lặng tự nhiên trong audio bằng Web Audio RMS để khớp Transcript thường
+    function detectSilenceSplitPoints(pcm16k, duration) {
+      if (!pcm16k || pcm16k.length === 0) return [];
+      const winSize = 1600; // 0.1s mỗi cửa sổ
+      const rmsList = [];
+      for (let i = 0; i < pcm16k.length; i += winSize) {
+        let sum = 0;
+        const end = Math.min(pcm16k.length, i + winSize);
+        for (let j = i; j < end; j++) sum += pcm16k[j] * pcm16k[j];
+        rmsList.push(Math.sqrt(sum / Math.max(1, end - i)));
+      }
+      const sorted = rmsList.slice().sort(function(a, b) { return a - b; });
+      const silenceThresh = Math.max(0.012, (sorted[Math.floor(sorted.length * 0.25)] || 0.01) * 1.9);
+
+      const pauses = [];
+      let inSil = false;
+      let silStart = 0;
+      for (let k = 0; k < rmsList.length; k++) {
+        if (rmsList[k] < silenceThresh) {
+          if (!inSil) { inSil = true; silStart = k; }
+        } else if (inSil) {
+          inSil = false;
+          if ((k - silStart) >= 3) {
+            pauses.push(((silStart + k) / 2) * 0.1);
+          }
+        }
+      }
+      return pauses.filter(function(t) { return t > 0.5 && t < duration - 0.5; });
+    }
+
+    function alignPlainTranscriptWithAudio(rawText, pcm16k, duration) {
+      const clean = String(rawText || '').trim();
+      if (!clean) return [];
+      let sentences = clean.split(/\r?\n/).map(function(x) { return x.trim(); }).filter(Boolean);
+      if (sentences.length <= 2) {
+        sentences = (clean.match(/[^.!?]+[.!?]+|[^.!?]+$/g) || [clean]).map(function(x) { return x.trim(); }).filter(Boolean);
+      }
+      if (sentences.length === 0) return [];
+
+      const pauses = detectSilenceSplitPoints(pcm16k, duration);
+      const totalChars = sentences.reduce(function(a, s) { return a + s.length; }, 0) || 1;
+      const boundaries = [0];
+      let cumChars = 0;
+
+      for (let i = 0; i < sentences.length - 1; i++) {
+        cumChars += sentences[i].length;
+        const idealT = (cumChars / totalChars) * duration;
+        // Tìm khoảng lặng gần nhất trong bán kính 2.2 giây
+        let bestT = idealT;
+        let bestDist = 2.2;
+        pauses.forEach(function(p) {
+          const d = Math.abs(p - idealT);
+          if (d < bestDist && p > boundaries[boundaries.length - 1] + 0.8) {
+            bestDist = d;
+            bestT = p;
+          }
+        });
+        boundaries.push(bestT);
+      }
+      boundaries.push(duration);
+
+      return sentences.map(function(txt, idx) {
+        const s = Math.max(0, Number((boundaries[idx] - 0.1).toFixed(2)));
+        const e = Math.min(duration, Math.max(s + 0.8, Number((boundaries[idx + 1] + 0.12).toFixed(2))));
+        return {
+          id: 'ds_' + Date.now() + '_' + idx,
+          start: s,
+          end: e,
+          text: txt,
+          translation: '',
+          note: '',
+          done: false
+        };
+      });
+    }
+
+    async function generateDictationFromAudio() {
+      const eng = (document.getElementById('dictEngineSelect') && document.getElementById('dictEngineSelect').value) || 'whisper_local_en';
+      const titleRaw = (document.getElementById('dictExTitleInput') && document.getElementById('dictExTitleInput').value || '').trim();
+      const manualText = (document.getElementById('dictManualSubTextarea') && document.getElementById('dictManualSubTextarea').value || '').trim();
+
+      if (!dictPendingAudioFile && eng !== 'manual_srt') {
+        showNotice('🎧 Hãy chọn file Audio (.mp3, .wav, .m4a...) trước nhé!', 'warning');
+        return;
+      }
+      if (eng === 'manual_srt' && !manualText) {
+        showNotice('📝 Hãy dán nội dung phụ đề .SRT/.VTT hoặc transcript trước nhé!', 'warning');
+        return;
+      }
+
+      const btn = document.getElementById('btnStartDictTranscribe');
+      if (btn) { btn.disabled = true; btn.textContent = '⏳ Đang tạo bài tập...'; }
+
+      try {
+        let segments = [];
+        if (eng === 'manual_srt') {
+          setDictProgress(true, '📄 Đang phân tích phụ đề...', 35);
+          segments = parseSrtOrVttSubtitles(manualText);
+          if (segments.length === 0) {
+            if (dictPendingAudioFile) {
+              setDictProgress(true, '🔊 Đang dò khoảng lặng trong Audio để khớp từng câu...', 55);
+              const dec = await decodeAudioFileTo16kMono(dictPendingAudioFile);
+              segments = alignPlainTranscriptWithAudio(manualText, dec.pcm16k, dec.duration);
+            } else {
+              const lines = manualText.split(/\r?\n/).map(function(x) { return x.trim(); }).filter(Boolean);
+              segments = lines.map(function(ln, idx) {
+                return { id: 'ds_' + Date.now() + '_' + idx, start: idx * 5, end: (idx + 1) * 5, text: ln, translation: '', note: '', done: false };
+              });
+            }
+          }
+        } else if (eng === 'groq_api' || eng === 'openai_api') {
+          segments = await transcribeWithRemoteWhisperApi(dictPendingAudioFile, eng);
+        } else {
+          segments = await transcribeWithBrowserWhisper(dictPendingAudioFile, eng);
+        }
+
+        if (!segments || segments.length === 0) {
+          throw new Error('Không tách được câu nào từ file audio. Bạn thử đổi sang Whisper Base hoặc Groq API nhé!');
+        }
+
+        setDictProgress(true, '💾 Đang lưu bài nghe & audio vào thư viện...', 97);
+        const exId = 'dict_' + Date.now();
+        let storedAudio = false;
+        if (dictPendingAudioFile) {
+          storedAudio = await saveDictAudioBlob(exId, dictPendingAudioFile);
+        }
+
+        const newEx = {
+          id: exId,
+          title: titleRaw || (dictPendingAudioFile ? dictPendingAudioFile.name.replace(/\.[^.]+$/, '') : ('Bài nghe ' + formatShortDDMM(getLocalTodayIso()))),
+          hasAudioBlob: storedAudio,
+          lang: vocabPrefs.lang || 'en-GB',
+          currentIndex: 0,
+          createdAt: Date.now(),
+          segments: segments
+        };
+
+        dictState.exercises.unshift(newEx);
+        dictState.activeId = newEx.id;
+        saveDictState();
+
+        // Dọn dẹp form upload & thu gọn khung upload
+        dictPendingAudioFile = null;
+        const fileInp = document.getElementById('dictAudioFileInput');
+        if (fileInp) fileInp.value = '';
+        const pill = document.getElementById('dictSelectedFilePill');
+        if (pill) { pill.innerHTML = ''; pill.classList.remove('show'); }
+        const titleInp = document.getElementById('dictExTitleInput');
+        if (titleInp) titleInp.value = '';
+        const manTa = document.getElementById('dictManualSubTextarea');
+        if (manTa) manTa.value = '';
+        const det = document.getElementById('dictUploadDetails');
+        if (det) det.open = false;
+
+        setDictProgress(false, '', 0);
+        renderDictLibraryStrip();
+        switchDictView('practice');
+        await loadActiveDictExerciseIntoPlayer(true);
+        showNotice('🎉 Đã tạo xong bài chép chính tả "' + newEx.title + '" gồm ' + segments.length + ' đoạn! Bấm Ctrl để nghe lặp nhé.', 'success');
+      } catch (err) {
+        setDictProgress(false, '', 0);
+        showNotice('Lỗi tạo phụ đề: ' + (err && err.message ? err.message : String(err)), 'error');
+      } finally {
+        if (btn) { btn.disabled = false; btn.textContent = '✨ Tự tạo phụ đề & Bắt đầu chép'; }
+      }
+    }
+
+    // ==================== LIBRARY, PLAYER & CTRL REPEAT ENGINE ====================
+
+    function renderDictLibraryStrip() {
+      const strip = document.getElementById('dictLibraryStrip');
+      const cntEl = document.getElementById('dictLibCount');
+      if (!strip) return;
+      if (!dictState) loadDictState();
+      if (cntEl) cntEl.textContent = String(dictState.exercises.length);
+
+      let html = '';
+      dictState.exercises.forEach(function(ex) {
+        const total = (ex.segments || []).length;
+        const done = (ex.segments || []).filter(function(s) { return !!s.done; }).length;
+        const pct = total > 0 ? Math.round((done / total) * 100) : 0;
+        const isAct = ex.id === dictState.activeId;
+        html +=
+          '<button class="dict-ex-chip' + (isAct ? ' active' : '') + '" onclick="selectDictExercise(\'' + escapeJs(ex.id) + '\')">' +
+            '<span class="dict-ex-chip-name">' + (ex.hasAudioBlob ? '🎵 ' : '🔊 ') + escapeHtml(ex.title) + '</span>' +
+            '<span class="dict-ex-chip-meta"><span>' + done + '/' + total + ' câu</span><span>' + pct + '%</span></span>' +
+          '</button>';
+      });
+      strip.innerHTML = html;
+    }
+
+    async function selectDictExercise(exId) {
+      stopDictPlayback();
+      dictState.activeId = exId;
+      saveDictState();
+      renderDictLibraryStrip();
+      await loadActiveDictExerciseIntoPlayer(false);
+    }
+
+    async function deleteActiveDictationExercise() {
+      const ex = getActiveDictExercise();
+      if (!ex) return;
+      if (dictState.exercises.length <= 1) {
+        showNotice('Cần giữ lại ít nhất 1 bài trong thư viện nhé!', 'warning');
+        return;
+      }
+      if (!confirm('Xóa bài nghe "' + ex.title + '" khỏi thư viện?')) return;
+      stopDictPlayback();
+      if (ex.hasAudioBlob) await deleteDictAudioBlob(ex.id);
+      dictState.exercises = dictState.exercises.filter(function(e) { return e.id !== ex.id; });
+      dictState.activeId = dictState.exercises[0].id;
+      saveDictState();
+      renderDictLibraryStrip();
+      await loadActiveDictExerciseIntoPlayer(false);
+      showNotice('🗑️ Đã xóa bài "' + ex.title + '".', 'warning');
+    }
+
+    async function loadActiveDictExerciseIntoPlayer(autoPlayFirst) {
+      stopDictPlayback();
+      const ex = getActiveDictExercise();
+      const player = document.getElementById('dictAudioPlayer');
+      if (!ex || !player) return;
+
+      if (dictCurrentAudioLoadedId !== ex.id) {
+        if (dictCurrentObjectUrl) {
+          try { URL.revokeObjectURL(dictCurrentObjectUrl); } catch (e) {}
+          dictCurrentObjectUrl = null;
+        }
+        player.removeAttribute('src');
+        player.load();
+        dictCurrentAudioLoadedId = ex.id;
+
+        if (ex.hasAudioBlob) {
+          const blob = await loadDictAudioBlob(ex.id);
+          if (blob) {
+            dictCurrentObjectUrl = URL.createObjectURL(blob);
+            player.src = dictCurrentObjectUrl;
+            player.playbackRate = Number(dictPrefs.playbackRate) || 1;
+          }
+        }
+      }
+
+      renderDictCurrentSegment(!!autoPlayFirst);
+      renderDictFullTranscript();
+    }
+
+    function stopDictPlayback() {
+      dictLoopActive = false;
+      dictLoopRemaining = 0;
+      dictTtsLoopToken += 1;
+      clearTimeout(dictLoopGapTimer);
+      if (dictRafMonitorId) { cancelAnimationFrame(dictRafMonitorId); dictRafMonitorId = null; }
+      const player = document.getElementById('dictAudioPlayer');
+      if (player) {
+        try { player.pause(); } catch (e) {}
+      }
+      if ('speechSynthesis' in window) {
+        try { window.speechSynthesis.cancel(); } catch (e) {}
+      }
+      updateDictPlayButtonUI(false);
+      updateDictRepeatBadgeUI();
+    }
+
+    function updateDictPlayButtonUI(isPlayingNow) {
+      const btn = document.getElementById('dictPlayBtn');
+      if (btn) btn.textContent = isPlayingNow ? '⏸' : '▶';
+    }
+
+    function updateDictRepeatBadgeUI() {
+      const badge = document.getElementById('dictRepeatLiveBadge');
+      if (!badge) return;
+      if (dictLoopActive && dictLoopTotal > 1) {
+        const curPass = Math.min(dictLoopTotal, dictLoopTotal - dictLoopRemaining + 1);
+        badge.textContent = '🔁 ' + curPass + '/' + dictLoopTotal;
+        badge.classList.add('show');
+      } else {
+        badge.classList.remove('show');
+      }
+    }
+
+    function playDictSegmentPass(repeatTotal) {
+      const ex = getActiveDictExercise();
+      const seg = getCurrentDictSegment();
+      const player = document.getElementById('dictAudioPlayer');
+      if (!ex || !seg) return;
+
+      stopDictPlayback();
+      dictLoopTotal = Math.max(1, Number(repeatTotal) || 1);
+      dictLoopRemaining = dictLoopTotal;
+      dictLoopActive = true;
+      updateDictRepeatBadgeUI();
+
+      // Nếu có file audio thật trong player
+      if (ex.hasAudioBlob && player && player.src) {
+        const startSinglePass = function() {
+          if (!dictLoopActive || dictLoopRemaining <= 0) {
+            stopDictPlayback();
+            return;
+          }
+          updateDictRepeatBadgeUI();
+          player.playbackRate = Number(dictPrefs.playbackRate) || 1;
+          try { player.currentTime = Math.max(0, Number(seg.start) || 0); } catch (e) {}
+          const playProm = player.play();
+          updateDictPlayButtonUI(true);
+          if (playProm && typeof playProm.catch === 'function') {
+            playProm.catch(function() { updateDictPlayButtonUI(false); });
+          }
+
+          const segStart = Math.max(0, Number(seg.start) || 0);
+          const segEnd = Math.max(segStart + 0.5, Number(seg.end) || (segStart + 3));
+          const segDur = Math.max(0.1, segEnd - segStart);
+
+          const monitor = function() {
+            if (!dictLoopActive) return;
+            const cur = player.currentTime || segStart;
+            const rel = Math.max(0, Math.min(segDur, cur - segStart));
+            updateDictTimeAndScrubber(rel, segDur);
+
+            if (cur >= segEnd - 0.04 || player.ended) {
+              try { player.pause(); } catch (e) {}
+              dictLoopRemaining -= 1;
+              if (dictLoopRemaining > 0 && dictLoopActive) {
+                updateDictTimeAndScrubber(0, segDur);
+                dictLoopGapTimer = setTimeout(function() {
+                  if (dictLoopActive) startSinglePass();
+                }, Math.max(150, Number(dictPrefs.repeatGapMs) || 700));
+              } else {
+                updateDictTimeAndScrubber(segDur, segDur);
+                stopDictPlayback();
+              }
+              return;
+            }
+            if (!player.paused) {
+              dictRafMonitorId = requestAnimationFrame(monitor);
+            }
+          };
+          dictRafMonitorId = requestAnimationFrame(monitor);
+        };
+
+        startSinglePass();
+        return;
+      }
+
+      // Chế độ mẫu (không có file audio đính kèm): dùng giọng đọc chuẩn AI/TTS của trình duyệt lặp đúng N lần
+      const myToken = dictTtsLoopToken;
+      const runTtsPass = function() {
+        if (!dictLoopActive || myToken !== dictTtsLoopToken || dictLoopRemaining <= 0) {
+          stopDictPlayback();
+          return;
+        }
+        updateDictRepeatBadgeUI();
+        updateDictPlayButtonUI(true);
+        if (!('speechSynthesis' in window)) {
+          stopDictPlayback();
+          return;
+        }
+        try {
+          window.speechSynthesis.cancel();
+          const utt = new SpeechSynthesisUtterance(seg.text);
+          const tLang = ex.lang || vocabPrefs.lang || 'en-GB';
+          utt.lang = tLang;
+          utt.rate = Number(dictPrefs.playbackRate) || 1;
+          const v = pickBestSpeechVoice(tLang);
+          if (v) utt.voice = v;
+          utt.onend = function() {
+            if (!dictLoopActive || myToken !== dictTtsLoopToken) return;
+            dictLoopRemaining -= 1;
+            if (dictLoopRemaining > 0) {
+              dictLoopGapTimer = setTimeout(function() {
+                if (dictLoopActive && myToken === dictTtsLoopToken) runTtsPass();
+              }, Math.max(150, Number(dictPrefs.repeatGapMs) || 700));
+            } else {
+              stopDictPlayback();
+            }
+          };
+          utt.onerror = function() { stopDictPlayback(); };
+          window.speechSynthesis.speak(utt);
+        } catch (e) { stopDictPlayback(); }
+      };
+      runTtsPass();
+    }
+
+    function toggleDictSegmentPlay() {
+      if (dictLoopActive) {
+        stopDictPlayback();
+      } else {
+        playDictSegmentPass(1);
+      }
+    }
+
+    function triggerDictCtrlRepeat() {
+      const btn = document.getElementById('dictBtnReplay');
+      if (btn) {
+        btn.classList.add('key-press-pop');
+        setTimeout(function() { if (btn) btn.classList.remove('key-press-pop'); }, 180);
+      }
+      playDictSegmentPass(Number(dictPrefs.repeatCount) || 5);
+    }
+
+    function setDictRepeatCount(n) {
+      dictPrefs.repeatCount = [1, 3, 5].indexOf(Number(n)) !== -1 ? Number(n) : 5;
+      saveDictPrefs();
+      applyDictPrefsToUI();
+      showNotice('🔁 Đã đặt phím Ctrl lặp lại ' + dictPrefs.repeatCount + ' lần!', 'success');
+    }
+
+    function onDictSpeedChange() {
+      const sel = document.getElementById('dictSpeedSelect');
+      if (!sel) return;
+      dictPrefs.playbackRate = Number(sel.value) || 1;
+      saveDictPrefs();
+      const player = document.getElementById('dictAudioPlayer');
+      if (player) player.playbackRate = dictPrefs.playbackRate;
+    }
+
+    function onDictScrubInput(val) {
+      const seg = getCurrentDictSegment();
+      const player = document.getElementById('dictAudioPlayer');
+      if (!seg || !player || !player.src) return;
+      const dur = Math.max(0.1, (Number(seg.end) || 0) - (Number(seg.start) || 0));
+      const rel = (Number(val) / 1000) * dur;
+      try { player.currentTime = (Number(seg.start) || 0) + rel; } catch (e) {}
+      updateDictTimeAndScrubber(rel, dur);
+    }
+
+    function updateDictTimeAndScrubber(relSec, durSec) {
+      const readout = document.getElementById('dictTimeReadout');
+      const scrub = document.getElementById('dictScrubber');
+      const fmt = function(s) {
+        const sec = Math.max(0, Math.floor(s));
+        return Math.floor(sec / 60) + ':' + pad(sec % 60);
+      };
+      if (readout) readout.textContent = fmt(relSec) + ' / ' + fmt(durSec);
+      if (scrub) scrub.value = String(Math.round(Math.max(0, Math.min(1, relSec / Math.max(0.1, durSec))) * 1000));
+    }
+
+    // ==================== RENDER SEGMENT & DAILYDICTATION CHECKING ENGINE ====================
+
+    function switchDictView(modeName) {
+      dictViewMode = modeName === 'transcript' ? 'transcript' : 'practice';
+      document.getElementById('dictTabBtnPractice').classList.toggle('active', dictViewMode === 'practice');
+      document.getElementById('dictTabBtnTranscript').classList.toggle('active', dictViewMode === 'transcript');
+      document.getElementById('dictPracticeView').style.display = dictViewMode === 'practice' ? 'block' : 'none';
+      document.getElementById('dictTranscriptView').style.display = dictViewMode === 'transcript' ? 'block' : 'none';
+      if (dictViewMode === 'transcript') {
+        renderDictFullTranscript();
+      } else {
+        setTimeout(function() {
+          const ta = document.getElementById('dictAnswerInput');
+          if (ta) ta.focus();
+        }, 60);
+      }
+    }
+
+    function toggleDictDarkMode() {
+      dictPrefs.darkMode = !dictPrefs.darkMode;
+      saveDictPrefs();
+      applyDictPrefsToUI();
+    }
+
+    function renderDictCurrentSegment(autoPlay) {
+      stopDictPlayback();
+      const ex = getActiveDictExercise();
+      const seg = getCurrentDictSegment();
+      if (!ex || !seg) return;
+
+      const idx = ex.currentIndex || 0;
+      const total = ex.segments.length;
+      dictSegmentSolved = false;
+      dictHasCheckedOnce = false;
+      dictLastCheckResult = null;
+
+      document.getElementById('dictCounterBtn').textContent = (idx + 1) + ' / ' + total;
+      document.getElementById('dictBtnPrev').disabled = (idx <= 0);
+      document.getElementById('dictBtnNextNav').disabled = (idx >= total - 1);
+
+      const dur = Math.max(0.5, (Number(seg.end) || 3) - (Number(seg.start) || 0));
+      updateDictTimeAndScrubber(0, dur);
+
+      const ta = document.getElementById('dictAnswerInput');
+      if (ta) {
+        ta.value = '';
+        ta.className = 'dict-textarea';
+        ta.focus();
+      }
+
+      document.getElementById('dictBtnCheck').style.display = 'inline-flex';
+      document.getElementById('dictBtnSkip').style.display = 'inline-flex';
+      document.getElementById('dictCorrectTick').style.display = 'none';
+      document.getElementById('dictBtnAddNote').style.display = 'none';
+      document.getElementById('dictBtnNextMain').style.display = 'none';
+      document.getElementById('dictFeedbackBox').className = 'dict-feedback-box';
+      document.getElementById('dictPostBox').className = 'dict-post-box';
+      document.getElementById('dictNoteBox').style.display = 'none';
+      const chkFull = document.getElementById('chkDictShowFull');
+      if (chkFull) chkFull.checked = false;
+
+      if (autoPlay && dictPrefs.autoPlayNext) {
+        setTimeout(function() { playDictSegmentPass(1); }, 140);
+      }
+    }
+
+    function moveDictSegment(delta) {
+      const ex = getActiveDictExercise();
+      if (!ex || !ex.segments || ex.segments.length === 0) return;
+      const next = Math.max(0, Math.min(ex.segments.length - 1, (ex.currentIndex || 0) + delta));
+      if (next === ex.currentIndex) return;
+      ex.currentIndex = next;
+      saveDictState();
+      renderDictCurrentSegment(true);
+    }
+
+    function goNextDictSegment() {
+      const ex = getActiveDictExercise();
+      if (!ex || !ex.segments) return;
+      if ((ex.currentIndex || 0) < ex.segments.length - 1) {
+        ex.currentIndex += 1;
+        saveDictState();
+        renderDictCurrentSegment(true);
+      } else {
+        stopDictPlayback();
+        const doneCnt = ex.segments.filter(function(s) { return !!s.done; }).length;
+        showNotice('🏆 Chúc mừng! Bạn đã đi hết bài "' + ex.title + '" (' + doneCnt + '/' + ex.segments.length + ' câu chuẩn)!', 'success');
+      }
+    }
+
+    function jumpToDictSegmentPrompt() {
+      const ex = getActiveDictExercise();
+      if (!ex || !ex.segments) return;
+      const ans = prompt('Nhảy tới câu số (1 – ' + ex.segments.length + '):', String((ex.currentIndex || 0) + 1));
+      if (!ans) return;
+      const num = parseInt(ans, 10);
+      if (isNaN(num) || num < 1 || num > ex.segments.length) return;
+      ex.currentIndex = num - 1;
+      saveDictState();
+      renderDictCurrentSegment(true);
+    }
+
+    // So sánh từng từ giống hệt DailyDictation
+    function normalizeDictWord(w) {
+      return String(w || '')
+        .toLowerCase()
+        .replace(/[’‘`´]/g, "'")
+        .replace(/^[^a-z0-9'\u00C0-\u024F\u4e00-\u9fff\uac00-\ud7af\u0400-\u04ff]+|[^a-z0-9'\u00C0-\u024F\u4e00-\u9fff\uac00-\ud7af\u0400-\u04ff]+$/gi, '');
+    }
+
+    function tokenizeWithPositions(str) {
+      const out = [];
+      const re = /\S+/g;
+      let m;
+      while ((m = re.exec(str)) !== null) {
+        const norm = normalizeDictWord(m[0]);
+        if (norm) {
+          out.push({ raw: m[0], norm: norm, start: m.index, end: m.index + m[0].length });
+        }
+      }
+      return out;
+    }
+
+    function compareDictationInput(userText, targetText) {
+      const tTokens = tokenizeWithPositions(targetText);
+      const uTokens = tokenizeWithPositions(userText);
+
+      let firstDiffIdx = -1;
+      const minLen = Math.min(tTokens.length, uTokens.length);
+      for (let i = 0; i < minLen; i++) {
+        if (uTokens[i].norm !== tTokens[i].norm) {
+          firstDiffIdx = i;
+          break;
+        }
+      }
+      if (firstDiffIdx === -1 && uTokens.length !== tTokens.length) {
+        firstDiffIdx = minLen;
+      }
+
+      return {
+        isExact: firstDiffIdx === -1 && tTokens.length > 0,
+        firstDiffIdx: firstDiffIdx,
+        tTokens: tTokens,
+        uTokens: uTokens
+      };
+    }
+
+    function maskWordStars(word) {
+      const len = Math.max(2, String(word || '').replace(/[^a-z0-9']/gi, '').length || word.length);
+      return '*'.repeat(len);
+    }
+
+    function updateDictFeedbackDisplay() {
+      const seg = getCurrentDictSegment();
+      const box = document.getElementById('dictFeedbackBox');
+      const lineEl = document.getElementById('dictMaskedLine');
+      if (!seg || !box || !lineEl || !dictHasCheckedOnce || !dictLastCheckResult) return;
+
+      const showImm = document.getElementById('chkDictShowImmediate') && document.getElementById('chkDictShowImmediate').checked;
+      const showFull = document.getElementById('chkDictShowFull') && document.getElementById('chkDictShowFull').checked;
+
+      if (showFull) {
+        lineEl.innerHTML = '<span class="dict-w-hint">' + escapeHtml(seg.text) + '</span>';
+        return;
+      }
+
+      const tTokens = dictLastCheckResult.tTokens;
+      const diffIdx = dictLastCheckResult.firstDiffIdx;
+      const parts = [];
+
+      for (let i = 0; i < tTokens.length; i++) {
+        const w = tTokens[i].raw;
+        if (i < diffIdx) {
+          parts.push('<span>' + escapeHtml(w) + '</span>');
+        } else if (i === diffIdx) {
+          if (showImm) {
+            parts.push('<span class="dict-w-hint">' + escapeHtml(w) + '</span>');
+          } else {
+            parts.push('<span class="dict-w-mask">' + maskWordStars(w) + '</span>');
+          }
+        } else {
+          parts.push('<span class="dict-w-mask">' + maskWordStars(w) + '</span>');
+        }
+      }
+      lineEl.innerHTML = parts.join(' ');
+    }
+
+    function checkDictationAnswer() {
+      const seg = getCurrentDictSegment();
+      const ta = document.getElementById('dictAnswerInput');
+      if (!seg || !ta) return;
+
+      if (dictSegmentSolved) {
+        goNextDictSegment();
+        return;
+      }
+
+      const res = compareDictationInput(ta.value, seg.text);
+      dictHasCheckedOnce = true;
+      dictLastCheckResult = res;
+
+      if (res.isExact) {
+        markDictSegmentSolved(false);
+      } else {
+        ta.className = 'dict-textarea state-wrong';
+        const box = document.getElementById('dictFeedbackBox');
+        box.className = 'dict-feedback-box show';
+        document.getElementById('dictFbStatusTitle').textContent = '⚠️ Incorrect';
+        updateDictFeedbackDisplay();
+
+        // Tự động bôi đen đúng từ bị sai đầu tiên trong ô gõ (y hệt video DailyDictation!)
+        if (res.firstDiffIdx >= 0 && res.firstDiffIdx < res.uTokens.length) {
+          const badTok = res.uTokens[res.firstDiffIdx];
+          ta.focus();
+          try { ta.setSelectionRange(badTok.start, badTok.end); } catch (e) {}
+        } else {
+          ta.focus();
+          try { ta.setSelectionRange(ta.value.length, ta.value.length); } catch (e) {}
+        }
+      }
+    }
+
+    function skipDictationSegment() {
+      markDictSegmentSolved(true);
+    }
+
+    function markDictSegmentSolved(wasSkipped) {
+      const ex = getActiveDictExercise();
+      const seg = getCurrentDictSegment();
+      const ta = document.getElementById('dictAnswerInput');
+      if (!ex || !seg || !ta) return;
+
+      const wasFirstDone = !seg.done;
+      dictSegmentSolved = true;
+      if (!wasSkipped) {
+        seg.done = true;
+        saveDictState();
+        renderDictLibraryStrip();
+        if (wasFirstDone) {
+          awardVocabXP(0.2, 'Nghe chép chính tả');
+        }
+      }
+
+      ta.value = seg.text;
+      ta.className = 'dict-textarea state-correct';
+      document.getElementById('dictBtnCheck').style.display = 'none';
+      document.getElementById('dictBtnSkip').style.display = 'none';
+      const tick = document.getElementById('dictCorrectTick');
+      tick.style.display = 'inline-block';
+      tick.textContent = wasSkipped ? '⏭ Đã hiện đáp án' : '✅ Chính xác!';
+      document.getElementById('dictBtnAddNote').style.display = 'inline-flex';
+      document.getElementById('dictBtnNextMain').style.display = 'inline-flex';
+      document.getElementById('dictFeedbackBox').className = 'dict-feedback-box';
+      document.getElementById('dictPostBox').className = 'dict-post-box show';
+
+      // Hiển thị ghi chú đã lưu nếu có
+      const savedNoteEl = document.getElementById('dictSavedNoteDisplay');
+      if (seg.note) {
+        savedNoteEl.textContent = '📝 Ghi chú của bạn: ' + seg.note;
+        savedNoteEl.style.display = 'block';
+      } else {
+        savedNoteEl.style.display = 'none';
+      }
+
+      // Dịch nghĩa tiếng Việt & tra phiên âm IPA từng từ
+      if (seg.translation) {
+        document.getElementById('dictTransText').textContent = seg.translation;
+        document.getElementById('dictTransMeta').textContent = '✨ Bản dịch đã lưu';
+      } else {
+        autoTranslateCurrentDictSegment(false);
+      }
+      renderDictPronunciationChips(seg.text);
+      ta.focus();
+    }
+
+    async function autoTranslateCurrentDictSegment(forceRefresh) {
+      const seg = getCurrentDictSegment();
+      const txtEl = document.getElementById('dictTransText');
+      const metaEl = document.getElementById('dictTransMeta');
+      if (!seg || !txtEl) return;
+      if (!forceRefresh && seg.translation) {
+        txtEl.textContent = seg.translation;
+        return;
+      }
+      txtEl.textContent = '⏳ Đang dịch sang tiếng Việt...';
+      if (metaEl) metaEl.textContent = '🌐 Đang kết nối...';
+
+      let translated = '';
+      try {
+        const url = 'https://translate.googleapis.com/translate_a/single?client=gtx&sl=auto&tl=vi&dt=t&q=' + encodeURIComponent(seg.text);
+        const res = await fetch(url);
+        if (res.ok) {
+          const data = await res.json();
+          if (Array.isArray(data) && Array.isArray(data[0])) {
+            translated = data[0].map(function(part) { return part[0] || ''; }).join('').trim();
+          }
+        }
+      } catch (e) {}
+
+      if (!translated) {
+        try {
+          const res2 = await fetch('https://api.mymemory.translated.net/get?q=' + encodeURIComponent(seg.text) + '&langpair=en|vi');
+          if (res2.ok) {
+            const d2 = await res2.json();
+            if (d2 && d2.responseData && d2.responseData.translatedText) {
+              translated = String(d2.responseData.translatedText).trim();
+            }
+          }
+        } catch (e) {}
+      }
+
+      if (translated) {
+        seg.translation = translated;
+        saveDictState();
+        txtEl.textContent = translated;
+        if (metaEl) metaEl.textContent = '🌐 Bản dịch tự động (bấm ✏️ để chỉnh sửa)';
+      } else {
+        txtEl.textContent = 'Chưa dịch tự động được (bấm ✏️ Sửa bản dịch để tự nhập).';
+        if (metaEl) metaEl.textContent = '📝 Ngoại tuyến';
+      }
+    }
+
+    function editDictTranslation() {
+      const seg = getCurrentDictSegment();
+      if (!seg) return;
+      const next = prompt('Chỉnh sửa bản dịch tiếng Việt cho câu này:', seg.translation || '');
+      if (next === null) return;
+      seg.translation = next.trim();
+      saveDictState();
+      document.getElementById('dictTransText').textContent = seg.translation || '(Chưa có bản dịch)';
+      document.getElementById('dictTransMeta').textContent = '✏️ Đã chỉnh sửa bởi bạn';
+    }
+
+    function toggleDictNoteEditor() {
+      const seg = getCurrentDictSegment();
+      const box = document.getElementById('dictNoteBox');
+      const inp = document.getElementById('dictSegNoteInput');
+      if (!box || !inp || !seg) return;
+      const open = box.style.display === 'none';
+      box.style.display = open ? 'block' : 'none';
+      if (open) {
+        inp.value = seg.note || '';
+        inp.focus();
+      }
+    }
+
+    function saveDictSegNote() {
+      const seg = getCurrentDictSegment();
+      const inp = document.getElementById('dictSegNoteInput');
+      if (!seg || !inp) return;
+      seg.note = inp.value.trim();
+      saveDictState();
+      document.getElementById('dictNoteBox').style.display = 'none';
+      const disp = document.getElementById('dictSavedNoteDisplay');
+      if (seg.note) {
+        disp.textContent = '📝 Ghi chú của bạn: ' + seg.note;
+        disp.style.display = 'block';
+      } else {
+        disp.style.display = 'none';
+      }
+      showNotice('📝 Đã lưu ghi chú cho câu này!', 'success');
+    }
+
+    async function renderDictPronunciationChips(sentenceText) {
+      const box = document.getElementById('dictPronChips');
+      if (!box) return;
+      const words = [];
+      const seen = {};
+      String(sentenceText || '').split(/\s+/).forEach(function(raw) {
+        const w = raw.replace(/^[^a-zA-Z']+|[^a-zA-Z']+$/g, '');
+        if (w && w.length >= 2 && !seen[w.toLowerCase()]) {
+          seen[w.toLowerCase()] = true;
+          words.push(w);
+        }
+      });
+
+      const subset = words.slice(0, 14);
+      let html = '';
+      subset.forEach(function(w, idx) {
+        html +=
+          '<span class="dict-pron-chip" id="dpron_' + idx + '" onclick="speakVocabWord(\'' + escapeJs(w) + '\')">' +
+            '<span class="dict-pron-word">🔊 ' + escapeHtml(w) + '</span>' +
+            '<span class="dict-pron-ipa" id="dpron_ipa_' + idx + '"></span>' +
+            '<button type="button" style="border:none;background:transparent;color:#ec407a;font-weight:900;cursor:pointer;padding:0 2px;" title="Lưu vào Bộ từ vựng đang học" onclick="event.stopPropagation(); quickSaveDictWordToVocab(\'' + escapeJs(w) + '\', \'dpron_ipa_' + idx + '\')">＋</button>' +
+          '</span>';
+      });
+      box.innerHTML = html;
+
+      // Tra phiên âm IPA chuẩn từ điển chạy nền cho từng từ
+      const curSeg = getCurrentDictSegment();
+      const snapId = curSeg ? curSeg.id : '';
+      for (let i = 0; i < subset.length; i++) {
+        const nowSeg = getCurrentDictSegment();
+        if (!nowSeg || nowSeg.id !== snapId) return;
+        const res = await lookupAccurateIpa(subset[i], vocabPrefs.lang);
+        const ipaSpan = document.getElementById('dpron_ipa_' + i);
+        if (ipaSpan && res && res.ipa) {
+          ipaSpan.textContent = res.ipa;
+        }
+      }
+    }
+
+    function quickSaveDictWordToVocab(word, ipaSpanId) {
+      const ipaTxt = (document.getElementById(ipaSpanId) && document.getElementById(ipaSpanId).textContent || '').trim();
+      const meaning = prompt('Nhập nghĩa tiếng Việt để lưu từ "' + word + '" vào Bộ từ vựng đang học:', '');
+      if (!meaning || !meaning.trim()) return;
+      const deck = getActiveVocabDeck();
+      const seg = getCurrentDictSegment();
+      deck.cards.unshift({
+        id: 'vc_' + Date.now() + '_' + Math.floor(Math.random() * 999),
+        term: word,
+        ipa: normalizeIpaString(ipaTxt),
+        meaning: meaning.trim(),
+        example: seg ? seg.text : '',
+        mastered: false
+      });
+      saveVocabState();
+      renderVocabDeckBar();
+      showNotice('📖 Đã lưu "' + word + '" vào bộ từ "' + deck.name + '"!', 'success');
+    }
+
+    // ==================== FULL TRANSCRIPT VIEW & EDITING / EXPORT .SRT ====================
+
+    function renderDictFullTranscript() {
+      const listEl = document.getElementById('dictFullTranscriptList');
+      const titleEl = document.getElementById('dictFullTrTitle');
+      const ex = getActiveDictExercise();
+      if (!listEl || !ex) return;
+      if (titleEl) titleEl.textContent = '📜 ' + ex.title + ' (' + ex.segments.length + ' đoạn)';
+
+      const fmt = function(s) {
+        const sec = Math.max(0, Math.floor(Number(s) || 0));
+        return Math.floor(sec / 60) + ':' + pad(sec % 60);
+      };
+
+      let html = '';
+      ex.segments.forEach(function(seg, idx) {
+        const isCur = idx === (ex.currentIndex || 0);
+        html +=
+          '<div class="dict-tr-row' + (isCur ? ' current' : '') + (seg.done ? ' done' : '') + '" onclick="jumpFromTranscriptToDict(' + idx + ')">' +
+            '<div>' +
+              '<div class="dict-tr-idx">#' + (idx + 1) + (seg.done ? ' ✓' : '') + '</div>' +
+              '<div class="dict-tr-time">' + fmt(seg.start) + '–' + fmt(seg.end) + '</div>' +
+            '</div>' +
+            '<div style="flex:1;min-width:0;">' +
+              '<div style="font-size:13.5px;font-weight:700;color:#202124;line-height:1.42;word-break:break-word;">' + escapeHtml(seg.text) + '</div>' +
+              (seg.translation ? '<div style="font-size:12px;color:#7b5d6b;margin-top:3px;">🇻🇳 ' + escapeHtml(seg.translation) + '</div>' : '') +
+              (seg.note ? '<div style="font-size:11.5px;color:#c2185b;margin-top:2px;">📝 ' + escapeHtml(seg.note) + '</div>' : '') +
+            '</div>' +
+            '<div style="display:flex;gap:3px;flex-shrink:0;" onclick="event.stopPropagation()">' +
+              '<button class="todo-act-btn" title="Sửa câu / mốc thời gian" onclick="openEditDictSegmentSheet(' + idx + ')">✏️</button>' +
+              '<button class="todo-act-btn del-btn" title="Xóa đoạn này" onclick="deleteDictSegment(' + idx + ')">✕</button>' +
+            '</div>' +
+          '</div>';
+      });
+      listEl.innerHTML = html;
+    }
+
+    function jumpFromTranscriptToDict(idx) {
+      const ex = getActiveDictExercise();
+      if (!ex) return;
+      ex.currentIndex = idx;
+      saveDictState();
+      switchDictView('practice');
+      renderDictCurrentSegment(true);
+    }
+
+    function openEditDictSegmentSheet(idx) {
+      const ex = getActiveDictExercise();
+      if (!ex || !ex.segments[idx]) return;
+      const seg = ex.segments[idx];
+      const html =
+        '<h3 class="ypt-detail-title" style="font-size:18px;color:#880e4f;">✏️ Chỉnh sửa đoạn #' + (idx + 1) + '</h3>' +
+        '<div class="btn-row" style="margin-bottom:8px;">' +
+          '<div><label>Bắt đầu (giây)</label><input type="number" step="0.1" id="edDictStart" value="' + Number(seg.start || 0) + '" /></div>' +
+          '<div><label>Kết thúc (giây)</label><input type="number" step="0.1" id="edDictEnd" value="' + Number(seg.end || 3) + '" /></div>' +
+        '</div>' +
+        '<div style="margin-bottom:8px;"><label>Nội dung tiếng Anh chuẩn</label><textarea id="edDictText">' + escapeHtml(seg.text) + '</textarea></div>' +
+        '<div style="margin-bottom:10px;"><label>Bản dịch tiếng Việt</label><input type="text" id="edDictTrans" value="' + escapeHtml(seg.translation || '') + '" /></div>' +
+        '<button class="btn btn-start" onclick="saveEditedDictSegment(' + idx + ')">💾 Lưu thay đổi</button>';
+      showBottomSheet(html);
+    }
+
+    function saveEditedDictSegment(idx) {
+      const ex = getActiveDictExercise();
+      if (!ex || !ex.segments[idx]) return;
+      const seg = ex.segments[idx];
+      const s = parseFloat(document.getElementById('edDictStart').value);
+      const e = parseFloat(document.getElementById('edDictEnd').value);
+      const t = (document.getElementById('edDictText').value || '').trim();
+      if (!t) { showNotice('Nội dung câu không được để trống.', 'warning'); return; }
+      if (!isNaN(s) && s >= 0) seg.start = s;
+      if (!isNaN(e) && e > seg.start) seg.end = e;
+      seg.text = t;
+      seg.translation = (document.getElementById('edDictTrans').value || '').trim();
+      saveDictState();
+      closeBottomSheet();
+      renderDictFullTranscript();
+      if (idx === ex.currentIndex) renderDictCurrentSegment(false);
+      showNotice('✅ Đã cập nhật đoạn #' + (idx + 1) + '!', 'success');
+    }
+
+    function openAddDictSegmentSheet() {
+      const ex = getActiveDictExercise();
+      if (!ex) return;
+      const lastEnd = ex.segments.length > 0 ? Number(ex.segments[ex.segments.length - 1].end || 0) : 0;
+      const html =
+        '<h3 class="ypt-detail-title" style="font-size:18px;color:#880e4f;">＋ Thêm đoạn nghe chép mới</h3>' +
+        '<div class="btn-row" style="margin-bottom:8px;">' +
+          '<div><label>Bắt đầu (giây)</label><input type="number" step="0.1" id="addDictStart" value="' + lastEnd.toFixed(1) + '" /></div>' +
+          '<div><label>Kết thúc (giây)</label><input type="number" step="0.1" id="addDictEnd" value="' + (lastEnd + 4).toFixed(1) + '" /></div>' +
+        '</div>' +
+        '<div style="margin-bottom:10px;"><label>Nội dung câu *</label><textarea id="addDictText" placeholder="Nhập câu tiếng Anh..."></textarea></div>' +
+        '<button class="btn btn-start" onclick="saveAddedDictSegment()">💾 Thêm đoạn</button>';
+      showBottomSheet(html);
+    }
+
+    function saveAddedDictSegment() {
+      const ex = getActiveDictExercise();
+      if (!ex) return;
+      const s = parseFloat(document.getElementById('addDictStart').value) || 0;
+      const e = parseFloat(document.getElementById('addDictEnd').value) || (s + 4);
+      const t = (document.getElementById('addDictText').value || '').trim();
+      if (!t) { showNotice('Hãy nhập nội dung câu.', 'warning'); return; }
+      ex.segments.push({
+        id: 'ds_' + Date.now(),
+        start: Math.max(0, s),
+        end: Math.max(s + 0.5, e),
+        text: t,
+        translation: '',
+        note: '',
+        done: false
+      });
+      saveDictState();
+      closeBottomSheet();
+      renderDictLibraryStrip();
+      renderDictFullTranscript();
+      showNotice('✨ Đã thêm đoạn mới!', 'success');
+    }
+
+    function deleteDictSegment(idx) {
+      const ex = getActiveDictExercise();
+      if (!ex || ex.segments.length <= 1) {
+        showNotice('Bài nghe cần có ít nhất 1 đoạn.', 'warning');
+        return;
+      }
+      if (!confirm('Xóa đoạn #' + (idx + 1) + '?')) return;
+      ex.segments.splice(idx, 1);
+      if (ex.currentIndex >= ex.segments.length) ex.currentIndex = ex.segments.length - 1;
+      saveDictState();
+      renderDictLibraryStrip();
+      renderDictFullTranscript();
+      renderDictCurrentSegment(false);
+    }
+
+    function openDictSettingsSheet() {
+      const html =
+        '<h3 class="ypt-detail-title" style="font-size:18px;color:#880e4f;">⚙️ Cài đặt Nghe Chép Chính Tả</h3>' +
+        '<div style="margin-bottom:10px;">' +
+          '<label>🔁 Số lần lặp lại đoạn băng khi bấm phím Control (Ctrl)</label>' +
+          '<div class="btn-row" style="grid-template-columns:repeat(3,1fr);">' +
+            '<button class="btn ' + (dictPrefs.repeatCount === 1 ? 'btn-start' : 'btn-pause') + '" onclick="setDictRepeatCount(1); openDictSettingsSheet();">1 lần</button>' +
+            '<button class="btn ' + (dictPrefs.repeatCount === 3 ? 'btn-start' : 'btn-pause') + '" onclick="setDictRepeatCount(3); openDictSettingsSheet();">3 lần</button>' +
+            '<button class="btn ' + (dictPrefs.repeatCount === 5 ? 'btn-start' : 'btn-pause') + '" onclick="setDictRepeatCount(5); openDictSettingsSheet();">5 lần</button>' +
+          '</div>' +
+        '</div>' +
+        '<div style="margin-bottom:10px;">' +
+          '<label>⏱️ Khoảng nghỉ giữa các lần lặp (giây)</label>' +
+          '<select id="dictGapSelect" onchange="dictPrefs.repeatGapMs = Math.round(Number(this.value)*1000); saveDictPrefs();">' +
+            '<option value="0.3"' + (dictPrefs.repeatGapMs <= 350 ? ' selected' : '') + '>0.3 giây (Nhanh)</option>' +
+            '<option value="0.7"' + (dictPrefs.repeatGapMs > 350 && dictPrefs.repeatGapMs <= 850 ? ' selected' : '') + '>0.7 giây (Vừa chuẩn)</option>' +
+            '<option value="1.2"' + (dictPrefs.repeatGapMs > 850 && dictPrefs.repeatGapMs <= 1400 ? ' selected' : '') + '>1.2 giây (Thong thả)</option>' +
+            '<option value="2.0"' + (dictPrefs.repeatGapMs > 1400 ? ' selected' : '') + '>2.0 giây (Rất chậm để kịp gõ)</option>' +
+          '</select>' +
+        '</div>' +
+        '<div style="display:flex;flex-direction:column;gap:8px;margin-bottom:12px;font-size:13px;font-weight:700;color:#5d3a49;">' +
+          '<label style="display:flex;align-items:center;gap:8px;margin:0;cursor:pointer;">' +
+            '<input type="checkbox" ' + (dictPrefs.autoPlayNext ? 'checked' : '') + ' onchange="dictPrefs.autoPlayNext=this.checked; saveDictPrefs();" />' +
+            '<span>▶️ Tự động phát băng khi chuyển sang câu mới</span>' +
+          '</label>' +
+          '<label style="display:flex;align-items:center;gap:8px;margin:0;cursor:pointer;">' +
+            '<input type="checkbox" ' + (dictPrefs.darkMode ? 'checked' : '') + ' onchange="dictPrefs.darkMode=this.checked; saveDictPrefs(); applyDictPrefsToUI();" />' +
+            '<span>🌙 Giao diện nền tối tập trung (giống DailyDictation)</span>' +
+          '</label>' +
+        '</div>' +
+        '<button class="btn btn-start" onclick="closeBottomSheet()">✓ Xong</button>';
+      showBottomSheet(html);
+    }
+
+    function formatSrtTimestamp(sec) {
+      const totalMs = Math.max(0, Math.round((Number(sec) || 0) * 1000));
+      const h = Math.floor(totalMs / 3600000);
+      const m = Math.floor((totalMs % 3600000) / 60000);
+      const s = Math.floor((totalMs % 60000) / 1000);
+      const ms = totalMs % 1000;
+      return pad(h) + ':' + pad(m) + ':' + pad(s) + ',' + String(ms).padStart(3, '0');
+    }
+
+    function exportActiveDictationSrt() {
+      const ex = getActiveDictExercise();
+      if (!ex || !ex.segments || ex.segments.length === 0) return;
+      const lines = ex.segments.map(function(seg, i) {
+        return (i + 1) + '\n' + formatSrtTimestamp(seg.start) + ' --> ' + formatSrtTimestamp(seg.end) + '\n' + seg.text + '\n';
+      }).join('\n');
+      const blob = new Blob([lines], { type: 'text/plain;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = (ex.title || 'dictation').replace(/[^a-zA-Z0-9\u00C0-\u024F _-]+/g, '_') + '.srt';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      setTimeout(function() { URL.revokeObjectURL(url); }, 1000);
+      showNotice('⬇️ Đã tải xuống file phụ đề .SRT!', 'success');
+    }
+
+    // ==================== PHÍM TẮT NGHE CHÉP CHÍNH TẢ (CTRL = LẶP, ENTER = CHECK / NEXT) ====================
+
+    function isDictationPracticeActiveNow() {
+      const panel = document.getElementById('panelDictation');
+      if (!panel || !panel.classList.contains('active')) return false;
+      if (dictViewMode !== 'practice') return false;
+      if (isAnyOverlayModalOpen()) return false;
+      return true;
+    }
+
+    document.addEventListener('keydown', function(e) {
+      if (!isDictationPracticeActiveNow()) {
+        dictCtrlPressedAlone = false;
+        return;
+      }
+
+      // 1. Ghi nhận bấm phím Control đơn lẻ (bỏ qua nếu kết hợp Ctrl+C/V/A/Z/X...)
+      if (e.key === 'Control') {
+        if (!e.repeat && !e.altKey && !e.metaKey && !e.shiftKey) {
+          dictCtrlPressedAlone = true;
+        }
+        return;
+      }
+      dictCtrlPressedAlone = false;
+
+      // 2. Bấm Enter trong ô gõ đáp án (hoặc khi đã giải xong) -> Check hoặc Next
+      if ((e.key === 'Enter' || e.code === 'Enter' || e.code === 'NumpadEnter') && !e.shiftKey && !e.ctrlKey && !e.altKey && !e.metaKey) {
+        const t = e.target;
+        const isAnswerBox = t && t.id === 'dictAnswerInput';
+        const isOtherInput = t && (t.tagName === 'INPUT' || t.tagName === 'TEXTAREA' || t.tagName === 'SELECT') && !isAnswerBox;
+        if (!isOtherInput) {
+          e.preventDefault();
+          if (e.repeat) return;
+          if (dictSegmentSolved) goNextDictSegment();
+          else checkDictationAnswer();
+          return;
+        }
+      }
+
+      // 3. Alt + Mũi tên Trái / Phải để chuyển nhanh giữa các đoạn
+      if (e.altKey && !e.ctrlKey && !e.metaKey) {
+        if (e.key === 'ArrowLeft') { e.preventDefault(); moveDictSegment(-1); }
+        else if (e.key === 'ArrowRight') { e.preventDefault(); moveDictSegment(1); }
+      }
+    });
+
+    document.addEventListener('keyup', function(e) {
+      if (e.key !== 'Control') return;
+      if (!dictCtrlPressedAlone) return;
+      dictCtrlPressedAlone = false;
+      if (!isDictationPracticeActiveNow()) return;
+
+      // Chỉ kích hoạt khi không đang nhập ở các ô cấu hình upload/ghi chú phụ
+      const t = e.target;
+      const isNonAnswerInput = t && (t.tagName === 'INPUT' || t.tagName === 'TEXTAREA' || t.tagName === 'SELECT') && t.id !== 'dictAnswerInput';
+      if (isNonAnswerInput) return;
+
+      e.preventDefault();
+      triggerDictCtrlRepeat();
+    });
+
     // =========================================================================
     // STUDY RECORD: KHO THƯ MỤC & BỘ ĐỀ LUYỆN THI (IELTS, THPTQG, SAT, ĐGNL...)
     // =========================================================================
@@ -15853,6 +18501,7 @@
       renderSpacedRepetition();
       initVocabModule();
       initStudyRecordModule();
+      initDictationModule();
       document.getElementById('pomoNotesDatePicker').value = getLocalTodayIso();
       renderPomoNotesList();
       updatePomoElapsedStrip(0);
@@ -16536,11 +19185,13 @@
     function switchTab(tabName) {
       closeBottomSheet();
       if (tabName !== 'vocab') stopAllVocabGames();
+      if (tabName !== 'dictation') stopDictPlayback();
       const mapBtns = {
         profile: 'tabBtnProfile',
         stats: 'tabBtnStats',
         pomo: 'tabBtnPomo',
         record: 'tabBtnRecord',
+        dictation: 'tabBtnDictation',
         vocab: 'tabBtnVocab',
         garden: 'tabBtnGarden',
         todo: 'tabBtnTodo',
@@ -16554,6 +19205,7 @@
         stats: 'panelStats',
         pomo: 'panelPomo',
         record: 'panelRecord',
+        dictation: 'panelDictation',
         vocab: 'panelVocab',
         garden: 'panelGarden',
         todo: 'panelTodo',
@@ -16614,6 +19266,14 @@
         renderStudyRecordUI();
       } else if (tabName === 'pomo') {
         renderPomoNotesList();
+      } else if (tabName === 'dictation') {
+        renderDictLibraryStrip();
+        if (dictViewMode === 'practice') {
+          setTimeout(function() {
+            const ta = document.getElementById('dictAnswerInput');
+            if (ta) ta.focus();
+          }, 80);
+        }
       }
     }
 
