@@ -3825,6 +3825,554 @@
       display: block;
     }
 
+
+    /* ============================================================
+       TAB THỐNG KÊ & PHÂN TÍCH HỌC TẬP (THÁNG, TUẦN, BIỂU ĐỒ, INSIGHTS)
+       ============================================================ */
+    .stats-top-controls {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      margin-bottom: 10px;
+      flex-wrap: wrap;
+    }
+    .stats-subtabs {
+      flex: 1;
+      min-width: 220px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 4px;
+      background: #fce4ec;
+      padding: 4px;
+      border-radius: 13px;
+    }
+    .stats-subtab-btn {
+      border: none;
+      background: transparent;
+      color: #880e4f;
+      font-size: 11.5px;
+      font-weight: 800;
+      padding: 7px 6px;
+      border-radius: 9px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      transition: all 0.18s;
+      white-space: nowrap;
+    }
+    .stats-subtab-btn.active {
+      background: #ffffff;
+      color: #d81b60;
+      box-shadow: 0 2px 6px rgba(216, 27, 96, 0.14);
+    }
+    .stats-view { display: none; }
+    .stats-view.active { display: block; }
+
+    /* KPI Cards Grid */
+    .stats-kpi-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 9px;
+      margin-bottom: 11px;
+    }
+    .stats-kpi-card {
+      background: linear-gradient(145deg, #ffffff 0%, #fff6fa 100%);
+      border: 1.5px solid #f4c8db;
+      border-radius: 15px;
+      padding: 11px 12px;
+      box-shadow: 0 3px 10px rgba(236, 64, 122, 0.06);
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+    .stats-kpi-lbl {
+      font-size: 11px;
+      font-weight: 700;
+      color: #8d6374;
+    }
+    .stats-kpi-val {
+      font-family: 'SF Mono', 'Consolas', 'Courier New', monospace;
+      font-size: 20px;
+      font-weight: 800;
+      color: #c2185b;
+      line-height: 1.2;
+    }
+    .stats-kpi-sub {
+      font-size: 11px;
+      font-weight: 600;
+      color: #6b5360;
+    }
+
+    /* Comparison Row (Hôm nay vs Hôm qua, Tuần này vs Tuần trước, Tháng này vs Tháng trước) */
+    .stats-compare-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 8px;
+      margin-bottom: 11px;
+    }
+    .stats-cmp-card {
+      background: #ffffff;
+      border: 1px solid #f4d6e3;
+      border-radius: 14px;
+      padding: 10px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .stats-cmp-title {
+      font-size: 11.5px;
+      font-weight: 800;
+      color: #880e4f;
+      margin-bottom: 2px;
+    }
+    .stats-cmp-nums {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: #202124;
+    }
+    .stats-cmp-nums span {
+      color: #8d6374;
+      font-weight: 600;
+      font-size: 11.5px;
+    }
+    .stats-delta-pill {
+      font-size: 11.5px;
+      font-weight: 800;
+      padding: 4px 9px;
+      border-radius: 999px;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .stats-delta-pill.up { background: #e8f5e9; color: #2e7d32; }
+    .stats-delta-pill.down { background: #ffebee; color: #c62828; }
+    .stats-delta-pill.flat { background: #f3f4f6; color: #5f6368; }
+
+    /* Charts Layout & Pure CSS Bar Charts */
+    .stats-charts-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 11px;
+      margin-bottom: 11px;
+    }
+    .stats-chart-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+      flex-wrap: wrap;
+    }
+    .stats-chart-title {
+      font-size: 13px;
+      font-weight: 800;
+      color: #880e4f;
+    }
+    .stats-chart-sub {
+      font-size: 11px;
+      font-weight: 700;
+      color: #9e6b7f;
+    }
+
+    .bar-chart-stage {
+      position: relative;
+      height: 175px;
+      display: flex;
+      align-items: flex-end;
+      gap: 6px;
+      padding: 22px 4px 2px 4px;
+      border-bottom: 1.5px solid #f4d6e3;
+    }
+    .bar-chart-goal-line {
+      position: absolute;
+      left: 0;
+      right: 0;
+      border-top: 1.5px dashed rgba(216, 27, 96, 0.45);
+      pointer-events: none;
+      z-index: 1;
+    }
+    .bar-chart-goal-tag {
+      position: absolute;
+      right: 2px;
+      top: -15px;
+      font-size: 9.5px;
+      font-weight: 800;
+      color: #c2185b;
+      background: rgba(255, 255, 255, 0.9);
+      padding: 0 4px;
+      border-radius: 4px;
+    }
+    .bar-col-wrap {
+      flex: 1;
+      min-width: 0;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 4px;
+      position: relative;
+      z-index: 2;
+      cursor: pointer;
+    }
+    .bar-val-lbl {
+      font-size: 9.5px;
+      font-weight: 800;
+      color: #880e4f;
+      white-space: nowrap;
+      line-height: 1;
+    }
+    .bar-stick {
+      width: 100%;
+      max-width: 34px;
+      min-height: 3px;
+      border-radius: 7px 7px 2px 2px;
+      background: linear-gradient(180deg, #f48fb1 0%, #ec407a 100%);
+      transition: height 0.35s ease, filter 0.15s;
+    }
+    .bar-col-wrap:hover .bar-stick { filter: brightness(0.92); }
+    .bar-stick.empty { background: #f5e6ed; min-height: 3px; }
+    .bar-stick.peak { background: linear-gradient(180deg, #ec407a 0%, #ad1457 100%); box-shadow: 0 3px 10px rgba(173, 20, 87, 0.25); }
+    .bar-stick.low { background: linear-gradient(180deg, #f8bbd0 0%, #f48fb1 100%); }
+    .bar-x-labels {
+      display: flex;
+      gap: 6px;
+      padding: 5px 4px 0 4px;
+    }
+    .bar-x-lbl {
+      flex: 1;
+      min-width: 0;
+      text-align: center;
+      font-size: 10px;
+      font-weight: 700;
+      color: #7b5d6b;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    .bar-x-lbl.highlight { color: #c2185b; font-weight: 800; }
+
+    /* Subject Distribution Bars */
+    .subj-stat-row {
+      margin-bottom: 9px;
+    }
+    .subj-stat-row:last-child { margin-bottom: 0; }
+    .subj-stat-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 12px;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+    .subj-stat-name {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      color: #2d1f26;
+      min-width: 0;
+    }
+    .subj-stat-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+    .subj-stat-meta {
+      font-size: 11.5px;
+      font-weight: 800;
+      color: #880e4f;
+      white-space: nowrap;
+    }
+    .subj-stat-track {
+      width: 100%;
+      height: 9px;
+      background: #faeef3;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .subj-stat-fill {
+      height: 100%;
+      border-radius: 999px;
+      transition: width 0.4s ease;
+    }
+
+    /* Smart Insights Card */
+    .insights-card {
+      background: linear-gradient(145deg, #fffbfd 0%, #fff1f6 100%);
+      border: 1.5px solid #f4b6cd;
+      border-radius: 16px;
+      padding: 14px 15px;
+      margin-bottom: 11px;
+    }
+    .insights-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-top: 8px;
+    }
+    .insight-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 9px;
+      background: rgba(255, 255, 255, 0.85);
+      border: 1px solid #f5d0e0;
+      border-radius: 12px;
+      padding: 9px 11px;
+      font-size: 12.5px;
+      line-height: 1.45;
+      color: #3a1f2d;
+    }
+    .insight-ico {
+      font-size: 16px;
+      line-height: 1.2;
+      flex-shrink: 0;
+    }
+
+    /* ============================================================
+       LỊCH THÁNG TỔNG HỢP 2026 - 2027 (GIỐNG ẢNH MẪU GOOGLE SHEETS)
+       ============================================================ */
+    .sheet-banner-monthly {
+      background: linear-gradient(90deg, #fce4ec 0%, #fff0f6 100%);
+      color: #880e4f;
+      font-size: 14px;
+      font-weight: 900;
+      letter-spacing: 0.2px;
+      padding: 10px 13px;
+      border-radius: 13px;
+      border: 1px solid #f4bfd5;
+      margin-bottom: 9px;
+    }
+    .sheet-banner-weekly {
+      background: linear-gradient(90deg, #ec407a 0%, #d81b60 100%);
+      color: #ffffff;
+      font-size: 14px;
+      font-weight: 900;
+      letter-spacing: 0.3px;
+      text-align: center;
+      padding: 10px 13px;
+      border-radius: 13px;
+      margin-bottom: 9px;
+      box-shadow: 0 4px 12px rgba(216, 27, 96, 0.22);
+    }
+    .heatmap-legend-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      background: #ffffff;
+      border: 1px solid #f4d6e3;
+      border-radius: 12px;
+      padding: 8px 11px;
+      margin-bottom: 10px;
+      font-size: 11.5px;
+      font-weight: 700;
+      color: #5d3a49;
+    }
+    .heatmap-scale-group {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      flex-wrap: wrap;
+    }
+    .hm-chip {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 36px;
+      padding: 3px 7px;
+      border-radius: 6px;
+      font-size: 11px;
+      font-weight: 800;
+    }
+    .hm-totals-inline {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      font-size: 12px;
+      font-weight: 800;
+      color: #202124;
+    }
+    .hm-totals-inline b { color: #ad1457; }
+
+    /* 5 mức màu Lịch tháng (0+, 4+, 7+, 10+, 12+) */
+    .hm-d-0 { background: #ffffff; color: #3c4043; }
+    .hm-d-1 { background: #fceef4; color: #3a1f2d; }
+    .hm-d-2 { background: #f7c1d9; color: #331020; }
+    .hm-d-3 { background: #f08ab7; color: #ffffff; }
+    .hm-d-4 { background: #e44e8c; color: #ffffff; }
+    .hm-d-5 { background: #d81b60; color: #ffffff; }
+
+    /* 5 mức màu Theo tuần (0+, 20+, 35+, 50+, 70+) */
+    .hm-w-0 { background: #ffffff; color: #3c4043; }
+    .hm-w-1 { background: #fceef4; color: #3a1f2d; }
+    .hm-w-2 { background: #f7c1d9; color: #2b111e; }
+    .hm-w-3 { background: #f08ab7; color: #ffffff; }
+    .hm-w-4 { background: #e43d7d; color: #ffffff; }
+    .hm-w-5 { background: #ad1457; color: #ffffff; }
+
+    .monthly-calendars-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+    }
+    .month-cal-card {
+      background: #ffffff;
+      border: 1px solid #f4d6e3;
+      border-radius: 15px;
+      padding: 12px;
+      box-shadow: 0 3px 10px rgba(236, 64, 122, 0.06);
+    }
+    .month-cal-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+    .month-cal-title {
+      font-size: 14.5px;
+      font-weight: 800;
+      color: #202124;
+    }
+    .month-cal-total {
+      font-size: 13px;
+      font-weight: 800;
+      color: #ad1457;
+      background: #fff0f5;
+      padding: 3px 9px;
+      border-radius: 999px;
+    }
+    .month-cal-table {
+      width: 100%;
+      border-collapse: collapse;
+      table-layout: fixed;
+    }
+    .month-cal-table th {
+      font-size: 11px;
+      font-weight: 700;
+      color: #6b5360;
+      padding: 4px 2px 6px 2px;
+      text-align: center;
+      border-bottom: 1.5px solid #f3d5e2;
+    }
+    .month-cal-table td {
+      border: 1px solid #f5e2eb;
+      text-align: center;
+      vertical-align: middle;
+      padding: 5px 2px;
+      height: 46px;
+      cursor: pointer;
+      transition: transform 0.1s, box-shadow 0.12s;
+    }
+    .month-cal-table td.empty-day {
+      background: #fdfafb;
+      cursor: default;
+    }
+    .month-cal-table td:not(.empty-day):hover {
+      box-shadow: inset 0 0 0 2px #880e4f;
+      position: relative;
+      z-index: 2;
+    }
+    .month-cal-table td.is-today {
+      box-shadow: inset 0 0 0 2px #1e88e5;
+    }
+    .cal-day-num {
+      font-size: 12px;
+      font-weight: 800;
+      line-height: 1.15;
+    }
+    .cal-day-hrs {
+      font-size: 10.5px;
+      font-weight: 700;
+      margin-top: 2px;
+      opacity: 0.92;
+      font-family: 'SF Mono', 'Consolas', 'Courier New', monospace;
+    }
+
+    /* ============================================================
+       THỐNG KÊ THEO TUẦN THEO QUÝ (GIỐNG ẢNH MẪU GOOGLE SHEETS)
+       ============================================================ */
+    .weekly-year-divider {
+      background: #fce8f0;
+      color: #880e4f;
+      font-size: 13px;
+      font-weight: 900;
+      text-align: center;
+      padding: 7px 10px;
+      border-radius: 10px;
+      margin: 12px 0 10px 0;
+      letter-spacing: 0.5px;
+    }
+    .weekly-quarters-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+    .quarter-card {
+      background: #ffffff;
+      border: 1px solid #f4d6e3;
+      border-radius: 14px;
+      padding: 11px;
+      box-shadow: 0 3px 10px rgba(236, 64, 122, 0.05);
+    }
+    .quarter-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      margin-bottom: 8px;
+    }
+    .quarter-title {
+      font-size: 13.5px;
+      font-weight: 800;
+      color: #202124;
+    }
+    .quarter-total {
+      font-size: 12.5px;
+      font-weight: 800;
+      color: #ad1457;
+    }
+    .quarter-weeks-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 5px;
+    }
+    .week-tile {
+      border: 1px solid #f2dbe6;
+      border-radius: 8px;
+      padding: 7px 4px;
+      text-align: center;
+      min-height: 50px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+      cursor: pointer;
+      transition: transform 0.1s, box-shadow 0.14s;
+    }
+    .week-tile:hover {
+      box-shadow: 0 0 0 2px #880e4f;
+      transform: translateY(-1px);
+    }
+    .week-tile-date {
+      font-size: 11px;
+      font-weight: 700;
+      opacity: 0.9;
+    }
+    .week-tile-val {
+      font-family: 'SF Mono', 'Consolas', 'Courier New', monospace;
+      font-size: 11.5px;
+      font-weight: 800;
+    }
+
     @media (min-width: 768px) {
       body {
         padding: 20px 28px;
@@ -4323,6 +4871,78 @@
       .profile-hub-ico { font-size: 28px; }
       .profile-hub-title { font-size: 12px; }
       .profile-hub-val { font-size: 14.5px; }
+
+      /* ---------- TAB THỐNG KÊ & PHÂN TÍCH BẢN DESKTOP ---------- */
+      .stats-subtab-btn { font-size: 13.5px; padding: 10px 12px; }
+      .stats-kpi-grid {
+        grid-template-columns: repeat(4, 1fr);
+        gap: 14px;
+        margin-bottom: 14px;
+      }
+      .stats-kpi-card { padding: 15px 16px; border-radius: 17px; }
+      .stats-kpi-lbl { font-size: 12px; }
+      .stats-kpi-val { font-size: 26px; }
+      .stats-kpi-sub { font-size: 12px; }
+
+      .stats-compare-grid {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 14px;
+        margin-bottom: 14px;
+      }
+      .stats-cmp-card { padding: 13px 15px; border-radius: 15px; }
+      .stats-cmp-title { font-size: 12.5px; }
+      .stats-cmp-nums { font-size: 14px; }
+
+      .stats-charts-grid {
+        grid-template-columns: 1fr 1fr;
+        gap: 16px;
+        margin-bottom: 14px;
+      }
+      .stats-charts-grid > .card { margin-bottom: 0; }
+      .bar-chart-stage { height: 210px; gap: 9px; }
+      .bar-val-lbl { font-size: 10.5px; }
+      .bar-x-lbl { font-size: 11px; }
+
+      .stats-bottom-split {
+        display: grid;
+        grid-template-columns: 1fr 1.15fr;
+        gap: 16px;
+        align-items: start;
+      }
+      .stats-bottom-split > .card,
+      .stats-bottom-split > .insights-card { margin-bottom: 0; }
+      .insight-item { font-size: 13.5px; padding: 11px 13px; }
+
+      .sheet-banner-monthly, .sheet-banner-weekly { font-size: 17px; padding: 12px 18px; }
+      .heatmap-legend-bar { font-size: 13px; padding: 10px 16px; }
+      .hm-chip { min-width: 48px; padding: 4px 10px; font-size: 12px; }
+      .hm-totals-inline { font-size: 14px; gap: 18px; }
+
+      .monthly-calendars-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 18px;
+      }
+      .month-cal-card { padding: 16px; }
+      .month-cal-title { font-size: 16px; }
+      .month-cal-total { font-size: 14px; }
+      .month-cal-table td { height: 54px; padding: 6px 4px; }
+      .cal-day-num { font-size: 13.5px; }
+      .cal-day-hrs { font-size: 11.5px; }
+
+      .weekly-quarters-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 16px;
+      }
+      .quarter-card { padding: 14px 15px; }
+      .quarter-title { font-size: 15px; }
+      .quarter-total { font-size: 14px; }
+      .quarter-weeks-grid {
+        grid-template-columns: repeat(5, 1fr);
+        gap: 6px;
+      }
+      .week-tile { min-height: 58px; padding: 8px 4px; }
+      .week-tile-date { font-size: 12px; }
+      .week-tile-val { font-size: 12.5px; }
     }
 
     /* Màn hình laptop / màn hình rộng >= 1060px: tinh chỉnh thêm độ thoáng & nhiều cột */
@@ -4355,10 +4975,11 @@
 </head>
 <body>
   <div class="app-shell">
-    <!-- Thanh 9 Tab chính + nút Cài đặt kết nối -->
+    <!-- Thanh 10 Tab chính + nút Cài đặt kết nối -->
     <div class="top-bar">
       <div class="tabs">
         <button id="tabBtnProfile" class="tab-btn active" onclick="switchTab('profile')"><span class="tab-ico">👤</span><span>Cá nhân</span></button>
+        <button id="tabBtnStats" class="tab-btn" onclick="switchTab('stats')"><span class="tab-ico">📊</span><span>Thống kê</span></button>
         <button id="tabBtnPomo" class="tab-btn" onclick="switchTab('pomo')"><span class="tab-ico">⏱️</span><span>Pomo</span></button>
         <button id="tabBtnVocab" class="tab-btn" onclick="switchTab('vocab')"><span class="tab-ico">📖</span><span>Từ vựng</span></button>
         <button id="tabBtnGarden" class="tab-btn" onclick="switchTab('garden')">
@@ -4453,7 +5074,8 @@
             <div id="profileTodayTotalClock" class="profile-today-time">0:00:00</div>
           </div>
           <div class="profile-today-prog-col">
-            <div class="profile-today-pct-row">
+            <div class="profile-today-pct-row" style="justify-content:space-between;align-items:center;">
+              <button class="btn-link-tag" style="font-size:12px;" onclick="switchTab('stats')">📊 Xem lịch tháng, tuần & phân tích ▸</button>
               <span id="profileTodayPctText">Tiến độ ngày: 0.0%</span>
             </div>
             <div class="profile-today-track">
@@ -4508,6 +5130,138 @@
             <span id="profileHubVocab" class="profile-hub-val">0 từ đã thuộc</span>
           </div>
         </div>
+      </div>
+    </div>
+
+    <!-- =========================================================
+         TAB 0.5: THỐNG KÊ THEO THÁNG, THEO TUẦN & PHÂN TÍCH DỮ LIỆU HỌC TẬP
+         ========================================================= -->
+    <div id="panelStats" class="tab-panel">
+      <div class="stats-top-controls">
+        <div class="stats-subtabs">
+          <button id="stSubBtnOverview" class="stats-subtab-btn active" onclick="switchStatsSubtab('overview')"><span>📈</span><span>Phân tích</span></button>
+          <button id="stSubBtnMonthly" class="stats-subtab-btn" onclick="switchStatsSubtab('monthly')"><span>🗓️</span><span>Theo tháng</span></button>
+          <button id="stSubBtnWeekly" class="stats-subtab-btn" onclick="switchStatsSubtab('weekly')"><span>📆</span><span>Theo tuần</span></button>
+        </div>
+        <button id="btnSyncAnalytics" class="btn-mini btn-mini-soft" style="white-space:nowrap;" onclick="syncAnalyticsFromSheets(true)">🔄 Đồng bộ</button>
+      </div>
+
+      <!-- CHẾ ĐỘ 1: PHÂN TÍCH DỮ LIỆU HỌC TẬP (BIỂU ĐỒ + SO SÁNH + NHẬN XÉT THÔNG MINH) -->
+      <div id="statsViewOverview" class="stats-view active">
+        <div id="statsKpiGrid" class="stats-kpi-grid"></div>
+        <div id="statsCompareGrid" class="stats-compare-grid"></div>
+
+        <div class="stats-charts-grid">
+          <div class="card">
+            <div class="stats-chart-head">
+              <span class="stats-chart-title">📅 7 ngày gần nhất</span>
+              <span id="stats7dSub" class="stats-chart-sub">Mục tiêu: 8h/ngày</span>
+            </div>
+            <div id="statsChart7Days"></div>
+          </div>
+
+          <div class="card">
+            <div class="stats-chart-head">
+              <span class="stats-chart-title">📆 Xu hướng 8 tuần gần nhất</span>
+              <span id="stats8wSub" class="stats-chart-sub">Giờ / tuần</span>
+            </div>
+            <div id="statsChart8Weeks"></div>
+          </div>
+
+          <div class="card">
+            <div class="stats-chart-head">
+              <span class="stats-chart-title">🗓️ Tổng giờ theo 12 tháng</span>
+              <div class="todo-filter-chips">
+                <button id="stChartYear2026" class="todo-filter-chip active" style="padding:3px 8px;font-size:10.5px;" onclick="setStatsChartYear(2026)">2026</button>
+                <button id="stChartYear2027" class="todo-filter-chip" style="padding:3px 8px;font-size:10.5px;" onclick="setStatsChartYear(2027)">2027</button>
+              </div>
+            </div>
+            <div id="statsChart12Months"></div>
+          </div>
+
+          <div class="card">
+            <div class="stats-chart-head">
+              <span class="stats-chart-title">⚡ Nhịp học theo Thứ trong tuần</span>
+              <span id="statsDowSub" class="stats-chart-sub">Trung bình giờ/ngày</span>
+            </div>
+            <div id="statsChartDow"></div>
+          </div>
+        </div>
+
+        <div class="stats-bottom-split">
+          <div class="card">
+            <div class="stats-chart-head">
+              <span class="stats-chart-title">📚 Phân bổ theo Môn học</span>
+              <span id="statsSubjTotal" class="stats-chart-sub">Tỷ trọng %</span>
+            </div>
+            <div id="statsSubjectsList"></div>
+          </div>
+
+          <div class="insights-card">
+            <div class="stats-chart-head" style="margin-bottom:4px;">
+              <span class="stats-chart-title">🧠 Phân tích & Gợi ý học tập tự động</span>
+              <span class="stats-chart-sub">Cập nhật theo dữ liệu thực</span>
+            </div>
+            <div id="statsSmartInsights" class="insights-list"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- CHẾ ĐỘ 2: LỊCH THÁNG TỔNG HỢP 2026 - 2027 (TỰ ĐỘNG TÔ MÀU THEO GIỜ HỌC) -->
+      <div id="statsViewMonthly" class="stats-view">
+        <div class="sheet-banner-monthly">LỊCH THÁNG TỔNG HỢP 2026 – 2027 (TỰ ĐỘNG TÔ MÀU THEO GIỜ HỌC)</div>
+
+        <div class="heatmap-legend-bar">
+          <div class="heatmap-scale-group">
+            <span>Mức giờ:</span>
+            <span class="hm-chip hm-d-1">0+</span>
+            <span class="hm-chip hm-d-2">4+</span>
+            <span class="hm-chip hm-d-3">7+</span>
+            <span class="hm-chip hm-d-4">10+</span>
+            <span class="hm-chip hm-d-5">12+</span>
+          </div>
+          <div id="monthlyTotalsInline" class="hm-totals-inline"></div>
+        </div>
+
+        <div class="todo-filter-bar" style="margin-bottom:10px;">
+          <div class="todo-filter-chips">
+            <button id="mFilterActive" class="todo-filter-chip active" onclick="setMonthlyFilter('active')">Tháng gần đây (T9–T12)</button>
+            <button id="mFilter2026" class="todo-filter-chip" onclick="setMonthlyFilter('2026')">Cả năm 2026</button>
+            <button id="mFilter2027" class="todo-filter-chip" onclick="setMonthlyFilter('2027')">Cả năm 2027</button>
+            <button id="mFilterAll" class="todo-filter-chip" onclick="setMonthlyFilter('all')">2026 – 2027</button>
+          </div>
+          <span style="font-size:11px;color:#8d6374;font-weight:600;">👆 Chạm vào ngày bất kỳ để xem/sửa giờ</span>
+        </div>
+
+        <div id="monthlyCalendarsGrid" class="monthly-calendars-grid"></div>
+      </div>
+
+      <!-- CHẾ ĐỘ 3: THỐNG KÊ HỌC TẬP THEO TUẦN 2026 - 2027 (THEO QUÝ) -->
+      <div id="statsViewWeekly" class="stats-view">
+        <div class="sheet-banner-weekly">THỐNG KÊ HỌC TẬP THEO TUẦN 2026 – 2027 (THEO QUÝ)</div>
+
+        <div class="heatmap-legend-bar">
+          <div class="heatmap-scale-group">
+            <span>Mức giờ/tuần:</span>
+            <span class="hm-chip hm-w-1">0+</span>
+            <span class="hm-chip hm-w-2">20+</span>
+            <span class="hm-chip hm-w-3">35+</span>
+            <span class="hm-chip hm-w-4">50+</span>
+            <span class="hm-chip hm-w-5">70+</span>
+          </div>
+          <div id="weeklyTotalsInline" class="hm-totals-inline"></div>
+        </div>
+
+        <div class="todo-filter-bar" style="margin-bottom:8px;">
+          <div class="todo-filter-chips">
+            <button id="wFilterBoth" class="todo-filter-chip active" onclick="setWeeklyFilter('both')">2026 – 2027</button>
+            <button id="wFilter2026" class="todo-filter-chip" onclick="setWeeklyFilter('2026')">Chỉ năm 2026</button>
+            <button id="wFilter2027" class="todo-filter-chip" onclick="setWeeklyFilter('2027')">Chỉ năm 2027</button>
+          </div>
+          <span style="font-size:11px;color:#8d6374;font-weight:600;">👆 Chạm vào tuần để xem chi tiết 7 ngày</span>
+        </div>
+
+        <div id="weeklyQuartersContainer"></div>
       </div>
     </div>
 
@@ -5360,6 +6114,7 @@
           case 'getTimelineData': runner.getTimelineData(p.dateIso); break;
           case 'saveTimelineEntry': runner.saveTimelineEntry(p.payload); break;
           case 'saveDailySummary': runner.saveDailySummary(p.payload); break;
+          case 'getAnalyticsData': runner.getAnalyticsData(); break;
           default: reject(new Error('Không hỗ trợ lệnh: ' + action));
         }
       });
@@ -7057,6 +7812,7 @@
 
       const onSavedSuccess = function(savedMins, savedSubject, savedEndMs) {
         recordLocalTodaySession(startMsSnapshot, savedEndMs || endMs, elapsedSec);
+        recordAnalyticsStudySession(todayIso, elapsedSec, savedSubject);
         resetUI();
         lastStudyEndMs = savedEndMs || endMs;
         localStorage.setItem('LAST_STUDY_END_MS_LOCAL', String(lastStudyEndMs));
@@ -10128,6 +10884,7 @@
       callApi('getTimelineData', { dateIso: todayIso })
         .then(function(data) {
           syncProfileStatsFromTimelineData(data);
+          syncDayToAnalyticsFromTimeline(data);
         })
         .catch(function() {});
     }
@@ -10496,6 +11253,852 @@
       }
     }
 
+    // =========================================================================
+    // HỆ THỐNG THỐNG KÊ THEO THÁNG, THEO TUẦN (THEO QUÝ) & PHÂN TÍCH HỌC TẬP
+    // =========================================================================
+    const ANALYTICS_DAILY_KEY = 'POMO_ANALYTICS_DAILY_V1';
+    const ANALYTICS_SUBJ_KEY = 'POMO_ANALYTICS_SUBJECTS_V1';
+
+    const SEED_DAILY_SECONDS = {"2026-08-31": 6900, "2026-09-01": 26640, "2026-09-02": 21900, "2026-09-03": 13140, "2026-09-04": 4980, "2026-09-05": 7440, "2026-09-06": 22800, "2026-09-07": 30600, "2026-09-08": 25140, "2026-09-09": 25500, "2026-09-10": 19080, "2026-09-11": 15660, "2026-09-12": 25440, "2026-09-13": 17520, "2026-09-14": 14280, "2026-09-15": 15300, "2026-09-16": 25440, "2026-09-17": 14520, "2026-09-18": 25440, "2026-09-19": 4620, "2026-09-20": 27240, "2026-09-21": 17640, "2026-09-22": 21120, "2026-09-23": 19560, "2026-09-24": 15780, "2026-09-25": 29700, "2026-09-26": 17880, "2026-09-27": 29160, "2026-09-28": 21720, "2026-09-29": 33900, "2026-09-30": 10080, "2026-10-01": 23100, "2026-10-02": 31260, "2026-10-03": 7620, "2026-10-04": 1920, "2026-10-05": 15840, "2026-10-06": 27420, "2026-10-07": 27720, "2026-10-08": 14700, "2026-10-09": 28320, "2026-10-10": 25620, "2026-10-11": 17040, "2026-10-12": 13080, "2026-10-13": 21180, "2026-10-14": 32700, "2026-10-15": 17280, "2026-10-16": 18420, "2026-10-17": 6360, "2026-10-18": 27240, "2026-10-19": 24060, "2026-10-20": 33180, "2026-10-22": 14580, "2026-10-23": 24780, "2026-10-24": 22320, "2026-10-25": 30720, "2026-10-26": 32460, "2026-10-27": 32700, "2026-10-28": 31020, "2026-10-29": 22140, "2026-10-30": 29220, "2026-10-31": 24900, "2026-11-01": 29100, "2026-11-02": 19500, "2026-11-03": 30360, "2026-11-04": 31680, "2026-11-05": 28500, "2026-11-06": 30600, "2026-11-07": 4140, "2026-11-08": 23220, "2026-11-09": 3600, "2026-11-10": 22980, "2026-11-11": 25560, "2026-11-12": 17700, "2026-11-13": 11640, "2026-11-14": 7800, "2026-11-16": 5100, "2026-11-18": 25980, "2026-11-19": 22620, "2026-11-20": 14520, "2026-11-21": 25620, "2026-11-22": 29820, "2026-11-23": 19920, "2026-11-24": 27480, "2026-11-25": 11756, "2026-11-26": 8884, "2026-11-27": 14825, "2026-11-28": 14494};
+    const SEED_SUBJECT_STATS = {"IELTS Reading": {"sec": 19635, "sessions": 55}, "IELTS Listening": {"sec": 170, "sessions": 3}, "IELTS Writing": {"sec": 52, "sessions": 1}, "IELTS Speaking": {"sec": 5032, "sessions": 5}, "Tự học / Đọc sách": {"sec": 2705, "sessions": 5}};
+
+    let statsSubtab = 'overview';
+    let statsChartYear = 2026;
+    let monthlyFilterMode = 'active';
+    let weeklyFilterMode = 'both';
+
+    function loadAnalyticsDailyMap() {
+      let stored = {};
+      try {
+        const raw = localStorage.getItem(ANALYTICS_DAILY_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (parsed && typeof parsed === 'object' && !Array.isArray(parsed)) stored = parsed;
+        }
+      } catch (e) {}
+      // Gộp dữ liệu lịch sử gốc với dữ liệu cập nhật mới (ưu tiên giá trị đã lưu/cập nhật mới hơn)
+      const merged = Object.assign({}, SEED_DAILY_SECONDS, stored);
+      // Nếu hôm nay có phiên chạy live trong Pomodoro, cộng hiển thị khi render (không ghi đè storage)
+      return merged;
+    }
+
+    function saveAnalyticsDailyMap(mapObj) {
+      try {
+        localStorage.setItem(ANALYTICS_DAILY_KEY, JSON.stringify(mapObj || {}));
+      } catch (e) {}
+    }
+
+    function loadAnalyticsSubjectsMap() {
+      try {
+        const raw = localStorage.getItem(ANALYTICS_SUBJ_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (parsed && typeof parsed === 'object' && !Array.isArray(parsed)) return parsed;
+        }
+      } catch (e) {}
+      return JSON.parse(JSON.stringify(SEED_SUBJECT_STATS));
+    }
+
+    function saveAnalyticsSubjectsMap(mapObj) {
+      try {
+        localStorage.setItem(ANALYTICS_SUBJ_KEY, JSON.stringify(mapObj || {}));
+      } catch (e) {}
+    }
+
+    function getEffectiveDailyMap() {
+      const m = loadAnalyticsDailyMap();
+      const todayIso = getLocalTodayIso();
+      if (isRunning && mode === 'study') {
+        const liveSec = getElapsedSeconds();
+        if (liveSec > 0) {
+          m[todayIso] = (Number(m[todayIso]) || 0) + liveSec;
+        }
+      }
+      return m;
+    }
+
+    function recordAnalyticsStudySession(dateIso, elapsedSec, subjectName) {
+      const sec = Math.max(0, Math.round(Number(elapsedSec) || 0));
+      if (sec < 5) return;
+      const dIso = dateIso || getLocalTodayIso();
+      const dMap = loadAnalyticsDailyMap();
+      dMap[dIso] = (Number(dMap[dIso]) || 0) + sec;
+      saveAnalyticsDailyMap(dMap);
+
+      if (subjectName) {
+        const sMap = loadAnalyticsSubjectsMap();
+        if (!sMap[subjectName]) sMap[subjectName] = { sec: 0, sessions: 0 };
+        sMap[subjectName].sec = (Number(sMap[subjectName].sec) || 0) + sec;
+        sMap[subjectName].sessions = (Number(sMap[subjectName].sessions) || 0) + 1;
+        saveAnalyticsSubjectsMap(sMap);
+      }
+
+      if (document.getElementById('panelStats') && document.getElementById('panelStats').classList.contains('active')) {
+        renderCurrentStatsSubtab();
+      }
+    }
+
+    function syncDayToAnalyticsFromTimeline(data) {
+      if (!data || !data.dateIso) return;
+      const blocks = Array.isArray(data.studyBlocks) ? data.studyBlocks : [];
+      let totalSec = 0;
+      blocks.forEach(function(blk) {
+        const mins = Math.max(0, Number(blk.minutes) || Math.max(0, (Number(blk.endMin) || 0) - (Number(blk.startMin) || 0)));
+        totalSec += Math.round(mins * 60);
+      });
+      if (typeof data.totalStudyMinutes === 'number' && data.totalStudyMinutes * 60 > totalSec) {
+        totalSec = Math.round(data.totalStudyMinutes * 60);
+      }
+      if (totalSec > 0) {
+        const dMap = loadAnalyticsDailyMap();
+        dMap[data.dateIso] = totalSec;
+        saveAnalyticsDailyMap(dMap);
+      }
+    }
+
+    function syncAnalyticsFromSheets(showFeedback) {
+      if (!isGasEmbedded && !apiUrl) {
+        if (showFeedback) showNotice('Đang dùng dữ liệu tích hợp sẵn trên máy. Kết nối Google Sheets (⚙️) để đồng bộ thêm!', 'warning');
+        renderCurrentStatsSubtab();
+        return;
+      }
+      const btn = document.getElementById('btnSyncAnalytics');
+      if (btn && showFeedback) btn.textContent = '⏳ Đang tải...';
+      callApi('getAnalyticsData')
+        .then(function(res) {
+          if (res && res.dailySeconds && typeof res.dailySeconds === 'object') {
+            const dMap = loadAnalyticsDailyMap();
+            Object.keys(res.dailySeconds).forEach(function(k) {
+              const v = Math.round(Number(res.dailySeconds[k]) || 0);
+              if (v > 0) dMap[k] = v;
+            });
+            saveAnalyticsDailyMap(dMap);
+          }
+          if (res && res.subjectStats && typeof res.subjectStats === 'object') {
+            saveAnalyticsSubjectsMap(res.subjectStats);
+          }
+          renderCurrentStatsSubtab();
+          if (showFeedback) showNotice('✅ Đã đồng bộ toàn bộ lịch sử học tập từ Google Sheets!', 'success');
+        })
+        .catch(function() {
+          // Fallback nhẹ nhàng: đồng bộ ngày hôm nay từ Timeline nếu Code.gs chưa thêm getAnalyticsData
+          fetchTodayStatsForProfile();
+          renderCurrentStatsSubtab();
+          if (showFeedback) showNotice('📊 Đã cập nhật dữ liệu mới nhất trên máy & phiên hôm nay!', 'success');
+        })
+        .finally(function() {
+          if (btn) btn.textContent = '🔄 Đồng bộ';
+        });
+    }
+
+    function switchStatsSubtab(sub) {
+      statsSubtab = sub || 'overview';
+      const btnMap = { overview: 'stSubBtnOverview', monthly: 'stSubBtnMonthly', weekly: 'stSubBtnWeekly' };
+      const viewMap = { overview: 'statsViewOverview', monthly: 'statsViewMonthly', weekly: 'statsViewWeekly' };
+      Object.keys(btnMap).forEach(function(k) {
+        const b = document.getElementById(btnMap[k]);
+        if (b) b.classList.toggle('active', k === statsSubtab);
+      });
+      Object.keys(viewMap).forEach(function(k) {
+        const v = document.getElementById(viewMap[k]);
+        if (v) v.classList.toggle('active', k === statsSubtab);
+      });
+      renderCurrentStatsSubtab();
+    }
+
+    function renderCurrentStatsSubtab() {
+      if (statsSubtab === 'monthly') renderMonthlyHeatmapView();
+      else if (statsSubtab === 'weekly') renderWeeklyQuarterView();
+      else renderAnalyticsOverview();
+    }
+
+    // Helpers định dạng giờ giống Google Sheets của bạn
+    function fmtHM_Caps(sec) {
+      const totalMin = Math.round(Math.max(0, Number(sec) || 0) / 60);
+      const h = Math.floor(totalMin / 60);
+      const m = totalMin % 60;
+      return h + 'H ' + pad(m) + 'M';
+    }
+    function fmtHM_Colon(sec) {
+      const totalMin = Math.round(Math.max(0, Number(sec) || 0) / 60);
+      const h = Math.floor(totalMin / 60);
+      const m = totalMin % 60;
+      return h + ':' + pad(m);
+    }
+    function fmtHMS_Colon(sec) {
+      const s = Math.max(0, Math.round(Number(sec) || 0));
+      const h = Math.floor(s / 3600);
+      const m = Math.floor((s % 3600) / 60);
+      const r = s % 60;
+      return h + ':' + pad(m) + ':' + pad(r);
+    }
+    function fmtShortViHM(sec) {
+      const totalMin = Math.round(Math.max(0, Number(sec) || 0) / 60);
+      const h = Math.floor(totalMin / 60);
+      const m = totalMin % 60;
+      if (h > 0 && m > 0) return h + 'h ' + pad(m) + 'p';
+      if (h > 0) return h + 'h';
+      return m + 'p';
+    }
+
+    function getDayHeatClass(sec) {
+      const hrs = (Number(sec) || 0) / 3600;
+      if (hrs <= 0) return 'hm-d-0';
+      if (hrs >= 12) return 'hm-d-5';
+      if (hrs >= 10) return 'hm-d-4';
+      if (hrs >= 7)  return 'hm-d-3';
+      if (hrs >= 4)  return 'hm-d-2';
+      return 'hm-d-1';
+    }
+
+    function getWeekHeatClass(sec) {
+      const hrs = (Number(sec) || 0) / 3600;
+      if (hrs <= 0) return 'hm-w-0';
+      if (hrs >= 70) return 'hm-w-5';
+      if (hrs >= 50) return 'hm-w-4';
+      if (hrs >= 35) return 'hm-w-3';
+      if (hrs >= 20) return 'hm-w-2';
+      return 'hm-w-1';
+    }
+
+    function getMondayIso(iso) {
+      const p = String(iso || getLocalTodayIso()).split('-');
+      const d = new Date(Number(p[0]), Number(p[1]) - 1, Number(p[2]), 12, 0, 0);
+      const dow = (d.getDay() + 6) % 7; // Mon = 0 .. Sun = 6
+      d.setDate(d.getDate() - dow);
+      return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate());
+    }
+
+    function getYearTotalSeconds(dMap, year) {
+      const prefix = String(year) + '-';
+      let sum = 0;
+      Object.keys(dMap).forEach(function(k) {
+        if (k.startsWith(prefix)) sum += (Number(dMap[k]) || 0);
+      });
+      return sum;
+    }
+
+    function getMonthTotalSeconds(dMap, year, month) {
+      const prefix = year + '-' + pad(month) + '-';
+      let sum = 0;
+      Object.keys(dMap).forEach(function(k) {
+        if (k.startsWith(prefix)) sum += (Number(dMap[k]) || 0);
+      });
+      return sum;
+    }
+
+    function getQuarterTotalSeconds(dMap, year, quarter) {
+      const startM = (quarter - 1) * 3 + 1;
+      let sum = 0;
+      for (let m = startM; m < startM + 3; m++) {
+        sum += getMonthTotalSeconds(dMap, year, m);
+      }
+      return sum;
+    }
+
+    function getWeekTotalSeconds(dMap, mondayIso) {
+      let sum = 0;
+      for (let i = 0; i < 7; i++) {
+        const dIso = offsetIsoDate(mondayIso, i);
+        sum += (Number(dMap[dIso]) || 0);
+      }
+      return sum;
+    }
+
+    // ==================== CHẾ ĐỘ 2: LỊCH THÁNG TỔNG HỢP 2026 - 2027 ====================
+
+    function setMonthlyFilter(modeName) {
+      monthlyFilterMode = modeName || 'active';
+      document.getElementById('mFilterActive').classList.toggle('active', monthlyFilterMode === 'active');
+      document.getElementById('mFilter2026').classList.toggle('active', monthlyFilterMode === '2026');
+      document.getElementById('mFilter2027').classList.toggle('active', monthlyFilterMode === '2027');
+      document.getElementById('mFilterAll').classList.toggle('active', monthlyFilterMode === 'all');
+      renderMonthlyHeatmapView();
+    }
+
+    function buildSingleMonthCalendarHtml(dMap, year, month, todayIso) {
+      const monthSec = getMonthTotalSeconds(dMap, year, month);
+      const firstDay = new Date(year, month - 1, 1);
+      const daysInMonth = new Date(year, month, 0).getDate();
+      const startDow = (firstDay.getDay() + 6) % 7; // Mon=0..Sun=6
+
+      let html =
+        '<div class="month-cal-card">' +
+          '<div class="month-cal-head">' +
+            '<span class="month-cal-title">Tháng ' + month + ' / ' + year + '</span>' +
+            '<span class="month-cal-total">Tháng ' + month + ': ' + fmtHM_Caps(monthSec) + '</span>' +
+          '</div>' +
+          '<table class="month-cal-table">' +
+            '<thead><tr><th>Th 2</th><th>Th 3</th><th>Th 4</th><th>Th 5</th><th>Th 6</th><th>Th 7</th><th>CN</th></tr></thead>' +
+            '<tbody>';
+
+      let day = 1;
+      for (let row = 0; row < 6; row++) {
+        if (day > daysInMonth) break;
+        html += '<tr>';
+        for (let col = 0; col < 7; col++) {
+          if ((row === 0 && col < startDow) || day > daysInMonth) {
+            html += '<td class="empty-day"></td>';
+          } else {
+            const iso = year + '-' + pad(month) + '-' + pad(day);
+            const sec = Number(dMap[iso]) || 0;
+            const cls = getDayHeatClass(sec) + (iso === todayIso ? ' is-today' : '');
+            html +=
+              '<td class="' + cls + '" title="' + iso + (sec > 0 ? (' • ' + fmtHMS_Colon(sec)) : ' • Chưa có dữ liệu') + '" onclick="openDayAnalyticsDetail(\'' + iso + '\')">' +
+                '<div class="cal-day-num">' + day + '</div>' +
+                '<div class="cal-day-hrs">' + (sec > 0 ? fmtHM_Colon(sec) : '&nbsp;') + '</div>' +
+              '</td>';
+            day += 1;
+          }
+        }
+        html += '</tr>';
+      }
+
+      html += '</tbody></table></div>';
+      return html;
+    }
+
+    function renderMonthlyHeatmapView() {
+      const grid = document.getElementById('monthlyCalendarsGrid');
+      const totEl = document.getElementById('monthlyTotalsInline');
+      if (!grid) return;
+
+      const dMap = getEffectiveDailyMap();
+      const todayIso = getLocalTodayIso();
+      const t2026 = getYearTotalSeconds(dMap, 2026);
+      const t2027 = getYearTotalSeconds(dMap, 2027);
+
+      if (totEl) {
+        totEl.innerHTML =
+          '<span>Tổng 2026: <b>' + fmtHM_Caps(t2026) + '</b></span>' +
+          '<span>Tổng 2027: <b>' + fmtHM_Caps(t2027) + '</b></span>';
+      }
+
+      const monthsList = [];
+      if (monthlyFilterMode === 'active') {
+        // Hiển thị Tháng 9 -> 12/2026 (giống ảnh mẫu) + bất kỳ tháng nào của 2027 đã có dữ liệu
+        for (let m = 9; m <= 12; m++) monthsList.push({ y: 2026, m: m });
+        for (let m2 = 1; m2 <= 12; m2++) {
+          if (getMonthTotalSeconds(dMap, 2027, m2) > 0 || todayIso.startsWith('2027-' + pad(m2))) {
+            monthsList.push({ y: 2027, m: m2 });
+          }
+        }
+      } else if (monthlyFilterMode === '2026') {
+        for (let m = 1; m <= 12; m++) monthsList.push({ y: 2026, m: m });
+      } else if (monthlyFilterMode === '2027') {
+        for (let m = 1; m <= 12; m++) monthsList.push({ y: 2027, m: m });
+      } else {
+        for (let m = 1; m <= 12; m++) monthsList.push({ y: 2026, m: m });
+        for (let m2 = 1; m2 <= 12; m2++) monthsList.push({ y: 2027, m: m2 });
+      }
+
+      let html = '';
+      monthsList.forEach(function(item) {
+        html += buildSingleMonthCalendarHtml(dMap, item.y, item.m, todayIso);
+      });
+      grid.innerHTML = html;
+    }
+
+    function openDayAnalyticsDetail(dateIso) {
+      const dMap = loadAnalyticsDailyMap();
+      const sec = Number(dMap[dateIso]) || 0;
+      const h = Math.floor(sec / 3600);
+      const m = Math.floor((sec % 3600) / 60);
+      const prof = loadUserProfile();
+      const goalH = Math.max(0.5, Number(prof.dailyGoalHours) || 8);
+      const pct = Math.min(200, (sec / (goalH * 3600)) * 100);
+
+      const html =
+        '<h3 class="ypt-detail-title" style="font-size:18px; color:#880e4f;">📅 ' + escapeHtml(formatVietnameseDateHeader(dateIso)) + ' (' + formatFullDDMMYYYY(dateIso) + ')</h3>' +
+        '<div class="ypt-detail-range" style="font-size:13px; margin-bottom:12px;">' +
+          (sec > 0 ? ('Tổng thời gian học: <b>' + fmtHMS_Colon(sec) + '</b> • Đạt ' + pct.toFixed(1) + '% mục tiêu ' + goalH + 'h') : 'Chưa có dữ liệu học tập ngày này') +
+        '</div>' +
+        '<div class="card" style="background:#fff6f9;margin-bottom:11px;">' +
+          '<label>✏️ Chỉnh sửa / Cập nhật tổng giờ ngày này</label>' +
+          '<div class="custom-time-grid" style="margin-bottom:9px;">' +
+            '<div class="custom-time-box"><span>Giờ</span><input type="number" id="editDayStatH" min="0" max="23" value="' + h + '" /></div>' +
+            '<div class="custom-time-box"><span>Phút</span><input type="number" id="editDayStatM" min="0" max="59" value="' + m + '" /></div>' +
+          '</div>' +
+          '<button class="btn btn-start" onclick="saveManualDayAnalytics(\'' + dateIso + '\')">💾 Lưu tổng giờ ngày này</button>' +
+        '</div>' +
+        '<button class="btn btn-pause" onclick="jumpToTimelineDate(\'' + dateIso + '\')">📅 Mở Timeline chi tiết ngày ' + formatShortDDMM(dateIso) + '</button>';
+
+      showBottomSheet(html);
+    }
+
+    function saveManualDayAnalytics(dateIso) {
+      const h = Math.max(0, Math.min(23, parseInt(document.getElementById('editDayStatH').value, 10) || 0));
+      const m = Math.max(0, Math.min(59, parseInt(document.getElementById('editDayStatM').value, 10) || 0));
+      const totalSec = h * 3600 + m * 60;
+      const dMap = loadAnalyticsDailyMap();
+      if (totalSec > 0) dMap[dateIso] = totalSec;
+      else delete dMap[dateIso];
+      saveAnalyticsDailyMap(dMap);
+      closeBottomSheet();
+      renderCurrentStatsSubtab();
+      showNotice('✅ Đã cập nhật tổng giờ học ngày ' + formatFullDDMMYYYY(dateIso) + ': ' + fmtHM_Colon(totalSec), 'success');
+    }
+
+    function jumpToTimelineDate(dateIso) {
+      closeBottomSheet();
+      const picker = document.getElementById('timelineDatePicker');
+      if (picker) picker.value = dateIso;
+      switchTab('timeline');
+    }
+
+    // ==================== CHẾ ĐỘ 3: THỐNG KÊ THEO TUẦN 2026 - 2027 (THEO QUÝ) ====================
+
+    function setWeeklyFilter(modeName) {
+      weeklyFilterMode = modeName || 'both';
+      document.getElementById('wFilterBoth').classList.toggle('active', weeklyFilterMode === 'both');
+      document.getElementById('wFilter2026').classList.toggle('active', weeklyFilterMode === '2026');
+      document.getElementById('wFilter2027').classList.toggle('active', weeklyFilterMode === '2027');
+      renderWeeklyQuarterView();
+    }
+
+    function getQuarterMondayWeeks(year, quarter) {
+      const startM = (quarter - 1) * 3 + 1;
+      const firstDayIso = year + '-' + pad(startM) + '-01';
+      const lastDateObj = new Date(year, startM + 2, 0);
+      const lastDayIso = year + '-' + pad(startM + 2) + '-' + pad(lastDateObj.getDate());
+
+      let curMon = getMondayIso(firstDayIso);
+      const weeks = [];
+      while (curMon <= lastDayIso) {
+        weeks.push(curMon);
+        curMon = offsetIsoDate(curMon, 7);
+      }
+      return weeks;
+    }
+
+    function renderWeeklyQuarterView() {
+      const container = document.getElementById('weeklyQuartersContainer');
+      const totEl = document.getElementById('weeklyTotalsInline');
+      if (!container) return;
+
+      const dMap = getEffectiveDailyMap();
+      const t2026 = getYearTotalSeconds(dMap, 2026);
+      const t2027 = getYearTotalSeconds(dMap, 2027);
+
+      if (totEl) {
+        totEl.innerHTML =
+          '<span>Tổng 2026: <b>' + fmtHM_Colon(t2026) + '</b></span>' +
+          '<span>Tổng 2027: <b>' + fmtHM_Colon(t2027) + '</b></span>';
+      }
+
+      const years = weeklyFilterMode === '2026' ? [2026] : (weeklyFilterMode === '2027' ? [2027] : [2026, 2027]);
+      let html = '';
+
+      years.forEach(function(yr) {
+        html += '<div class="weekly-year-divider">NĂM ' + yr + '</div>';
+        html += '<div class="weekly-quarters-grid">';
+        for (let q = 1; q <= 4; q++) {
+          const qSec = getQuarterTotalSeconds(dMap, yr, q);
+          const weeks = getQuarterMondayWeeks(yr, q);
+          html +=
+            '<div class="quarter-card">' +
+              '<div class="quarter-head">' +
+                '<span class="quarter-title">' + yr + ' Quý ' + q + '</span>' +
+                '<span class="quarter-total">Quý ' + q + ': ' + fmtHM_Colon(qSec) + '</span>' +
+              '</div>' +
+              '<div class="quarter-weeks-grid">';
+
+          weeks.forEach(function(monIso) {
+            const wSec = getWeekTotalSeconds(dMap, monIso);
+            const p = monIso.split('-');
+            const shortStart = Number(p[2]) + '/' + Number(p[1]) + ' ~';
+            const cls = 'week-tile ' + getWeekHeatClass(wSec);
+            html +=
+              '<div class="' + cls + '" onclick="openWeekBreakdownSheet(\'' + monIso + '\')">' +
+                '<span class="week-tile-date">' + shortStart + '</span>' +
+                (wSec > 0 ? '<span class="week-tile-val">' + fmtHMS_Colon(wSec) + '</span>' : '') +
+              '</div>';
+          });
+
+          html += '</div></div>';
+        }
+        html += '</div>';
+      });
+
+      container.innerHTML = html;
+    }
+
+    function openWeekBreakdownSheet(mondayIso) {
+      const dMap = getEffectiveDailyMap();
+      const sunIso = offsetIsoDate(mondayIso, 6);
+      const totalSec = getWeekTotalSeconds(dMap, mondayIso);
+      const dowNames = ['Th 2', 'Th 3', 'Th 4', 'Th 5', 'Th 6', 'Th 7', 'CN'];
+
+      let maxDaySec = 3600;
+      const rows = [];
+      for (let i = 0; i < 7; i++) {
+        const dIso = offsetIsoDate(mondayIso, i);
+        const s = Number(dMap[dIso]) || 0;
+        if (s > maxDaySec) maxDaySec = s;
+        rows.push({ dow: dowNames[i], iso: dIso, sec: s });
+      }
+
+      let listHtml = '';
+      rows.forEach(function(r) {
+        const pct = Math.round((r.sec / maxDaySec) * 100);
+        listHtml +=
+          '<div class="subj-stat-row" style="cursor:pointer;" onclick="openDayAnalyticsDetail(\'' + r.iso + '\')">' +
+            '<div class="subj-stat-top">' +
+              '<span class="subj-stat-name"><b>' + r.dow + '</b> • ' + formatShortDDMM(r.iso) + '</span>' +
+              '<span class="subj-stat-meta">' + (r.sec > 0 ? fmtHMS_Colon(r.sec) : 'Nghỉ') + '</span>' +
+            '</div>' +
+            '<div class="subj-stat-track">' +
+              '<div class="subj-stat-fill" style="width:' + pct + '%;background:' + (r.sec >= 7 * 3600 ? '#d81b60' : '#f08ab7') + ';"></div>' +
+            '</div>' +
+          '</div>';
+      });
+
+      const activeDays = rows.filter(function(r) { return r.sec > 0; }).length;
+      const avgSec = activeDays > 0 ? Math.round(totalSec / activeDays) : 0;
+
+      const html =
+        '<h3 class="ypt-detail-title" style="font-size:18px; color:#880e4f;">📆 Tuần ' + formatShortDDMM(mondayIso) + ' – ' + formatShortDDMM(sunIso) + '</h3>' +
+        '<div class="ypt-detail-range" style="font-size:12.5px; margin-bottom:13px;">' +
+          'Tổng tuần: <b>' + fmtHMS_Colon(totalSec) + '</b> • ' + activeDays + '/7 ngày học • TB: ' + fmtShortViHM(avgSec) + '/ngày' +
+        '</div>' +
+        listHtml +
+        '<div style="text-align:center;font-size:11px;color:#8d6374;margin-top:8px;">👆 Chạm vào ngày bất kỳ để sửa giờ hoặc mở Timeline</div>';
+
+      showBottomSheet(html);
+    }
+
+    // ==================== CHẾ ĐỘ 1: PHÂN TÍCH DỮ LIỆU HỌC TẬP & BIỂU ĐỒ ====================
+
+    function setStatsChartYear(yr) {
+      statsChartYear = yr;
+      document.getElementById('stChartYear2026').classList.toggle('active', yr === 2026);
+      document.getElementById('stChartYear2027').classList.toggle('active', yr === 2027);
+      renderAnalyticsOverview();
+    }
+
+    function buildBarChartHtml(items, goalVal, clickHandlerName) {
+      let maxVal = goalVal ? goalVal * 1.12 : 1;
+      items.forEach(function(it) { if (it.val > maxVal) maxVal = it.val; });
+      if (maxVal <= 0) maxVal = 1;
+      const peakVal = Math.max.apply(null, items.map(function(it) { return it.val; }));
+
+      let goalHtml = '';
+      if (goalVal && goalVal > 0 && goalVal <= maxVal) {
+        const bottomPct = (goalVal / maxVal) * 100;
+        goalHtml = '<div class="bar-chart-goal-line" style="bottom:' + bottomPct.toFixed(1) + '%;"><span class="bar-chart-goal-tag">🎯 ' + goalVal + 'h</span></div>';
+      }
+
+      let barsHtml = '<div class="bar-chart-stage">' + goalHtml;
+      let labelsHtml = '<div class="bar-x-labels">';
+
+      items.forEach(function(it) {
+        const hPct = it.val > 0 ? Math.max(4, (it.val / maxVal) * 100) : 0;
+        const stickCls = 'bar-stick' +
+          (it.val <= 0 ? ' empty' : (it.val === peakVal && peakVal > 0 ? ' peak' : (it.isLow ? ' low' : '')));
+        const clickAttr = (clickHandlerName && it.clickArg)
+          ? (' onclick="' + clickHandlerName + '(\'' + escapeJs(it.clickArg) + '\')"')
+          : '';
+        barsHtml +=
+          '<div class="bar-col-wrap" title="' + escapeHtml(it.tooltip || (it.label + ': ' + it.valLabel)) + '"' + clickAttr + '>' +
+            '<span class="bar-val-lbl">' + (it.val > 0 ? escapeHtml(it.valLabel) : '') + '</span>' +
+            '<div class="' + stickCls + '" style="height:' + hPct.toFixed(1) + '%;"></div>' +
+          '</div>';
+        labelsHtml += '<div class="bar-x-lbl' + (it.highlight ? ' highlight' : '') + '">' + escapeHtml(it.label) + '</div>';
+      });
+
+      barsHtml += '</div>';
+      labelsHtml += '</div>';
+      return barsHtml + labelsHtml;
+    }
+
+    function renderAnalyticsOverview() {
+      const kpiEl = document.getElementById('statsKpiGrid');
+      if (!kpiEl) return;
+
+      const dMap = getEffectiveDailyMap();
+      const prof = loadUserProfile();
+      const goalH = Math.max(0.5, Number(prof.dailyGoalHours) || 8);
+      const todayIso = getLocalTodayIso();
+      const yestIso = offsetIsoDate(todayIso, -1);
+
+      const activeEntries = Object.keys(dMap)
+        .filter(function(k) { return (Number(dMap[k]) || 0) > 0; })
+        .sort()
+        .map(function(k) { return { iso: k, sec: Number(dMap[k]) || 0 }; });
+
+      const totalAllSec = activeEntries.reduce(function(acc, e) { return acc + e.sec; }, 0);
+      const total2026Sec = getYearTotalSeconds(dMap, 2026);
+      const total2027Sec = getYearTotalSeconds(dMap, 2027);
+      const activeDays = activeEntries.length;
+      const avgActiveSec = activeDays > 0 ? Math.round(totalAllSec / activeDays) : 0;
+      const goalDays = activeEntries.filter(function(e) { return e.sec >= goalH * 3600; }).length;
+      const solidDays = activeEntries.filter(function(e) { return e.sec >= 4 * 3600; }).length;
+
+      // Best day
+      let bestDay = { iso: '', sec: 0 };
+      activeEntries.forEach(function(e) { if (e.sec > bestDay.sec) bestDay = e; });
+
+      // Weekly aggregates & Best week
+      const weekMap = {};
+      activeEntries.forEach(function(e) {
+        const mon = getMondayIso(e.iso);
+        weekMap[mon] = (weekMap[mon] || 0) + e.sec;
+      });
+      let bestWeek = { mon: '', sec: 0 };
+      Object.keys(weekMap).forEach(function(mon) {
+        if (weekMap[mon] > bestWeek.sec) bestWeek = { mon: mon, sec: weekMap[mon] };
+      });
+
+      // 1. Render 4 KPI Cards
+      kpiEl.innerHTML =
+        '<div class="stats-kpi-card">' +
+          '<span class="stats-kpi-lbl">⏱️ Tổng tích lũy 2026–2027</span>' +
+          '<span class="stats-kpi-val">' + fmtHM_Caps(totalAllSec) + '</span>' +
+          '<span class="stats-kpi-sub">' + activeDays + ' ngày học' + (total2027Sec > 0 ? (' • 2027: ' + fmtHM_Colon(total2027Sec)) : '') + '</span>' +
+        '</div>' +
+        '<div class="stats-kpi-card">' +
+          '<span class="stats-kpi-lbl">📈 Trung bình / ngày học</span>' +
+          '<span class="stats-kpi-val">' + fmtShortViHM(avgActiveSec) + '</span>' +
+          '<span class="stats-kpi-sub">Đạt ≥' + goalH + 'h: <b>' + goalDays + '</b> ngày (' + (activeDays ? Math.round(goalDays / activeDays * 100) : 0) + '%)</span>' +
+        '</div>' +
+        '<div class="stats-kpi-card">' +
+          '<span class="stats-kpi-lbl">🔥 Ngày học kỷ lục</span>' +
+          '<span class="stats-kpi-val">' + (bestDay.sec > 0 ? fmtShortViHM(bestDay.sec) : '0p') + '</span>' +
+          '<span class="stats-kpi-sub">' + (bestDay.iso ? ('Ngày ' + formatFullDDMMYYYY(bestDay.iso)) : 'Chưa có dữ liệu') + '</span>' +
+        '</div>' +
+        '<div class="stats-kpi-card">' +
+          '<span class="stats-kpi-lbl">🏆 Tuần học kỷ lục</span>' +
+          '<span class="stats-kpi-val">' + (bestWeek.sec > 0 ? fmtShortViHM(bestWeek.sec) : '0p') + '</span>' +
+          '<span class="stats-kpi-sub">' + (bestWeek.mon ? ('Tuần ' + formatShortDDMM(bestWeek.mon) + ' ~ ' + formatShortDDMM(offsetIsoDate(bestWeek.mon, 6))) : 'Chưa có dữ liệu') + '</span>' +
+        '</div>';
+
+      // 2. Render 3 Period Comparisons (Hôm nay vs Hôm qua, Tuần này vs Tuần trước, Tháng này vs Tháng trước)
+      const todaySec = Number(dMap[todayIso]) || 0;
+      const yestSec = Number(dMap[yestIso]) || 0;
+
+      const thisMon = getMondayIso(todayIso);
+      const prevMon = offsetIsoDate(thisMon, -7);
+      const thisWeekSec = getWeekTotalSeconds(dMap, thisMon);
+      const prevWeekSec = getWeekTotalSeconds(dMap, prevMon);
+
+      const tParts = todayIso.split('-');
+      const curY = Number(tParts[0]), curM = Number(tParts[1]);
+      const prevY = curM === 1 ? curY - 1 : curY;
+      const prevM = curM === 1 ? 12 : curM - 1;
+      const thisMonthSec = getMonthTotalSeconds(dMap, curY, curM);
+      const prevMonthSec = getMonthTotalSeconds(dMap, prevY, prevM);
+
+      function buildCmpCard(title, curSec, prevSec) {
+        const diffSec = curSec - prevSec;
+        let pctStr = '—';
+        let cls = 'flat';
+        if (prevSec > 0) {
+          const pct = (diffSec / prevSec) * 100;
+          pctStr = (pct >= 0 ? '▲ +' : '▼ ') + pct.toFixed(1) + '%';
+          cls = pct > 1 ? 'up' : (pct < -1 ? 'down' : 'flat');
+        } else if (curSec > 0) {
+          pctStr = '▲ Mới';
+          cls = 'up';
+        }
+        return '<div class="stats-cmp-card">' +
+          '<div>' +
+            '<div class="stats-cmp-title">' + title + '</div>' +
+            '<div class="stats-cmp-nums">' + fmtShortViHM(curSec) + ' <span>vs ' + fmtShortViHM(prevSec) + '</span></div>' +
+          '</div>' +
+          '<span class="stats-delta-pill ' + cls + '">' + pctStr + '</span>' +
+        '</div>';
+      }
+
+      document.getElementById('statsCompareGrid').innerHTML =
+        buildCmpCard('Hôm nay vs Hôm qua', todaySec, yestSec) +
+        buildCmpCard('Tuần này vs Tuần trước', thisWeekSec, prevWeekSec) +
+        buildCmpCard('Tháng ' + curM + ' vs Tháng ' + prevM, thisMonthSec, prevMonthSec);
+
+      // 3. Chart 1: 7 ngày gần nhất
+      const items7d = [];
+      let sum7d = 0;
+      for (let i = -6; i <= 0; i++) {
+        const dIso = offsetIsoDate(todayIso, i);
+        const s = Number(dMap[dIso]) || 0;
+        sum7d += s;
+        const hrs = s / 3600;
+        items7d.push({
+          label: i === 0 ? 'H.nay' : formatShortDDMM(dIso),
+          val: hrs,
+          valLabel: hrs >= 1 ? (hrs.toFixed(1) + 'h') : (Math.round(s / 60) + 'p'),
+          tooltip: formatFullDDMMYYYY(dIso) + ': ' + fmtHMS_Colon(s),
+          highlight: i === 0,
+          clickArg: dIso
+        });
+      }
+      document.getElementById('stats7dSub').textContent = 'Tổng 7 ngày: ' + fmtShortViHM(sum7d) + ' • TB ' + (sum7d / 7 / 3600).toFixed(1) + 'h/ngày';
+      document.getElementById('statsChart7Days').innerHTML = buildBarChartHtml(items7d, goalH, 'openDayAnalyticsDetail');
+
+      // 4. Chart 2: 8 tuần gần nhất
+      const items8w = [];
+      let sum8w = 0;
+      for (let w = -7; w <= 0; w++) {
+        const mon = offsetIsoDate(thisMon, w * 7);
+        const s = getWeekTotalSeconds(dMap, mon);
+        sum8w += s;
+        const hrs = s / 3600;
+        const mp = mon.split('-');
+        items8w.push({
+          label: Number(mp[2]) + '/' + Number(mp[1]),
+          val: hrs,
+          valLabel: hrs.toFixed(1) + 'h',
+          tooltip: 'Tuần ' + formatShortDDMM(mon) + ': ' + fmtHMS_Colon(s),
+          highlight: w === 0,
+          clickArg: mon
+        });
+      }
+      document.getElementById('stats8wSub').textContent = 'TB 8 tuần: ' + (sum8w / 8 / 3600).toFixed(1) + 'h/tuần';
+      document.getElementById('statsChart8Weeks').innerHTML = buildBarChartHtml(items8w, goalH * 7, 'openWeekBreakdownSheet');
+
+      // 5. Chart 3: 12 tháng theo năm đã chọn
+      const items12m = [];
+      for (let m = 1; m <= 12; m++) {
+        const s = getMonthTotalSeconds(dMap, statsChartYear, m);
+        const hrs = s / 3600;
+        items12m.push({
+          label: 'T' + m,
+          val: hrs,
+          valLabel: hrs >= 10 ? (Math.round(hrs) + 'h') : (hrs.toFixed(1) + 'h'),
+          tooltip: 'Tháng ' + m + '/' + statsChartYear + ': ' + fmtHM_Caps(s),
+          highlight: statsChartYear === curY && m === curM
+        });
+      }
+      document.getElementById('statsChart12Months').innerHTML = buildBarChartHtml(items12m, 0, null);
+
+      // 6. Chart 4: Nhịp học theo Thứ trong tuần (Th 2 -> CN)
+      const dowNames = ['Th 2', 'Th 3', 'Th 4', 'Th 5', 'Th 6', 'Th 7', 'CN'];
+      const dowSums = [0, 0, 0, 0, 0, 0, 0];
+      const dowCounts = [0, 0, 0, 0, 0, 0, 0];
+      activeEntries.forEach(function(e) {
+        const p = e.iso.split('-');
+        const dt = new Date(Number(p[0]), Number(p[1]) - 1, Number(p[2]), 12, 0, 0);
+        const idx = (dt.getDay() + 6) % 7;
+        dowSums[idx] += e.sec;
+        dowCounts[idx] += 1;
+      });
+
+      const dowAvgs = dowSums.map(function(s, i) { return dowCounts[i] > 0 ? (s / dowCounts[i] / 3600) : 0; });
+      let bestDowIdx = 0, worstDowIdx = 0;
+      let minNonZero = 999;
+      dowAvgs.forEach(function(v, i) {
+        if (v > dowAvgs[bestDowIdx]) bestDowIdx = i;
+        if (v > 0 && v < minNonZero) { minNonZero = v; worstDowIdx = i; }
+      });
+
+      const itemsDow = dowAvgs.map(function(avgH, i) {
+        return {
+          label: dowNames[i],
+          val: avgH,
+          valLabel: avgH.toFixed(1) + 'h',
+          tooltip: dowNames[i] + ': TB ' + avgH.toFixed(2) + 'h (' + dowCounts[i] + ' ngày, tổng ' + (dowSums[i] / 3600).toFixed(1) + 'h)',
+          highlight: i === bestDowIdx,
+          isLow: i === worstDowIdx && minNonZero < 999
+        };
+      });
+      document.getElementById('statsDowSub').textContent = 'Mạnh nhất: ' + dowNames[bestDowIdx] + ' (' + dowAvgs[bestDowIdx].toFixed(1) + 'h)';
+      document.getElementById('statsChartDow').innerHTML = buildBarChartHtml(itemsDow, goalH, null);
+
+      // 7. Phân bổ theo Môn học
+      const subjMap = loadAnalyticsSubjectsMap();
+      const subjArr = Object.keys(subjMap)
+        .map(function(k) { return { name: k, sec: Number(subjMap[k].sec) || 0, sessions: Number(subjMap[k].sessions) || 0 }; })
+        .filter(function(s) { return s.sec > 0; })
+        .sort(function(a, b) { return b.sec - a.sec; });
+
+      const subjTotalSec = subjArr.reduce(function(acc, s) { return acc + s.sec; }, 0);
+      const subjEl = document.getElementById('statsSubjectsList');
+      const subjTotEl = document.getElementById('statsSubjTotal');
+      if (subjTotEl) subjTotEl.textContent = subjArr.length + ' môn • ' + fmtShortViHM(subjTotalSec);
+
+      if (subjArr.length === 0) {
+        subjEl.innerHTML = '<div style="font-size:12px;color:#8d6374;text-align:center;padding:12px 0;">Chưa có dữ liệu chia theo môn học. Hoàn thành phiên Pomodoro để hệ thống tự tổng hợp nhé!</div>';
+      } else {
+        let sHtml = '';
+        subjArr.forEach(function(s) {
+          const pct = subjTotalSec > 0 ? (s.sec / subjTotalSec) * 100 : 0;
+          const st = getSubjectStyle(s.name, subjectColors[s.name]);
+          sHtml +=
+            '<div class="subj-stat-row">' +
+              '<div class="subj-stat-top">' +
+                '<span class="subj-stat-name"><span class="subj-stat-dot" style="background:' + st.accent + ';"></span>' + escapeHtml(s.name) + '</span>' +
+                '<span class="subj-stat-meta">' + fmtShortViHM(s.sec) + ' • ' + s.sessions + ' phiên (' + pct.toFixed(1) + '%)</span>' +
+              '</div>' +
+              '<div class="subj-stat-track">' +
+                '<div class="subj-stat-fill" style="width:' + Math.max(2, pct).toFixed(1) + '%;background:' + st.accent + ';"></div>' +
+              '</div>' +
+            '</div>';
+        });
+        subjEl.innerHTML = sHtml;
+      }
+
+      // 8. Nhận xét & Phân tích học tập thông minh (tự tính toán 100% từ dữ liệu thực)
+      const insights = [];
+      if (activeDays > 0) {
+        const firstIso = activeEntries[0].iso;
+        const lastIso = activeEntries[activeEntries.length - 1].iso;
+        const spanDays = Math.max(1, diffIsoDays(firstIso, lastIso) + 1);
+        const consistencyPct = Math.min(100, Math.round((activeDays / spanDays) * 100));
+        const restDays = Math.max(0, spanDays - activeDays);
+
+        insights.push({
+          ico: '🔥',
+          text: '<b>Độ kỷ luật cực ấn tượng:</b> Bạn duy trì học <b>' + activeDays + '/' + spanDays + ' ngày</b> (' + consistencyPct + '%, chỉ nghỉ đúng ' + restDays + ' ngày), trong đó có <b>' + solidDays + ' ngày đạt ≥ 4 giờ</b> (' + Math.round(solidDays / activeDays * 100) + '%).'
+        });
+
+        insights.push({
+          ico: '⚡',
+          text: '<b>Nhịp sinh học theo tuần:</b> Bạn học bùng nổ nhất vào <b>' + dowNames[bestDowIdx] + '</b> (TB <b>' + dowAvgs[bestDowIdx].toFixed(1) + 'h</b>) và thường chùng xuống vào <b>' + dowNames[worstDowIdx] + '</b> (TB <b>' + dowAvgs[worstDowIdx].toFixed(1) + 'h</b>). Nên xếp các bài luyện đề nặng vào ' + dowNames[bestDowIdx] + '–Thứ 4 và dành ' + dowNames[worstDowIdx] + ' để ôn từ vựng / Spaced Repetition nhẹ nhàng.'
+        });
+
+        const gapToGoalMin = Math.round((goalH * 3600 - avgActiveSec) / 60);
+        if (gapToGoalMin > 15) {
+          insights.push({
+            ico: '🎯',
+            text: '<b>Khoảng cách tới mục tiêu ' + goalH + 'h/ngày:</b> Tốc độ trung bình hiện tại là <b>' + fmtShortViHM(avgActiveSec) + '/ngày</b> (còn cách mục tiêu ~<b>' + fmtShortViHM(gapToGoalMin * 60) + '</b>). Chỉ cần thêm <b>1–2 phiên Pomodoro</b> vào các ngày Th 2 / Th 5 / Th 7 là tổng tuần sẽ vượt mốc 45–50 giờ ổn định!'
+          });
+        } else {
+          insights.push({
+            ico: '🏆',
+            text: '<b>Đang chạm sát/vượt mục tiêu ' + goalH + 'h/ngày!</b> Hãy duy trì nhịp nghỉ hợp lý sau mỗi phiên để giữ phong độ bền bỉ dài hơi.'
+          });
+        }
+
+        // Dự báo giờ tích lũy tới ngày thi Mục tiêu 1 (IELTS)
+        if (prof.goal1Date) {
+          const daysLeft1 = diffIsoDays(todayIso, prof.goal1Date);
+          if (daysLeft1 > 0) {
+            const recentAvgSec = sum7d > 0 ? Math.round(sum7d / 7) : avgActiveSec;
+            const projExtraH = Math.round((recentAvgSec * daysLeft1) / 3600);
+            insights.push({
+              ico: '🚀',
+              text: '<b>Dự báo tới ' + escapeHtml(prof.goal1Label || 'kỳ thi') + ' (còn ' + daysLeft1 + ' ngày):</b> Với tốc độ 7 ngày gần đây (TB <b>' + (recentAvgSec / 3600).toFixed(1) + 'h/ngày</b>), bạn sẽ tích lũy thêm khoảng <b>+' + projExtraH + ' giờ</b> nữa trước ngày thi!'
+            });
+          }
+        }
+
+        // Cảnh báo cân bằng môn học nếu 1 môn chiếm > 60%
+        if (subjArr.length >= 2 && subjTotalSec > 0) {
+          const topSubj = subjArr[0];
+          const topPct = (topSubj.sec / subjTotalSec) * 100;
+          if (topPct >= 60) {
+            insights.push({
+              ico: '⚖️',
+              text: '<b>Cân bằng kỹ năng:</b> Trong các phiên ghi theo môn gần đây, <b>' + escapeHtml(topSubj.name) + '</b> đang chiếm tới <b>' + topPct.toFixed(0) + '%</b> thời lượng. Bạn nhớ chia thêm phiên cho Writing / Listening hoặc các môn còn lại để kéo điểm đều nhé!'
+            });
+          }
+        }
+      }
+
+      document.getElementById('statsSmartInsights').innerHTML = insights.map(function(ins) {
+        return '<div class="insight-item"><span class="insight-ico">' + ins.ico + '</span><div>' + ins.text + '</div></div>';
+      }).join('');
+    }
+
     window.onload = function() {
       if (isGasEmbedded) {
         document.getElementById('connDot').className = 'conn-dot ok';
@@ -10526,6 +12129,7 @@
         loadInitial();
         loadSavedRingtone();
         fetchTodayStatsForProfile();
+        syncAnalyticsFromSheets(false);
       }
     };
 
@@ -10851,6 +12455,7 @@
         })
           .then(function() {
             const reward = kind === 'study' ? recordStudyProgress(durSec, ctx.dateIso) : null;
+            if (kind === 'study') recordAnalyticsStudySession(ctx.dateIso, durSec, labelName);
             const msg = kind === 'study'
               ? '📚 Đã tách ' + rng.sVal + ' – ' + rng.eVal + ' thành môn "' + labelName + '" (' + durText + ')' + formatGamifyRewardSuffix(reward)
               : '☕ Đã tách ' + rng.sVal + ' – ' + rng.eVal + ' thành thẻ ' + labelName + ' (' + durText + ')!';
@@ -10880,6 +12485,7 @@
           })
             .then(function() {
               const reward = recordStudyProgress(durSec, ctx.dateIso);
+              recordAnalyticsStudySession(ctx.dateIso, durSec, labelName);
               showNotice('📚 Đã ghi ' + rng.sVal + ' – ' + rng.eVal + ' môn "' + labelName + '" (' + durText + ')' + formatGamifyRewardSuffix(reward), 'success');
               loadTimeline();
             })
@@ -11190,6 +12796,7 @@
       if (tabName !== 'vocab') stopAllVocabGames();
       const mapBtns = {
         profile: 'tabBtnProfile',
+        stats: 'tabBtnStats',
         pomo: 'tabBtnPomo',
         vocab: 'tabBtnVocab',
         garden: 'tabBtnGarden',
@@ -11201,6 +12808,7 @@
       };
       const mapPanels = {
         profile: 'panelProfile',
+        stats: 'panelStats',
         pomo: 'panelPomo',
         vocab: 'panelVocab',
         garden: 'panelGarden',
@@ -11248,6 +12856,8 @@
       } else if (tabName === 'profile') {
         renderProfileUI();
         fetchTodayStatsForProfile();
+      } else if (tabName === 'stats') {
+        renderCurrentStatsSubtab();
       }
     }
 
