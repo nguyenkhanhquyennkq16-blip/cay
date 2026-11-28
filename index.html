@@ -3387,6 +3387,463 @@
     }
     .btn-tf-true:active, .btn-tf-false:active { transform: scale(0.96); }
 
+  
+    /* ============================================================
+       GIAO DIỆN TRÀN MÀN HÌNH CHO LAPTOP / DESKTOP (>= 768px)
+       ĐIỆN THOẠI (< 768px) & SIDEBAR GOOGLE SHEETS GIỮ NGUYÊN 100%
+       ============================================================ */
+    @media (min-width: 768px) {
+      body {
+        padding: 20px 28px;
+        min-height: 100vh;
+        background:
+          radial-gradient(circle at 8% 6%, rgba(252, 228, 236, 0.72) 0%, transparent 42%),
+          radial-gradient(circle at 92% 10%, rgba(255, 240, 246, 0.85) 0%, transparent 45%),
+          radial-gradient(circle at 50% 95%, rgba(248, 187, 208, 0.25) 0%, transparent 50%),
+          #fff7fa;
+        background-attachment: fixed;
+      }
+      .app-shell {
+        width: 100%;
+        max-width: min(1420px, 96vw);
+        padding-bottom: 52px;
+      }
+
+      /* Thanh Top Bar rộng thoáng, hiển thị đủ cả 8 tab không bị cắt chữ */
+      .top-bar {
+        gap: 10px;
+        margin-bottom: 18px;
+        top: 10px;
+      }
+      .tabs {
+        padding: 5px 6px;
+        border-radius: 16px;
+        gap: 5px;
+        background: rgba(252, 228, 236, 0.92);
+        backdrop-filter: blur(10px);
+        -webkit-backdrop-filter: blur(10px);
+        box-shadow: 0 6px 22px rgba(236, 64, 122, 0.12);
+        border: 1px solid rgba(244, 194, 215, 0.7);
+      }
+      .tab-btn {
+        min-width: 0;
+        flex: 1 1 0;
+        font-size: 11.5px;
+        padding: 8px 8px;
+        border-radius: 11px;
+        gap: 4px;
+      }
+      .tab-btn .tab-ico { font-size: 16px; }
+      .tab-btn:hover:not(.active) {
+        background: rgba(255, 255, 255, 0.55);
+      }
+      .tab-due-badge {
+        top: 3px;
+        right: 6px;
+        min-width: 17px;
+        height: 17px;
+        font-size: 10px;
+      }
+      .btn-settings-top {
+        width: 46px;
+        height: 46px;
+        border-radius: 14px;
+        font-size: 19px;
+        box-shadow: 0 5px 16px rgba(236, 64, 122, 0.1);
+      }
+
+      /* Card & Typography thoáng mắt, cân đối */
+      .card {
+        border-radius: 18px;
+        padding: 18px 20px;
+        margin-bottom: 14px;
+        box-shadow: 0 5px 18px rgba(236, 64, 122, 0.075);
+      }
+      label { font-size: 13px; margin-bottom: 7px; }
+      select, input[type="text"], input[type="password"], input[type="number"], input[type="date"], input[type="time"], textarea {
+        padding: 10px 12px;
+        font-size: 14px;
+        border-radius: 11px;
+      }
+      button.btn {
+        padding: 12px 16px;
+        font-size: 14px;
+        border-radius: 12px;
+      }
+      .btn-mini {
+        padding: 9px 14px;
+        font-size: 13px;
+        border-radius: 10px;
+      }
+      #noticeBox {
+        padding: 12px 16px;
+        font-size: 13.5px;
+        border-radius: 13px;
+        margin-bottom: 14px;
+      }
+
+      /* Modal, Bottom Sheet & Bảng ghim rộng rãi trên màn hình lớn */
+      .bottom-sheet {
+        max-width: 640px;
+        padding: 14px 24px 30px 24px;
+        border-radius: 26px 26px 0 0;
+      }
+      .break-modal-card {
+        max-width: 500px;
+        padding: 24px 22px 18px 22px;
+      }
+      .corkboard-frame { max-width: 560px; }
+      .corkboard-surface { padding: 22px 20px 20px 20px; }
+      .cork-question { font-size: 18px; }
+      .sticky-note-input { padding: 10px 12px; font-size: 14px; }
+      .recall-toast { max-width: 560px; padding: 14px 38px 16px 16px; }
+      .recall-toast-body { font-size: 14.5px; }
+
+      /* ---------- TAB 1: POMODORO 2 CỘT CÂN ĐỐI ---------- */
+      .pomo-top-grid {
+        display: grid;
+        grid-template-columns: 1fr 1.25fr;
+        gap: 16px;
+        align-items: stretch;
+        margin-bottom: 14px;
+      }
+      .pomo-top-grid > .card { margin-bottom: 0; }
+      .pomo-main-grid {
+        display: grid;
+        grid-template-columns: 1.25fr 1fr;
+        gap: 16px;
+        align-items: stretch;
+        margin-bottom: 14px;
+      }
+      .pomo-main-grid > .card { margin-bottom: 0; }
+      .timer-card {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        padding: 28px 24px;
+      }
+      .mode-badge {
+        font-size: 13px;
+        padding: 6px 16px;
+        margin-bottom: 10px;
+      }
+      .timer-display {
+        font-size: 68px;
+        letter-spacing: 2px;
+        margin: 8px 0 14px 0;
+      }
+      .progress-track { height: 11px; margin-bottom: 10px; }
+      .sub-status { font-size: 13px; }
+      .preset-chip { font-size: 13px; padding: 8px 6px; }
+      .custom-time-box input[type="number"] { font-size: 17px; }
+
+      /* ---------- TAB 2: TỪ VỰNG TRÀN MÀN HÌNH ---------- */
+      .vocab-header-row {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        margin-bottom: 10px;
+      }
+      .vocab-deck-bar {
+        flex: 1.25;
+        margin-bottom: 0;
+        gap: 7px;
+      }
+      .vocab-tts-bar {
+        flex: 1;
+        margin-bottom: 0;
+        padding: 6px 12px;
+        border-radius: 12px;
+      }
+      .vocab-tts-bar select {
+        font-size: 13px;
+        padding: 6px 10px;
+      }
+      .vocab-speed-btn { font-size: 12.5px; padding: 6px 10px; }
+      .vocab-auto-lbl { font-size: 12.5px; }
+      .vocab-deck-meta { font-size: 13px; margin-bottom: 6px; }
+
+      .vocab-subtabs {
+        padding: 5px;
+        gap: 6px;
+        border-radius: 14px;
+        margin-bottom: 14px;
+      }
+      .vocab-subtab-btn {
+        flex-direction: row;
+        justify-content: center;
+        gap: 7px;
+        font-size: 13px;
+        padding: 10px 10px;
+        border-radius: 10px;
+      }
+      .vocab-subtab-btn span:first-child { font-size: 16px; }
+
+      /* Danh sách từ vựng dạng lưới 2 cột (và 3 cột trên màn rộng) */
+      #vocabCardsListContainer {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 12px;
+        align-items: stretch;
+      }
+      #vocabCardsListContainer > .todo-empty-card { grid-column: 1 / -1; }
+      .vocab-word-card {
+        margin-bottom: 0;
+        padding: 14px 15px;
+        border-radius: 15px;
+        transition: transform 0.14s, box-shadow 0.14s, border-color 0.15s;
+      }
+      .vocab-word-card:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 6px 18px rgba(236, 64, 122, 0.11);
+      }
+      .vocab-term-txt { font-size: 16.5px; }
+      .vocab-ipa-txt { font-size: 13px; }
+      .vocab-meaning-txt { font-size: 14px; margin-top: 4px; }
+      .vocab-example-txt { font-size: 12.5px; margin-top: 6px; }
+      .btn-speak { min-width: 34px; height: 34px; font-size: 14px; }
+
+      /* Nhập nhanh kiểu Quizlet 2 cột */
+      .vocab-import-grid {
+        display: grid;
+        grid-template-columns: 1.35fr 0.65fr;
+        gap: 16px;
+        align-items: start;
+      }
+      .vocab-import-area {
+        min-height: 220px;
+        font-size: 13.5px;
+        padding: 12px 14px;
+      }
+
+      /* Flashcard 3D sân khấu lớn chính giữa */
+      #vocabFlashcardArea {
+        max-width: 780px;
+        margin: 0 auto;
+      }
+      .fc-scene { height: 320px; margin-bottom: 14px; }
+      .fc-face { border-radius: 22px; padding: 28px 26px; }
+      .fc-main-word { font-size: 32px; max-height: 165px; }
+      .fc-ipa { font-size: 16px; margin-top: 8px; }
+      .fc-example { font-size: 14px; padding: 9px 14px; margin-top: 14px; }
+      .fc-pill-btn { font-size: 12.5px; padding: 7px 13px; }
+      .fc-controls { gap: 12px; margin-bottom: 12px; }
+
+      /* Multiple Choice 2x2 rộng rãi */
+      #vocabMcqArea {
+        max-width: 860px;
+        margin: 0 auto;
+      }
+      .mcq-prompt-box { padding: 26px 22px; border-radius: 20px; margin-bottom: 14px; }
+      .mcq-prompt-word { font-size: 28px; }
+      .mcq-options-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 12px;
+        margin-bottom: 14px;
+      }
+      .mcq-opt-btn {
+        padding: 15px 16px;
+        font-size: 14.5px;
+        min-height: 62px;
+        border-radius: 14px;
+      }
+
+      /* 4 Trò chơi học từ vựng bản Desktop rộng đã mắt */
+      .game-launcher-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 14px;
+        margin-bottom: 14px;
+      }
+      .game-launch-card {
+        padding: 20px 16px;
+        border-radius: 18px;
+        gap: 6px;
+      }
+      .game-launch-ico { font-size: 36px; }
+      .game-launch-title { font-size: 15px; }
+      .game-launch-desc { font-size: 12px; }
+      .game-launch-best { font-size: 11.5px; padding: 4px 10px; }
+      .game-hud-pill { font-size: 13px; padding: 6px 13px; }
+
+      .match-grid {
+        grid-template-columns: repeat(4, 1fr);
+        gap: 12px;
+      }
+      .match-tile {
+        min-height: 102px;
+        font-size: 14px;
+        padding: 12px 10px;
+        border-radius: 15px;
+      }
+      .rain-sky {
+        height: 390px;
+        border-radius: 18px;
+        margin-bottom: 12px;
+      }
+      .rain-meteor {
+        font-size: 13.5px;
+        padding: 8px 14px;
+        max-width: 240px;
+      }
+      .rain-tap-grid { gap: 11px; }
+      .rain-tap-btn {
+        padding: 14px 12px;
+        font-size: 14.5px;
+        border-radius: 13px;
+      }
+      .scramble-slots { min-height: 62px; padding: 14px 12px; gap: 8px; }
+      .scramble-bank { gap: 8px; margin-bottom: 14px; }
+      .scramble-tile {
+        min-width: 44px;
+        height: 44px;
+        font-size: 16.5px;
+        padding: 0 13px;
+        border-radius: 11px;
+      }
+      .tf-card { padding: 28px 20px; border-radius: 22px; margin-bottom: 14px; }
+      .tf-term { font-size: 30px; }
+      .tf-meaning { font-size: 20px; }
+      .tf-btns-row { gap: 14px; max-width: 680px; margin: 0 auto; }
+      .btn-tf-true, .btn-tf-false { padding: 17px 14px; font-size: 17px; border-radius: 15px; }
+
+      /* ---------- TAB 3: KHU VƯỜN TRỒNG CÂY 12 GIAI ĐOẠN ---------- */
+      .garden-top-grid {
+        display: grid;
+        grid-template-columns: 1.25fr 0.85fr;
+        gap: 16px;
+        align-items: stretch;
+        margin-bottom: 14px;
+      }
+      .garden-top-grid > .gamify-card,
+      .garden-top-grid > .card { margin-bottom: 0; }
+      .gamify-card { padding: 18px 20px; border-radius: 18px; }
+      .tree-showcase { padding: 16px 18px; gap: 18px; border-radius: 16px; }
+      .tree-stage-box, .tree-svg-wrap { width: 136px; height: 148px; }
+      .tree-name { font-size: 16.5px; }
+      .tree-vitality { font-size: 12.5px; }
+      .tree-speech-bubble { font-size: 12.5px; padding: 8px 12px; }
+      .tree-next-hint { font-size: 12px; }
+      .evo-roadmap-grid {
+        grid-template-columns: repeat(4, 1fr);
+        gap: 12px;
+      }
+      .evo-stage-card { padding: 12px 10px; border-radius: 15px; }
+      .evo-stage-thumb { width: 68px; height: 74px; }
+      .evo-stage-name { font-size: 12.5px; }
+      .evo-stage-desc { font-size: 11px; }
+
+      /* ---------- TAB 4: TO-DO LIST 2 CỘT ---------- */
+      .todo-top-grid {
+        display: grid;
+        grid-template-columns: 0.9fr 1.1fr;
+        gap: 16px;
+        align-items: stretch;
+        margin-bottom: 14px;
+      }
+      .todo-top-grid > .card { margin-bottom: 0; }
+      #todoGroupsContainer {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 14px;
+        align-items: start;
+      }
+      #todoGroupsContainer > .todo-empty-card { grid-column: 1 / -1; }
+      .todo-group-card { margin-bottom: 0; }
+      .todo-item-text { font-size: 14px; }
+
+      /* ---------- TAB 5: SPACED REPETITION ---------- */
+      .sr-top-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 16px;
+        align-items: start;
+        margin-bottom: 14px;
+      }
+      .sr-top-grid > .sr-due-banner,
+      .sr-top-grid > .card { margin-bottom: 0; }
+      #srListContainer {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 12px;
+        align-items: start;
+      }
+      #srListContainer > .sr-table-wrap,
+      #srListContainer > .todo-empty-card { grid-column: 1 / -1; }
+      .sr-lesson-card { margin-bottom: 0; padding: 14px; }
+      .sr-table { font-size: 12.5px; }
+      .sr-table th, .sr-table td { padding: 10px 8px; }
+
+      /* ---------- TAB 6: TIMELINE 24H SPLIT VIEW ---------- */
+      .timeline-desktop-grid {
+        display: grid;
+        grid-template-columns: 360px 1fr;
+        gap: 18px;
+        align-items: start;
+      }
+      .timeline-col-left {
+        position: sticky;
+        top: 74px;
+      }
+      .timeline-scroll {
+        height: calc(100vh - 205px);
+        min-height: 520px;
+        max-height: 760px;
+      }
+      .study-block-name, .break-block-name { font-size: 12.5px; }
+      .study-block-dur, .break-block-dur { font-size: 11.5px; }
+
+      /* ---------- TAB 7: SỔ TAY TÓM TẮT 2 CỘT ---------- */
+      #notebookListContainer {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 14px;
+        align-items: start;
+      }
+      #notebookListContainer > .card { grid-column: 1 / -1; }
+      .notebook-entry-card { margin-bottom: 0; padding: 14px 15px; }
+      .notebook-bullets li { font-size: 13.5px; }
+
+      /* ---------- TAB 8: NHẬT KÝ 2 CỘT ---------- */
+      .diary-desktop-grid {
+        display: grid;
+        grid-template-columns: 1fr 1.15fr;
+        gap: 18px;
+        align-items: start;
+      }
+      #dailySummaryInput { min-height: 220px; }
+      .diary-photo-grid {
+        grid-template-columns: repeat(4, 1fr);
+        gap: 9px;
+      }
+    }
+
+    /* Màn hình laptop / màn hình rộng >= 1060px: tinh chỉnh thêm độ thoáng & nhiều cột */
+    @media (min-width: 1060px) {
+      .tab-btn {
+        flex-direction: row;
+        justify-content: center;
+        gap: 7px;
+        font-size: 13px;
+        padding: 10px 10px;
+      }
+      .tab-btn .tab-ico { font-size: 17px; }
+      .timer-display { font-size: 78px; }
+      .game-launcher-grid { grid-template-columns: repeat(4, 1fr); }
+    }
+
+    @media (min-width: 1240px) {
+      #vocabCardsListContainer {
+        grid-template-columns: repeat(3, 1fr);
+      }
+      .evo-roadmap-grid {
+        grid-template-columns: repeat(6, 1fr);
+      }
+      .timeline-desktop-grid {
+        grid-template-columns: 390px 1fr;
+      }
+    }
+
   </style>
 </head>
 <body>
@@ -3436,6 +3893,7 @@
          TAB 1: POMODORO TÙY CHỈNH & NHẠC CHUÔNG YÊU THÍCH
          ========================================================= -->
     <div id="panelPomo" class="tab-panel active">
+      <div class="pomo-top-grid">
       <div class="card">
         <label for="subjectSelect">🌸 Môn học / Tác vụ (từ Settings)</label>
         <div class="subject-row">
@@ -3483,7 +3941,9 @@
           <button class="btn-link-tag" onclick="openBreakTagEditor(false)">🏷️ Sửa thẻ</button>
         </div>
       </div>
+      </div>
 
+      <div class="pomo-main-grid">
       <div class="card timer-card">
         <div id="modeBadge" class="mode-badge">Sẵn sàng • Đếm ngược 50 phút</div>
         <div id="timerDisplay" class="timer-display">50:00</div>
@@ -3521,6 +3981,7 @@
           </button>
         </div>
       </div>
+      </div>
 
       <div class="card">
         <details id="ringtoneDetails">
@@ -3552,6 +4013,8 @@
          TAB 2: TIMELINE YPT (ĐỦ 24 GIỜ + CHỌN GIỜ PHÚT CHI TIẾT + TÁCH KHỐI)
          ========================================================= -->
     <div id="panelTimeline" class="tab-panel">
+      <div class="timeline-desktop-grid">
+      <div class="timeline-col-left">
       <div class="ypt-header">
         <div id="yptDateTitle" class="ypt-date-title">Hôm nay</div>
         <div id="yptDDayPill" class="ypt-dday-pill">D-Day</div>
@@ -3596,6 +4059,8 @@
         </div>
       </div>
 
+      </div>
+      <div class="timeline-col-right">
       <!-- Thanh nút Ghi giờ chi tiết + thu phóng giãn dòng -->
       <div class="zoom-bar">
         <button class="btn-add-range" onclick="openManualTimeModal()">+ Ghi giờ học / giải lao</button>
@@ -3613,12 +4078,16 @@
       <button id="yptFloatBtn" class="ypt-float-btn" onclick="quickToggleFromTimeline()">
         ▶ 50:00
       </button>
+      </div>
+      </div>
     </div>
 
     <!-- =========================================================
          TAB 3: NHẬT KÝ, LỊCH SỬ HỌC TRONG NGÀY & ALBUM ẢNH
          ========================================================= -->
     <div id="panelDiary" class="tab-panel">
+      <div class="diary-desktop-grid">
+      <div class="diary-col-left">
       <div class="card">
         <label>🌸 Nhật ký cuối ngày (<span id="diaryDateLabel">Hôm nay</span>)</label>
         <select id="moodSelect" onchange="syncMood('diary')" style="margin-bottom:7px;">
@@ -3633,7 +4102,9 @@
           💾 Lưu Nhật ký cuối ngày
         </button>
       </div>
+      </div>
 
+      <div class="diary-col-right">
       <div class="card">
         <label style="display:flex; justify-content:space-between; align-items:center;">
           <span>📚 Lịch sử học trong ngày</span>
@@ -3650,6 +4121,8 @@
         <div id="diaryFeedList" style="font-size:12px; color:#8d6374;">
           Chưa có mục nhật ký nào trong ngày này.
         </div>
+      </div>
+      </div>
       </div>
     </div>
 
@@ -3677,6 +4150,7 @@
          TAB 5: TO-DO LIST HÀNG NGÀY THEO MÔN HỌC
          ========================================================= -->
     <div id="panelTodo" class="tab-panel">
+      <div class="todo-top-grid">
       <div class="card">
         <div class="todo-date-bar">
           <div class="todo-date-nav">
@@ -3710,6 +4184,7 @@
           <button class="btn-mini btn-mini-primary" style="white-space:nowrap;" onclick="addTodoItem()">+ Thêm</button>
         </div>
       </div>
+      </div>
 
       <div class="todo-filter-bar">
         <div class="todo-filter-chips">
@@ -3727,6 +4202,7 @@
          TAB 6: LỊCH ÔN TẬP SPACED REPETITION (TÁCH BIỆT TO-DO LIST)
          ========================================================= -->
     <div id="panelSpaced" class="tab-panel">
+      <div class="sr-top-grid">
       <!-- Khung nhắc tự động: Cần ôn hôm nay (đến hạn + quá hạn chưa tick) -->
       <div id="srDueBanner" class="sr-due-banner all-clear">
         <div class="sr-due-head">
@@ -3776,6 +4252,7 @@
           </div>
         </details>
       </div>
+      </div>
 
       <!-- Bộ lọc, tìm kiếm & chuyển chế độ Thẻ / Bảng -->
       <div class="sr-toolbar-row">
@@ -3805,6 +4282,7 @@
          TAB 7: TRỒNG CÂY, LEVEL, STREAK & HUY HIỆU (MỤC RIÊNG)
          ========================================================= -->
     <div id="panelGarden" class="tab-panel">
+      <div class="garden-top-grid">
       <!-- Thẻ Trồng Cây theo Level + Chuỗi ngày (Streak), XP & Huy hiệu -->
       <div id="gamifyCard" class="gamify-card">
         <div class="gamify-top">
@@ -3866,6 +4344,7 @@
           <div id="inlineForestIcons" class="mini-forest-icons"></div>
         </div>
       </div>
+      </div>
 
       <!-- Lộ trình lớn lên theo Level (12 giai đoạn • Khó dần đến Lv. 50) -->
       <div class="card">
@@ -3881,6 +4360,7 @@
       <!-- Chọn bộ từ + Cài đặt giọng phát âm -->
       <div class="card">
         <label for="vocabDeckSelect">📚 Bộ từ vựng đang học</label>
+        <div class="vocab-header-row">
         <div class="vocab-deck-bar">
           <select id="vocabDeckSelect" onchange="onVocabDeckChange()"></select>
           <button class="btn-icon" title="Tạo bộ từ mới" onclick="createVocabDeck()">＋</button>
@@ -3905,6 +4385,7 @@
               <span>Tự đọc</span>
             </label>
           </div>
+        </div>
         </div>
 
         <div class="vocab-deck-meta">
@@ -3960,6 +4441,7 @@
 
       <!-- CHẾ ĐỘ 2: NHẬP NHANH CODE GIỐNG QUIZLET + XUẤT DỮ LIỆU -->
       <div id="vocabViewImport" class="vocab-view">
+        <div class="vocab-import-grid">
         <div class="card">
           <label for="vocabImportTextarea">📥 Dán danh sách từ vựng (kiểu Quizlet / Excel / Google Sheets)</label>
           <div style="font-size:11.5px; color:#8d6374; margin-bottom:7px; line-height:1.4;">
@@ -4033,6 +4515,7 @@
               <textarea id="vocabExportBox" class="vocab-import-area" style="min-height:95px;" readonly placeholder="Bấm Copy ở trên để xuất toàn bộ từ trong bộ này..."></textarea>
             </div>
           </details>
+        </div>
         </div>
       </div>
 
@@ -8318,7 +8801,10 @@
         if (rainState.meteors.length === 1) refreshRainTapChoices();
       }
 
-      const floorY = 258;
+      const skyEl = document.getElementById('rainSkyArena');
+      const skyH = (skyEl && skyEl.clientHeight) ? skyEl.clientHeight : 290;
+      const floorY = Math.max(240, skyH - 34);
+      const dangerY = Math.round(floorY * 0.74);
       let hitGround = false;
       const surviving = [];
 
@@ -8336,7 +8822,7 @@
         } else {
           if (el) {
             el.style.top = m.y.toFixed(1) + 'px';
-            el.classList.toggle('danger', m.y > 195);
+            el.classList.toggle('danger', m.y > dangerY);
           }
           surviving.push(m);
         }
@@ -10927,3 +11413,4 @@
   </script>
 </body>
 </html>
+Validating desktop layout responsiveness and dynamic element positioning
