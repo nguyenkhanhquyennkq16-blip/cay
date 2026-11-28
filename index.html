@@ -2706,17 +2706,18 @@
       margin-bottom: 4px;
     }
 
-    /* Thanh 5 chế độ học từ vựng */
+    /* Thanh 6 chế độ học từ vựng (bao gồm Ôn SRS) */
     .vocab-subtabs {
       display: grid;
-      grid-template-columns: repeat(5, 1fr);
-      gap: 3px;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 4px;
       background: #fce4ec;
-      padding: 3.5px;
+      padding: 4px;
       border-radius: 12px;
       margin-bottom: 10px;
     }
     .vocab-subtab-btn {
+      position: relative;
       border: none;
       background: transparent;
       color: #880e4f;
@@ -2741,6 +2742,221 @@
     }
     .vocab-view { display: none; }
     .vocab-view.active { display: block; }
+    .vocab-sub-badge {
+      display: none;
+      position: absolute;
+      top: 2px;
+      right: 4px;
+      min-width: 16px;
+      height: 16px;
+      padding: 0 4px;
+      border-radius: 999px;
+      background: #e53935;
+      color: #ffffff;
+      font-size: 9.5px;
+      font-weight: 800;
+      align-items: center;
+      justify-content: center;
+      line-height: 1;
+      box-shadow: 0 1px 4px rgba(229, 57, 53, 0.35);
+    }
+    .vocab-sub-badge.show { display: inline-flex; }
+
+    /* Nhãn trạng thái SRS trên từng thẻ từ vựng trong Danh sách */
+    .vocab-srs-row {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 6px;
+    }
+    .vocab-srs-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 10.5px;
+      font-weight: 800;
+      padding: 2.5px 8px;
+      border-radius: 999px;
+      background: #f3e5f5;
+      color: #6a1b9a;
+      border: 1px solid #e1bee7;
+    }
+    .vocab-srs-pill.due {
+      background: #ffebee;
+      color: #c62828;
+      border-color: #ef9a9a;
+    }
+    .vocab-srs-pill.deep {
+      background: #e8f5e9;
+      color: #2e7d32;
+      border-color: #a5d6a7;
+    }
+    .vocab-srs-dots {
+      display: inline-flex;
+      align-items: center;
+      gap: 2.5px;
+    }
+    .vocab-srs-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #e8d5df;
+    }
+    .vocab-srs-dot.on { background: #ec407a; }
+    .vocab-srs-dot.on.deep { background: #43a047; }
+
+    /* Thanh nhắc nhanh có từ đến hạn SRS ngay trong tab Danh sách */
+    .vocab-srs-alert-bar {
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      background: linear-gradient(135deg, #fff5f7 0%, #ffe4ec 100%);
+      border: 1.5px solid #f49ab6;
+      border-radius: 13px;
+      padding: 9px 12px;
+      margin-bottom: 9px;
+    }
+    .vocab-srs-alert-bar.show { display: flex; }
+    .vocab-srs-alert-txt {
+      font-size: 12px;
+      font-weight: 700;
+      color: #880e4f;
+      line-height: 1.35;
+    }
+
+    /* Giao diện khu vực Ôn tập Spaced Repetition (SRS) cho Từ vựng */
+    .vsrs-summary-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 7px;
+      margin-bottom: 10px;
+    }
+    .vsrs-stat-box {
+      background: #ffffff;
+      border: 1px solid #f4d6e3;
+      border-radius: 13px;
+      padding: 9px 10px;
+      text-align: center;
+      box-shadow: 0 2px 7px rgba(236, 64, 122, 0.05);
+    }
+    .vsrs-stat-box.due-box {
+      background: linear-gradient(135deg, #fff5f5 0%, #ffebee 100%);
+      border-color: #ef9a9a;
+    }
+    .vsrs-stat-box.deep-box {
+      background: linear-gradient(135deg, #f1faf2 0%, #e8f5e9 100%);
+      border-color: #a5d6a7;
+    }
+    .vsrs-stat-num {
+      font-family: 'SF Mono', 'Consolas', 'Courier New', monospace;
+      font-size: 19px;
+      font-weight: 800;
+      color: #c2185b;
+      line-height: 1.15;
+    }
+    .vsrs-stat-box.due-box .vsrs-stat-num { color: #c62828; }
+    .vsrs-stat-box.deep-box .vsrs-stat-num { color: #2e7d32; }
+    .vsrs-stat-lbl {
+      font-size: 10.5px;
+      font-weight: 700;
+      color: #7b5d6b;
+      margin-top: 2px;
+    }
+
+    .vsrs-card-meta-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-bottom: 8px;
+    }
+    .vsrs-deck-chip {
+      font-size: 11px;
+      font-weight: 700;
+      color: #6a1b9a;
+      background: #f3e5f5;
+      padding: 3px 9px;
+      border-radius: 999px;
+      max-width: 65%;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    .vsrs-rate-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 7px;
+      margin-bottom: 9px;
+    }
+    .vsrs-rate-btn {
+      border: 1.5px solid transparent;
+      border-radius: 12px;
+      padding: 9px 8px;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+      transition: transform 0.12s, filter 0.14s;
+    }
+    .vsrs-rate-btn:active { transform: scale(0.96); }
+    .vsrs-rate-btn:hover { filter: brightness(0.96); }
+    .vsrs-rate-main {
+      font-size: 13px;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+    .vsrs-rate-sub {
+      font-size: 10.5px;
+      font-weight: 700;
+      opacity: 0.88;
+    }
+    .vsrs-btn-again { background: #ffebee; border-color: #ef9a9a; color: #b71c1c; }
+    .vsrs-btn-hard  { background: #fff3e0; border-color: #ffcc80; color: #e65100; }
+    .vsrs-btn-good  { background: #43a047; border-color: #2e7d32; color: #ffffff; }
+    .vsrs-btn-easy  { background: #e3f2fd; border-color: #90caf9; color: #0d47a1; }
+    .vsrs-btn-good .fc-kbd {
+      background: rgba(255, 255, 255, 0.22);
+      border-color: rgba(255, 255, 255, 0.48);
+      color: #ffffff;
+    }
+
+    /* Biểu đồ dự báo lịch ôn 7 ngày tới */
+    .vsrs-forecast-grid {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 5px;
+      margin-top: 8px;
+    }
+    .vsrs-fc-day {
+      background: #fff6f9;
+      border: 1px solid #f4c8db;
+      border-radius: 10px;
+      padding: 7px 3px;
+      text-align: center;
+    }
+    .vsrs-fc-day.has-cards {
+      background: #fce4ec;
+      border-color: #f48fb1;
+    }
+    .vsrs-fc-cnt {
+      font-family: 'SF Mono', 'Consolas', 'Courier New', monospace;
+      font-size: 14px;
+      font-weight: 800;
+      color: #ad1457;
+    }
+    .vsrs-fc-lbl {
+      font-size: 9.5px;
+      font-weight: 700;
+      color: #7b5d6b;
+      margin-top: 2px;
+    }
 
     /* Nút loa phát âm dùng chung */
     .btn-speak {
@@ -4545,11 +4761,29 @@
       .vocab-deck-meta { font-size: 13px; margin-bottom: 6px; }
 
       .vocab-subtabs {
+        grid-template-columns: repeat(6, 1fr);
         padding: 5px;
         gap: 6px;
         border-radius: 14px;
         margin-bottom: 14px;
       }
+      #vocabSrsArea {
+        max-width: 820px;
+        margin: 0 auto;
+      }
+      .vsrs-summary-grid {
+        grid-template-columns: repeat(4, 1fr);
+        gap: 11px;
+        margin-bottom: 14px;
+      }
+      .vsrs-stat-num { font-size: 23px; }
+      .vsrs-rate-grid {
+        grid-template-columns: repeat(4, 1fr);
+        gap: 10px;
+        margin-bottom: 12px;
+      }
+      .vsrs-rate-btn { padding: 12px 10px; }
+      .vsrs-rate-main { font-size: 13.5px; }
       .vocab-subtab-btn {
         flex-direction: row;
         justify-content: center;
@@ -4981,7 +5215,10 @@
         <button id="tabBtnProfile" class="tab-btn active" onclick="switchTab('profile')"><span class="tab-ico">👤</span><span>Cá nhân</span></button>
         <button id="tabBtnStats" class="tab-btn" onclick="switchTab('stats')"><span class="tab-ico">📊</span><span>Thống kê</span></button>
         <button id="tabBtnPomo" class="tab-btn" onclick="switchTab('pomo')"><span class="tab-ico">⏱️</span><span>Pomo</span></button>
-        <button id="tabBtnVocab" class="tab-btn" onclick="switchTab('vocab')"><span class="tab-ico">📖</span><span>Từ vựng</span></button>
+        <button id="tabBtnVocab" class="tab-btn" onclick="switchTab('vocab')">
+          <span class="tab-ico">📖</span><span>Từ vựng</span>
+          <span id="vocabDueBadge" class="tab-due-badge">0</span>
+        </button>
         <button id="tabBtnGarden" class="tab-btn" onclick="switchTab('garden')">
           <span class="tab-ico">🌱</span><span>Cây</span>
           <span id="gardenTabDot" class="tab-water-dot"></span>
@@ -5773,11 +6010,15 @@
         </div>
       </div>
 
-      <!-- Thanh 5 chế độ học từ vựng -->
+      <!-- Thanh 6 chế độ học từ vựng -->
       <div class="vocab-subtabs">
         <button id="vSubBtnList" class="vocab-subtab-btn active" onclick="switchVocabSubtab('list')"><span>📋</span><span>Danh sách</span></button>
         <button id="vSubBtnImport" class="vocab-subtab-btn" onclick="switchVocabSubtab('import')"><span>📥</span><span>Nhập nhanh</span></button>
         <button id="vSubBtnFlashcard" class="vocab-subtab-btn" onclick="switchVocabSubtab('flashcard')"><span>🃏</span><span>Flashcard</span></button>
+        <button id="vSubBtnSrs" class="vocab-subtab-btn" onclick="switchVocabSubtab('srs')">
+          <span>🧠</span><span>Ôn SRS</span>
+          <span id="vocabSubSrsBadge" class="vocab-sub-badge">0</span>
+        </button>
         <button id="vSubBtnMcq" class="vocab-subtab-btn" onclick="switchVocabSubtab('mcq')"><span>📝</span><span>Trắc nghiệm</span></button>
         <button id="vSubBtnGames" class="vocab-subtab-btn" onclick="switchVocabSubtab('games')"><span>🎮</span><span>Trò chơi</span></button>
       </div>
@@ -5802,11 +6043,17 @@
           </details>
         </div>
 
+        <div id="vocabSrsAlertBar" class="vocab-srs-alert-bar">
+          <span id="vocabSrsAlertTxt" class="vocab-srs-alert-txt">🧠 Có từ đã học đến hạn ôn tập Spaced Repetition hôm nay!</span>
+          <button class="btn-mini btn-mini-primary" style="white-space:nowrap;" onclick="switchVocabSubtab('srs')">🧠 Ôn ngay</button>
+        </div>
+
         <div class="todo-filter-bar">
-          <div class="todo-filter-chips">
+          <div class="todo-filter-chips" style="flex-wrap:wrap;">
             <button id="vListFilterAll" class="todo-filter-chip active" onclick="setVocabListFilter('all')">Tất cả</button>
-            <button id="vListFilterLearning" class="todo-filter-chip" onclick="setVocabListFilter('learning')">Cần ôn</button>
+            <button id="vListFilterLearning" class="todo-filter-chip" onclick="setVocabListFilter('learning')">Chưa thuộc</button>
             <button id="vListFilterMastered" class="todo-filter-chip" onclick="setVocabListFilter('mastered')">Đã thuộc ⭐</button>
+            <button id="vListFilterSrsDue" class="todo-filter-chip" onclick="setVocabListFilter('srs_due')">🧠 Đến hạn SRS</button>
           </div>
           <button class="btn-link-tag" onclick="switchVocabSubtab('import')">📥 Nhập kiểu Quizlet ▸</button>
         </div>
@@ -5898,6 +6145,11 @@
       <!-- CHẾ ĐỘ 3: FLASHCARD 3D LẬT THẺ + PHÁT ÂM -->
       <div id="vocabViewFlashcard" class="vocab-view">
         <div id="vocabFlashcardArea"></div>
+      </div>
+
+      <!-- CHẾ ĐỘ 3.5: ÔN TẬP SPACED REPETITION (SRS) CHO TỪ VỰNG ĐÃ HỌC -->
+      <div id="vocabViewSrs" class="vocab-view">
+        <div id="vocabSrsArea"></div>
       </div>
 
       <!-- CHẾ ĐỘ 4: TRẮC NGHIỆM (MULTIPLE CHOICE + NGHE CHỌN NGHĨA) -->
@@ -8690,6 +8942,20 @@
     let fcOnlyUnmastered = false;
     let fcSessionDone = 0;
     let fcSessionRemembered = 0;
+    let fcOnlySrsDue = false;
+
+    // Vocab Spaced Repetition (SRS) state
+    const VOCAB_SRS_INTERVALS_KEY = 'POMO_VOCAB_SRS_INTERVALS_V1';
+    const DEFAULT_VOCAB_SRS_INTERVALS = [1, 3, 7, 14, 30];
+    let srsScope = 'deck'; // 'deck' | 'all'
+    let srsQueue = [];     // array of { card, deckId, deckName }
+    let srsIndex = 0;
+    let srsFlipped = false;
+    let srsSwapFrontBack = false;
+    let srsSessionDone = 0;
+    let srsSessionPassed = 0;
+    let srsSessionAgain = 0;
+    let srsCramMode = false;
 
     // MCQ state
     let mcqMode = 'en2vi'; // 'en2vi' | 'vi2en' | 'listen'
@@ -8897,9 +9163,549 @@
       return found || vocabState.decks[0];
     }
 
+
+    // ==================== SPACED REPETITION (SRS) CHO TỪ VỰNG ĐÃ HỌC ====================
+
+    function loadVocabSrsIntervals() {
+      try {
+        const raw = localStorage.getItem(VOCAB_SRS_INTERVALS_KEY);
+        if (raw) {
+          const arr = JSON.parse(raw);
+          if (Array.isArray(arr) && arr.length === 5 && arr.every(function(n) { return Number(n) >= 1; })) {
+            return arr.map(function(n) { return Math.round(Number(n)); });
+          }
+        }
+      } catch (e) {}
+      return DEFAULT_VOCAB_SRS_INTERVALS.slice();
+    }
+
+    function saveVocabSrsIntervalsFromUI() {
+      const vals = [];
+      for (let i = 1; i <= 5; i++) {
+        const el = document.getElementById('vsrsInt' + i);
+        const v = parseInt(el && el.value, 10);
+        if (isNaN(v) || v < 1 || v > 365) {
+          showNotice('Khoảng cách ngày SRS phải từ 1 đến 365 ngày nhé!', 'warning');
+          return;
+        }
+        vals.push(v);
+      }
+      vals.sort(function(a, b) { return a - b; });
+      try { localStorage.setItem(VOCAB_SRS_INTERVALS_KEY, JSON.stringify(vals)); } catch (e) {}
+      renderVocabSrsUI(false);
+      showNotice('✅ Đã lưu chu kỳ SRS từ vựng: ' + vals.join(' → ') + ' ngày!', 'success');
+    }
+
+    function resetVocabSrsIntervals() {
+      try { localStorage.setItem(VOCAB_SRS_INTERVALS_KEY, JSON.stringify(DEFAULT_VOCAB_SRS_INTERVALS)); } catch (e) {}
+      renderVocabSrsUI(false);
+      showNotice('↩ Đã đặt lại chu kỳ SRS chuẩn: 1 → 3 → 7 → 14 → 30 ngày.', 'success');
+    }
+
+    function getSrsIntervalForLevel(level, intervalsArr) {
+      const ivs = intervalsArr || loadVocabSrsIntervals();
+      const lv = Math.max(1, Math.round(Number(level) || 1));
+      if (lv <= ivs.length) return ivs[lv - 1];
+      let days = ivs[ivs.length - 1];
+      for (let k = ivs.length; k < lv; k++) {
+        days = Math.min(180, Math.round(days * 1.8));
+      }
+      return days;
+    }
+
+    // Tự động chuyển các từ đã đánh dấu "Đã thuộc" trước đó vào hệ thống SRS
+    function migrateMasteredCardsToSrs() {
+      if (!vocabState || !Array.isArray(vocabState.decks)) return;
+      const todayIso = getLocalTodayIso();
+      let changed = false;
+      vocabState.decks.forEach(function(d) {
+        (d.cards || []).forEach(function(c) {
+          if (c.mastered && (!c.srs || !c.srs.nextReview)) {
+            c.srs = {
+              level: 1,
+              intervalDays: 1,
+              nextReview: todayIso,
+              lastReview: '',
+              learnedDate: todayIso,
+              reviews: 1,
+              lapses: 0
+            };
+            changed = true;
+          }
+        });
+      });
+      if (changed) saveVocabState();
+    }
+
+    function enrollCardInSrs(card) {
+      if (!card) return;
+      const todayIso = getLocalTodayIso();
+      const ivs = loadVocabSrsIntervals();
+      card.mastered = true;
+      if (!card.srs || !card.srs.nextReview) {
+        card.srs = {
+          level: 1,
+          intervalDays: ivs[0],
+          nextReview: offsetIsoDate(todayIso, ivs[0]),
+          lastReview: todayIso,
+          learnedDate: todayIso,
+          reviews: 1,
+          lapses: 0
+        };
+      } else if (card.srs.nextReview <= todayIso) {
+        applyVocabSrsRating(card, 'good');
+      }
+    }
+
+    function previewSrsNextDays(card, rating) {
+      const ivs = loadVocabSrsIntervals();
+      const curLv = (card && card.srs && Number(card.srs.level)) || 1;
+      const curIv = (card && card.srs && Number(card.srs.intervalDays)) || ivs[0];
+      if (rating === 'again') return ivs[0];
+      if (rating === 'hard') {
+        if (curLv <= 1) return ivs[0];
+        return Math.max(1, Math.min(curIv, Math.round(curIv * 0.8) || 1));
+      }
+      if (rating === 'easy') return getSrsIntervalForLevel(curLv + 2, ivs);
+      return getSrsIntervalForLevel(curLv + 1, ivs);
+    }
+
+    function applyVocabSrsRating(card, rating) {
+      if (!card) return null;
+      const todayIso = getLocalTodayIso();
+      const ivs = loadVocabSrsIntervals();
+      if (!card.srs) {
+        card.srs = {
+          level: 1,
+          intervalDays: ivs[0],
+          nextReview: todayIso,
+          lastReview: '',
+          learnedDate: todayIso,
+          reviews: 0,
+          lapses: 0
+        };
+      }
+      const nextDays = previewSrsNextDays(card, rating);
+      if (rating === 'again') {
+        card.srs.level = 1;
+        card.srs.lapses = (Number(card.srs.lapses) || 0) + 1;
+      } else if (rating === 'hard') {
+        card.srs.level = Math.max(1, Number(card.srs.level) || 1);
+        card.srs.reviews = (Number(card.srs.reviews) || 0) + 1;
+      } else if (rating === 'easy') {
+        card.srs.level = (Number(card.srs.level) || 1) + 2;
+        card.srs.reviews = (Number(card.srs.reviews) || 0) + 1;
+      } else {
+        card.srs.level = (Number(card.srs.level) || 1) + 1;
+        card.srs.reviews = (Number(card.srs.reviews) || 0) + 1;
+      }
+      card.srs.intervalDays = nextDays;
+      card.srs.lastReview = todayIso;
+      card.srs.nextReview = offsetIsoDate(todayIso, nextDays);
+      card.mastered = true;
+      return { level: card.srs.level, nextDays: nextDays, nextReview: card.srs.nextReview };
+    }
+
+    function isVocabCardSrsDue(card, todayIso) {
+      if (!card || !card.mastered || !card.srs || !card.srs.nextReview) return false;
+      const t = todayIso || getLocalTodayIso();
+      return card.srs.nextReview <= t;
+    }
+
+    function getVocabSrsPool(scope) {
+      if (!vocabState) loadVocabState();
+      const decks = (scope === 'all') ? (vocabState.decks || []) : [getActiveVocabDeck()];
+      const list = [];
+      decks.forEach(function(d) {
+        if (!d) return;
+        (d.cards || []).forEach(function(c) {
+          if (c.mastered && c.srs && c.srs.nextReview) {
+            list.push({ card: c, deckId: d.id, deckName: d.name });
+          }
+        });
+      });
+      return list;
+    }
+
+    function countVocabSrsDue(scope) {
+      const todayIso = getLocalTodayIso();
+      return getVocabSrsPool(scope).filter(function(item) {
+        return item.card.srs.nextReview <= todayIso;
+      }).length;
+    }
+
+    function updateVocabSrsBadges() {
+      const totalDueAll = countVocabSrsDue('all');
+      const deckDue = countVocabSrsDue('deck');
+
+      const topBadge = document.getElementById('vocabDueBadge');
+      if (topBadge) {
+        if (totalDueAll > 0) {
+          topBadge.textContent = totalDueAll > 99 ? '99+' : String(totalDueAll);
+          topBadge.classList.add('show');
+        } else {
+          topBadge.textContent = '0';
+          topBadge.classList.remove('show');
+        }
+      }
+
+      const subBadge = document.getElementById('vocabSubSrsBadge');
+      if (subBadge) {
+        const showCnt = deckDue > 0 ? deckDue : totalDueAll;
+        if (showCnt > 0) {
+          subBadge.textContent = showCnt > 99 ? '99+' : String(showCnt);
+          subBadge.classList.add('show');
+        } else {
+          subBadge.textContent = '0';
+          subBadge.classList.remove('show');
+        }
+      }
+
+      const alertBar = document.getElementById('vocabSrsAlertBar');
+      const alertTxt = document.getElementById('vocabSrsAlertTxt');
+      if (alertBar && alertTxt) {
+        if (deckDue > 0) {
+          alertTxt.innerHTML = '🧠 Có <b>' + deckDue + ' từ đã học</b> trong bộ này đến hạn ôn tập Spaced Repetition hôm nay!';
+          alertBar.classList.add('show');
+        } else if (totalDueAll > 0) {
+          alertTxt.innerHTML = '🧠 Có <b>' + totalDueAll + ' từ đã học</b> (ở các bộ khác) đến hạn ôn SRS hôm nay!';
+          alertBar.classList.add('show');
+        } else {
+          alertBar.classList.remove('show');
+        }
+      }
+
+      updateProfileQuickHub();
+    }
+
+    function buildVocabSrsBadgeHtml(card) {
+      if (!card || !card.mastered || !card.srs || !card.srs.nextReview) return '';
+      const todayIso = getLocalTodayIso();
+      const lv = Math.max(1, Number(card.srs.level) || 1);
+      const daysUntil = diffIsoDays(todayIso, card.srs.nextReview);
+      const isDeep = lv >= 4 || (Number(card.srs.intervalDays) || 0) >= 14;
+
+      let pillCls = 'vocab-srs-pill';
+      let label = '';
+      if (daysUntil < 0) {
+        pillCls += ' due';
+        label = '⚠️ Quá hạn ' + Math.abs(daysUntil) + ' ngày • Cấp ' + lv;
+      } else if (daysUntil === 0) {
+        pillCls += ' due';
+        label = '🔔 Đến hạn ôn hôm nay • Cấp ' + lv;
+      } else {
+        if (isDeep) pillCls += ' deep';
+        const dTxt = daysUntil === 1 ? 'ngày mai' : ('sau ' + daysUntil + ' ngày');
+        label = '🧠 Cấp ' + lv + ' • Ôn ' + dTxt + ' (' + formatShortDDMM(card.srs.nextReview) + ')';
+      }
+
+      let dotsHtml = '<span class="vocab-srs-dots" title="Mức độ ghi nhớ SRS: Cấp ' + lv + '/5">';
+      for (let i = 1; i <= 5; i++) {
+        dotsHtml += '<span class="vocab-srs-dot' + (i <= lv ? (' on' + (isDeep ? ' deep' : '')) : '') + '"></span>';
+      }
+      dotsHtml += '</span>';
+
+      return '<div class="vocab-srs-row"><span class="' + pillCls + '">' + label + '</span>' + dotsHtml + '</div>';
+    }
+
+    function setVocabSrsScope(sc) {
+      srsScope = (sc === 'all') ? 'all' : 'deck';
+      srsCramMode = false;
+      initVocabSrsSession(false);
+    }
+
+    function toggleSrsSwap() {
+      srsSwapFrontBack = !srsSwapFrontBack;
+      srsFlipped = false;
+      renderVocabSrsUI(false);
+    }
+
+    function initVocabSrsSession(doShuffle, cramAhead) {
+      migrateMasteredCardsToSrs();
+      const todayIso = getLocalTodayIso();
+      srsCramMode = !!cramAhead;
+
+      let pool = getVocabSrsPool(srsScope);
+      if (!srsCramMode) {
+        pool = pool.filter(function(item) { return item.card.srs.nextReview <= todayIso; });
+        pool.sort(function(a, b) {
+          if (a.card.srs.nextReview !== b.card.srs.nextReview) {
+            return a.card.srs.nextReview < b.card.srs.nextReview ? -1 : 1;
+          }
+          return (a.card.srs.level || 1) - (b.card.srs.level || 1);
+        });
+      } else {
+        pool.sort(function(a, b) {
+          return a.card.srs.nextReview < b.card.srs.nextReview ? -1 : 1;
+        });
+      }
+
+      srsQueue = doShuffle ? shuffleArrayCopy(pool) : pool;
+      srsIndex = 0;
+      srsFlipped = false;
+      srsSessionDone = 0;
+      srsSessionPassed = 0;
+      srsSessionAgain = 0;
+      renderVocabSrsUI(true);
+    }
+
+    function flipCurrentSrsCard(forceSpeak) {
+      srsFlipped = !srsFlipped;
+      const cardEl = document.getElementById('srsCardInner');
+      if (cardEl) cardEl.classList.toggle('flipped', srsFlipped);
+      const curItem = srsQueue[srsIndex];
+      if (!curItem || !curItem.card) return;
+      if (forceSpeak || (vocabPrefs.autoSpeak && srsSwapFrontBack && srsFlipped)) {
+        speakVocabWord(curItem.card.term, document.getElementById('srsMainSpeakBtn'));
+      }
+    }
+
+    function moveSrsCard(delta) {
+      if (srsQueue.length === 0) return;
+      srsIndex = (srsIndex + delta + srsQueue.length) % srsQueue.length;
+      srsFlipped = false;
+      renderVocabSrsUI(true);
+    }
+
+    function rateSrsCard(rating) {
+      const curItem = srsQueue[srsIndex];
+      if (!curItem || !curItem.card) return;
+
+      const deck = vocabState.decks.find(function(d) { return d.id === curItem.deckId; });
+      const orig = deck && (deck.cards || []).find(function(x) { return x.id === curItem.card.id; });
+      if (orig) {
+        applyVocabSrsRating(orig, rating);
+        saveVocabState();
+        renderVocabDeckBar();
+      }
+
+      srsSessionDone += 1;
+      if (rating === 'again') {
+        srsSessionAgain += 1;
+        srsQueue.push(curItem);
+      } else {
+        srsSessionPassed += 1;
+      }
+
+      srsIndex += 1;
+      srsFlipped = false;
+      renderVocabSrsUI(true);
+    }
+
+    function buildSrsForecastHtml(learnedPool) {
+      const todayIso = getLocalTodayIso();
+      let html = '<div class="vsrs-forecast-grid">';
+      for (let d = 1; d <= 7; d++) {
+        const targetIso = offsetIsoDate(todayIso, d);
+        const cnt = learnedPool.filter(function(item) { return item.card.srs.nextReview === targetIso; }).length;
+        const lbl = d === 1 ? 'Mai' : formatShortDDMM(targetIso);
+        html +=
+          '<div class="vsrs-fc-day' + (cnt > 0 ? ' has-cards' : '') + '">' +
+            '<div class="vsrs-fc-cnt">' + cnt + '</div>' +
+            '<div class="vsrs-fc-lbl">' + lbl + '</div>' +
+          '</div>';
+      }
+      html += '</div>';
+      return html;
+    }
+
+    function buildSrsSettingsDetailsHtml() {
+      const ivs = loadVocabSrsIntervals();
+      return '<div class="card" style="margin-top:10px;">' +
+        '<details>' +
+          '<summary>' +
+            '<span style="font-size:12px;">⚙️ Tùy chỉnh chu kỳ Spaced Repetition từ vựng (' + ivs.join(' → ') + ' ngày)</span>' +
+            '<span style="font-size:11px;color:#c2185b;">Mở ▾</span>' +
+          '</summary>' +
+          '<div class="ringtone-body">' +
+            '<div style="font-size:11px;color:#8d6374;">Số ngày giãn cách theo 5 cấp độ ghi nhớ (từ Cấp 6 trở đi tự động nhân ×1.8):</div>' +
+            '<div class="sr-interval-row">' +
+              '<div class="sr-interval-cell"><span>Cấp 1</span><input type="number" id="vsrsInt1" min="1" max="365" value="' + ivs[0] + '" /></div>' +
+              '<div class="sr-interval-cell"><span>Cấp 2</span><input type="number" id="vsrsInt2" min="1" max="365" value="' + ivs[1] + '" /></div>' +
+              '<div class="sr-interval-cell"><span>Cấp 3</span><input type="number" id="vsrsInt3" min="1" max="365" value="' + ivs[2] + '" /></div>' +
+              '<div class="sr-interval-cell"><span>Cấp 4</span><input type="number" id="vsrsInt4" min="1" max="365" value="' + ivs[3] + '" /></div>' +
+              '<div class="sr-interval-cell"><span>Cấp 5</span><input type="number" id="vsrsInt5" min="1" max="365" value="' + ivs[4] + '" /></div>' +
+            '</div>' +
+            '<div class="btn-row">' +
+              '<button class="btn-mini btn-mini-primary" onclick="saveVocabSrsIntervalsFromUI()">💾 Lưu chu kỳ SRS</button>' +
+              '<button class="btn-mini btn-mini-soft" onclick="resetVocabSrsIntervals()">↩ Mặc định (1-3-7-14-30)</button>' +
+            '</div>' +
+          '</div>' +
+        '</details>' +
+      '</div>';
+    }
+
+    function renderVocabSrsUI(shouldAutoSpeak) {
+      const area = document.getElementById('vocabSrsArea');
+      if (!area) return;
+
+      const todayIso = getLocalTodayIso();
+      const deckDueCnt = countVocabSrsDue('deck');
+      const allDueCnt = countVocabSrsDue('all');
+      const learnedPool = getVocabSrsPool(srsScope);
+
+      const dueCount = learnedPool.filter(function(x) { return x.card.srs.nextReview <= todayIso; }).length;
+      const consolidatingCount = learnedPool.filter(function(x) {
+        return x.card.srs.nextReview > todayIso && (x.card.srs.level || 1) < 4;
+      }).length;
+      const deepCount = learnedPool.filter(function(x) {
+        return (x.card.srs.level || 1) >= 4 || (x.card.srs.intervalDays || 0) >= 14;
+      }).length;
+
+      const scopeAndStatsHtml =
+        '<div class="fc-toolbar">' +
+          '<div style="display:flex;gap:5px;flex-wrap:wrap;">' +
+            '<button class="fc-pill-btn' + (srsScope === 'deck' ? ' active' : '') + '" onclick="this.blur(); setVocabSrsScope(\'deck\')">📚 Bộ này (' + deckDueCnt + ')</button>' +
+            '<button class="fc-pill-btn' + (srsScope === 'all' ? ' active' : '') + '" onclick="this.blur(); setVocabSrsScope(\'all\')">🌐 Tất cả bộ (' + allDueCnt + ')</button>' +
+            '<button class="fc-pill-btn' + (srsSwapFrontBack ? ' active' : '') + '" onclick="this.blur(); toggleSrsSwap()">⇄ ' + (srsSwapFrontBack ? 'Việt → Anh' : 'Anh → Việt') + '</button>' +
+            '<button class="fc-pill-btn" onclick="this.blur(); initVocabSrsSession(true, srsCramMode)">🔀 Trộn</button>' +
+          '</div>' +
+          (srsQueue.length > 0 && srsIndex < srsQueue.length
+            ? '<span class="game-hud-pill">' + (srsIndex + 1) + ' / ' + srsQueue.length + '</span>'
+            : '<span class="game-hud-pill green">✨ ' + learnedPool.length + ' từ trong SRS</span>') +
+        '</div>' +
+        '<div class="vsrs-summary-grid">' +
+          '<div class="vsrs-stat-box due-box"><div class="vsrs-stat-num">' + dueCount + '</div><div class="vsrs-stat-lbl">🔴 Cần ôn hôm nay</div></div>' +
+          '<div class="vsrs-stat-box"><div class="vsrs-stat-num">' + consolidatingCount + '</div><div class="vsrs-stat-lbl">🟡 Đang củng cố</div></div>' +
+          '<div class="vsrs-stat-box deep-box"><div class="vsrs-stat-num">' + deepCount + '</div><div class="vsrs-stat-lbl">🟢 Nhớ sâu (Cấp 4+)</div></div>' +
+          '<div class="vsrs-stat-box"><div class="vsrs-stat-num">' + learnedPool.length + '</div><div class="vsrs-stat-lbl">⭐ Tổng từ đã học</div></div>' +
+        '</div>';
+
+      if (learnedPool.length === 0) {
+        area.innerHTML = scopeAndStatsHtml +
+          '<div class="card" style="text-align:center;padding:22px 14px;">' +
+            '<div style="font-size:36px;margin-bottom:6px;">🌱</div>' +
+            '<div style="font-size:15.5px;font-weight:800;color:#880e4f;margin-bottom:5px;">Chưa có từ vựng nào vào lịch Spaced Repetition</div>' +
+            '<div style="font-size:12.5px;color:#5f6368;line-height:1.5;margin-bottom:13px;">' +
+              'Mỗi khi bạn bấm <b>✅ Đã thuộc</b> trong <b>Flashcard</b> hoặc đánh dấu <b>⭐</b> trong <b>Danh sách</b>, từ đó sẽ tự động được xếp lịch ôn theo chu kỳ trí nhớ tối ưu (<b>1 → 3 → 7 → 14 → 30 ngày</b>) tại đây!' +
+            '</div>' +
+            '<button class="btn btn-start" onclick="switchVocabSubtab(\'flashcard\')">🃏 Sang Flashcard học từ mới ngay</button>' +
+          '</div>' +
+          buildSrsSettingsDetailsHtml();
+        return;
+      }
+
+      if (srsQueue.length === 0 || srsIndex >= srsQueue.length) {
+        const finishedJustNow = srsSessionDone > 0;
+        const xpEarn = Math.min(45, Math.max(8, srsSessionPassed * 4));
+        area.innerHTML = scopeAndStatsHtml +
+          '<div class="card" style="text-align:center;padding:20px 14px;">' +
+            '<div style="font-size:38px;margin-bottom:6px;">' + (finishedJustNow ? '🎉' : '✨') + '</div>' +
+            '<div style="font-size:16.5px;font-weight:800;color:#2e7d32;margin-bottom:5px;">' +
+              (finishedJustNow
+                ? 'Hoàn thành phiên ôn Spaced Repetition!'
+                : 'Tuyệt vời! Bạn đã ôn sạch các từ đến hạn hôm nay!') +
+            '</div>' +
+            (finishedJustNow
+              ? '<div style="font-size:12.5px;color:#5f6368;margin-bottom:11px;">Đã ôn <b>' + srsSessionPassed + '</b> từ đạt chuẩn' + (srsSessionAgain > 0 ? (' • ' + srsSessionAgain + ' lượt quên đã củng cố lại') : '') + '.</div>'
+              : '<div style="font-size:12px;color:#5f6368;margin-bottom:11px;">Trí nhớ dài hạn của bạn đang rất ổn định — xem lịch ôn 7 ngày tới bên dưới nhé:</div>') +
+            '<div style="text-align:left;margin-bottom:13px;">' +
+              '<div style="font-size:11.5px;font-weight:800;color:#880e4f;">📅 Dự báo số từ đến hạn 7 ngày tới:</div>' +
+              buildSrsForecastHtml(learnedPool) +
+            '</div>' +
+            '<div class="btn-row">' +
+              (finishedJustNow
+                ? '<button class="btn btn-start" onclick="awardVocabXP(' + xpEarn + ', \'Ôn tập SRS từ vựng\'); srsSessionDone=0; renderVocabSrsUI(false);">🎁 Nhận +' + xpEarn + ' XP</button>'
+                : '<button class="btn btn-start" onclick="switchVocabSubtab(\'flashcard\')">🃏 Học thêm từ mới</button>') +
+              '<button class="btn btn-pause" onclick="initVocabSrsSession(false, true)">🔥 Ôn sớm tất cả (' + learnedPool.length + ' từ)</button>' +
+            '</div>' +
+          '</div>' +
+          buildSrsSettingsDetailsHtml();
+        return;
+      }
+
+      const curItem = srsQueue[srsIndex];
+      const cur = curItem.card;
+      const lv = Math.max(1, Number(cur.srs && cur.srs.level) || 1);
+      const daysUntil = diffIsoDays(todayIso, cur.srs.nextReview);
+      let dueStatusTxt = srsCramMode
+        ? ('🔥 Ôn sớm • Cấp ' + lv)
+        : (daysUntil < 0
+          ? ('⚠️ Quá hạn ' + Math.abs(daysUntil) + ' ngày • Cấp ' + lv)
+          : ('📌 Đến hạn hôm nay • Cấp ' + lv));
+
+      const frontMain = srsSwapFrontBack ? cur.meaning : cur.term;
+      const frontTag = srsSwapFrontBack ? '🇻🇳 NGHĨA' : '🔊 TỪ VỰNG';
+      const backMain = srsSwapFrontBack ? cur.term : cur.meaning;
+      const backTag = srsSwapFrontBack ? '🔊 TỪ VỰNG' : '🇻🇳 NGHĨA';
+
+      const hardDays = previewSrsNextDays(cur, 'hard');
+      const goodDays = previewSrsNextDays(cur, 'good');
+      const easyDays = previewSrsNextDays(cur, 'easy');
+
+      area.innerHTML =
+        scopeAndStatsHtml +
+        '<div class="vsrs-card-meta-bar">' +
+          '<span class="vsrs-deck-chip">📚 ' + escapeHtml(curItem.deckName) + '</span>' +
+          '<span class="vocab-srs-pill' + (daysUntil <= 0 && !srsCramMode ? ' due' : '') + '">' + dueStatusTxt + '</span>' +
+        '</div>' +
+        '<div class="fc-scene" onclick="flipCurrentSrsCard(false)">' +
+          '<div id="srsCardInner" class="fc-card' + (srsFlipped ? ' flipped' : '') + '">' +
+            '<div class="fc-face fc-front">' +
+              '<span class="fc-face-tag">' + frontTag + '</span>' +
+              (!srsSwapFrontBack
+                ? '<button class="btn-speak fc-speak-corner" title="Phát âm (M)" onclick="event.stopPropagation(); speakVocabWord(\'' + escapeJs(cur.term) + '\', this)">🔊</button>'
+                : '') +
+              '<div class="fc-main-word">' + escapeHtml(frontMain) + '</div>' +
+              (!srsSwapFrontBack && cur.ipa ? '<div class="fc-ipa">' + escapeHtml(cur.ipa) + '</div>' : '') +
+              '<div class="fc-tap-hint">👆 Chạm để lật xem đáp án <kbd class="fc-kbd">Space • Lật & Đọc</kbd></div>' +
+            '</div>' +
+            '<div class="fc-face fc-back">' +
+              '<span class="fc-face-tag">' + backTag + '</span>' +
+              '<button class="btn-speak fc-speak-corner" title="Phát âm từ (M)" onclick="event.stopPropagation(); speakVocabWord(\'' + escapeJs(cur.term) + '\', this)">🔊</button>' +
+              '<div class="fc-main-word" style="font-size:22px;">' + escapeHtml(backMain) + '</div>' +
+              (srsSwapFrontBack && cur.ipa ? '<div class="fc-ipa">' + escapeHtml(cur.ipa) + '</div>' : '') +
+              (cur.example
+                ? '<div class="fc-example" onclick="event.stopPropagation(); speakVocabWord(\'' + escapeJs(cur.example) + '\')">🔊 “' + escapeHtml(cur.example) + '”</div>'
+                : '') +
+              '<div class="fc-tap-hint">Đánh giá mức độ nhớ ở dưới để xếp lịch ôn kế tiếp</div>' +
+            '</div>' +
+          '</div>' +
+        '</div>' +
+        '<div class="vsrs-rate-grid">' +
+          '<button class="vsrs-rate-btn vsrs-btn-again" onclick="this.blur(); rateSrsCard(\'again\')">' +
+            '<span class="vsrs-rate-main">🔁 Quên<kbd class="fc-kbd">Shift</kbd></span>' +
+            '<span class="vsrs-rate-sub">Ôn lại ngay • +1ng</span>' +
+          '</button>' +
+          '<button class="vsrs-rate-btn vsrs-btn-hard" onclick="this.blur(); rateSrsCard(\'hard\')">' +
+            '<span class="vsrs-rate-main">😅 Khó<kbd class="fc-kbd">2</kbd></span>' +
+            '<span class="vsrs-rate-sub">+' + hardDays + ' ngày</span>' +
+          '</button>' +
+          '<button class="vsrs-rate-btn vsrs-btn-good" onclick="this.blur(); rateSrsCard(\'good\')">' +
+            '<span class="vsrs-rate-main">✅ Nhớ tốt<kbd class="fc-kbd">Enter</kbd></span>' +
+            '<span class="vsrs-rate-sub">+' + goodDays + ' ngày</span>' +
+          '</button>' +
+          '<button class="vsrs-rate-btn vsrs-btn-easy" onclick="this.blur(); rateSrsCard(\'easy\')">' +
+            '<span class="vsrs-rate-main">⚡ Rất dễ<kbd class="fc-kbd">4</kbd></span>' +
+            '<span class="vsrs-rate-sub">+' + easyDays + ' ngày</span>' +
+          '</button>' +
+        '</div>' +
+        '<div class="fc-nav-row">' +
+          '<button class="btn-mini btn-mini-soft" onclick="this.blur(); moveSrsCard(-1)">‹ Thẻ trước<kbd class="fc-kbd">←</kbd></button>' +
+          '<button id="srsMainSpeakBtn" class="btn-speak" onclick="this.blur(); speakVocabWord(\'' + escapeJs(cur.term) + '\', this)">🔊 Nghe phát âm<kbd class="fc-kbd">M</kbd></button>' +
+          '<button class="btn-mini btn-mini-soft" onclick="this.blur(); moveSrsCard(1)">Thẻ sau ›<kbd class="fc-kbd">→</kbd></button>' +
+        '</div>' +
+        '<div class="fc-shortcut-legend">' +
+          '⌨️ Phím tắt SRS: ' +
+          '<kbd>Space</kbd> Lật & Đọc • ' +
+          '<kbd>M</kbd> Đọc lại • ' +
+          '<kbd>Shift</kbd>/<kbd>1</kbd> Quên • ' +
+          '<kbd>2</kbd> Khó • ' +
+          '<kbd>Enter</kbd>/<kbd>3</kbd> Nhớ tốt • ' +
+          '<kbd>4</kbd> Rất dễ • ' +
+          '<kbd>←</kbd>/<kbd>→</kbd> Chuyển thẻ' +
+        '</div>' +
+        buildSrsSettingsDetailsHtml();
+
+      if (shouldAutoSpeak && vocabPrefs.autoSpeak && !srsSwapFrontBack) {
+        setTimeout(function() { speakVocabWord(cur.term); }, 120);
+      }
+    }
+
     function initVocabModule() {
       loadVocabPrefs();
       loadVocabState();
+      migrateMasteredCardsToSrs();
       renderVocabDeckBar();
       renderVocabList();
       updateVocabImportPreview();
@@ -8926,12 +9732,17 @@
       const statsEl = document.getElementById('vocabDeckStatsText');
       const pctEl = document.getElementById('vocabDeckPctText');
       const fillEl = document.getElementById('vocabDeckProgFill');
-      if (statsEl) statsEl.textContent = total + ' từ • ⭐ ' + mastered + ' đã thuộc';
+      const deckDue = countVocabSrsDue('deck');
+      if (statsEl) {
+        statsEl.textContent = total + ' từ • ⭐ ' + mastered + ' đã thuộc' +
+          (deckDue > 0 ? (' • 🧠 ' + deckDue + ' đến hạn SRS') : '');
+      }
       if (pctEl) pctEl.textContent = pct + '%';
       if (fillEl) {
         fillEl.style.width = pct + '%';
         fillEl.classList.toggle('all-done', total > 0 && mastered === total);
       }
+      updateVocabSrsBadges();
     }
 
     function onVocabDeckChange() {
@@ -9008,6 +9819,7 @@
         list: 'vSubBtnList',
         import: 'vSubBtnImport',
         flashcard: 'vSubBtnFlashcard',
+        srs: 'vSubBtnSrs',
         mcq: 'vSubBtnMcq',
         games: 'vSubBtnGames'
       };
@@ -9015,6 +9827,7 @@
         list: 'vocabViewList',
         import: 'vocabViewImport',
         flashcard: 'vocabViewFlashcard',
+        srs: 'vocabViewSrs',
         mcq: 'vocabViewMcq',
         games: 'vocabViewGames'
       };
@@ -9033,6 +9846,7 @@
       if (vocabSubtab === 'list') renderVocabList();
       else if (vocabSubtab === 'import') updateVocabImportPreview();
       else if (vocabSubtab === 'flashcard') initFlashcardSession();
+      else if (vocabSubtab === 'srs') initVocabSrsSession(false, false);
       else if (vocabSubtab === 'mcq') initMcqSession();
       else if (vocabSubtab === 'games') renderGamesLauncher();
     }
@@ -9044,6 +9858,8 @@
       document.getElementById('vListFilterAll').classList.toggle('active', vocabListFilter === 'all');
       document.getElementById('vListFilterLearning').classList.toggle('active', vocabListFilter === 'learning');
       document.getElementById('vListFilterMastered').classList.toggle('active', vocabListFilter === 'mastered');
+      const srsBtn = document.getElementById('vListFilterSrsDue');
+      if (srsBtn) srsBtn.classList.toggle('active', vocabListFilter === 'srs_due');
       renderVocabList();
     }
 
@@ -9080,7 +9896,13 @@
       const deck = getActiveVocabDeck();
       const c = deck.cards.find(function(x) { return x.id === cardId; });
       if (!c) return;
-      c.mastered = !c.mastered;
+      if (!c.mastered) {
+        enrollCardInSrs(c);
+        showNotice('🧠 Đã đưa "' + c.term + '" vào lịch ôn Spaced Repetition (ôn lại ' + formatShortDDMM(c.srs.nextReview) + ')!', 'success');
+      } else {
+        c.mastered = false;
+        c.srs = null;
+      }
       saveVocabState();
       renderVocabDeckBar();
       renderVocabList();
@@ -9134,9 +9956,11 @@
       const deck = getActiveVocabDeck();
       const query = ((document.getElementById('vocabSearchInput') && document.getElementById('vocabSearchInput').value) || '').trim().toLowerCase();
 
+      const todayIso = getLocalTodayIso();
       const filtered = deck.cards.filter(function(c) {
         if (vocabListFilter === 'learning' && c.mastered) return false;
         if (vocabListFilter === 'mastered' && !c.mastered) return false;
+        if (vocabListFilter === 'srs_due' && !isVocabCardSrsDue(c, todayIso)) return false;
         if (!query) return true;
         return String(c.term || '').toLowerCase().indexOf(query) !== -1 ||
                String(c.meaning || '').toLowerCase().indexOf(query) !== -1 ||
@@ -9169,6 +9993,7 @@
                 '</div>' +
                 '<div class="vocab-meaning-txt">' + escapeHtml(c.meaning) + '</div>' +
                 (c.example ? '<div class="vocab-example-txt" title="Chạm để nghe câu ví dụ" onclick="event.stopPropagation(); speakVocabWord(\'' + escapeJs(c.example) + '\')">🔊 ' + escapeHtml(c.example) + '</div>' : '') +
+                buildVocabSrsBadgeHtml(c) +
               '</div>' +
               '<div class="vocab-word-actions">' +
                 '<button class="btn-speak" title="Nghe phát âm" onclick="speakVocabWord(\'' + escapeJs(c.term) + '\', this)">🔊</button>' +
@@ -9397,8 +10222,11 @@
 
     function initFlashcardSession(doShuffle) {
       const deck = getActiveVocabDeck();
+      const todayIso = getLocalTodayIso();
       let pool = deck.cards.slice();
-      if (fcOnlyUnmastered) {
+      if (fcOnlySrsDue) {
+        pool = pool.filter(function(c) { return isVocabCardSrsDue(c, todayIso); });
+      } else if (fcOnlyUnmastered) {
         pool = pool.filter(function(c) { return !c.mastered; });
       }
       fcQueue = doShuffle ? shuffleArrayCopy(pool) : pool;
@@ -9417,6 +10245,13 @@
 
     function toggleFcUnmasteredOnly() {
       fcOnlyUnmastered = !fcOnlyUnmastered;
+      if (fcOnlyUnmastered) fcOnlySrsDue = false;
+      initFlashcardSession(false);
+    }
+
+    function toggleFcSrsDueOnly() {
+      fcOnlySrsDue = !fcOnlySrsDue;
+      if (fcOnlySrsDue) fcOnlyUnmastered = false;
       initFlashcardSession(false);
     }
 
@@ -9437,7 +10272,18 @@
       const deck = getActiveVocabDeck();
       const orig = deck.cards.find(function(x) { return x.id === cur.id; });
       if (orig) {
-        orig.mastered = !!remembered;
+        if (remembered) {
+          enrollCardInSrs(orig);
+        } else {
+          if (orig.srs) {
+            const ivs = loadVocabSrsIntervals();
+            orig.srs.level = 1;
+            orig.srs.intervalDays = ivs[0];
+            orig.srs.nextReview = getLocalTodayIso();
+            orig.srs.lapses = (Number(orig.srs.lapses) || 0) + 1;
+          }
+          if (!fcOnlySrsDue) orig.mastered = false;
+        }
         saveVocabState();
         renderVocabDeckBar();
       }
@@ -9475,17 +10321,24 @@
           '<div style="display:flex;gap:5px;flex-wrap:wrap;">' +
             '<button class="fc-pill-btn" onclick="this.blur(); initFlashcardSession(true)">🔀 Trộn thẻ</button>' +
             '<button class="fc-pill-btn' + (fcSwapFrontBack ? ' active' : '') + '" onclick="this.blur(); toggleFcSwap()">⇄ ' + (fcSwapFrontBack ? 'Việt → Anh' : 'Anh → Việt') + '</button>' +
-            '<button class="fc-pill-btn' + (fcOnlyUnmastered ? ' active' : '') + '" onclick="this.blur(); toggleFcUnmasteredOnly()">🎯 Chỉ từ chưa thuộc</button>' +
+            '<button class="fc-pill-btn' + (fcOnlyUnmastered ? ' active' : '') + '" onclick="this.blur(); toggleFcUnmasteredOnly()">🎯 Chưa thuộc</button>' +
+            '<button class="fc-pill-btn' + (fcOnlySrsDue ? ' active' : '') + '" onclick="this.blur(); toggleFcSrsDueOnly()">🧠 Đến hạn SRS (' + countVocabSrsDue('deck') + ')</button>' +
           '</div>' +
           '<span class="game-hud-pill">' + Math.min(fcIndex + 1, fcQueue.length) + ' / ' + fcQueue.length + '</span>' +
         '</div>';
 
       if (fcQueue.length === 0) {
+        const emptyTitle = fcOnlySrsDue
+          ? 'Không còn từ nào đến hạn ôn SRS trong bộ này!'
+          : 'Bạn đã thuộc hết 100% từ trong bộ này!';
         area.innerHTML = toolbar +
           '<div class="card" style="text-align:center;padding:22px 14px;">' +
             '<div style="font-size:34px;margin-bottom:6px;">🎉</div>' +
-            '<div style="font-size:15px;font-weight:800;color:#2e7d32;margin-bottom:6px;">Bạn đã thuộc hết 100% từ trong bộ này!</div>' +
-            '<button class="btn btn-start" onclick="toggleFcUnmasteredOnly()">🔄 Ôn lại toàn bộ thẻ</button>' +
+            '<div style="font-size:15px;font-weight:800;color:#2e7d32;margin-bottom:8px;">' + emptyTitle + '</div>' +
+            '<div class="btn-row">' +
+              '<button class="btn btn-start" onclick="fcOnlyUnmastered=false; fcOnlySrsDue=false; initFlashcardSession(false);">🔄 Ôn toàn bộ thẻ</button>' +
+              '<button class="btn btn-pause" onclick="switchVocabSubtab(\'srs\')">🧠 Xem lịch Ôn SRS</button>' +
+            '</div>' +
           '</div>';
         return;
       }
@@ -9704,14 +10557,35 @@
         else if (idx === optIdx && !isRight) btn.classList.add('wrong');
       });
 
+      let mcqSrsNote = '';
+      const deckNow = getActiveVocabDeck();
+      const origCard = deckNow && (deckNow.cards || []).find(function(x) { return x.id === cur.id; });
+      const todayIsoMcq = getLocalTodayIso();
+
       if (isRight) {
         mcqScore += 1;
         mcqCombo += 1;
         if (mcqCombo > mcqBestCombo) mcqBestCombo = mcqCombo;
+        if (origCard && origCard.mastered && origCard.srs && origCard.srs.nextReview <= todayIsoMcq) {
+          const resSrs = applyVocabSrsRating(origCard, 'good');
+          saveVocabState();
+          renderVocabDeckBar();
+          mcqSrsNote = '🧠 Đã nâng SRS lên Cấp ' + resSrs.level + ' (ôn lại sau ' + resSrs.nextDays + ' ngày)';
+        }
       } else {
         mcqCombo = 0;
         if (!mcqWrongCards.some(function(w) { return w.id === cur.id; })) {
           mcqWrongCards.push(cur);
+        }
+        if (origCard && origCard.mastered && origCard.srs) {
+          const ivs = loadVocabSrsIntervals();
+          origCard.srs.level = 1;
+          origCard.srs.intervalDays = ivs[0];
+          origCard.srs.nextReview = todayIsoMcq;
+          origCard.srs.lapses = (Number(origCard.srs.lapses) || 0) + 1;
+          saveVocabState();
+          renderVocabDeckBar();
+          mcqSrsNote = '🔁 Đã xếp từ này về hạn ôn SRS hôm nay để củng cố lại!';
         }
       }
 
@@ -9727,6 +10601,7 @@
             '<div style="font-size:12.5px;font-weight:800;color:' + (isRight ? '#1b5e20' : '#c62828') + ';margin-bottom:4px;">' +
               (isRight ? '✅ Chính xác! Combo 🔥 x' + mcqCombo : '❌ Chưa đúng! Đáp án: ' + escapeHtml(cur.term) + ' — ' + escapeHtml(cur.meaning)) +
             '</div>' +
+            (mcqSrsNote ? '<div style="font-size:11.5px;font-weight:700;color:#6a1b9a;margin-bottom:5px;">' + mcqSrsNote + '</div>' : '') +
             (cur.example ? '<div style="font-size:11.5px;font-style:italic;color:#5d4037;margin-bottom:7px;">“' + escapeHtml(cur.example) + '”</div>' : '') +
             '<button class="btn btn-start" onclick="nextMcqQuestion()">' + (mcqIndex + 1 < mcqQueue.length ? 'Câu tiếp theo ▸' : 'Xem kết quả 🏆') + '</button>' +
           '</div>';
@@ -10710,6 +11585,51 @@
           blurFocusedButton();
           moveFlashcard(1);
         }
+      } else if (vocabSubtab === 'srs' && srsQueue.length > 0 && srsIndex < srsQueue.length) {
+        if (e.key === 'Shift') {
+          if (!e.repeat && !e.ctrlKey && !e.altKey && !e.metaKey) {
+            fcShiftTapAlone = true;
+          }
+          return;
+        }
+        fcShiftTapAlone = false;
+
+        if (e.ctrlKey || e.altKey || e.metaKey) return;
+
+        if (e.code === 'Space' || e.key === ' ') {
+          e.preventDefault();
+          if (e.repeat) return;
+          blurFocusedButton();
+          flipCurrentSrsCard(true);
+        } else if (e.key === 'Enter' || e.code === 'Enter' || e.code === 'NumpadEnter' || e.key === '3') {
+          e.preventDefault();
+          blurFocusedButton();
+          rateSrsCard('good');
+        } else if (e.key === '1') {
+          e.preventDefault();
+          blurFocusedButton();
+          rateSrsCard('again');
+        } else if (e.key === '2') {
+          e.preventDefault();
+          blurFocusedButton();
+          rateSrsCard('hard');
+        } else if (e.key === '4') {
+          e.preventDefault();
+          blurFocusedButton();
+          rateSrsCard('easy');
+        } else if (e.code === 'KeyM' || e.key === 'm' || e.key === 'M') {
+          e.preventDefault();
+          blurFocusedButton();
+          speakVocabWord(srsQueue[srsIndex].card.term, document.getElementById('srsMainSpeakBtn'));
+        } else if (e.key === 'ArrowLeft') {
+          e.preventDefault();
+          blurFocusedButton();
+          moveSrsCard(-1);
+        } else if (e.key === 'ArrowRight') {
+          e.preventDefault();
+          blurFocusedButton();
+          moveSrsCard(1);
+        }
       } else if (vocabSubtab === 'games' && activeVocabGame === 'tf' && tfState && tfState.running) {
         fcShiftTapAlone = false;
         if (e.key === 'ArrowLeft') { e.preventDefault(); answerTrueFalse(false); }
@@ -10729,6 +11649,10 @@
         e.preventDefault();
         blurFocusedButton();
         rateFlashcard(false);
+      } else if (vocabSubtab === 'srs' && srsQueue.length > 0 && srsIndex < srsQueue.length) {
+        e.preventDefault();
+        blurFocusedButton();
+        rateSrsCard('again');
       }
     });
 
@@ -11131,10 +12055,11 @@
       } catch (e) {}
 
       try {
+        const dueAll = countVocabSrsDue('all');
         const deck = getActiveVocabDeck();
         const tot = deck && deck.cards ? deck.cards.length : 0;
         const mast = deck && deck.cards ? deck.cards.filter(function(c) { return !!c.mastered; }).length : 0;
-        vEl.textContent = mast + '/' + tot + ' đã thuộc';
+        vEl.textContent = dueAll > 0 ? ('🧠 ' + dueAll + ' từ đến hạn SRS') : (mast + '/' + tot + ' đã thuộc');
       } catch (e) {}
     }
 
@@ -12136,7 +13061,7 @@
     };
 
     document.addEventListener('visibilitychange', function() {
-      if (!document.hidden) { renderGamifyUI(); renderSpacedRepetition(); }
+      if (!document.hidden) { renderGamifyUI(); renderSpacedRepetition(); updateVocabSrsBadges(); }
       if (!document.hidden && (isGasEmbedded || apiUrl)) {
         if (isRunning) requestScreenWakeLock();
         loadInitial();
