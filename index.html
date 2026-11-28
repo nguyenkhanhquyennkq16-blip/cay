@@ -2989,10 +2989,41 @@
       font-size: 23px;
       font-weight: 800;
       color: #880e4f;
-      line-height: 1.3;
+      line-height: 1.32;
       word-break: break-word;
-      max-height: 125px;
+      max-height: 135px;
       overflow-y: auto;
+      scrollbar-width: none;
+      padding: 4px 10px;
+    }
+    .fc-main-word::-webkit-scrollbar { display: none; }
+    .fc-shortcuts-hint {
+      display: none;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 8px 14px;
+      margin-top: 10px;
+      padding: 7px 12px;
+      border-radius: 11px;
+      background: rgba(255, 255, 255, 0.78);
+      border: 1px dashed #f4c2d7;
+      font-size: 11.5px;
+      font-weight: 700;
+      color: #8d6374;
+    }
+    .fc-kbd {
+      display: inline-block;
+      padding: 1.5px 6px;
+      border-radius: 6px;
+      background: #fce4ec;
+      border: 1px solid #f48fb1;
+      color: #ad1457;
+      font-family: 'SF Mono', 'Consolas', monospace;
+      font-size: 11px;
+      font-weight: 800;
+      margin-right: 3px;
+      box-shadow: 0 1px 0 rgba(173, 20, 87, 0.18);
     }
     .fc-ipa {
       font-size: 13px;
@@ -3623,7 +3654,8 @@
       }
       .fc-scene { height: 320px; margin-bottom: 14px; }
       .fc-face { border-radius: 22px; padding: 28px 26px; }
-      .fc-main-word { font-size: 32px; max-height: 165px; }
+      .fc-main-word { font-size: 32px; max-height: 190px; }
+      .fc-shortcuts-hint { display: flex; }
       .fc-ipa { font-size: 16px; margin-top: 8px; }
       .fc-example { font-size: 14px; padding: 9px 14px; margin-top: 14px; }
       .fc-pill-btn { font-size: 12.5px; padding: 7px 13px; }
@@ -8161,8 +8193,14 @@
         '</div>' +
         '<div class="fc-nav-row">' +
           '<button class="btn-mini btn-mini-soft" onclick="moveFlashcard(-1)">‹ Thẻ trước</button>' +
-          '<button class="btn-speak" onclick="speakVocabWord(\'' + escapeJs(cur.term) + '\', this)">🔊 Nghe phát âm</button>' +
+          '<button id="fcSpeakMainBtn" class="btn-speak" onclick="speakVocabWord(\'' + escapeJs(cur.term) + '\', this)">🔊 Nghe phát âm</button>' +
           '<button class="btn-mini btn-mini-soft" onclick="moveFlashcard(1)">Thẻ sau ›</button>' +
+        '</div>' +
+        '<div class="fc-shortcuts-hint">' +
+          '<span><kbd class="fc-kbd">Shift</kbd> Lật thẻ</span>' +
+          '<span><kbd class="fc-kbd">Enter</kbd> Đã thuộc</span>' +
+          '<span><kbd class="fc-kbd">M</kbd> Phát âm</span>' +
+          '<span><kbd class="fc-kbd">←</kbd> Chưa nhớ</span>' +
         '</div>';
 
       if (shouldAutoSpeak && vocabPrefs.autoSpeak && !fcSwapFrontBack) {
@@ -9256,14 +9294,44 @@
     document.addEventListener('keydown', function(e) {
       const panelVocab = document.getElementById('panelVocab');
       if (!panelVocab || !panelVocab.classList.contains('active')) return;
+      // Không kích hoạt phím tắt khi đang mở popup/modal hoặc đang gõ trong ô nhập
+      if (document.getElementById('bottomSheet').classList.contains('open') ||
+          document.getElementById('breakModalBackdrop').classList.contains('open') ||
+          document.getElementById('recallGateBackdrop').classList.contains('open')) {
+        return;
+      }
       const tag = (e.target && e.target.tagName || '').toLowerCase();
       if (tag === 'input' || tag === 'textarea' || tag === 'select') return;
+      if (e.ctrlKey || e.altKey || e.metaKey) return;
 
       if (vocabSubtab === 'flashcard' && fcQueue.length > 0 && fcIndex < fcQueue.length) {
-        if (e.code === 'Space') { e.preventDefault(); flipCurrentFlashcard(); }
-        else if (e.key === 'ArrowRight') { e.preventDefault(); rateFlashcard(true); }
-        else if (e.key === 'ArrowLeft') { e.preventDefault(); rateFlashcard(false); }
-        else if (e.key === 'a' || e.key === 'A') { e.preventDefault(); speakVocabWord(fcQueue[fcIndex].term); }
+        if (e.key === 'Shift') {
+          if (e.repeat) return;
+          e.preventDefault();
+          flipCurrentFlashcard();
+        } else if (e.key === 'Enter') {
+          if (e.repeat) return;
+          e.preventDefault();
+          if (document.activeElement && typeof document.activeElement.blur === 'function') {
+            document.activeElement.blur();
+          }
+          rateFlashcard(true);
+        } else if (e.code === 'KeyM' || e.key === 'm' || e.key === 'M') {
+          e.preventDefault();
+          speakVocabWord(fcQueue[fcIndex].term, document.getElementById('fcSpeakMainBtn'));
+        } else if (e.code === 'Space') {
+          if (e.repeat) return;
+          e.preventDefault();
+          flipCurrentFlashcard();
+        } else if (e.key === 'ArrowRight') {
+          if (e.repeat) return;
+          e.preventDefault();
+          rateFlashcard(true);
+        } else if (e.key === 'ArrowLeft') {
+          if (e.repeat) return;
+          e.preventDefault();
+          rateFlashcard(false);
+        }
       } else if (vocabSubtab === 'games' && activeVocabGame === 'tf' && tfState && tfState.running) {
         if (e.key === 'ArrowLeft') { e.preventDefault(); answerTrueFalse(false); }
         else if (e.key === 'ArrowRight') { e.preventDefault(); answerTrueFalse(true); }
