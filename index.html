@@ -4680,6 +4680,513 @@
       font-weight: 800;
     }
 
+
+    /* ============================================================
+       TAB STUDY RECORD: KHO THƯ MỤC & BỘ ĐỀ LUYỆN THI
+       ============================================================ */
+    .srec-section-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 9px;
+      flex-wrap: wrap;
+    }
+    .srec-section-title {
+      font-size: 13.5px;
+      font-weight: 800;
+      color: #880e4f;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .srec-head-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    /* Lưới thẻ Thư mục (Folders) */
+    .srec-folders-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+    }
+    .srec-folder-card {
+      position: relative;
+      background: #fffbfd;
+      border: 1.5px solid #f4d0e0;
+      border-top: 4px solid #ec407a;
+      border-radius: 14px;
+      padding: 10px 11px;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      transition: transform 0.14s, box-shadow 0.16s, border-color 0.16s, background 0.16s;
+    }
+    .srec-folder-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 5px 14px rgba(236, 64, 122, 0.12);
+    }
+    .srec-folder-card.active {
+      background: linear-gradient(150deg, #ffffff 0%, #fff0f6 100%);
+      border-color: #ec407a;
+      box-shadow: 0 4px 14px rgba(216, 27, 96, 0.16);
+    }
+    .srec-folder-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+    .srec-folder-ico {
+      font-size: 21px;
+      line-height: 1;
+    }
+    .srec-folder-pct {
+      font-family: 'SF Mono', 'Consolas', 'Courier New', monospace;
+      font-size: 11px;
+      font-weight: 800;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: #fce4ec;
+      color: #ad1457;
+    }
+    .srec-folder-name {
+      font-size: 13.5px;
+      font-weight: 800;
+      color: #2d1f26;
+      overflow: hidden;
+      white-space: nowrap;
+      text-overflow: ellipsis;
+    }
+    .srec-folder-meta {
+      font-size: 11px;
+      font-weight: 600;
+      color: #7b5d6b;
+    }
+    .srec-folder-prog {
+      width: 100%;
+      height: 5px;
+      border-radius: 999px;
+      background: rgba(136, 14, 79, 0.1);
+      overflow: hidden;
+      margin-top: 2px;
+    }
+    .srec-folder-prog-fill {
+      height: 100%;
+      border-radius: 999px;
+      transition: width 0.35s ease;
+    }
+
+    /* Thanh chọn Bộ đề (Sets) trong Thư mục */
+    .srec-sets-strip {
+      display: flex;
+      gap: 7px;
+      overflow-x: auto;
+      padding-bottom: 4px;
+      scrollbar-width: thin;
+    }
+    .srec-set-pill {
+      flex: 0 0 auto;
+      min-width: 150px;
+      max-width: 240px;
+      border: 1.5px solid #f2c6da;
+      background: #ffffff;
+      border-radius: 13px;
+      padding: 9px 11px;
+      cursor: pointer;
+      text-align: left;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      transition: all 0.15s;
+    }
+    .srec-set-pill:hover {
+      border-color: #ec407a;
+      background: #fff7fa;
+    }
+    .srec-set-pill.active {
+      background: linear-gradient(135deg, #ec407a 0%, #c2185b 100%);
+      border-color: #ad1457;
+      color: #ffffff;
+      box-shadow: 0 4px 12px rgba(216, 27, 96, 0.24);
+    }
+    .srec-set-pill-name {
+      font-size: 12.5px;
+      font-weight: 800;
+      color: #880e4f;
+      overflow: hidden;
+      white-space: nowrap;
+      text-overflow: ellipsis;
+    }
+    .srec-set-pill.active .srec-set-pill-name { color: #ffffff; }
+    .srec-set-pill-meta {
+      font-size: 11px;
+      font-weight: 700;
+      color: #7b5d6b;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+    .srec-set-pill.active .srec-set-pill-meta { color: rgba(255, 255, 255, 0.92); }
+    .srec-set-add-pill {
+      flex: 0 0 auto;
+      border: 1.5px dashed #f48fb1;
+      background: #fff6f9;
+      color: #c2185b;
+      border-radius: 13px;
+      padding: 9px 14px;
+      font-size: 12px;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      white-space: nowrap;
+    }
+    .srec-set-add-pill:hover { background: #fce4ec; }
+
+    /* Hero Banner của Bộ đề đang mở */
+    .srec-hero-card {
+      background: linear-gradient(135deg, #ffffff 0%, #fff4f8 65%, #f4f7ff 100%);
+      border: 1.5px solid #f4c2d7;
+      border-radius: 17px;
+      padding: 14px;
+      margin-bottom: 10px;
+      box-shadow: 0 4px 15px rgba(236, 64, 122, 0.08);
+    }
+    .srec-hero-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 11px;
+    }
+    .srec-hero-title {
+      font-size: 19px;
+      font-weight: 900;
+      color: #2d1f26;
+      letter-spacing: -0.2px;
+      margin: 0;
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+    .srec-goal-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      margin-top: 5px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: #eef2ff;
+      border: 1px solid #c7d2fe;
+      color: #3730a3;
+      font-size: 11.5px;
+      font-weight: 800;
+    }
+    .srec-kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    .srec-kpi-box {
+      background: rgba(255, 255, 255, 0.92);
+      border: 1px solid #f0d0df;
+      border-radius: 13px;
+      padding: 9px 10px;
+      text-align: center;
+    }
+    .srec-kpi-lbl {
+      font-size: 10.5px;
+      font-weight: 700;
+      color: #7b5d6b;
+      margin-bottom: 2px;
+    }
+    .srec-kpi-val {
+      font-family: 'SF Mono', 'Consolas', 'Courier New', monospace;
+      font-size: 19px;
+      font-weight: 900;
+      color: #ad1457;
+      line-height: 1.2;
+    }
+    .srec-kpi-val.navy { color: #2c4373; }
+    .srec-kpi-val.green { color: #2e7d32; }
+    .srec-kpi-sub {
+      font-size: 10px;
+      font-weight: 700;
+      color: #9e6b7f;
+      margin-top: 2px;
+    }
+
+    /* Biểu đồ mini xu hướng điểm số */
+    .srec-trend-box {
+      background: rgba(255, 255, 255, 0.88);
+      border: 1px solid #f2d4e2;
+      border-radius: 13px;
+      padding: 10px 11px 8px 11px;
+      margin-top: 10px;
+    }
+    .srec-trend-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 11px;
+      font-weight: 800;
+      color: #7b5365;
+      margin-bottom: 7px;
+    }
+    .srec-trend-bars {
+      display: flex;
+      align-items: flex-end;
+      gap: 5px;
+      height: 76px;
+      padding-top: 16px;
+      border-bottom: 1px solid #f0dbe5;
+      overflow-x: auto;
+    }
+    .srec-tbar-col {
+      flex: 1 0 26px;
+      max-width: 44px;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 3px;
+      cursor: pointer;
+    }
+    .srec-tbar-val {
+      font-size: 9.5px;
+      font-weight: 800;
+      color: #5d3a49;
+      line-height: 1;
+    }
+    .srec-tbar-stick {
+      width: 100%;
+      max-width: 24px;
+      min-height: 5px;
+      border-radius: 6px 6px 2px 2px;
+      background: linear-gradient(180deg, #f48fb1, #ec407a);
+      transition: transform 0.14s, filter 0.14s;
+    }
+    .srec-tbar-col:hover .srec-tbar-stick {
+      filter: brightness(0.92);
+      transform: scaleY(1.04);
+    }
+    .srec-tbar-stick.high { background: linear-gradient(180deg, #66bb6a, #2e7d32); }
+    .srec-tbar-stick.low { background: linear-gradient(180deg, #ef5350, #c62828); }
+    .srec-tbar-x {
+      display: flex;
+      gap: 5px;
+      padding-top: 3px;
+      overflow-x: auto;
+    }
+    .srec-tbar-xlbl {
+      flex: 1 0 26px;
+      max-width: 44px;
+      text-align: center;
+      font-size: 9px;
+      font-weight: 700;
+      color: #8d6374;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    /* Bảng Study Record hiện đại (cảm hứng từ bảng Google Sheets của người dùng) */
+    .srec-table-wrap {
+      background: #ffffff;
+      border: 1.5px solid #edd2df;
+      border-radius: 15px;
+      overflow-x: auto;
+      box-shadow: 0 3px 12px rgba(63, 81, 181, 0.06);
+    }
+    .srec-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12px;
+      min-width: 640px;
+    }
+    .srec-table th {
+      background: linear-gradient(180deg, #435c8f 0%, #374e7c 100%);
+      color: #ffffff;
+      font-weight: 800;
+      padding: 10px 8px;
+      text-align: center;
+      white-space: nowrap;
+      border-right: 1px solid rgba(255, 255, 255, 0.14);
+    }
+    .srec-table th:first-child { text-align: left; padding-left: 12px; }
+    .srec-table td {
+      padding: 8px 8px;
+      border-bottom: 1px solid #f3e6ee;
+      border-right: 1px solid #f8eff4;
+      text-align: center;
+      vertical-align: middle;
+    }
+    .srec-table tbody tr:nth-child(even) { background: #fffcfe; }
+    .srec-table tbody tr:hover { background: #fff2f7; }
+    .srec-table td.srec-td-title {
+      text-align: left;
+      padding-left: 12px;
+      font-weight: 800;
+      color: #2b3c63;
+      cursor: pointer;
+    }
+    .srec-table td.srec-td-essay {
+      text-align: left;
+      padding-left: 11px;
+      font-weight: 600;
+      color: #202124;
+      min-width: 220px;
+      line-height: 1.38;
+      cursor: pointer;
+    }
+    .srec-table td.srec-td-note {
+      text-align: left;
+      color: #5d4037;
+      font-style: italic;
+      max-width: 170px;
+      word-break: break-word;
+    }
+    .srec-cluster-row td {
+      background: linear-gradient(90deg, #eef2ff 0%, #fff0f6 100%) !important;
+      text-align: left !important;
+      padding: 8px 12px !important;
+      font-weight: 800;
+      color: #2c4373;
+      border-top: 1.5px solid #dbe2f5;
+      border-bottom: 1.5px solid #e7d8e8;
+    }
+    .srec-cluster-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .srec-cluster-pill {
+      font-size: 10.5px;
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: #ffffff;
+      color: #3949ab;
+      border: 1px solid #c5cae9;
+    }
+
+    /* Checkbox đẹp kiểu Google Sheets */
+    .srec-chk {
+      width: 21px;
+      height: 21px;
+      border-radius: 6px;
+      border: 2px solid #9aa8c7;
+      background: #ffffff;
+      color: #ffffff;
+      font-size: 12px;
+      font-weight: 900;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0;
+      transition: all 0.14s;
+    }
+    .srec-chk.done {
+      background: #43619c;
+      border-color: #43619c;
+    }
+    .srec-chk.redo {
+      background: #ec407a;
+      border-color: #ec407a;
+    }
+
+    /* Pill điểm số / Band (tô đỏ cảnh báo điểm thấp giống ảnh mẫu!) */
+    .srec-score-pill {
+      display: inline-block;
+      min-width: 44px;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-family: 'SF Mono', 'Consolas', 'Courier New', monospace;
+      font-size: 12px;
+      font-weight: 800;
+      background: #eef2ff;
+      color: #2c4373;
+    }
+    .srec-score-pill.high {
+      background: #e8f5e9;
+      color: #1b5e20;
+      border: 1px solid #a5d6a7;
+    }
+    .srec-score-pill.mid {
+      background: #fce4ec;
+      color: #ad1457;
+      border: 1px solid #f8bbd0;
+    }
+    .srec-score-pill.low {
+      background: #e53935;
+      color: #ffffff;
+      box-shadow: 0 2px 7px rgba(229, 57, 53, 0.32);
+    }
+
+    /* Chế độ xem dạng Thẻ gọn cho điện thoại */
+    .srec-cards-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 8px;
+    }
+    .srec-item-card {
+      background: #ffffff;
+      border: 1px solid #f2d4e2;
+      border-left: 4.5px solid #43619c;
+      border-radius: 13px;
+      padding: 10px 11px;
+      box-shadow: 0 2px 8px rgba(63, 81, 181, 0.05);
+    }
+    .srec-item-card.done { border-left-color: #43a047; }
+    .srec-item-card.low-flag { border-left-color: #e53935; background: #fffafa; }
+    .srec-item-card-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+    .srec-item-card-meta {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+      font-size: 11px;
+      color: #6b5360;
+      font-weight: 600;
+    }
+    .srec-color-dots {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 10px;
+      flex-wrap: wrap;
+    }
+    .srec-color-swatch {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      border: 2.5px solid transparent;
+      cursor: pointer;
+      padding: 0;
+    }
+    .srec-color-swatch.active {
+      border-color: #202124;
+      transform: scale(1.12);
+    }
+
     @media (min-width: 768px) {
       body {
         padding: 20px 28px;
@@ -5268,6 +5775,27 @@
       .week-tile { min-height: 58px; padding: 8px 4px; }
       .week-tile-date { font-size: 12px; }
       .week-tile-val { font-size: 12.5px; }
+
+      /* ---------- TAB STUDY RECORD (BỘ ĐỀ) BẢN DESKTOP ---------- */
+      .srec-folders-grid {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 12px;
+      }
+      .srec-folder-card { padding: 13px 15px; border-radius: 16px; }
+      .srec-folder-name { font-size: 15px; }
+      .srec-hero-card { padding: 18px 20px; border-radius: 19px; }
+      .srec-hero-title { font-size: 22px; }
+      .srec-kpi-grid {
+        grid-template-columns: repeat(4, 1fr);
+        gap: 12px;
+      }
+      .srec-kpi-val { font-size: 23px; }
+      .srec-cards-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 12px;
+      }
+      .srec-table { font-size: 13px; }
+      .srec-table th, .srec-table td { padding: 10px 10px; }
     }
 
     /* Màn hình laptop / màn hình rộng >= 1060px: tinh chỉnh thêm độ thoáng & nhiều cột */
@@ -5275,13 +5803,14 @@
       .tab-btn {
         flex-direction: row;
         justify-content: center;
-        gap: 7px;
-        font-size: 13px;
-        padding: 10px 10px;
+        gap: 5px;
+        font-size: 12px;
+        padding: 9px 7px;
       }
-      .tab-btn .tab-ico { font-size: 17px; }
+      .tab-btn .tab-ico { font-size: 15.5px; }
       .timer-display { font-size: 78px; }
       .game-launcher-grid { grid-template-columns: repeat(4, 1fr); }
+      .srec-folders-grid { grid-template-columns: repeat(4, 1fr); }
     }
 
     @media (min-width: 1240px) {
@@ -5306,6 +5835,7 @@
         <button id="tabBtnProfile" class="tab-btn active" onclick="switchTab('profile')"><span class="tab-ico">👤</span><span>Cá nhân</span></button>
         <button id="tabBtnStats" class="tab-btn" onclick="switchTab('stats')"><span class="tab-ico">📊</span><span>Thống kê</span></button>
         <button id="tabBtnPomo" class="tab-btn" onclick="switchTab('pomo')"><span class="tab-ico">⏱️</span><span>Pomo</span></button>
+        <button id="tabBtnRecord" class="tab-btn" onclick="switchTab('record')"><span class="tab-ico">📂</span><span>Bộ đề</span></button>
         <button id="tabBtnVocab" class="tab-btn" onclick="switchTab('vocab')">
           <span class="tab-ico">📖</span><span>Từ vựng</span>
           <span id="vocabDueBadge" class="tab-due-badge">0</span>
@@ -6285,6 +6815,39 @@
         <div id="vocabGamesArea"></div>
       </div>
     </div>
+
+    <!-- =========================================================
+         TAB 9: STUDY RECORD — KHO THƯ MỤC & BỘ ĐỀ LUYỆN THI
+         ========================================================= -->
+    <div id="panelRecord" class="tab-panel">
+      <!-- Khu vực 1: Thư mục (IELTS, THPTQG 2027, SAT, ĐGNL...) -->
+      <div class="card">
+        <div class="srec-section-head">
+          <span class="srec-section-title">📂 Thư mục Study Record</span>
+          <div class="srec-head-actions">
+            <button class="btn-mini btn-mini-primary" onclick="openCreateFolderSheet()">＋ Tạo thư mục</button>
+            <button class="btn-mini btn-mini-soft" onclick="openStudyRecordBackupSheet()" title="Sao lưu / Khôi phục bộ đề">💾 Sao lưu</button>
+          </div>
+        </div>
+        <div id="srecFoldersGrid" class="srec-folders-grid"></div>
+      </div>
+
+      <!-- Khu vực 2: Các bộ đề trong thư mục đang chọn -->
+      <div id="srecSetsCard" class="card">
+        <div class="srec-section-head">
+          <span id="srecActiveFolderHeading" class="srec-section-title">📚 Bộ đề trong thư mục</span>
+          <div class="srec-head-actions">
+            <button class="btn-mini btn-mini-soft" onclick="openEditActiveFolderSheet()">✏️ Sửa thư mục</button>
+            <button class="btn-mini btn-mini-soft" style="color:#c62828;" onclick="deleteActiveFolder()">🗑️ Xóa</button>
+          </div>
+        </div>
+        <div id="srecSetsStrip" class="srec-sets-strip"></div>
+      </div>
+
+      <!-- Khu vực 3: Chi tiết Bộ đề đang chọn (KPI, Biểu đồ điểm, Bảng / Thẻ) -->
+      <div id="srecSetDetailContainer"></div>
+    </div>
+
   </div>
 
   <!-- POPUP CHỌN GIỜ PHÚT CHI TIẾT + GÁN THẺ GIẢI LAO (XÁM) & MÔN HỌC (NHIỀU MÀU) -->
@@ -8294,9 +8857,6 @@
 
     function jumpTodoToToday() {
       document.getElementById('todoDatePicker').value = getLocalTodayIso();
-      updateDiaryDateBarUI(getLocalTodayIso());
-      applyLocalDiaryToForm(getLocalTodayIso());
-      renderPastDiariesList();
       renderTodoList();
     }
 
@@ -11974,6 +12534,1255 @@
       }
     });
 
+
+    // =========================================================================
+    // STUDY RECORD: KHO THƯ MỤC & BỘ ĐỀ LUYỆN THI (IELTS, THPTQG, SAT, ĐGNL...)
+    // =========================================================================
+    const STUDY_RECORD_STORAGE_KEY = 'POMO_STUDY_RECORD_V1';
+    const SREC_FOLDER_THEMES = {
+      pink:   { accent: '#ec407a', soft: '#fce4ec', text: '#880e4f', label: 'Hồng Sakura' },
+      blue:   { accent: '#3f5c96', soft: '#e8eefc', text: '#1f3564', label: 'Xanh Học Thuật' },
+      purple: { accent: '#7e57c2', soft: '#ede7f6', text: '#4527a0', label: 'Tím Lavender' },
+      green:  { accent: '#43a047', soft: '#e8f5e9', text: '#1b5e20', label: 'Xanh Matcha' },
+      orange: { accent: '#fb8c00', soft: '#fff3e0', text: '#bf360c', label: 'Cam Hoàng Hôn' },
+      teal:   { accent: '#00acc1', soft: '#e0f7fa', text: '#006064', label: 'Xanh Ngọc' }
+    };
+
+    let srecState = null;
+    let srecFilter = 'all'; // 'all' | 'todo' | 'done' | 'redo' | 'low'
+    let srecViewMode = localStorage.getItem('POMO_SREC_VIEW_MODE') || 'table';
+    let srecSearchQuery = '';
+    let srecTempFolderTheme = 'pink';
+
+    function buildDefaultStudyRecordSeed() {
+      return {
+        activeFolderId: 'fld_ielts',
+        activeSetId: 'set_ielts_listening',
+        folders: [
+          {
+            id: 'fld_ielts',
+            name: 'IELTS',
+            icon: '🎯',
+            theme: 'pink',
+            desc: 'Bộ đề luyện thi IELTS 4 kỹ năng',
+            sets: [
+              {
+                id: 'set_ielts_listening',
+                name: 'IELTS Listening',
+                icon: '🎧',
+                type: 'test',
+                goal: '8.5 Listening (37/40)',
+                maxScore: 40,
+                warnBelow: 7.0,
+                items: [
+                  { id: 'ls_1',  title: 'Test 1',  done: true,  result: '34/40', score: 7.5, date: '2026-10-27', note: '', redo: true,  redoDate: '', flagged: false },
+                  { id: 'ls_2',  title: 'Test 2',  done: true,  result: '31/40', score: 7.0, date: '2026-10-28', note: '', redo: true,  redoDate: '', flagged: true  },
+                  { id: 'ls_3',  title: 'Test 3',  done: true,  result: '34/40', score: 7.5, date: '2026-10-30', note: '', redo: true,  redoDate: '', flagged: false },
+                  { id: 'ls_4',  title: 'Test 4',  done: true,  result: '34/40', score: 7.5, date: '2026-10-30', note: '', redo: true,  redoDate: '', flagged: false },
+                  { id: 'ls_5',  title: 'Test 5',  done: true,  result: '36/40', score: 8.0, date: '2026-10-31', note: '', redo: true,  redoDate: '', flagged: false },
+                  { id: 'ls_6',  title: 'Test 6',  done: true,  result: '35/40', score: 8.0, date: '2026-11-02', note: '', redo: true,  redoDate: '', flagged: false },
+                  { id: 'ls_7',  title: 'Test 7',  done: true,  result: '34/40', score: 7.5, date: '2026-11-04', note: '', redo: false, redoDate: '', flagged: false },
+                  { id: 'ls_8',  title: 'Test 8',  done: true,  result: '34/40', score: 7.5, date: '2026-11-05', note: '', redo: false, redoDate: '', flagged: false },
+                  { id: 'ls_9',  title: 'Test 9',  done: true,  result: '30/40', score: 7.0, date: '2026-11-20', note: '', redo: false, redoDate: '', flagged: false },
+                  { id: 'ls_10', title: 'Test 10', done: true,  result: '32/40', score: 7.0, date: '2026-11-22', note: '', redo: false, redoDate: '', flagged: false },
+                  { id: 'ls_11', title: 'Test 11', done: true,  result: '37/40', score: 8.5, date: '2026-11-25', note: '', redo: false, redoDate: '', flagged: false },
+                  { id: 'ls_12', title: 'Test 12', done: false, result: '',      score: '',  date: '',           note: '', redo: false, redoDate: '', flagged: false },
+                  { id: 'ls_13', title: 'Test 13', done: false, result: '',      score: '',  date: '',           note: '', redo: false, redoDate: '', flagged: false },
+                  { id: 'ls_14', title: 'Test 14', done: false, result: '',      score: '',  date: '',           note: '', redo: false, redoDate: '', flagged: false },
+                  { id: 'ls_15', title: 'Test 15', done: false, result: '',      score: '',  date: '',           note: '', redo: false, redoDate: '', flagged: false }
+                ]
+              },
+              {
+                id: 'set_ielts_reading',
+                name: 'IELTS Reading',
+                icon: '📖',
+                type: 'test',
+                goal: '8.5 Reading (37/40)',
+                maxScore: 40,
+                warnBelow: 7.0,
+                items: [
+                  { id: 'rd_1',  title: 'Test 1',  done: true,  result: '31/40', score: 7.0, date: '', note: 'quá nguuuuu',   redo: true,  redoDate: '', flagged: false },
+                  { id: 'rd_2',  title: 'Test 2',  done: true,  result: '27/40', score: 6.5, date: '', note: 'ngu quáaaaaaa', redo: true,  redoDate: '', flagged: true  },
+                  { id: 'rd_3',  title: 'Test 3',  done: true,  result: '35/40', score: 8.0, date: '', note: '',              redo: false, redoDate: '', flagged: false },
+                  { id: 'rd_4',  title: 'Test 4',  done: true,  result: '34/40', score: 7.5, date: '', note: '',              redo: false, redoDate: '', flagged: false },
+                  { id: 'rd_5',  title: 'Test 5',  done: true,  result: '32/40', score: 7.0, date: '', note: '',              redo: false, redoDate: '', flagged: false },
+                  { id: 'rd_6',  title: 'Test 6',  done: true,  result: '35/40', score: 8.0, date: '', note: '',              redo: false, redoDate: '', flagged: false },
+                  { id: 'rd_7',  title: 'Test 7',  done: true,  result: '33/40', score: 7.5, date: '', note: '',              redo: false, redoDate: '', flagged: false },
+                  { id: 'rd_8',  title: 'Test 8',  done: false, result: '',      score: '',  date: '', note: '',              redo: false, redoDate: '', flagged: false },
+                  { id: 'rd_9',  title: 'Test 9',  done: false, result: '',      score: '',  date: '', note: '',              redo: false, redoDate: '', flagged: false },
+                  { id: 'rd_10', title: 'Test 10', done: false, result: '',      score: '',  date: '', note: '',              redo: false, redoDate: '', flagged: false },
+                  { id: 'rd_11', title: 'Test 11', done: false, result: '',      score: '',  date: '', note: '',              redo: false, redoDate: '', flagged: false },
+                  { id: 'rd_12', title: 'Test 12', done: false, result: '',      score: '',  date: '', note: '',              redo: false, redoDate: '', flagged: false },
+                  { id: 'rd_13', title: 'Test 13', done: false, result: '',      score: '',  date: '', note: '',              redo: false, redoDate: '', flagged: false },
+                  { id: 'rd_14', title: 'Test 14', done: false, result: '',      score: '',  date: '', note: '',              redo: false, redoDate: '', flagged: false },
+                  { id: 'rd_15', title: 'Test 15', done: false, result: '',      score: '',  date: '', note: '',              redo: false, redoDate: '', flagged: false },
+                  { id: 'rd_16', title: 'Test 16', done: false, result: '',      score: '',  date: '', note: '',              redo: false, redoDate: '', flagged: false }
+                ]
+              },
+              {
+                id: 'set_ielts_writing',
+                name: 'IELTS Writing',
+                icon: '✍️',
+                type: 'cluster',
+                goal: '7.0+ Writing',
+                maxScore: 9,
+                warnBelow: 6.0,
+                items: [
+                  { id: 'wr_1',  cluster: 'Cụm 1: Ngân sách & Thuế',   title: 'Đề 43: Governments pay full course fees for university students', done: true,  date: '2026-11-05', score: 6.0, duration: '1h24p', note: '', redo: false, flagged: false },
+                  { id: 'wr_2',  cluster: 'Cụm 1: Ngân sách & Thuế',   title: 'Đề 10: Restoration of old buildings vs new houses/roads',         done: true,  date: '2026-11-06', score: 6.5, duration: '1h33p', note: '', redo: false, flagged: false },
+                  { id: 'wr_3',  cluster: 'Cụm 1: Ngân sách & Thuế',   title: 'Đề 15: Keep all earned money vs pay tax to state',                done: true,  date: '2026-11-11', score: 6.0, duration: '45p',   note: '', redo: false, flagged: false },
+                  { id: 'wr_4',  cluster: 'Cụm 1: Ngân sách & Thuế',   title: 'Đề 38: Sports facilities for top athletes vs ordinary people',    done: true,  date: '2026-11-12', score: 6.0, duration: '1h09p', note: '', redo: false, flagged: false },
+
+                  { id: 'wr_5',  cluster: 'Cụm 2: Môi trường & Đô thị', title: 'Đề 1: Living with climate change instead of preventing it',      done: true,  date: '2026-11-19', score: 6.0, duration: '1h22p', note: '', redo: false, flagged: false },
+                  { id: 'wr_6',  cluster: 'Cụm 2: Môi trường & Đô thị', title: 'Đề 39: Household waste & food packaging (Causes & Solutions)',   done: true,  date: '2026-11-21', score: 6.5, duration: '',      note: '', redo: false, flagged: false },
+                  { id: 'wr_7',  cluster: 'Cụm 2: Môi trường & Đô thị', title: 'Đề 46/47: Environmental protection: Governments vs Individuals', done: true,  date: '2026-11-22', score: 6.5, duration: '',      note: '', redo: false, flagged: false },
+
+                  { id: 'wr_8',  cluster: 'Cụm 3: Số hóa & Truyền thông', title: 'Đề 6: Online access makes libraries no longer necessary',      done: true,  date: '',           score: '',  duration: '',      note: '', redo: false, flagged: false },
+                  { id: 'wr_9',  cluster: 'Cụm 3: Số hóa & Truyền thông', title: 'Đề 11: Personal info held by big internet companies (Outweigh)', done: true, date: '2026-11-23', score: 6.0, duration: '',     note: '', redo: false, flagged: false },
+                  { id: 'wr_10', cluster: 'Cụm 3: Số hóa & Truyền thông', title: 'Đề 9: Traditional classroom will disappear by 2050',           done: false, date: '',           score: '',  duration: '',      note: '', redo: false, flagged: false },
+                  { id: 'wr_11', cluster: 'Cụm 3: Số hóa & Truyền thông', title: 'Đề 36: Banning violent crime from newspapers and TV',          done: false, date: '',           score: '',  duration: '',      note: '', redo: false, flagged: false },
+
+                  { id: 'wr_12', cluster: 'Cụm 4: Giáo dục & Trẻ em',   title: 'Đề 2: Family values vs School knowledge for future success',     done: false, date: '',           score: '',  duration: '',      note: '', redo: false, flagged: false },
+                  { id: 'wr_13', cluster: 'Cụm 4: Giáo dục & Trẻ em',   title: 'Đề 16: Children make independent decisions from early age',      done: false, date: '',           score: '',  duration: '',      note: '', redo: false, flagged: false },
+                  { id: 'wr_14', cluster: 'Cụm 4: Giáo dục & Trẻ em',   title: 'Đề 40: Lack of students choosing science (Causes & Effects)',    done: false, date: '',           score: '',  duration: '',      note: '', redo: false, flagged: false },
+
+                  { id: 'wr_15', cluster: 'Cụm 5: Lao động & Xã hội',   title: 'Đề 12: Paternity leave for all fathers',                         done: false, date: '',           score: '',  duration: '',      note: '', redo: false, flagged: false },
+                  { id: 'wr_16', cluster: 'Cụm 5: Lao động & Xã hội',   title: 'Đề 17: Delaying childbirth (Causes & Outweigh)',                 done: false, date: '',           score: '',  duration: '',      note: '', redo: false, flagged: false },
+                  { id: 'wr_17', cluster: 'Cụm 5: Lao động & Xã hội',   title: 'Đề 35: Lack of free time for family/friends (Causes & Effects)', done: false, date: '',           score: '',  duration: '',      note: '', redo: false, flagged: false },
+
+                  { id: 'wr_18', cluster: 'Cụm 6: Văn hóa & Tâm lý',    title: 'Đề 26: Competitiveness: Effect on individuals & Positive or Negative', done: true, date: '',     score: '',  duration: '',      note: '', redo: false, flagged: false },
+                  { id: 'wr_19', cluster: 'Cụm 6: Văn hóa & Tâm lý',    title: 'Đề 23: Ambition: Importance & Positive or Negative',             done: false, date: '',           score: '',  duration: '',      note: '', redo: false, flagged: false },
+                  { id: 'wr_20', cluster: 'Cụm 6: Văn hóa & Tâm lý',    title: 'Đề 25: Young people follow traditions vs behave as individuals', done: false, date: '',           score: '',  duration: '',      note: '', redo: false, flagged: false },
+                  { id: 'wr_21', cluster: 'Cụm 6: Văn hóa & Tâm lý',    title: 'Đề 32: Differences between countries disappear (Outweigh)',      done: false, date: '',           score: '',  duration: '',      note: '', redo: false, flagged: false }
+                ]
+              }
+            ]
+          },
+          {
+            id: 'fld_thptqg',
+            name: 'THPTQG 2027',
+            icon: '🎓',
+            theme: 'blue',
+            desc: 'Kho đề Toán, Văn, Tiếng Anh ôn thi Đại học',
+            sets: []
+          }
+        ]
+      };
+    }
+
+    function loadStudyRecordState() {
+      try {
+        const raw = localStorage.getItem(STUDY_RECORD_STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (parsed && Array.isArray(parsed.folders) && parsed.folders.length > 0) {
+            srecState = parsed;
+            ensureValidSrecSelection();
+            return srecState;
+          }
+        }
+      } catch (e) {}
+      srecState = buildDefaultStudyRecordSeed();
+      saveStudyRecordState();
+      return srecState;
+    }
+
+    function saveStudyRecordState() {
+      try {
+        localStorage.setItem(STUDY_RECORD_STORAGE_KEY, JSON.stringify(srecState));
+      } catch (e) {}
+    }
+
+    function ensureValidSrecSelection() {
+      if (!srecState || !Array.isArray(srecState.folders) || srecState.folders.length === 0) return;
+      let folder = srecState.folders.find(function(f) { return f.id === srecState.activeFolderId; });
+      if (!folder) {
+        folder = srecState.folders[0];
+        srecState.activeFolderId = folder.id;
+      }
+      const sets = Array.isArray(folder.sets) ? folder.sets : [];
+      if (sets.length === 0) {
+        srecState.activeSetId = '';
+      } else if (!sets.some(function(s) { return s.id === srecState.activeSetId; })) {
+        srecState.activeSetId = sets[0].id;
+      }
+    }
+
+    function getActiveSrecFolder() {
+      if (!srecState) loadStudyRecordState();
+      ensureValidSrecSelection();
+      return srecState.folders.find(function(f) { return f.id === srecState.activeFolderId; }) || null;
+    }
+
+    function getActiveSrecSet() {
+      const folder = getActiveSrecFolder();
+      if (!folder || !Array.isArray(folder.sets) || folder.sets.length === 0) return null;
+      return folder.sets.find(function(s) { return s.id === srecState.activeSetId; }) || folder.sets[0];
+    }
+
+    function parseNumericScore(val) {
+      if (val === '' || val === null || val === undefined) return NaN;
+      const n = parseFloat(String(val).replace(',', '.'));
+      return isNaN(n) ? NaN : n;
+    }
+
+    function computeSetStats(setObj) {
+      const items = (setObj && Array.isArray(setObj.items)) ? setObj.items : [];
+      const total = items.length;
+      let done = 0;
+      let redoCount = 0;
+      const scores = [];
+      items.forEach(function(it) {
+        if (it.done) done += 1;
+        if (it.redo) redoCount += 1;
+        const sc = parseNumericScore(it.score);
+        if (!isNaN(sc) && sc > 0) scores.push(sc);
+      });
+      const pct = total > 0 ? Number(((done / total) * 100).toFixed(1)) : 0;
+      const avg = scores.length > 0 ? Number((scores.reduce(function(a, b) { return a + b; }, 0) / scores.length).toFixed(2)) : null;
+      const best = scores.length > 0 ? Math.max.apply(null, scores) : null;
+      return { total: total, done: done, redoCount: redoCount, pct: pct, avg: avg, best: best, scoredCount: scores.length };
+    }
+
+    function computeFolderStats(folder) {
+      const sets = (folder && Array.isArray(folder.sets)) ? folder.sets : [];
+      let total = 0;
+      let done = 0;
+      sets.forEach(function(s) {
+        const st = computeSetStats(s);
+        total += st.total;
+        done += st.done;
+      });
+      const pct = total > 0 ? Math.round((done / total) * 100) : 0;
+      return { setCount: sets.length, total: total, done: done, pct: pct };
+    }
+
+    function isSrecItemLow(item, setObj) {
+      if (!item) return false;
+      if (item.flagged) return true;
+      const sc = parseNumericScore(item.score);
+      const thr = parseNumericScore(setObj && setObj.warnBelow);
+      return !isNaN(sc) && !isNaN(thr) && sc < thr;
+    }
+
+    function formatScorePillHtml(item, setObj) {
+      const sc = parseNumericScore(item.score);
+      if (isNaN(sc)) return '<span style="color:#b0a3ab;">—</span>';
+      const display = (sc % 1 === 0) ? sc.toFixed(1) : String(sc);
+      let cls = 'srec-score-pill';
+      if (isSrecItemLow(item, setObj)) {
+        cls += ' low';
+      } else if ((setObj && setObj.type === 'cluster' && sc >= 7.0) || (sc >= 8.0)) {
+        cls += ' high';
+      } else {
+        cls += ' mid';
+      }
+      return '<span class="' + cls + '">' + escapeHtml(display) + '</span>';
+    }
+
+    function initStudyRecordModule() {
+      loadStudyRecordState();
+      renderStudyRecordUI();
+    }
+
+    function selectSrecFolder(folderId) {
+      if (!srecState) loadStudyRecordState();
+      srecState.activeFolderId = folderId;
+      ensureValidSrecSelection();
+      srecFilter = 'all';
+      srecSearchQuery = '';
+      saveStudyRecordState();
+      renderStudyRecordUI();
+    }
+
+    function selectSrecSet(setId) {
+      if (!srecState) loadStudyRecordState();
+      srecState.activeSetId = setId;
+      srecFilter = 'all';
+      srecSearchQuery = '';
+      saveStudyRecordState();
+      renderStudyRecordUI();
+    }
+
+    function setSrecFilter(f) {
+      srecFilter = f || 'all';
+      renderStudyRecordSetDetail();
+    }
+
+    function setSrecViewMode(m) {
+      srecViewMode = (m === 'card') ? 'card' : 'table';
+      try { localStorage.setItem('POMO_SREC_VIEW_MODE', srecViewMode); } catch (e) {}
+      renderStudyRecordSetDetail();
+    }
+
+    function onSrecSearchInput(val) {
+      srecSearchQuery = String(val || '');
+      renderStudyRecordItemsArea();
+    }
+
+    function renderStudyRecordUI() {
+      if (!srecState) loadStudyRecordState();
+      ensureValidSrecSelection();
+      renderStudyRecordFolders();
+      renderStudyRecordSetsStrip();
+      renderStudyRecordSetDetail();
+    }
+
+    function renderStudyRecordFolders() {
+      const grid = document.getElementById('srecFoldersGrid');
+      if (!grid) return;
+
+      let html = '';
+      srecState.folders.forEach(function(f) {
+        const theme = SREC_FOLDER_THEMES[f.theme] || SREC_FOLDER_THEMES.pink;
+        const st = computeFolderStats(f);
+        const isActive = f.id === srecState.activeFolderId;
+        html +=
+          '<div class="srec-folder-card' + (isActive ? ' active' : '') + '" style="border-top-color:' + theme.accent + ';" onclick="selectSrecFolder(\'' + escapeJs(f.id) + '\')">' +
+            '<div class="srec-folder-top">' +
+              '<span class="srec-folder-ico">' + escapeHtml(f.icon || '📁') + '</span>' +
+              '<span class="srec-folder-pct" style="background:' + theme.soft + ';color:' + theme.text + ';">' + st.pct + '%</span>' +
+            '</div>' +
+            '<div class="srec-folder-name">' + escapeHtml(f.name) + '</div>' +
+            '<div class="srec-folder-meta">' + st.setCount + ' bộ đề • ' + st.done + '/' + st.total + ' bài</div>' +
+            '<div class="srec-folder-prog"><div class="srec-folder-prog-fill" style="width:' + st.pct + '%;background:' + theme.accent + ';"></div></div>' +
+          '</div>';
+      });
+      grid.innerHTML = html;
+    }
+
+    function renderStudyRecordSetsStrip() {
+      const strip = document.getElementById('srecSetsStrip');
+      const heading = document.getElementById('srecActiveFolderHeading');
+      if (!strip) return;
+      const folder = getActiveSrecFolder();
+      if (!folder) {
+        strip.innerHTML = '';
+        return;
+      }
+      if (heading) {
+        heading.textContent = (folder.icon || '📁') + ' Bộ đề trong thư mục ' + folder.name;
+      }
+
+      let html = '';
+      (folder.sets || []).forEach(function(s) {
+        const st = computeSetStats(s);
+        const isActive = s.id === srecState.activeSetId;
+        const avgStr = st.avg !== null ? ('⭐ ' + st.avg.toFixed(1)) : 'Chưa điểm';
+        html +=
+          '<button class="srec-set-pill' + (isActive ? ' active' : '') + '" onclick="selectSrecSet(\'' + escapeJs(s.id) + '\')">' +
+            '<span class="srec-set-pill-name">' + escapeHtml((s.icon || '📘') + ' ' + s.name) + '</span>' +
+            '<span class="srec-set-pill-meta"><span>' + st.done + '/' + st.total + ' bài (' + st.pct + '%)</span><span>' + avgStr + '</span></span>' +
+          '</button>';
+      });
+
+      html += '<button class="srec-set-add-pill" onclick="openCreateSetSheet()">＋ Thêm bộ đề mới</button>';
+      strip.innerHTML = html;
+    }
+
+    function buildSrecTrendChartHtml(setObj) {
+      const scored = (setObj.items || []).filter(function(it) {
+        const sc = parseNumericScore(it.score);
+        return !isNaN(sc) && sc > 0;
+      });
+      if (scored.length < 2) return '';
+
+      const recent = scored.slice(-15);
+      const maxVal = Math.max(9.0, Math.max.apply(null, recent.map(function(x) { return parseNumericScore(x.score); })));
+      const minBase = Math.max(0, Math.min.apply(null, recent.map(function(x) { return parseNumericScore(x.score); })) - 1.5);
+      const span = Math.max(1, maxVal - minBase);
+
+      let barsHtml = '';
+      let xHtml = '';
+      recent.forEach(function(it) {
+        const sc = parseNumericScore(it.score);
+        const hPct = Math.max(14, Math.min(100, Math.round(((sc - minBase) / span) * 100)));
+        const barCls = isSrecItemLow(it, setObj)
+          ? 'srec-tbar-stick low'
+          : ((setObj.type === 'cluster' ? sc >= 7.0 : sc >= 8.0) ? 'srec-tbar-stick high' : 'srec-tbar-stick');
+        const shortLbl = String(it.title || '').replace(/^Test\s*/i, 'T').replace(/^Đề\s*/i, 'Đ').split(':')[0].slice(0, 5);
+        barsHtml +=
+          '<div class="srec-tbar-col" title="' + escapeHtml(it.title + ': ' + sc) + '" onclick="openEditSrecItemSheet(\'' + escapeJs(it.id) + '\')">' +
+            '<span class="srec-tbar-val">' + sc.toFixed(1) + '</span>' +
+            '<div class="' + barCls + '" style="height:' + hPct + '%;"></div>' +
+          '</div>';
+        xHtml += '<span class="srec-tbar-xlbl">' + escapeHtml(shortLbl) + '</span>';
+      });
+
+      return '<div class="srec-trend-box">' +
+        '<div class="srec-trend-head">' +
+          '<span>📈 Xu hướng điểm số (' + recent.length + ' bài đã chấm gần nhất)</span>' +
+          '<span>👆 Chạm cột để sửa</span>' +
+        '</div>' +
+        '<div class="srec-trend-bars">' + barsHtml + '</div>' +
+        '<div class="srec-tbar-x">' + xHtml + '</div>' +
+      '</div>';
+    }
+
+    function renderStudyRecordSetDetail() {
+      const box = document.getElementById('srecSetDetailContainer');
+      if (!box) return;
+
+      const folder = getActiveSrecFolder();
+      const setObj = getActiveSrecSet();
+      if (!folder) {
+        box.innerHTML = '';
+        return;
+      }
+
+      if (!setObj) {
+        box.innerHTML =
+          '<div class="card" style="text-align:center;padding:28px 16px;">' +
+            '<div style="font-size:38px;margin-bottom:6px;">' + escapeHtml(folder.icon || '📁') + '</div>' +
+            '<div style="font-size:16px;font-weight:800;color:#880e4f;margin-bottom:5px;">Thư mục "' + escapeHtml(folder.name) + '" chưa có bộ đề nào</div>' +
+            '<div style="font-size:12.5px;color:#6b5360;margin-bottom:14px;">Bạn có thể tạo bộ đề dạng <b>Bài Test (Test 1–15)</b> hoặc dạng <b>Cụm chủ đề (Writing / Văn)</b> để theo dõi tiến độ & điểm trung bình!</div>' +
+            '<button class="btn btn-start" style="max-width:280px;margin:0 auto;" onclick="openCreateSetSheet()">＋ Tạo bộ đề đầu tiên</button>' +
+          '</div>';
+        return;
+      }
+
+      const st = computeSetStats(setObj);
+      const avgText = st.avg !== null ? st.avg.toFixed(2).replace(/\.00$/, '.0') : '—';
+      const bestText = st.best !== null ? ('Cao nhất: ' + st.best.toFixed(1)) : 'Chưa có điểm';
+
+      box.innerHTML =
+        '<div class="srec-hero-card">' +
+          '<div class="srec-hero-top">' +
+            '<div style="min-width:0;">' +
+              '<h3 class="srec-hero-title">' + escapeHtml((setObj.icon || '📘') + ' ' + setObj.name) + '</h3>' +
+              (setObj.goal ? '<div class="srec-goal-badge">🎯 Mục tiêu: ' + escapeHtml(setObj.goal) + '</div>' : '') +
+            '</div>' +
+            '<div class="srec-head-actions">' +
+              '<button class="btn-mini btn-mini-primary" onclick="openAddSrecItemSheet()">＋ Thêm bài</button>' +
+              '<button class="btn-mini btn-mini-soft" onclick="openBulkAddSrecItemsSheet()">⚡ Thêm nhanh</button>' +
+              '<button class="btn-mini btn-mini-soft" onclick="openEditSetSheet()" title="Sửa bộ đề">✏️</button>' +
+              '<button class="btn-mini btn-mini-soft" style="color:#c62828;" onclick="deleteActiveSet()" title="Xóa bộ đề">🗑️</button>' +
+            '</div>' +
+          '</div>' +
+          '<div class="srec-kpi-grid">' +
+            '<div class="srec-kpi-box">' +
+              '<div class="srec-kpi-lbl">Tổng số bài</div>' +
+              '<div class="srec-kpi-val navy">' + st.total + '</div>' +
+              '<div class="srec-kpi-sub">' + (setObj.type === 'cluster' ? 'Theo cụm chủ đề' : 'Bộ đề luyện tập') + '</div>' +
+            '</div>' +
+            '<div class="srec-kpi-box">' +
+              '<div class="srec-kpi-lbl">Đã hoàn thành</div>' +
+              '<div class="srec-kpi-val green">' + st.done + '</div>' +
+              '<div class="srec-kpi-sub">🔁 Làm lại: ' + st.redoCount + ' bài</div>' +
+            '</div>' +
+            '<div class="srec-kpi-box">' +
+              '<div class="srec-kpi-lbl">Tỉ lệ hoàn thành</div>' +
+              '<div class="srec-kpi-val">' + st.pct + '%</div>' +
+              '<div class="todo-progress-track" style="margin-top:4px;height:6px;"><div class="todo-progress-fill' + (st.pct >= 100 ? ' all-done' : '') + '" style="width:' + st.pct + '%;"></div></div>' +
+            '</div>' +
+            '<div class="srec-kpi-box">' +
+              '<div class="srec-kpi-lbl">Điểm trung bình</div>' +
+              '<div class="srec-kpi-val">' + avgText + '</div>' +
+              '<div class="srec-kpi-sub">' + bestText + '</div>' +
+            '</div>' +
+          '</div>' +
+          buildSrecTrendChartHtml(setObj) +
+        '</div>' +
+        '<div class="sr-toolbar-row">' +
+          '<div class="sr-filter-chips">' +
+            '<button class="sr-filter-chip' + (srecFilter === 'all' ? ' active' : '') + '" onclick="setSrecFilter(\'all\')">Tất cả (' + st.total + ')</button>' +
+            '<button class="sr-filter-chip' + (srecFilter === 'todo' ? ' active' : '') + '" onclick="setSrecFilter(\'todo\')">Chưa làm (' + (st.total - st.done) + ')</button>' +
+            '<button class="sr-filter-chip' + (srecFilter === 'done' ? ' active' : '') + '" onclick="setSrecFilter(\'done\')">Đã làm (' + st.done + ')</button>' +
+            '<button class="sr-filter-chip' + (srecFilter === 'redo' ? ' active' : '') + '" onclick="setSrecFilter(\'redo\')">🔁 Làm lại (' + st.redoCount + ')</button>' +
+            '<button class="sr-filter-chip' + (srecFilter === 'low' ? ' active' : '') + '" onclick="setSrecFilter(\'low\')">⚠️ Điểm thấp</button>' +
+          '</div>' +
+          '<div class="sr-view-toggle">' +
+            '<button class="sr-view-btn' + (srecViewMode === 'table' ? ' active' : '') + '" onclick="setSrecViewMode(\'table\')">📊 Bảng</button>' +
+            '<button class="sr-view-btn' + (srecViewMode === 'card' ? ' active' : '') + '" onclick="setSrecViewMode(\'card\')">🗂️ Thẻ</button>' +
+          '</div>' +
+        '</div>' +
+        '<input type="text" id="srecSearchInput" value="' + escapeHtml(srecSearchQuery) + '" placeholder="🔍 Tìm tên bài test, cụm chủ đề, ghi chú..." oninput="onSrecSearchInput(this.value)" style="margin-bottom:9px;" />' +
+        '<div id="srecItemsArea"></div>';
+
+      renderStudyRecordItemsArea();
+    }
+
+    function renderStudyRecordItemsArea() {
+      const area = document.getElementById('srecItemsArea');
+      if (!area) return;
+      const setObj = getActiveSrecSet();
+      if (!setObj) return;
+
+      const q = srecSearchQuery.trim().toLowerCase();
+      const filtered = (setObj.items || []).filter(function(it) {
+        if (srecFilter === 'todo' && it.done) return false;
+        if (srecFilter === 'done' && !it.done) return false;
+        if (srecFilter === 'redo' && !it.redo) return false;
+        if (srecFilter === 'low' && !isSrecItemLow(it, setObj)) return false;
+        if (!q) return true;
+        const hay = ((it.title || '') + ' ' + (it.cluster || '') + ' ' + (it.note || '') + ' ' + (it.result || '') + ' ' + (it.date || '')).toLowerCase();
+        return hay.indexOf(q) !== -1;
+      });
+
+      if ((setObj.items || []).length === 0) {
+        area.innerHTML =
+          '<div class="todo-empty-card">' +
+            '📝 Bộ đề này chưa có bài nào.<br/>Bấm <b>＋ Thêm bài</b> hoặc <b>⚡ Thêm nhanh</b> để tạo danh sách bài test ngay!' +
+          '</div>';
+        return;
+      }
+
+      if (filtered.length === 0) {
+        area.innerHTML = '<div class="todo-empty-card">Không có bài nào khớp với bộ lọc hiện tại.</div>';
+        return;
+      }
+
+      // CHẾ ĐỘ XEM THẺ GỌN (MOBILE-FRIENDLY)
+      if (srecViewMode === 'card') {
+        let cHtml = '<div class="srec-cards-grid">';
+        filtered.forEach(function(it) {
+          const isLow = isSrecItemLow(it, setObj);
+          const cardCls = 'srec-item-card' + (isLow ? ' low-flag' : (it.done ? ' done' : ''));
+          cHtml +=
+            '<div class="' + cardCls + '">' +
+              '<div class="srec-item-card-top">' +
+                '<div style="display:flex;align-items:flex-start;gap:8px;min-width:0;flex:1;">' +
+                  '<button class="srec-chk' + (it.done ? ' done' : '') + '" title="Đánh dấu đã làm" onclick="toggleSrecItemField(\'' + escapeJs(it.id) + '\', \'done\')">' + (it.done ? '✓' : '') + '</button>' +
+                  '<div style="min-width:0;flex:1;cursor:pointer;" onclick="openEditSrecItemSheet(\'' + escapeJs(it.id) + '\')">' +
+                    (it.cluster ? '<div style="font-size:10.5px;font-weight:800;color:#3949ab;margin-bottom:2px;">' + escapeHtml(it.cluster) + '</div>' : '') +
+                    '<div style="font-size:13.5px;font-weight:800;color:#202124;line-height:1.35;">' + escapeHtml(it.title) + '</div>' +
+                  '</div>' +
+                '</div>' +
+                '<div style="flex-shrink:0;">' + formatScorePillHtml(it, setObj) + '</div>' +
+              '</div>' +
+              '<div class="srec-item-card-meta">' +
+                (it.result ? '<span>🎯 ' + escapeHtml(it.result) + '</span>' : '') +
+                (it.date ? '<span>📅 ' + escapeHtml(it.date) + '</span>' : '') +
+                (it.duration ? '<span>⏱️ ' + escapeHtml(it.duration) + '</span>' : '') +
+                (it.note ? '<span style="font-style:italic;color:#880e4f;">📝 ' + escapeHtml(it.note) + '</span>' : '') +
+              '</div>' +
+              '<div style="display:flex;align-items:center;justify-content:space-between;margin-top:8px;padding-top:6px;border-top:1px dashed #f2dbe6;">' +
+                '<label style="display:inline-flex;align-items:center;gap:6px;margin:0;font-size:11.5px;color:#6b5360;cursor:pointer;">' +
+                  '<button type="button" class="srec-chk' + (it.redo ? ' redo' : '') + '" style="width:18px;height:18px;font-size:10px;" onclick="toggleSrecItemField(\'' + escapeJs(it.id) + '\', \'redo\')">' + (it.redo ? '✓' : '') + '</button>' +
+                  '<span>Làm lại' + (it.redoDate ? ' (' + escapeHtml(it.redoDate) + ')' : '') + '</span>' +
+                '</label>' +
+                '<div style="display:flex;gap:4px;">' +
+                  '<button class="todo-act-btn" title="Đẩy vào Lịch Ôn Tập Spaced Repetition" onclick="sendSrecItemToSpacedRep(\'' + escapeJs(it.id) + '\')">🔁</button>' +
+                  '<button class="todo-act-btn" title="Sửa chi tiết" onclick="openEditSrecItemSheet(\'' + escapeJs(it.id) + '\')">✏️</button>' +
+                  '<button class="todo-act-btn del-btn" title="Xóa bài" onclick="deleteSrecItem(\'' + escapeJs(it.id) + '\')">✕</button>' +
+                '</div>' +
+              '</div>' +
+            '</div>';
+        });
+        cHtml += '</div>';
+        area.innerHTML = cHtml;
+        return;
+      }
+
+      // CHẾ ĐỘ XEM BẢNG CHI TIẾT: PHÂN BIỆT DẠNG TEST VS DẠNG CỤM CHỦ ĐỀ (WRITING)
+      if (setObj.type === 'cluster') {
+        // Gom theo thứ tự cụm chủ đề
+        const clusterOrder = [];
+        const clusterMap = {};
+        filtered.forEach(function(it) {
+          const cl = (it.cluster && it.cluster.trim()) ? it.cluster.trim() : 'Chưa phân cụm';
+          if (!clusterMap[cl]) {
+            clusterMap[cl] = [];
+            clusterOrder.push(cl);
+          }
+          clusterMap[cl].push(it);
+        });
+
+        let tHtml =
+          '<div class="srec-table-wrap"><table class="srec-table">' +
+            '<thead><tr>' +
+              '<th>Tên đề bài</th>' +
+              '<th>Đã làm</th>' +
+              '<th>Ngày làm</th>' +
+              '<th>Điểm số</th>' +
+              '<th>Thời gian</th>' +
+              '<th>Ghi chú</th>' +
+              '<th>Thao tác</th>' +
+            '</tr></thead><tbody>';
+
+        clusterOrder.forEach(function(clName) {
+          const rows = clusterMap[clName];
+          const clDone = rows.filter(function(r) { return !!r.done; }).length;
+          tHtml +=
+            '<tr class="srec-cluster-row"><td colspan="7">' +
+              '<div class="srec-cluster-bar">' +
+                '<span>📌 ' + escapeHtml(clName) + '</span>' +
+                '<div style="display:flex;align-items:center;gap:6px;">' +
+                  '<span class="srec-cluster-pill">' + clDone + '/' + rows.length + ' xong</span>' +
+                  '<button class="btn-mini btn-mini-soft" style="padding:3px 8px;font-size:11px;" onclick="openAddSrecItemSheet(\'' + escapeJs(clName) + '\')">＋ Thêm đề</button>' +
+                '</div>' +
+              '</div>' +
+            '</td></tr>';
+
+          rows.forEach(function(it) {
+            tHtml +=
+              '<tr>' +
+                '<td class="srec-td-essay" onclick="openEditSrecItemSheet(\'' + escapeJs(it.id) + '\')">' + escapeHtml(it.title) + '</td>' +
+                '<td><button class="srec-chk' + (it.done ? ' done' : '') + '" onclick="toggleSrecItemField(\'' + escapeJs(it.id) + '\', \'done\')">' + (it.done ? '✓' : '') + '</button></td>' +
+                '<td style="white-space:nowrap;font-family:\'SF Mono\',Consolas,monospace;font-size:11.5px;">' + escapeHtml(it.date || '—') + '</td>' +
+                '<td>' + formatScorePillHtml(it, setObj) + '</td>' +
+                '<td style="white-space:nowrap;font-weight:700;color:#6b5360;">' + escapeHtml(it.duration || '—') + '</td>' +
+                '<td class="srec-td-note">' + escapeHtml(it.note || '') + '</td>' +
+                '<td style="white-space:nowrap;">' +
+                  '<button class="todo-act-btn" style="display:inline-flex;" title="Đẩy vào Ôn tập SR" onclick="sendSrecItemToSpacedRep(\'' + escapeJs(it.id) + '\')">🔁</button>' +
+                  '<button class="todo-act-btn" style="display:inline-flex;" title="Sửa" onclick="openEditSrecItemSheet(\'' + escapeJs(it.id) + '\')">✏️</button>' +
+                  '<button class="todo-act-btn del-btn" style="display:inline-flex;" title="Xóa" onclick="deleteSrecItem(\'' + escapeJs(it.id) + '\')">✕</button>' +
+                '</td>' +
+              '</tr>';
+          });
+        });
+
+        tHtml += '</tbody></table></div>';
+        area.innerHTML = tHtml;
+        return;
+      }
+
+      // Bảng dạng Test (Listening, Reading, Toán, Anh...)
+      let html =
+        '<div class="srec-table-wrap"><table class="srec-table">' +
+          '<thead><tr>' +
+            '<th>Bài test</th>' +
+            '<th>Đã làm</th>' +
+            '<th>Kết quả</th>' +
+            '<th>Điểm / Band</th>' +
+            '<th>Ngày làm</th>' +
+            '<th>Ghi chú</th>' +
+            '<th>Làm lại</th>' +
+            '<th>Ngày làm lại</th>' +
+            '<th>Thao tác</th>' +
+          '</tr></thead><tbody>';
+
+      filtered.forEach(function(it) {
+        html +=
+          '<tr>' +
+            '<td class="srec-td-title" onclick="openEditSrecItemSheet(\'' + escapeJs(it.id) + '\')">' + escapeHtml(it.title) + '</td>' +
+            '<td><button class="srec-chk' + (it.done ? ' done' : '') + '" onclick="toggleSrecItemField(\'' + escapeJs(it.id) + '\', \'done\')">' + (it.done ? '✓' : '') + '</button></td>' +
+            '<td style="font-weight:800;color:#3c4043;white-space:nowrap;">' + escapeHtml(it.result || '—') + '</td>' +
+            '<td>' + formatScorePillHtml(it, setObj) + '</td>' +
+            '<td style="white-space:nowrap;font-family:\'SF Mono\',Consolas,monospace;font-size:11.5px;">' + escapeHtml(it.date || '—') + '</td>' +
+            '<td class="srec-td-note">' + escapeHtml(it.note || '') + '</td>' +
+            '<td><button class="srec-chk' + (it.redo ? ' redo' : '') + '" onclick="toggleSrecItemField(\'' + escapeJs(it.id) + '\', \'redo\')">' + (it.redo ? '✓' : '') + '</button></td>' +
+            '<td style="white-space:nowrap;font-family:\'SF Mono\',Consolas,monospace;font-size:11.5px;">' + escapeHtml(it.redoDate || '—') + '</td>' +
+            '<td style="white-space:nowrap;">' +
+              '<button class="todo-act-btn" style="display:inline-flex;" title="Đẩy vào Lịch Ôn Tập Spaced Repetition" onclick="sendSrecItemToSpacedRep(\'' + escapeJs(it.id) + '\')">🔁</button>' +
+              '<button class="todo-act-btn" style="display:inline-flex;" title="Sửa chi tiết" onclick="openEditSrecItemSheet(\'' + escapeJs(it.id) + '\')">✏️</button>' +
+              '<button class="todo-act-btn del-btn" style="display:inline-flex;" title="Xóa bài" onclick="deleteSrecItem(\'' + escapeJs(it.id) + '\')">✕</button>' +
+            '</td>' +
+          '</tr>';
+      });
+
+      html += '</tbody></table></div>';
+      area.innerHTML = html;
+    }
+
+    function toggleSrecItemField(itemId, field) {
+      const setObj = getActiveSrecSet();
+      if (!setObj) return;
+      const item = (setObj.items || []).find(function(x) { return x.id === itemId; });
+      if (!item) return;
+
+      item[field] = !item[field];
+      if (field === 'done' && item.done && !item.date) {
+        item.date = getLocalTodayIso();
+      }
+      if (field === 'redo' && item.redo && !item.redoDate) {
+        item.redoDate = getLocalTodayIso();
+      }
+      saveStudyRecordState();
+      renderStudyRecordUI();
+    }
+
+    function sendSrecItemToSpacedRep(itemId) {
+      const setObj = getActiveSrecSet();
+      if (!setObj) return;
+      const item = (setObj.items || []).find(function(x) { return x.id === itemId; });
+      if (!item) return;
+
+      const srTitle = setObj.name + ' — ' + item.title;
+      const studyDate = item.date || getLocalTodayIso();
+      const ivs = loadSpacedIntervals();
+      const reviewDates = ivs.map(function(days) { return offsetIsoDate(studyDate, days); });
+
+      const srItems = loadSpacedItems();
+      const exists = srItems.some(function(x) { return String(x.title || '').toLowerCase() === srTitle.toLowerCase(); });
+      if (exists && !confirm('Bài "' + srTitle + '" đã có trong Lịch Ôn Tập. Bạn vẫn muốn thêm một bản nữa?')) {
+        return;
+      }
+
+      srItems.unshift({
+        id: 'sr_' + Date.now() + '_' + Math.floor(Math.random() * 1000),
+        title: srTitle,
+        studyDate: studyDate,
+        reviewDates: reviewDates,
+        completed: [false, false, false, false, false],
+        createdAt: Date.now()
+      });
+      saveSpacedItems(srItems);
+      renderSpacedRepetition();
+      showNotice('🔁 Đã đẩy "' + srTitle + '" sang tab Ôn tập (Spaced Repetition 5 mốc)!', 'success');
+    }
+
+    // ==================== CRUD: THƯ MỤC (FOLDERS) ====================
+
+    function buildThemeSwatchPickerHtml(selectedTheme) {
+      srecTempFolderTheme = SREC_FOLDER_THEMES[selectedTheme] ? selectedTheme : 'pink';
+      let html = '<div class="srec-color-dots" id="srecThemeSwatches">';
+      Object.keys(SREC_FOLDER_THEMES).forEach(function(k) {
+        const t = SREC_FOLDER_THEMES[k];
+        html += '<button type="button" class="srec-color-swatch' + (k === srecTempFolderTheme ? ' active' : '') + '" data-theme="' + k + '" style="background:' + t.accent + ';" title="' + escapeHtml(t.label) + '" onclick="pickSrecFolderTheme(\'' + k + '\')"></button>';
+      });
+      html += '</div>';
+      return html;
+    }
+
+    function pickSrecFolderTheme(k) {
+      srecTempFolderTheme = k;
+      document.querySelectorAll('#srecThemeSwatches .srec-color-swatch').forEach(function(btn) {
+        btn.classList.toggle('active', btn.getAttribute('data-theme') === k);
+      });
+    }
+
+    function openCreateFolderSheet() {
+      const html =
+        '<h3 class="ypt-detail-title" style="font-size:18px;color:#880e4f;">📂 Tạo thư mục bộ đề mới</h3>' +
+        '<div class="ypt-detail-range" style="font-size:12px;margin-bottom:12px;">VD: THPTQG 2027, SAT, ĐGNL ĐHQG, Tiếng Pháp...</div>' +
+        '<div class="btn-row" style="margin-bottom:8px;">' +
+          '<div><label>Biểu tượng</label><input type="text" id="srecNewFldIcon" value="📚" maxlength="4" style="text-align:center;font-size:18px;" /></div>' +
+          '<div><label>Tên thư mục *</label><input type="text" id="srecNewFldName" placeholder="VD: ĐGNL ĐHQG..." /></div>' +
+        '</div>' +
+        '<div style="margin-bottom:8px;"><label>Mô tả ngắn (tùy chọn)</label><input type="text" id="srecNewFldDesc" placeholder="VD: Đề luyện thi học kỳ & tổng ôn..." /></div>' +
+        '<label>Màu chủ đạo</label>' + buildThemeSwatchPickerHtml('blue') +
+        '<button class="btn btn-start" onclick="saveNewSrecFolder()">💾 Tạo thư mục</button>';
+      showBottomSheet(html);
+    }
+
+    function saveNewSrecFolder() {
+      const name = (document.getElementById('srecNewFldName').value || '').trim();
+      if (!name) {
+        showNotice('Hãy nhập tên thư mục nhé!', 'warning');
+        return;
+      }
+      const icon = (document.getElementById('srecNewFldIcon').value || '').trim() || '📁';
+      const desc = (document.getElementById('srecNewFldDesc').value || '').trim();
+      const newFld = {
+        id: 'fld_' + Date.now(),
+        name: name,
+        icon: icon,
+        theme: srecTempFolderTheme || 'pink',
+        desc: desc,
+        sets: []
+      };
+      srecState.folders.push(newFld);
+      srecState.activeFolderId = newFld.id;
+      srecState.activeSetId = '';
+      saveStudyRecordState();
+      closeBottomSheet();
+      renderStudyRecordUI();
+      showNotice('📂 Đã tạo thư mục "' + name + '"! Hãy bấm ＋ Thêm bộ đề mới bên trong nhé.', 'success');
+    }
+
+    function openEditActiveFolderSheet() {
+      const f = getActiveSrecFolder();
+      if (!f) return;
+      const html =
+        '<h3 class="ypt-detail-title" style="font-size:18px;color:#880e4f;">✏️ Chỉnh sửa thư mục</h3>' +
+        '<div class="btn-row" style="margin-bottom:8px;">' +
+          '<div><label>Biểu tượng</label><input type="text" id="srecEditFldIcon" value="' + escapeHtml(f.icon || '📁') + '" maxlength="4" style="text-align:center;font-size:18px;" /></div>' +
+          '<div><label>Tên thư mục *</label><input type="text" id="srecEditFldName" value="' + escapeHtml(f.name) + '" /></div>' +
+        '</div>' +
+        '<div style="margin-bottom:8px;"><label>Mô tả ngắn</label><input type="text" id="srecEditFldDesc" value="' + escapeHtml(f.desc || '') + '" /></div>' +
+        '<label>Màu chủ đạo</label>' + buildThemeSwatchPickerHtml(f.theme || 'pink') +
+        '<button class="btn btn-start" onclick="saveEditedSrecFolder()">💾 Lưu thay đổi</button>';
+      showBottomSheet(html);
+    }
+
+    function saveEditedSrecFolder() {
+      const f = getActiveSrecFolder();
+      if (!f) return;
+      const name = (document.getElementById('srecEditFldName').value || '').trim();
+      if (!name) {
+        showNotice('Tên thư mục không được để trống.', 'warning');
+        return;
+      }
+      f.name = name;
+      f.icon = (document.getElementById('srecEditFldIcon').value || '').trim() || '📁';
+      f.desc = (document.getElementById('srecEditFldDesc').value || '').trim();
+      f.theme = srecTempFolderTheme || 'pink';
+      saveStudyRecordState();
+      closeBottomSheet();
+      renderStudyRecordUI();
+      showNotice('✅ Đã cập nhật thư mục "' + f.name + '".', 'success');
+    }
+
+    function deleteActiveFolder() {
+      const f = getActiveSrecFolder();
+      if (!f) return;
+      if (srecState.folders.length <= 1) {
+        showNotice('Cần giữ lại ít nhất 1 thư mục trong Study Record nhé!', 'warning');
+        return;
+      }
+      if (!confirm('Xóa thư mục "' + f.name + '" cùng toàn bộ ' + (f.sets || []).length + ' bộ đề bên trong?')) return;
+      srecState.folders = srecState.folders.filter(function(x) { return x.id !== f.id; });
+      ensureValidSrecSelection();
+      saveStudyRecordState();
+      renderStudyRecordUI();
+      showNotice('🗑️ Đã xóa thư mục "' + f.name + '".', 'warning');
+    }
+
+    // ==================== CRUD: BỘ ĐỀ (SETS) ====================
+
+    function openCreateSetSheet() {
+      const f = getActiveSrecFolder();
+      if (!f) return;
+      const html =
+        '<h3 class="ypt-detail-title" style="font-size:18px;color:#880e4f;">📚 Thêm bộ đề mới</h3>' +
+        '<div class="ypt-detail-range" style="font-size:12px;margin-bottom:12px;">Thư mục: ' + escapeHtml((f.icon || '📁') + ' ' + f.name) + '</div>' +
+        '<div class="btn-row" style="margin-bottom:8px;">' +
+          '<div><label>Biểu tượng</label><input type="text" id="srecNewSetIcon" value="📘" maxlength="4" style="text-align:center;font-size:18px;" /></div>' +
+          '<div><label>Tên bộ đề *</label><input type="text" id="srecNewSetName" placeholder="VD: Cambridge 19 Reading, Đề Toán..." /></div>' +
+        '</div>' +
+        '<div style="margin-bottom:8px;">' +
+          '<label>Kiểu bảng theo dõi</label>' +
+          '<select id="srecNewSetType">' +
+            '<option value="test">📋 Bộ đề Test (Số câu đúng, Điểm/Band, Làm lại)</option>' +
+            '<option value="cluster">🗂️ Bộ đề theo Cụm chủ đề (Writing, Speaking, Văn...)</option>' +
+          '</select>' +
+        '</div>' +
+        '<div class="btn-row" style="margin-bottom:8px;">' +
+          '<div><label>Mục tiêu (Goal)</label><input type="text" id="srecNewSetGoal" placeholder="VD: 8.5+ (37/40)" /></div>' +
+          '<div><label>Cảnh báo đỏ nếu điểm &lt;</label><input type="number" step="0.5" id="srecNewSetWarn" value="7.0" /></div>' +
+        '</div>' +
+        '<div class="btn-row" style="margin-bottom:11px;">' +
+          '<div><label>Tạo sẵn số bài (Test 1..N)</label><input type="number" id="srecNewSetCount" min="0" max="60" value="10" /></div>' +
+          '<div><label>Tiền tố tên bài</label><input type="text" id="srecNewSetPrefix" value="Test " /></div>' +
+        '</div>' +
+        '<button class="btn btn-start" onclick="saveNewSrecSet()">💾 Tạo bộ đề ngay</button>';
+      showBottomSheet(html);
+    }
+
+    function saveNewSrecSet() {
+      const f = getActiveSrecFolder();
+      if (!f) return;
+      const name = (document.getElementById('srecNewSetName').value || '').trim();
+      if (!name) {
+        showNotice('Hãy nhập tên bộ đề nhé!', 'warning');
+        return;
+      }
+      const icon = (document.getElementById('srecNewSetIcon').value || '').trim() || '📘';
+      const type = document.getElementById('srecNewSetType').value === 'cluster' ? 'cluster' : 'test';
+      const goal = (document.getElementById('srecNewSetGoal').value || '').trim();
+      const warn = parseNumericScore(document.getElementById('srecNewSetWarn').value);
+      const count = Math.max(0, Math.min(60, parseInt(document.getElementById('srecNewSetCount').value, 10) || 0));
+      const prefix = document.getElementById('srecNewSetPrefix').value || 'Test ';
+
+      const items = [];
+      const ts = Date.now();
+      for (let i = 1; i <= count; i++) {
+        items.push({
+          id: 'si_' + ts + '_' + i,
+          cluster: type === 'cluster' ? 'Cụm 1' : '',
+          title: prefix + i,
+          done: false,
+          result: '',
+          score: '',
+          date: '',
+          duration: '',
+          note: '',
+          redo: false,
+          redoDate: '',
+          flagged: false
+        });
+      }
+
+      const newSet = {
+        id: 'set_' + ts,
+        name: name,
+        icon: icon,
+        type: type,
+        goal: goal,
+        warnBelow: isNaN(warn) ? 7.0 : warn,
+        items: items
+      };
+      if (!Array.isArray(f.sets)) f.sets = [];
+      f.sets.push(newSet);
+      srecState.activeSetId = newSet.id;
+      saveStudyRecordState();
+      closeBottomSheet();
+      renderStudyRecordUI();
+      showNotice('✨ Đã tạo bộ đề "' + name + '"' + (count > 0 ? (' với ' + count + ' bài sẵn sàng!') : '!'), 'success');
+    }
+
+    function openEditSetSheet() {
+      const s = getActiveSrecSet();
+      const curFolder = getActiveSrecFolder();
+      if (!s || !curFolder) return;
+
+      let folderOpts = '';
+      srecState.folders.forEach(function(fld) {
+        folderOpts += '<option value="' + escapeHtml(fld.id) + '"' + (fld.id === curFolder.id ? ' selected' : '') + '>' + escapeHtml((fld.icon || '📁') + ' ' + fld.name) + '</option>';
+      });
+
+      const html =
+        '<h3 class="ypt-detail-title" style="font-size:18px;color:#880e4f;">✏️ Sửa thông tin bộ đề</h3>' +
+        '<div class="btn-row" style="margin-bottom:8px;">' +
+          '<div><label>Biểu tượng</label><input type="text" id="srecEditSetIcon" value="' + escapeHtml(s.icon || '📘') + '" maxlength="4" style="text-align:center;font-size:18px;" /></div>' +
+          '<div><label>Tên bộ đề *</label><input type="text" id="srecEditSetName" value="' + escapeHtml(s.name) + '" /></div>' +
+        '</div>' +
+        '<div class="btn-row" style="margin-bottom:8px;">' +
+          '<div><label>Mục tiêu (Goal)</label><input type="text" id="srecEditSetGoal" value="' + escapeHtml(s.goal || '') + '" /></div>' +
+          '<div><label>Cảnh báo đỏ nếu điểm &lt;</label><input type="number" step="0.5" id="srecEditSetWarn" value="' + (s.warnBelow !== undefined ? s.warnBelow : 7.0) + '" /></div>' +
+        '</div>' +
+        '<div class="btn-row" style="margin-bottom:12px;">' +
+          '<div><label>Kiểu bảng</label><select id="srecEditSetType"><option value="test"' + (s.type === 'test' ? ' selected' : '') + '>📋 Bài Test</option><option value="cluster"' + (s.type === 'cluster' ? ' selected' : '') + '>🗂️ Cụm chủ đề</option></select></div>' +
+          '<div><label>Thuộc thư mục</label><select id="srecEditSetFolder">' + folderOpts + '</select></div>' +
+        '</div>' +
+        '<button class="btn btn-start" onclick="saveEditedSrecSet()">💾 Lưu thay đổi</button>';
+      showBottomSheet(html);
+    }
+
+    function saveEditedSrecSet() {
+      const s = getActiveSrecSet();
+      const curFolder = getActiveSrecFolder();
+      if (!s || !curFolder) return;
+      const name = (document.getElementById('srecEditSetName').value || '').trim();
+      if (!name) { showNotice('Tên bộ đề không được để trống.', 'warning'); return; }
+
+      s.name = name;
+      s.icon = (document.getElementById('srecEditSetIcon').value || '').trim() || '📘';
+      s.goal = (document.getElementById('srecEditSetGoal').value || '').trim();
+      s.type = document.getElementById('srecEditSetType').value === 'cluster' ? 'cluster' : 'test';
+      const warn = parseNumericScore(document.getElementById('srecEditSetWarn').value);
+      if (!isNaN(warn)) s.warnBelow = warn;
+
+      const targetFolderId = document.getElementById('srecEditSetFolder').value;
+      if (targetFolderId && targetFolderId !== curFolder.id) {
+        const dest = srecState.folders.find(function(f) { return f.id === targetFolderId; });
+        if (dest) {
+          curFolder.sets = curFolder.sets.filter(function(x) { return x.id !== s.id; });
+          if (!Array.isArray(dest.sets)) dest.sets = [];
+          dest.sets.push(s);
+          srecState.activeFolderId = dest.id;
+          srecState.activeSetId = s.id;
+        }
+      }
+
+      saveStudyRecordState();
+      closeBottomSheet();
+      renderStudyRecordUI();
+      showNotice('✅ Đã cập nhật bộ đề "' + s.name + '".', 'success');
+    }
+
+    function deleteActiveSet() {
+      const f = getActiveSrecFolder();
+      const s = getActiveSrecSet();
+      if (!f || !s) return;
+      if (!confirm('Xóa bộ đề "' + s.name + '" (' + (s.items || []).length + ' bài)?')) return;
+      f.sets = (f.sets || []).filter(function(x) { return x.id !== s.id; });
+      ensureValidSrecSelection();
+      saveStudyRecordState();
+      renderStudyRecordUI();
+      showNotice('🗑️ Đã xóa bộ đề "' + s.name + '".', 'warning');
+    }
+
+    // ==================== CRUD: BÀI TEST / ĐỀ BÀI (ITEMS) ====================
+
+    function ielts40ToBand(correctNum) {
+      const c = Math.round(Number(correctNum));
+      if (isNaN(c) || c < 0 || c > 40) return '';
+      if (c >= 39) return 9.0;
+      if (c >= 37) return 8.5;
+      if (c >= 35) return 8.0;
+      if (c >= 33) return 7.5;
+      if (c >= 30) return 7.0;
+      if (c >= 27) return 6.5;
+      if (c >= 23) return 6.0;
+      if (c >= 19) return 5.5;
+      if (c >= 15) return 5.0;
+      if (c >= 13) return 4.5;
+      if (c >= 10) return 4.0;
+      return 3.5;
+    }
+
+    function autoSuggestIeltsBandFromResult(inputId, scoreInputId) {
+      const val = (document.getElementById(inputId) && document.getElementById(inputId).value || '').trim();
+      const m = val.match(/^(\d{1,2})\s*\/\s*40$/);
+      if (!m) return;
+      const band = ielts40ToBand(parseInt(m[1], 10));
+      const scEl = document.getElementById(scoreInputId);
+      if (scEl && band !== '') {
+        scEl.value = band.toFixed(1);
+      }
+    }
+
+    function openAddSrecItemSheet(prefillCluster) {
+      const s = getActiveSrecSet();
+      if (!s) return;
+      const nextNum = (s.items || []).length + 1;
+      const defaultTitle = s.type === 'cluster' ? '' : ('Test ' + nextNum);
+
+      const html =
+        '<h3 class="ypt-detail-title" style="font-size:18px;color:#880e4f;">＋ Thêm bài mới</h3>' +
+        '<div class="ypt-detail-range" style="font-size:12px;margin-bottom:10px;">' + escapeHtml((s.icon || '📘') + ' ' + s.name) + '</div>' +
+        (s.type === 'cluster'
+          ? '<div style="margin-bottom:8px;"><label>Cụm chủ đề</label><input type="text" id="srecItemCluster" value="' + escapeHtml(prefillCluster || '') + '" placeholder="VD: Cụm 7: Công nghệ & AI..." /></div>'
+          : '') +
+        '<div style="margin-bottom:8px;"><label>Tên bài / Đề bài *</label><input type="text" id="srecItemTitle" value="' + escapeHtml(defaultTitle) + '" placeholder="VD: Test 16 hoặc Đề 50: ..." /></div>' +
+        '<div class="btn-row" style="margin-bottom:8px;">' +
+          (s.type === 'cluster'
+            ? '<div><label>Thời gian làm</label><input type="text" id="srecItemDuration" placeholder="VD: 45p, 1h15p..." /></div>'
+            : '<div><label>Kết quả (VD: 35/40)</label><input type="text" id="srecItemResult" placeholder="VD: 35/40" oninput="autoSuggestIeltsBandFromResult(\'srecItemResult\', \'srecItemScore\')" /></div>') +
+          '<div><label>Điểm số / Band</label><input type="number" step="0.5" id="srecItemScore" placeholder="VD: 7.5" /></div>' +
+        '</div>' +
+        '<div class="btn-row" style="margin-bottom:8px;">' +
+          '<div><label>Ngày làm</label><input type="date" id="srecItemDate" value="' + getLocalTodayIso() + '" /></div>' +
+          '<div style="display:flex;align-items:flex-end;padding-bottom:6px;"><label style="display:flex;align-items:center;gap:6px;margin:0;cursor:pointer;"><input type="checkbox" id="srecItemDone" /><span>Đã hoàn thành</span></label></div>' +
+        '</div>' +
+        '<div style="margin-bottom:11px;"><label>Ghi chú / Rút kinh nghiệm</label><input type="text" id="srecItemNote" placeholder="VD: Sai nhiều True/False/NG..." /></div>' +
+        '<button class="btn btn-start" onclick="saveNewSrecItem()">💾 Lưu vào bộ đề</button>';
+      showBottomSheet(html);
+    }
+
+    function saveNewSrecItem() {
+      const s = getActiveSrecSet();
+      if (!s) return;
+      const title = (document.getElementById('srecItemTitle').value || '').trim();
+      if (!title) { showNotice('Hãy nhập tên bài test hoặc tên đề nhé!', 'warning'); return; }
+      const scoreRaw = document.getElementById('srecItemScore').value;
+      const scNum = parseNumericScore(scoreRaw);
+      const resultVal = document.getElementById('srecItemResult') ? document.getElementById('srecItemResult').value.trim() : '';
+      const durVal = document.getElementById('srecItemDuration') ? document.getElementById('srecItemDuration').value.trim() : '';
+      const doneChk = document.getElementById('srecItemDone').checked || !!resultVal || !isNaN(scNum);
+
+      s.items.push({
+        id: 'si_' + Date.now() + '_' + Math.floor(Math.random() * 999),
+        cluster: document.getElementById('srecItemCluster') ? document.getElementById('srecItemCluster').value.trim() : '',
+        title: title,
+        done: doneChk,
+        result: resultVal,
+        score: isNaN(scNum) ? '' : scNum,
+        date: doneChk ? (document.getElementById('srecItemDate').value || getLocalTodayIso()) : '',
+        duration: durVal,
+        note: (document.getElementById('srecItemNote').value || '').trim(),
+        redo: false,
+        redoDate: '',
+        flagged: false
+      });
+      saveStudyRecordState();
+      closeBottomSheet();
+      renderStudyRecordUI();
+      showNotice('✨ Đã thêm "' + title + '" vào bộ ' + s.name + '!', 'success');
+    }
+
+    function openBulkAddSrecItemsSheet() {
+      const s = getActiveSrecSet();
+      if (!s) return;
+      const nextNum = (s.items || []).length + 1;
+      const html =
+        '<h3 class="ypt-detail-title" style="font-size:18px;color:#880e4f;">⚡ Thêm nhanh nhiều bài</h3>' +
+        '<div class="ypt-detail-range" style="font-size:12px;margin-bottom:10px;">' + escapeHtml((s.icon || '📘') + ' ' + s.name) + '</div>' +
+        '<div class="card" style="padding:10px;background:#fff8fb;margin-bottom:10px;">' +
+          '<label>Cách 1: Tạo tự động theo số thứ tự (VD: Test ' + nextNum + ' → Test ' + (nextNum + 4) + ')</label>' +
+          '<div class="btn-row" style="margin-bottom:7px;">' +
+            '<div><label style="font-size:10.5px;">Tiền tố</label><input type="text" id="bulkPrefix" value="Test " /></div>' +
+            '<div><label style="font-size:10.5px;">Từ số → Đến số</label><div style="display:flex;gap:5px;"><input type="number" id="bulkFrom" value="' + nextNum + '" /><input type="number" id="bulkTo" value="' + (nextNum + 4) + '" /></div></div>' +
+          '</div>' +
+          '<button class="btn btn-mini-primary" style="padding:8px;" onclick="executeBulkRangeSrec()">⚡ Tạo dãy bài</button>' +
+        '</div>' +
+        '<div class="card" style="padding:10px;background:#f7f9ff;margin-bottom:0;">' +
+          '<label>Cách 2: Dán danh sách đề bài (mỗi dòng 1 đề)</label>' +
+          (s.type === 'cluster'
+            ? '<input type="text" id="bulkPasteCluster" placeholder="Tên cụm chủ đề chung (tùy chọn)..." style="margin-bottom:6px;" />'
+            : '') +
+          '<textarea id="bulkPasteLines" placeholder="Dán mỗi dòng 1 tên đề bài vào đây..." style="min-height:95px;margin-bottom:7px;"></textarea>' +
+          '<button class="btn btn-start" style="padding:9px;" onclick="executeBulkPasteSrec()">📥 Nhập danh sách dòng</button>' +
+        '</div>';
+      showBottomSheet(html);
+    }
+
+    function executeBulkRangeSrec() {
+      const s = getActiveSrecSet();
+      if (!s) return;
+      const prefix = document.getElementById('bulkPrefix').value || 'Test ';
+      const from = parseInt(document.getElementById('bulkFrom').value, 10);
+      const to = parseInt(document.getElementById('bulkTo').value, 10);
+      if (isNaN(from) || isNaN(to) || to < from || (to - from) > 80) {
+        showNotice('Hãy nhập khoảng số hợp lệ (tối đa 80 bài mỗi lần) nhé!', 'warning');
+        return;
+      }
+      const ts = Date.now();
+      for (let i = from; i <= to; i++) {
+        s.items.push({
+          id: 'si_' + ts + '_' + i,
+          cluster: s.type === 'cluster' ? 'Cụm mới' : '',
+          title: prefix + i,
+          done: false, result: '', score: '', date: '', duration: '', note: '', redo: false, redoDate: '', flagged: false
+        });
+      }
+      saveStudyRecordState();
+      closeBottomSheet();
+      renderStudyRecordUI();
+      showNotice('⚡ Đã thêm nhanh ' + (to - from + 1) + ' bài vào "' + s.name + '"!', 'success');
+    }
+
+    function executeBulkPasteSrec() {
+      const s = getActiveSrecSet();
+      if (!s) return;
+      const raw = (document.getElementById('bulkPasteLines').value || '').trim();
+      if (!raw) { showNotice('Bạn chưa dán danh sách đề nào.', 'warning'); return; }
+      const cl = document.getElementById('bulkPasteCluster') ? document.getElementById('bulkPasteCluster').value.trim() : '';
+      const lines = raw.split(/\r?\n/).map(function(x) { return x.trim(); }).filter(Boolean);
+      const ts = Date.now();
+      lines.forEach(function(ln, idx) {
+        s.items.push({
+          id: 'si_' + ts + '_' + idx,
+          cluster: cl,
+          title: ln,
+          done: false, result: '', score: '', date: '', duration: '', note: '', redo: false, redoDate: '', flagged: false
+        });
+      });
+      saveStudyRecordState();
+      closeBottomSheet();
+      renderStudyRecordUI();
+      showNotice('📥 Đã nhập ' + lines.length + ' đề mới vào "' + s.name + '"!', 'success');
+    }
+
+    function openEditSrecItemSheet(itemId) {
+      const s = getActiveSrecSet();
+      if (!s) return;
+      const it = (s.items || []).find(function(x) { return x.id === itemId; });
+      if (!it) return;
+
+      const html =
+        '<h3 class="ypt-detail-title" style="font-size:18px;color:#880e4f;">✏️ Cập nhật kết quả bài làm</h3>' +
+        '<div class="ypt-detail-range" style="font-size:12px;margin-bottom:10px;">' + escapeHtml((s.icon || '📘') + ' ' + s.name) + '</div>' +
+        (s.type === 'cluster'
+          ? '<div style="margin-bottom:8px;"><label>Cụm chủ đề</label><input type="text" id="edSrecCluster" value="' + escapeHtml(it.cluster || '') + '" /></div>'
+          : '') +
+        '<div style="margin-bottom:8px;"><label>Tên bài / Đề bài *</label><input type="text" id="edSrecTitle" value="' + escapeHtml(it.title) + '" /></div>' +
+        '<div class="btn-row" style="margin-bottom:8px;">' +
+          (s.type === 'cluster'
+            ? '<div><label>Thời gian làm</label><input type="text" id="edSrecDuration" value="' + escapeHtml(it.duration || '') + '" placeholder="VD: 1h10p, 45p" /></div>'
+            : '<div><label>Kết quả (VD: 36/40)</label><input type="text" id="edSrecResult" value="' + escapeHtml(it.result || '') + '" oninput="autoSuggestIeltsBandFromResult(\'edSrecResult\', \'edSrecScore\')" /></div>') +
+          '<div><label>Điểm số / Band</label><input type="number" step="0.5" id="edSrecScore" value="' + escapeHtml(it.score !== '' && it.score !== undefined ? String(it.score) : '') + '" /></div>' +
+        '</div>' +
+        '<div class="btn-row" style="margin-bottom:8px;">' +
+          '<div><label>Ngày làm</label><input type="date" id="edSrecDate" value="' + escapeHtml(it.date || '') + '" /></div>' +
+          '<div><label>Ngày làm lại</label><input type="date" id="edSrecRedoDate" value="' + escapeHtml(it.redoDate || '') + '" /></div>' +
+        '</div>' +
+        '<div style="margin-bottom:8px;"><label>Ghi chú / Lỗi sai cần nhớ</label><textarea id="edSrecNote" style="min-height:60px;" placeholder="Ghi lại lỗi sai hoặc nhận xét...">' + escapeHtml(it.note || '') + '</textarea></div>' +
+        '<div style="display:flex;flex-wrap:wrap;gap:14px;margin-bottom:12px;font-size:12.5px;font-weight:700;color:#5d3a49;">' +
+          '<label style="display:inline-flex;align-items:center;gap:6px;margin:0;cursor:pointer;"><input type="checkbox" id="edSrecDone"' + (it.done ? ' checked' : '') + ' /><span>✅ Đã làm</span></label>' +
+          '<label style="display:inline-flex;align-items:center;gap:6px;margin:0;cursor:pointer;"><input type="checkbox" id="edSrecRedo"' + (it.redo ? ' checked' : '') + ' /><span>🔁 Làm lại</span></label>' +
+          '<label style="display:inline-flex;align-items:center;gap:6px;margin:0;cursor:pointer;color:#c62828;"><input type="checkbox" id="edSrecFlag"' + (it.flagged ? ' checked' : '') + ' /><span>🔴 Tô đỏ cảnh báo</span></label>' +
+        '</div>' +
+        '<div class="btn-row">' +
+          '<button class="btn btn-start" onclick="saveEditedSrecItem(\'' + escapeJs(it.id) + '\')">💾 Lưu cập nhật</button>' +
+          '<button class="btn btn-pause" onclick="sendSrecItemToSpacedRep(\'' + escapeJs(it.id) + '\'); closeBottomSheet();">🔁 Đẩy vào Ôn tập SR</button>' +
+        '</div>';
+      showBottomSheet(html);
+    }
+
+    function saveEditedSrecItem(itemId) {
+      const s = getActiveSrecSet();
+      if (!s) return;
+      const it = (s.items || []).find(function(x) { return x.id === itemId; });
+      if (!it) return;
+
+      const title = (document.getElementById('edSrecTitle').value || '').trim();
+      if (!title) { showNotice('Tên bài không được để trống.', 'warning'); return; }
+      const sc = parseNumericScore(document.getElementById('edSrecScore').value);
+
+      it.title = title;
+      if (document.getElementById('edSrecCluster')) it.cluster = document.getElementById('edSrecCluster').value.trim();
+      if (document.getElementById('edSrecResult')) it.result = document.getElementById('edSrecResult').value.trim();
+      if (document.getElementById('edSrecDuration')) it.duration = document.getElementById('edSrecDuration').value.trim();
+      it.score = isNaN(sc) ? '' : sc;
+      it.date = document.getElementById('edSrecDate').value || '';
+      it.redoDate = document.getElementById('edSrecRedoDate').value || '';
+      it.note = (document.getElementById('edSrecNote').value || '').trim();
+      it.done = !!document.getElementById('edSrecDone').checked;
+      it.redo = !!document.getElementById('edSrecRedo').checked;
+      it.flagged = !!document.getElementById('edSrecFlag').checked;
+
+      if (it.done && !it.date && (it.score !== '' || it.result)) {
+        it.date = getLocalTodayIso();
+      }
+      saveStudyRecordState();
+      closeBottomSheet();
+      renderStudyRecordUI();
+      showNotice('✅ Đã cập nhật "' + it.title + '"!', 'success');
+    }
+
+    function deleteSrecItem(itemId) {
+      const s = getActiveSrecSet();
+      if (!s) return;
+      const it = (s.items || []).find(function(x) { return x.id === itemId; });
+      if (!it) return;
+      if (!confirm('Xóa bài "' + it.title + '" khỏi bộ đề này?')) return;
+      s.items = (s.items || []).filter(function(x) { return x.id !== itemId; });
+      saveStudyRecordState();
+      renderStudyRecordUI();
+    }
+
+    function openStudyRecordBackupSheet() {
+      const jsonStr = JSON.stringify(srecState || loadStudyRecordState(), null, 2);
+      const html =
+        '<h3 class="ypt-detail-title" style="font-size:18px;color:#880e4f;">💾 Sao lưu & Khôi phục Study Record</h3>' +
+        '<div class="ypt-detail-range" style="font-size:12px;margin-bottom:10px;">Lưu lại bản JSON để chuyển sang thiết bị khác hoặc dự phòng</div>' +
+        '<div class="btn-row" style="margin-bottom:10px;">' +
+          '<button class="btn btn-start" onclick="copyStudyRecordJson()">📋 Sao chép mã sao lưu</button>' +
+          '<button class="btn btn-pause" onclick="downloadStudyRecordJson()">⬇️ Tải file .json</button>' +
+        '</div>' +
+        '<label>Hoặc dán mã sao lưu vào đây để khôi phục:</label>' +
+        '<textarea id="srecRestoreInput" style="min-height:110px;font-family:monospace;font-size:11.5px;margin-bottom:8px;" placeholder="Dán nội dung JSON Study Record..."></textarea>' +
+        '<button class="btn btn-break" onclick="restoreStudyRecordJson()">📥 Khôi phục từ mã JSON</button>';
+      showBottomSheet(html);
+      const box = document.getElementById('srecRestoreInput');
+      if (box) box.setAttribute('data-current', jsonStr);
+    }
+
+    function copyStudyRecordJson() {
+      const txt = JSON.stringify(srecState || loadStudyRecordState());
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(txt).then(function() {
+          showNotice('📋 Đã sao chép toàn bộ dữ liệu Study Record!', 'success');
+        });
+      }
+    }
+
+    function downloadStudyRecordJson() {
+      const txt = JSON.stringify(srecState || loadStudyRecordState(), null, 2);
+      const blob = new Blob([txt], { type: 'application/json;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'study-record-' + getLocalTodayIso() + '.json';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      setTimeout(function() { URL.revokeObjectURL(url); }, 1000);
+      showNotice('⬇️ Đã tải xuống file sao lưu Study Record!', 'success');
+    }
+
+    function restoreStudyRecordJson() {
+      const raw = (document.getElementById('srecRestoreInput').value || '').trim();
+      if (!raw) { showNotice('Hãy dán mã JSON trước khi bấm khôi phục nhé.', 'warning'); return; }
+      try {
+        const parsed = JSON.parse(raw);
+        if (!parsed || !Array.isArray(parsed.folders) || parsed.folders.length === 0) {
+          throw new Error('Cấu trúc dữ liệu không hợp lệ.');
+        }
+        srecState = parsed;
+        ensureValidSrecSelection();
+        saveStudyRecordState();
+        closeBottomSheet();
+        renderStudyRecordUI();
+        showNotice('✅ Đã khôi phục Study Record thành công!', 'success');
+      } catch (e) {
+        showNotice('Lỗi khôi phục: ' + e.message, 'error');
+      }
+    }
+
     // =========================================================================
     // TRANG CÁ NHÂN: ẢNH BÌA, AVATAR, TÊN, TIỂU SỬ, ĐẾM NGƯỢC & TIẾN ĐỘ NGÀY
     // =========================================================================
@@ -13362,6 +15171,10 @@
       document.getElementById('srViewTableBtn').classList.toggle('active', srViewMode === 'table');
       renderSpacedRepetition();
       initVocabModule();
+      initStudyRecordModule();
+      updateDiaryDateBarUI(getLocalTodayIso());
+      applyLocalDiaryToForm(getLocalTodayIso());
+      renderPastDiariesList();
       renderProfileUI();
       updateZoomButtonsUI();
       refreshIdleTimerLabels();
@@ -14043,6 +15856,7 @@
         profile: 'tabBtnProfile',
         stats: 'tabBtnStats',
         pomo: 'tabBtnPomo',
+        record: 'tabBtnRecord',
         vocab: 'tabBtnVocab',
         garden: 'tabBtnGarden',
         todo: 'tabBtnTodo',
@@ -14055,6 +15869,7 @@
         profile: 'panelProfile',
         stats: 'panelStats',
         pomo: 'panelPomo',
+        record: 'panelRecord',
         vocab: 'panelVocab',
         garden: 'panelGarden',
         todo: 'panelTodo',
@@ -14111,6 +15926,8 @@
         fetchTodayStatsForProfile();
       } else if (tabName === 'stats') {
         renderCurrentStatsSubtab();
+      } else if (tabName === 'record') {
+        renderStudyRecordUI();
       }
     }
 
