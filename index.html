@@ -3318,10 +3318,101 @@
       word-break: break-word;
     }
     .diary-archive-sub {
-      margin-top: 4px;
+      margin-top: 5px;
       font-size: 10.5px;
       font-weight: 700;
       color: #9e6b7f;
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .diary-editor-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-bottom: 6px;
+    }
+    .diary-start-time-pill {
+      border: 1px solid #f2bdd3;
+      background: #fff4f8;
+      color: #ad1457;
+      font-size: 11px;
+      font-weight: 800;
+      padding: 3.5px 9px;
+      border-radius: 999px;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background 0.14s, border-color 0.14s;
+    }
+    .diary-start-time-pill:hover {
+      background: #fce4ec;
+      border-color: #ec407a;
+    }
+    .diary-start-time-pill.empty {
+      color: #9e6b7f;
+      background: #fafafa;
+      border-style: dashed;
+      font-weight: 700;
+    }
+    .diary-time-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      background: rgba(236, 64, 122, 0.1);
+      color: #ad1457;
+      padding: 1.5px 7px;
+      border-radius: 999px;
+      font-size: 10.5px;
+      font-weight: 800;
+    }
+    .subj-manage-list {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      max-height: 220px;
+      overflow-y: auto;
+      margin-top: 8px;
+      margin-bottom: 12px;
+    }
+    .subj-manage-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 7px 10px;
+      border-radius: 10px;
+      border: 1px solid #f2d4e2;
+      background: #fffbfd;
+    }
+    .subj-manage-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
+    }
+    .subj-manage-name {
+      font-size: 13px;
+      font-weight: 700;
+      color: #202124;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    .subj-source-tag {
+      font-size: 10px;
+      font-weight: 800;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: #f3e5f5;
+      color: #6a1b9a;
+      flex-shrink: 0;
+    }
+    .subj-source-tag.sheet {
+      background: #e8f5e9;
+      color: #2e7d32;
     }
     .fc-shortcut-legend {
       display: none;
@@ -7321,13 +7412,14 @@
     <div id="panelPomo" class="tab-panel">
       <div class="pomo-top-grid">
       <div class="card">
-        <label for="subjectSelect">🌸 Môn học / Tác vụ (từ Settings)</label>
+        <label for="subjectSelect">🌸 Môn học / Tác vụ</label>
         <div class="subject-row">
           <span id="colorDot" class="color-dot"></span>
           <select id="subjectSelect" onchange="onSubjectChange()">
-            <option value="">Đang kết nối Google Sheets...</option>
+            <option value="">Đang tải danh sách môn...</option>
           </select>
-          <button class="btn-icon" title="Tải lại môn" onclick="loadInitial()">↻</button>
+          <button type="button" class="btn-icon" title="Thêm / Quản lý môn học & tác vụ trực tiếp" onclick="openManageSubjectsSheet('pomo')">＋</button>
+          <button type="button" class="btn-icon" title="Đồng bộ lại từ Google Sheets" onclick="loadInitial()">↻</button>
         </div>
       </div>
 
@@ -7577,7 +7669,10 @@
       <div class="diary-desktop-grid">
       <div class="diary-col-left">
       <div class="card">
-        <label>🌸 Nhật ký cuối ngày (<span id="diaryDateLabel">Hôm nay</span>)</label>
+        <div class="diary-editor-head">
+          <label style="margin:0;">🌸 Nhật ký cuối ngày (<span id="diaryDateLabel">Hôm nay</span>)</label>
+          <button type="button" id="diaryStartTimePill" class="diary-start-time-pill empty" title="Thời gian bắt đầu viết nhật ký ngày này (bấm để chỉnh giờ nếu muốn)" onclick="editDiaryStartTime()">🕒 Tự ghi giờ khi bắt đầu viết</button>
+        </div>
         <select id="moodSelect" onchange="syncMood('diary')" style="margin-bottom:7px;">
           <option value="✨ Rất tập trung">✨ Rất tập trung</option>
           <option value="🌸 Vui vẻ & ổn định">🌸 Vui vẻ & ổn định</option>
@@ -7585,7 +7680,7 @@
           <option value="☕ Hơi mệt nhưng cố gắng">☕ Hơi mệt nhưng cố gắng</option>
           <option value="🌧️ Hơi xao nhãng">🌧️ Hơi xao nhãng</option>
         </select>
-        <textarea id="dailySummaryInput" placeholder="Hôm nay bạn đã hoàn thành những gì, rút kinh nghiệm gì cho ngày mai?"></textarea>
+        <textarea id="dailySummaryInput" oninput="onDiarySummaryInputChange()" placeholder="Hôm nay bạn đã hoàn thành những gì, rút kinh nghiệm gì cho ngày mai?"></textarea>
         <button id="btnSaveSummary" class="btn btn-start" style="margin-top:7px;" onclick="submitDailySummary()">
           💾 Lưu Nhật ký cuối ngày
         </button>
@@ -7671,12 +7766,13 @@
       </div>
 
       <div class="card">
-        <label for="todoSubjectSelect">📌 Thêm đầu việc theo môn học</label>
+        <label for="todoSubjectSelect">📌 Thêm đầu việc theo môn học / tác vụ</label>
         <div class="subject-row">
           <span id="todoSubjectDot" class="color-dot"></span>
-          <select id="todoSubjectSelect" onchange="updateTodoSubjectDot()">
+          <select id="todoSubjectSelect" onchange="onTodoSubjectSelectChange()">
             <option value="Tự học / Đọc sách">Tự học / Đọc sách</option>
           </select>
+          <button type="button" class="btn-icon" title="Thêm / Quản lý môn học & tác vụ mới" onclick="openManageSubjectsSheet('todo')">＋</button>
         </div>
         <div class="todo-add-row">
           <input
@@ -8553,7 +8649,10 @@
           </label>
         </div>
 
-        <div class="modal-section-label">📚 Gán môn học (ghi bù vào Study_Log)</div>
+        <div class="modal-section-label" style="justify-content:space-between;">
+          <span>📚 Gán môn học (ghi bù vào Study_Log)</span>
+          <button type="button" class="btn-link-tag" style="font-size:11px;padding:0;" onclick="closeBreakModal(); openManageSubjectsSheet('timeline');">＋ Thêm môn mới</button>
+        </div>
         <div id="subjectTagGrid" class="subject-tag-grid"></div>
 
         <div class="modal-section-divider"></div>
@@ -10509,8 +10608,14 @@
     // =========================================================================
     const TODO_STORAGE_KEY = 'POMO_DAILY_TODO_V1';
     const CACHED_SUBJECTS_KEY = 'POMO_CACHED_SUBJECTS_V1';
+    const CUSTOM_SUBJECTS_KEY = 'POMO_CUSTOM_SUBJECTS_V1';
+    const ADD_NEW_SUBJECT_VALUE = '__ADD_NEW_SUBJECT__';
     const GENERAL_TODO_SUBJECT = 'Việc chung / Khác';
     let currentTodoFilter = 'all';
+    let sheetSubjectsList = [];
+    let lastValidPomoSubject = 'Tự học / Đọc sách';
+    let lastValidTodoSubject = 'Tự học / Đọc sách';
+    let selectedNewSubjectColor = '#ec407a';
 
     function loadAllTodosMap() {
       try {
@@ -10576,16 +10681,104 @@
       }
     }
 
-    function refreshTodoSubjectSelect() {
-      const sel = document.getElementById('todoSubjectSelect');
-      if (!sel) return;
-      const prevVal = sel.value;
+    function loadCustomSubjects() {
+      try {
+        const raw = localStorage.getItem(CUSTOM_SUBJECTS_KEY);
+        if (!raw) return [];
+        const arr = JSON.parse(raw);
+        return Array.isArray(arr) ? arr.filter(function(x) { return x && String(x.name || '').trim(); }) : [];
+      } catch (e) {
+        return [];
+      }
+    }
 
-      let list = subjectList.length > 0 ? subjectList : getCachedSubjectsFallback();
-      if (!list || list.length === 0) {
-        list = [{ name: 'Tự học / Đọc sách', color: '' }];
+    function saveCustomSubjects(arr) {
+      try {
+        localStorage.setItem(CUSTOM_SUBJECTS_KEY, JSON.stringify(arr || []));
+      } catch (e) {}
+    }
+
+    function getAllMergedSubjects() {
+      const base = (sheetSubjectsList && sheetSubjectsList.length > 0)
+        ? sheetSubjectsList
+        : getCachedSubjectsFallback();
+      const custom = loadCustomSubjects();
+      const out = [];
+      const idxByLower = {};
+
+      const addOrMerge = function(item, isCustom) {
+        const name = String(item && item.name || '').trim();
+        if (!name || name === ADD_NEW_SUBJECT_VALUE) return;
+        const key = name.toLowerCase();
+        if (typeof idxByLower[key] === 'number') {
+          if (item.color) out[idxByLower[key]].color = item.color;
+          if (isCustom) out[idxByLower[key]].isCustom = true;
+        } else {
+          idxByLower[key] = out.length;
+          out.push({ name: name, color: item.color || '', isCustom: !!isCustom });
+        }
+      };
+
+      (base || []).forEach(function(it) { addOrMerge(it, false); });
+      (custom || []).forEach(function(it) { addOrMerge(it, true); });
+
+      if (out.length === 0) {
+        out.push({ name: 'Tự học / Đọc sách', color: '', isCustom: false });
+      }
+      return out;
+    }
+
+    function rebuildAllSubjectSelects(preferredName, sourceTarget) {
+      const merged = getAllMergedSubjects();
+      subjectList = merged.slice();
+      subjectColors = {};
+      merged.forEach(function(it) { subjectColors[it.name] = it.color || ''; });
+
+      // 1. Cập nhật dropdown Tab Pomodoro
+      const pomoSel = document.getElementById('subjectSelect');
+      if (pomoSel) {
+        const prevPomo = (pomoSel.value && pomoSel.value !== ADD_NEW_SUBJECT_VALUE) ? pomoSel.value : lastValidPomoSubject;
+        pomoSel.innerHTML = '';
+        merged.forEach(function(it) {
+          const opt = document.createElement('option');
+          opt.value = it.name;
+          opt.textContent = it.name;
+          pomoSel.appendChild(opt);
+        });
+        const addOptP = document.createElement('option');
+        addOptP.value = ADD_NEW_SUBJECT_VALUE;
+        addOptP.textContent = '➕ Thêm môn học / tác vụ mới...';
+        pomoSel.appendChild(addOptP);
+
+        const wantPomo = (preferredName && (sourceTarget === 'pomo' || sourceTarget === 'sheets_init' || sourceTarget === 'all'))
+          ? preferredName : prevPomo;
+        if (wantPomo && Array.prototype.some.call(pomoSel.options, function(o) { return o.value === wantPomo; })) {
+          pomoSel.value = wantPomo;
+        } else if (merged.length > 0) {
+          pomoSel.value = merged[0].name;
+        }
+        lastValidPomoSubject = pomoSel.value;
+        applySubjectColor(pomoSel.value);
       }
 
+      // 2. Cập nhật dropdown Tab To-Do
+      refreshTodoSubjectSelect((preferredName && (sourceTarget === 'todo' || sourceTarget === 'all')) ? preferredName : null);
+
+      try {
+        localStorage.setItem(CACHED_SUBJECTS_KEY, JSON.stringify(subjectList));
+      } catch (e) {}
+
+      if (document.getElementById('panelTodo') && document.getElementById('panelTodo').classList.contains('active')) {
+        renderTodoList();
+      }
+    }
+
+    function refreshTodoSubjectSelect(forceSelectName) {
+      const sel = document.getElementById('todoSubjectSelect');
+      if (!sel) return;
+      const prevVal = (sel.value && sel.value !== ADD_NEW_SUBJECT_VALUE) ? sel.value : lastValidTodoSubject;
+
+      const list = getAllMergedSubjects();
       sel.innerHTML = '';
       list.forEach(function(item) {
         const opt = document.createElement('option');
@@ -10599,15 +10792,36 @@
       genOpt.textContent = '📌 ' + GENERAL_TODO_SUBJECT;
       sel.appendChild(genOpt);
 
-      if (prevVal && Array.prototype.some.call(sel.options, function(o) { return o.value === prevVal; })) {
+      const addOpt = document.createElement('option');
+      addOpt.value = ADD_NEW_SUBJECT_VALUE;
+      addOpt.textContent = '➕ Thêm môn học / tác vụ mới...';
+      sel.appendChild(addOpt);
+
+      if (forceSelectName && Array.prototype.some.call(sel.options, function(o) { return o.value === forceSelectName; })) {
+        sel.value = forceSelectName;
+      } else if (prevVal && Array.prototype.some.call(sel.options, function(o) { return o.value === prevVal; })) {
         sel.value = prevVal;
       } else {
         const mainSubj = document.getElementById('subjectSelect') && document.getElementById('subjectSelect').value;
-        if (mainSubj && Array.prototype.some.call(sel.options, function(o) { return o.value === mainSubj; })) {
+        if (mainSubj && mainSubj !== ADD_NEW_SUBJECT_VALUE && Array.prototype.some.call(sel.options, function(o) { return o.value === mainSubj; })) {
           sel.value = mainSubj;
         }
       }
 
+      lastValidTodoSubject = sel.value;
+      updateTodoSubjectDot();
+    }
+
+    function onTodoSubjectSelectChange() {
+      const sel = document.getElementById('todoSubjectSelect');
+      if (!sel) return;
+      if (sel.value === ADD_NEW_SUBJECT_VALUE) {
+        sel.value = lastValidTodoSubject || GENERAL_TODO_SUBJECT;
+        updateTodoSubjectDot();
+        openManageSubjectsSheet('todo');
+        return;
+      }
+      lastValidTodoSubject = sel.value;
       updateTodoSubjectDot();
     }
 
@@ -10624,6 +10838,133 @@
         dot.style.backgroundColor = st.accent;
         sel.style.backgroundColor = st.bg;
       }
+    }
+
+    function openManageSubjectsSheet(sourceTab) {
+      const src = sourceTab || 'todo';
+      const customList = loadCustomSubjects();
+      const swatches = SUBJECT_PALETTES.map(function(p) { return p.accent; });
+      if (swatches.indexOf(selectedNewSubjectColor) === -1) selectedNewSubjectColor = swatches[0];
+
+      let swatchHtml = '<div class="srec-color-dots" id="newSubjColorDots">';
+      swatches.forEach(function(hex) {
+        swatchHtml +=
+          '<button type="button" class="srec-color-swatch' + (hex === selectedNewSubjectColor ? ' active' : '') + '" ' +
+          'style="background:' + hex + ';" onclick="selectNewSubjectColor(\'' + hex + '\')"></button>';
+      });
+      swatchHtml += '</div>';
+
+      let listHtml = '';
+      if (customList.length === 0) {
+        listHtml = '<div style="font-size:12px;color:#8d6374;text-align:center;padding:8px 4px;">Chưa có môn học / tác vụ nào tự thêm trên web.</div>';
+      } else {
+        listHtml = '<div class="subj-manage-list">';
+        customList.forEach(function(item, idx) {
+          const st = getSubjectStyle(item.name, item.color);
+          listHtml +=
+            '<div class="subj-manage-row" style="border-left:4px solid ' + st.accent + ';">' +
+              '<div class="subj-manage-left">' +
+                '<span class="color-dot" style="background:' + st.accent + ';"></span>' +
+                '<span class="subj-manage-name">' + escapeHtml(item.name) + '</span>' +
+                '<span class="subj-source-tag">Tự thêm</span>' +
+              '</div>' +
+              '<button type="button" class="todo-act-btn del-btn" title="Xóa môn này" onclick="deleteCustomSubject(' + idx + ', \'' + escapeJs(src) + '\')">🗑️</button>' +
+            '</div>';
+        });
+        listHtml += '</div>';
+      }
+
+      const html =
+        '<h3 class="ypt-detail-title" style="font-size:18px;color:#880e4f;">📚 Thêm Môn học / Tác vụ mới</h3>' +
+        '<div class="ypt-detail-range" style="font-size:12px;margin-bottom:12px;">Thêm trực tiếp ngay trên web — tự đồng bộ cho cả Pomodoro, To-Do và Timeline!</div>' +
+        '<div style="margin-bottom:9px;">' +
+          '<label for="newCustomSubjInput">Tên môn học / tác vụ mới</label>' +
+          '<input type="text" id="newCustomSubjInput" placeholder="VD: IELTS Listening, Luyện đề SAT, Đọc sách..." onkeydown="if(event.key===\'Enter\'){ event.preventDefault(); submitNewCustomSubject(\'' + escapeJs(src) + '\'); }" />' +
+        '</div>' +
+        '<label style="margin-bottom:5px;">🎨 Chọn màu hiển thị</label>' +
+        swatchHtml +
+        '<button type="button" class="btn btn-start" style="margin-bottom:12px;" onclick="submitNewCustomSubject(\'' + escapeJs(src) + '\')">＋ Thêm & Chọn ngay</button>' +
+        '<label style="margin-bottom:4px;">🏷️ Môn học / tác vụ bạn đã tự thêm (' + customList.length + ')</label>' +
+        listHtml +
+        '<div style="font-size:11px;color:#8d6374;text-align:center;">✨ Các môn từ sheet Settings vẫn được giữ nguyên và gộp tự động.</div>';
+
+      showBottomSheet(html);
+      setTimeout(function() {
+        const inp = document.getElementById('newCustomSubjInput');
+        if (inp) inp.focus();
+      }, 120);
+    }
+
+    function selectNewSubjectColor(hex) {
+      selectedNewSubjectColor = hex;
+      const box = document.getElementById('newSubjColorDots');
+      if (!box) return;
+      box.querySelectorAll('.srec-color-swatch').forEach(function(btn) {
+        const bg = btn.getAttribute('style') || '';
+        btn.classList.toggle('active', bg.toLowerCase().indexOf(hex.toLowerCase()) !== -1);
+      });
+    }
+
+    function submitNewCustomSubject(sourceTab) {
+      const inp = document.getElementById('newCustomSubjInput');
+      const name = (inp && inp.value || '').trim();
+      if (!name) {
+        showNotice('Hãy nhập tên môn học / tác vụ muốn thêm nhé!', 'warning');
+        if (inp) inp.focus();
+        return;
+      }
+      if (name === GENERAL_TODO_SUBJECT || name === ADD_NEW_SUBJECT_VALUE) {
+        showNotice('Tên này trùng với mục hệ thống, hãy đặt tên khác nhé.', 'warning');
+        return;
+      }
+
+      const custom = loadCustomSubjects();
+      const existsInAll = getAllMergedSubjects().some(function(it) {
+        return it.name.toLowerCase() === name.toLowerCase();
+      });
+
+      if (!existsInAll) {
+        custom.push({ name: name, color: selectedNewSubjectColor || '#ec407a' });
+        saveCustomSubjects(custom);
+      } else {
+        let updated = false;
+        custom.forEach(function(it) {
+          if (it.name.toLowerCase() === name.toLowerCase()) {
+            it.color = selectedNewSubjectColor || it.color;
+            updated = true;
+          }
+        });
+        if (updated) saveCustomSubjects(custom);
+      }
+
+      rebuildAllSubjectSelects(name, sourceTab === 'pomo' ? 'pomo' : (sourceTab === 'todo' ? 'todo' : 'all'));
+      if (sourceTab === 'pomo') onSubjectChange();
+      closeBottomSheet();
+      showNotice(
+        existsInAll
+          ? ('🌸 Đã chọn môn "' + name + '"!')
+          : ('🎉 Đã thêm môn / tác vụ "' + name + '" trực tiếp vào danh sách!'),
+        'success'
+      );
+
+      if (sourceTab === 'todo') {
+        const taskInp = document.getElementById('todoTaskInput');
+        if (taskInp) taskInp.focus();
+      } else if (sourceTab === 'timeline') {
+        openManualTimeModal();
+      }
+    }
+
+    function deleteCustomSubject(idx, sourceTab) {
+      const custom = loadCustomSubjects();
+      const target = custom[idx];
+      if (!target) return;
+      if (!confirm('Xóa môn học / tác vụ "' + target.name + '" khỏi danh sách tự thêm?')) return;
+      custom.splice(idx, 1);
+      saveCustomSubjects(custom);
+      rebuildAllSubjectSelects(null, 'none');
+      openManageSubjectsSheet(sourceTab);
+      showNotice('🗑️ Đã xóa "' + target.name + '" khỏi danh sách tự thêm.', 'warning');
     }
 
     function addTodoItem() {
@@ -20976,7 +21317,7 @@
       renderGamifyUI();
       renderRecallNotebook();
       document.getElementById('todoDatePicker').value = getLocalTodayIso();
-      refreshTodoSubjectSelect();
+      rebuildAllSubjectSelects(null, 'all');
       renderTodoList();
       document.getElementById('srStudyDateInput').value = getLocalTodayIso();
       syncSpacedIntervalInputs();
@@ -21765,38 +22106,13 @@
     function loadInitial() {
       callApi('getInitialData')
         .then(function(data) {
-          const select = document.getElementById('subjectSelect');
-          select.innerHTML = '';
-          subjectColors = {};
-          subjectList = [];
-
-          if (!data.subjects || data.subjects.length === 0) {
-            subjectList = [{ name: 'Tự học / Đọc sách', color: '' }];
-            const opt = document.createElement('option');
-            opt.value = 'Tự học / Đọc sách';
-            opt.textContent = 'Tự học / Đọc sách';
-            select.appendChild(opt);
-            applySubjectColor('Tự học / Đọc sách');
-          } else {
-            subjectList = data.subjects.slice();
-            data.subjects.forEach(function(item) {
-              subjectColors[item.name] = item.color;
-              const opt = document.createElement('option');
-              opt.value = item.name;
-              opt.textContent = item.name;
-              if (item.name === data.selectedSubject) opt.selected = true;
-              select.appendChild(opt);
-            });
-            applySubjectColor(select.value);
-          }
-
-          try {
-            localStorage.setItem(CACHED_SUBJECTS_KEY, JSON.stringify(subjectList));
-          } catch (e) {}
-          refreshTodoSubjectSelect();
-          if (document.getElementById('panelTodo').classList.contains('active')) {
-            renderTodoList();
-          }
+          sheetSubjectsList = (data.subjects && data.subjects.length > 0)
+            ? data.subjects.slice()
+            : [{ name: 'Tự học / Đọc sách', color: '' }];
+          const keepCurrentPomo = (lastValidPomoSubject && loadCustomSubjects().some(function(c) { return c.name === lastValidPomoSubject; }))
+            ? lastValidPomoSubject
+            : (data.selectedSubject || '');
+          rebuildAllSubjectSelects(keepCurrentPomo, 'sheets_init');
 
           if (Array.isArray(data.breakTags) && data.breakTags.length > 0) {
             breakTags = data.breakTags;
@@ -21901,7 +22217,8 @@
           if (data.dailySummary && data.dailySummary.text) {
             document.getElementById('moodSelect').value = data.dailySummary.mood || '✨ Rất tập trung';
             document.getElementById('dailySummaryInput').value = data.dailySummary.text || '';
-            upsertLocalDiarySummary(data.dateIso, data.dailySummary.mood || '✨ Rất tập trung', data.dailySummary.text);
+            upsertLocalDiarySummary(data.dateIso, data.dailySummary.mood || '✨ Rất tập trung', data.dailySummary.text, data.dailySummary.startedAt || '');
+            updateDiaryStartTimeUI(data.dateIso);
           } else {
             applyLocalDiaryToForm(data.dateIso);
           }
@@ -22615,6 +22932,7 @@
 
     // ==================== XEM LẠI NHẬT KÝ CÁC NGÀY TRƯỚC (LOCAL + SHEETS) ====================
     const DIARY_ARCHIVE_STORAGE_KEY = 'POMO_DIARY_ARCHIVE_V1';
+    let diaryDraftStartTimes = {};
 
     function loadDiaryArchiveMap() {
       try {
@@ -22633,15 +22951,96 @@
       } catch (e) {}
     }
 
-    function upsertLocalDiarySummary(dateIso, mood, text) {
+    function formatClockFromMs(ms) {
+      const num = Number(ms);
+      if (!num || !isFinite(num)) return '';
+      const d = new Date(num);
+      if (isNaN(d.getTime())) return '';
+      return pad(d.getHours()) + ':' + pad(d.getMinutes());
+    }
+
+    function getDiaryStartTimeForDate(dateIso) {
+      const iso = dateIso || getSelectedDiaryDateIso();
+      const map = loadDiaryArchiveMap();
+      const rec = map[iso];
+      if (rec && rec.startedAt) return rec.startedAt;
+      if (diaryDraftStartTimes[iso]) return diaryDraftStartTimes[iso];
+      if (rec && rec.text && rec.updatedAt) return formatClockFromMs(rec.updatedAt);
+      return '';
+    }
+
+    function updateDiaryStartTimeUI(dateIso) {
+      const pill = document.getElementById('diaryStartTimePill');
+      if (!pill) return;
+      const iso = dateIso || getSelectedDiaryDateIso();
+      const startStr = getDiaryStartTimeForDate(iso);
+      if (startStr) {
+        pill.textContent = '🕒 Bắt đầu viết: ' + startStr + ' ✏️';
+        pill.classList.remove('empty');
+      } else {
+        pill.textContent = '🕒 Tự ghi giờ khi bắt đầu viết';
+        pill.classList.add('empty');
+      }
+    }
+
+    function onDiarySummaryInputChange() {
+      const iso = getSelectedDiaryDateIso();
+      const ta = document.getElementById('dailySummaryInput');
+      const val = (ta && ta.value || '').trim();
+      const map = loadDiaryArchiveMap();
+      const savedStart = map[iso] && map[iso].startedAt;
+
+      if (val.length > 0) {
+        if (!savedStart && !diaryDraftStartTimes[iso]) {
+          diaryDraftStartTimes[iso] = formatClockTime(new Date());
+          updateDiaryStartTimeUI(iso);
+        }
+      } else if (!savedStart && !(map[iso] && map[iso].text)) {
+        delete diaryDraftStartTimes[iso];
+        updateDiaryStartTimeUI(iso);
+      }
+    }
+
+    function editDiaryStartTime() {
+      const iso = getSelectedDiaryDateIso();
+      const cur = getDiaryStartTimeForDate(iso) || formatClockTime(new Date());
+      const ans = prompt('Chỉnh giờ bắt đầu viết nhật ký ngày ' + formatFullDDMMYYYY(iso) + ' (định dạng HH:MM, VD: 23:15):', cur);
+      if (ans === null) return;
+      const m = ans.trim().match(/^(\d{1,2})\s*[:hH.]\s*(\d{1,2})$/);
+      if (!m) {
+        showNotice('Hãy nhập đúng định dạng giờ:phút (VD: 23:15 hoặc 00:45) nhé!', 'warning');
+        return;
+      }
+      const hh = parseInt(m[1], 10);
+      const mm = parseInt(m[2], 10);
+      if (hh < 0 || hh > 23 || mm < 0 || mm > 59) {
+        showNotice('Giờ phải từ 00–23 và phút từ 00–59 nhé!', 'warning');
+        return;
+      }
+      const formatted = pad(hh) + ':' + pad(mm);
+      diaryDraftStartTimes[iso] = formatted;
+      const map = loadDiaryArchiveMap();
+      if (map[iso]) {
+        map[iso].startedAt = formatted;
+        saveDiaryArchiveMap(map);
+        renderPastDiariesList();
+      }
+      updateDiaryStartTimeUI(iso);
+      showNotice('🕒 Đã cập nhật giờ bắt đầu viết nhật ký thành ' + formatted + '!', 'success');
+    }
+
+    function upsertLocalDiarySummary(dateIso, mood, text, explicitStartedAt) {
       const iso = dateIso || getLocalTodayIso();
       const cleanText = String(text || '').trim();
       if (!cleanText) return;
       const map = loadDiaryArchiveMap();
       const prev = map[iso] || {};
+      const resolvedStart = prev.startedAt || explicitStartedAt || diaryDraftStartTimes[iso] || formatClockTime(new Date());
+      diaryDraftStartTimes[iso] = resolvedStart;
       map[iso] = {
         mood: mood || prev.mood || '✨ Rất tập trung',
         text: cleanText,
+        startedAt: resolvedStart,
         checkins: Array.isArray(prev.checkins) ? prev.checkins : [],
         updatedAt: Date.now()
       };
@@ -22659,6 +23058,7 @@
       map[iso] = {
         mood: prev.mood || (textEntries[0] && textEntries[0].mood) || '✨ Rất tập trung',
         text: prev.text || '',
+        startedAt: prev.startedAt || '',
         checkins: textEntries,
         updatedAt: prev.updatedAt || Date.now()
       };
@@ -22718,6 +23118,7 @@
       } else {
         textEl.value = '';
       }
+      updateDiaryStartTimeUI(dateIso);
 
       // Nếu chạy offline (không kết nối Sheets), vẫn hiển thị các dòng check-in đã lưu cục bộ
       if (!isGasEmbedded && !apiUrl) {
@@ -22810,6 +23211,14 @@
         const previewText = (rec.text && rec.text.trim())
           ? rec.text.trim()
           : (checkinsCount > 0 ? ('Check-in: ' + (rec.checkins[0].noteText || '')) : '');
+        const startTimeStr = rec.startedAt || ((rec.text && rec.text.trim() && rec.updatedAt) ? formatClockFromMs(rec.updatedAt) : '');
+        const subMetaParts = [];
+        if (startTimeStr) {
+          subMetaParts.push('<span class="diary-time-chip">🕒 Bắt đầu viết: ' + escapeHtml(startTimeStr) + '</span>');
+        }
+        if (checkinsCount > 0) {
+          subMetaParts.push('<span>📸 ' + checkinsCount + ' ghi chú check-in trong ngày</span>');
+        }
 
         html +=
           '<div class="diary-archive-item' + (isSel ? ' active-day' : '') + '" onclick="openPastDiaryDate(\'' + escapeJs(iso) + '\')">' +
@@ -22818,7 +23227,7 @@
               (rec.mood ? '<span class="mood-chip">' + escapeHtml(rec.mood) + '</span>' : '') +
             '</div>' +
             (previewText ? '<div class="diary-archive-preview">' + escapeHtml(previewText) + '</div>' : '') +
-            (checkinsCount > 0 ? '<div class="diary-archive-sub">📸 ' + checkinsCount + ' ghi chú check-in trong ngày</div>' : '') +
+            (subMetaParts.length > 0 ? '<div class="diary-archive-sub">' + subMetaParts.join('') + '</div>' : '') +
           '</div>';
       });
       listEl.innerHTML = html;
@@ -22833,7 +23242,8 @@
       const dateIso = getSelectedDiaryDateIso();
       const mood = document.getElementById('moodSelect').value;
 
-      upsertLocalDiarySummary(dateIso, mood, noteText);
+      upsertLocalDiarySummary(dateIso, mood, noteText, diaryDraftStartTimes[dateIso] || '');
+      updateDiaryStartTimeUI(dateIso);
       renderPastDiariesList();
 
       if (!isGasEmbedded && !apiUrl) {
@@ -23130,7 +23540,16 @@
     }
 
     function onSubjectChange() {
-      const subject = document.getElementById('subjectSelect').value;
+      const sel = document.getElementById('subjectSelect');
+      if (!sel) return;
+      if (sel.value === ADD_NEW_SUBJECT_VALUE) {
+        sel.value = lastValidPomoSubject || (subjectList[0] && subjectList[0].name) || 'Tự học / Đọc sách';
+        applySubjectColor(sel.value);
+        openManageSubjectsSheet('pomo');
+        return;
+      }
+      const subject = sel.value;
+      lastValidPomoSubject = subject;
       applySubjectColor(subject);
       updateProfileLiveStats();
       if (!isRunning) {
