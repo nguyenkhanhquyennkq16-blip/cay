@@ -3302,6 +3302,39 @@
       gap: 6px;
       margin-bottom: 4px;
     }
+    .diary-archive-head-right {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      flex-shrink: 0;
+    }
+    .diary-del-btn {
+      width: 22px;
+      height: 22px;
+      border: 1px solid transparent;
+      border-radius: 50%;
+      background: rgba(136, 14, 79, 0.08);
+      color: #8d6374;
+      font-size: 11px;
+      font-weight: 800;
+      line-height: 1;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0;
+      flex-shrink: 0;
+      transition: background 0.14s, color 0.14s, border-color 0.14s, transform 0.12s;
+    }
+    .diary-del-btn:hover {
+      background: #ffebee;
+      border-color: #ef9a9a;
+      color: #c62828;
+      transform: scale(1.08);
+    }
+    .diary-del-btn:active {
+      transform: scale(0.92);
+    }
     .diary-archive-date {
       font-size: 12.5px;
       font-weight: 800;
@@ -22460,7 +22493,7 @@
           document.getElementById('yptBreakTag').textContent =
             '☕ ' + (bm >= 60 ? Math.floor(bm / 60) + 'h' + pad(bm % 60) : bm + 'p');
 
-          if (data.dailySummary && data.dailySummary.text) {
+          if (!isDiaryDateDeleted(data.dateIso) && data.dailySummary && data.dailySummary.text) {
             document.getElementById('moodSelect').value = data.dailySummary.mood || '✨ Rất tập trung';
             document.getElementById('dailySummaryInput').value = data.dailySummary.text || '';
             upsertLocalDiarySummary(data.dateIso, data.dailySummary.mood || '✨ Rất tập trung', data.dailySummary.text, data.dailySummary.startedAt || '');
@@ -22469,7 +22502,7 @@
             applyLocalDiaryToForm(data.dateIso);
           }
 
-          if (data.entries && data.entries.length > 0) {
+          if (!isDiaryDateDeleted(data.dateIso) && data.entries && data.entries.length > 0) {
             upsertLocalDiaryCheckins(data.dateIso, data.entries);
           }
 
@@ -23185,7 +23218,40 @@
 
     // ==================== XEM LẠI NHẬT KÝ CÁC NGÀY TRƯỚC (LOCAL + SHEETS) ====================
     const DIARY_ARCHIVE_STORAGE_KEY = 'POMO_DIARY_ARCHIVE_V1';
+    const DIARY_DELETED_STORAGE_KEY = 'POMO_DIARY_DELETED_V1';
     let diaryDraftStartTimes = {};
+
+    function loadDeletedDiaryMap() {
+      try {
+        const raw = localStorage.getItem(DIARY_DELETED_STORAGE_KEY);
+        if (!raw) return {};
+        const parsed = JSON.parse(raw);
+        return (parsed && typeof parsed === 'object' && !Array.isArray(parsed)) ? parsed : {};
+      } catch (e) {
+        return {};
+      }
+    }
+
+    function saveDeletedDiaryMap(mapObj) {
+      try {
+        localStorage.setItem(DIARY_DELETED_STORAGE_KEY, JSON.stringify(mapObj || {}));
+      } catch (e) {}
+    }
+
+    function isDiaryDateDeleted(dateIso) {
+      if (!dateIso) return false;
+      const delMap = loadDeletedDiaryMap();
+      return !!delMap[dateIso];
+    }
+
+    function unmarkDiaryDateDeleted(dateIso) {
+      if (!dateIso) return;
+      const delMap = loadDeletedDiaryMap();
+      if (delMap[dateIso]) {
+        delete delMap[dateIso];
+        saveDeletedDiaryMap(delMap);
+      }
+    }
 
     function loadDiaryArchiveMap() {
       try {
@@ -23477,13 +23543,42 @@
           '<div class="diary-archive-item' + (isSel ? ' active-day' : '') + '" onclick="openPastDiaryDate(\'' + escapeJs(iso) + '\')">' +
             '<div class="diary-archive-head">' +
               '<span class="diary-archive-date">📅 ' + escapeHtml(formatVietnameseDateHeader(iso)) + ' (' + escapeHtml(formatFullDDMMYYYY(iso)) + ')</span>' +
-              (rec.mood ? '<span class="mood-chip">' + escapeHtml(rec.mood) + '</span>' : '') +
+              '<div class="diary-archive-head-right">' +
+                (rec.mood ? '<span class="mood-chip">' + escapeHtml(rec.mood) + '</span>' : '') +
+                '<button type="button" class="diary-del-btn" title="Xóa nhật ký ngày ' + escapeHtml(formatFullDDMMYYYY(iso)) + '" aria-label="Xóa nhật ký" onclick="event.stopPropagation(); deletePastDiaryDate(\'' + escapeJs(iso) + '\')">✕</button>' +
+              '</div>' +
             '</div>' +
             (previewText ? '<div class="diary-archive-preview">' + escapeHtml(previewText) + '</div>' : '') +
             (subMetaParts.length > 0 ? '<div class="diary-archive-sub">' + subMetaParts.join('') + '</div>' : '') +
           '</div>';
       });
       listEl.innerHTML = html;
+    }
+
+    function deletePastDiaryDate(dateIso) {
+      const iso = String(dateIso || '').trim();
+      if (!iso) return;
+      if (!confirm('Bạn có chắc muốn xóa nhật ký ngày ' + formatFullDDMMYYYY(iso) + ' không?')) return;
+
+      const map = loadDiaryArchiveMap();
+      const prevRec = map[iso] || {};
+      delete map[iso];
+      saveDiaryArchiveMap(map);
+      delete diaryDraftStartTimes[iso];
+
+      // Ghi nhận đã xóa để khi đồng bộ từ Google Sheets không tự hiện lại thẻ này
+      const delMap = loadDeletedDiaryMap();
+      delMap[iso] = { deletedAt: Date.now(), text: prevRec.text || '' };
+      saveDeletedDiaryMap(delMap);
+
+      if (getSelectedDiaryDateIso() === iso) {
+        const textEl = document.getElementById('dailySummaryInput');
+        if (textEl) textEl.value = '';
+        updateDiaryStartTimeUI(iso);
+      }
+
+      renderPastDiariesList();
+      showNotice('🗑️ Đã xóa nhật ký ngày ' + formatFullDDMMYYYY(iso) + '!', 'warning');
     }
 
     function submitDailySummary() {
@@ -23495,6 +23590,7 @@
       const dateIso = getSelectedDiaryDateIso();
       const mood = document.getElementById('moodSelect').value;
 
+      unmarkDiaryDateDeleted(dateIso);
       upsertLocalDiarySummary(dateIso, mood, noteText, diaryDraftStartTimes[dateIso] || '');
       updateDiaryStartTimeUI(dateIso);
       renderPastDiariesList();
