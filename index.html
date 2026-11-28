@@ -5187,6 +5187,224 @@
       transform: scale(1.12);
     }
 
+
+    /* Bộ đếm thời gian đã trôi qua từ lúc bắt đầu phiên ngay gần đồng hồ */
+    .pomo-elapsed-strip {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin: 2px auto 10px auto;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: #fff3f8;
+      border: 1px solid #f4c2d7;
+      font-size: 12px;
+      font-weight: 700;
+      color: #880e4f;
+      transition: all 0.2s ease;
+    }
+    .pomo-elapsed-strip.active {
+      background: linear-gradient(135deg, #fce4ec 0%, #fff0f6 100%);
+      border-color: #ec407a;
+      color: #ad1457;
+      box-shadow: 0 2px 8px rgba(236, 64, 122, 0.14);
+    }
+    .pomo-elapsed-strip.breaking {
+      background: #e8f5e9;
+      border-color: #a5d6a7;
+      color: #2e7d32;
+    }
+    .pomo-elapsed-strip.paused {
+      background: #fff3e0;
+      border-color: #ffcc80;
+      color: #e65100;
+    }
+    .pomo-elapsed-val {
+      font-family: 'SF Mono', 'Consolas', 'Courier New', monospace;
+      font-weight: 900;
+    }
+
+    /* Sổ tay ghi chú gác lại lúc học (Parking Lot) trong mục Pomodoro */
+    .pomo-parking-card {
+      background: linear-gradient(155deg, #ffffff 0%, #fff9fc 100%);
+      border: 1.5px solid #f3c1d7;
+      transition: box-shadow 0.25s ease, border-color 0.25s ease;
+    }
+    .pomo-parking-card.pulse-remind {
+      border-color: #ec407a;
+      box-shadow: 0 0 0 3px rgba(236, 64, 122, 0.22), 0 6px 18px rgba(236, 64, 122, 0.16);
+    }
+    .parking-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-bottom: 6px;
+    }
+    .parking-title {
+      font-size: 13.5px;
+      font-weight: 800;
+      color: #880e4f;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .parking-sub {
+      font-size: 11.5px;
+      color: #8d6374;
+      margin-bottom: 9px;
+      line-height: 1.4;
+    }
+    .parking-date-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      margin-bottom: 7px;
+      flex-wrap: wrap;
+    }
+    .parking-recent-chips {
+      display: flex;
+      gap: 5px;
+      flex-wrap: wrap;
+      margin-bottom: 9px;
+    }
+    .parking-day-chip {
+      border: 1px solid #f2bdd3;
+      background: #ffffff;
+      color: #880e4f;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3.5px 9px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.14s;
+    }
+    .parking-day-chip:hover { background: #fff0f5; }
+    .parking-day-chip.active {
+      background: #ec407a;
+      color: #ffffff;
+      border-color: #ec407a;
+    }
+    .parking-input-row {
+      display: flex;
+      gap: 6px;
+      align-items: center;
+      margin-bottom: 10px;
+      flex-wrap: wrap;
+    }
+    .parking-input-row select {
+      width: auto;
+      min-width: 116px;
+      padding: 8px 8px;
+      font-size: 12px;
+      font-weight: 700;
+    }
+    .parking-input-row input[type="text"] {
+      flex: 1;
+      min-width: 150px;
+    }
+    .parking-list {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .parking-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      background: #ffffff;
+      border: 1px solid #f4d6e3;
+      border-left: 4px solid #f48fb1;
+      border-radius: 11px;
+      padding: 8px 10px;
+      transition: background 0.14s, opacity 0.15s;
+    }
+    .parking-item.done {
+      background: #fafafa;
+      border-left-color: #a5d6a7;
+      opacity: 0.72;
+    }
+    .parking-item-body {
+      flex: 1;
+      min-width: 0;
+      cursor: pointer;
+    }
+    .parking-item-text {
+      font-size: 13px;
+      font-weight: 600;
+      color: #202124;
+      line-height: 1.38;
+      word-break: break-word;
+    }
+    .parking-item.done .parking-item-text {
+      text-decoration: line-through;
+      color: #9aa0a6;
+    }
+    .parking-item-meta {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 3px;
+      font-size: 10.5px;
+      font-weight: 700;
+      color: #8d6374;
+    }
+    .parking-tag-pill {
+      background: #fce4ec;
+      color: #ad1457;
+      padding: 1.5px 7px;
+      border-radius: 999px;
+      font-size: 10px;
+      font-weight: 800;
+    }
+
+    /* Nút tra IPA chuẩn & nhãn quy đổi XP */
+    .ipa-input-wrap {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+    .ipa-input-wrap input { flex: 1; min-width: 0; }
+    .btn-ipa-fetch {
+      border: 1px solid #f2bdd3;
+      background: #fff0f5;
+      color: #c2185b;
+      border-radius: 10px;
+      padding: 8px 10px;
+      font-size: 11.5px;
+      font-weight: 800;
+      cursor: pointer;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .btn-ipa-fetch:hover { background: #fce4ec; }
+    .btn-ipa-fetch:disabled { opacity: 0.55; cursor: wait; }
+    .vocab-ipa-source-tag {
+      font-size: 10px;
+      font-weight: 700;
+      color: #2e7d32;
+      background: #e8f5e9;
+      padding: 1.5px 6px;
+      border-radius: 999px;
+    }
+    .xp-rate-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 10.5px;
+      font-weight: 800;
+      padding: 2.5px 8px;
+      border-radius: 999px;
+      background: #eef2ff;
+      color: #3949ab;
+      border: 1px solid #c5cae9;
+    }
+
     @media (min-width: 768px) {
       body {
         padding: 20px 28px;
@@ -6181,6 +6399,12 @@
       <div class="card timer-card">
         <div id="modeBadge" class="mode-badge">Sẵn sàng • Đếm ngược 50 phút</div>
         <div id="timerDisplay" class="timer-display">50:00</div>
+        <div id="pomoElapsedStrip" class="pomo-elapsed-strip">
+          <span>🕒 Bắt đầu: <b id="pomoStartClockVal">--:--</b></span>
+          <span>•</span>
+          <span id="pomoElapsedLabel">⏱️ Đã qua:</span>
+          <span id="pomoElapsedVal" class="pomo-elapsed-val">0 phút 00 giây</span>
+        </div>
         <div class="progress-track">
           <div id="progressFill" class="progress-fill"></div>
         </div>
@@ -6215,6 +6439,46 @@
           </button>
         </div>
       </div>
+      </div>
+
+      <!-- Sổ tay ghi chú gác lại lúc học (Parking Lot) xem được theo từng ngày -->
+      <div id="pomoParkingCard" class="card pomo-parking-card">
+        <div class="parking-header">
+          <span class="parking-title">📝 Ghi chú gác lại lúc học</span>
+          <span id="pomoNotesCountPill" class="todo-stat-pill">0 ghi chú</span>
+        </div>
+        <div class="parking-sub">
+          Đang học mà chợt nảy ra ý tưởng hay việc cần làm? Ghi nhanh vào đây rồi gác sang một bên học tiếp — hết phiên xem lại, lưu vĩnh viễn theo từng ngày!
+        </div>
+
+        <div class="parking-date-row">
+          <div class="todo-date-nav">
+            <button class="todo-nav-btn" title="Ngày trước" onclick="shiftPomoNotesDate(-1)">‹</button>
+            <input type="date" id="pomoNotesDatePicker" onchange="renderPomoNotesList()" />
+            <button class="todo-nav-btn" title="Ngày sau" onclick="shiftPomoNotesDate(1)">›</button>
+            <button id="pomoNotesTodayBtn" class="todo-today-btn" onclick="jumpPomoNotesToToday()">Hôm nay</button>
+          </div>
+        </div>
+
+        <div id="pomoNotesRecentChips" class="parking-recent-chips"></div>
+
+        <div class="parking-input-row">
+          <select id="pomoNoteTagSelect" title="Loại ghi chú">
+            <option value="💡 Ý tưởng">💡 Ý tưởng</option>
+            <option value="📌 Việc cần làm">📌 Việc cần làm</option>
+            <option value="💭 Chợt nhớ">💭 Chợt nhớ</option>
+            <option value="🔍 Tra cứu sau">🔍 Tra cứu sau</option>
+          </select>
+          <input
+            type="text"
+            id="pomoNoteInput"
+            placeholder="Ghi nhanh rồi nhấn Enter để quay lại tập trung..."
+            onkeydown="if(event.key==='Enter'){ event.preventDefault(); addPomoParkingNote(); }"
+          />
+          <button class="btn-mini btn-mini-primary" style="white-space:nowrap;" onclick="addPomoParkingNote()">+ Gác lại</button>
+        </div>
+
+        <div id="pomoNotesList" class="parking-list"></div>
       </div>
 
       <div class="card">
@@ -6576,9 +6840,13 @@
           </div>
         </div>
 
-        <div class="xp-meta-row">
-          <span id="gamifyXpProgressText">✨ 0 / 250 XP</span>
-          <span style="display:inline-flex;align-items:center;gap:5px;"><span id="gamifyStreakBonusPill" class="streak-bonus-pill">⚡ +0% XP</span><span id="gamifyTotalXpText">Tổng: 0 XP</span></span>
+        <div class="xp-meta-row" style="flex-wrap:wrap;gap:4px;">
+          <span id="gamifyXpProgressText">✨ 0 / 5 XP</span>
+          <span style="display:inline-flex;align-items:center;gap:5px;flex-wrap:wrap;">
+            <span class="xp-rate-pill" title="Quy đổi điểm kinh nghiệm theo giờ học">⚖️ 1 giờ = 10 XP</span>
+            <span id="gamifyStreakBonusPill" class="streak-bonus-pill">⚡ +0% XP</span>
+            <span id="gamifyTotalXpText">Tổng: 0 XP</span>
+          </span>
         </div>
         <div class="xp-bar-track">
           <div id="gamifyXpBarFill" class="xp-bar-fill"></div>
@@ -6686,8 +6954,11 @@
             </summary>
             <div class="ringtone-body">
               <div class="btn-row">
-                <input type="text" id="vAddTerm" placeholder="Từ vựng / Cụm từ *" />
-                <input type="text" id="vAddIpa" placeholder="Phiên âm IPA (tùy chọn)" />
+                <input type="text" id="vAddTerm" placeholder="Từ vựng / Cụm từ *" onblur="if(this.value.trim() && !document.getElementById('vAddIpa').value.trim()) autoFillSingleAddIpa(true)" />
+                <div class="ipa-input-wrap">
+                  <input type="text" id="vAddIpa" placeholder="Phiên âm IPA (tự tra)" />
+                  <button type="button" id="btnFetchAddIpa" class="btn-ipa-fetch" title="Tự tra phiên âm IPA chuẩn từ điển" onclick="autoFillSingleAddIpa(false)">✨ IPA</button>
+                </div>
               </div>
               <input type="text" id="vAddMeaning" placeholder="Nghĩa tiếng Việt *" onkeydown="if(event.key==='Enter'){ event.preventDefault(); addSingleVocabCard(); }" />
               <input type="text" id="vAddExample" placeholder="Câu ví dụ (tùy chọn)" onkeydown="if(event.key==='Enter'){ event.preventDefault(); addSingleVocabCard(); }" />
@@ -6708,7 +6979,10 @@
             <button id="vListFilterMastered" class="todo-filter-chip" onclick="setVocabListFilter('mastered')">Đã thuộc ⭐</button>
             <button id="vListFilterSrsDue" class="todo-filter-chip" onclick="setVocabListFilter('srs_due')">🧠 Đến hạn SRS</button>
           </div>
-          <button class="btn-link-tag" onclick="switchVocabSubtab('import')">📥 Nhập kiểu Quizlet ▸</button>
+          <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
+            <button id="btnEnrichDeckIpa" class="btn-mini btn-mini-soft" style="padding:5px 9px;font-size:11px;" title="Tự động tra & chuẩn hóa phiên âm IPA chuẩn từ điển cho các từ trong bộ này" onclick="enrichActiveDeckIpa(false)">✨ Tra IPA chuẩn</button>
+            <button class="btn-link-tag" onclick="switchVocabSubtab('import')">📥 Nhập nhanh ▸</button>
+          </div>
         </div>
 
         <input type="text" id="vocabSearchInput" placeholder="🔍 Tìm từ vựng hoặc nghĩa..." oninput="renderVocabList()" style="margin-bottom:9px;" />
@@ -6762,9 +7036,13 @@
             oninput="updateVocabImportPreview()"
           />
 
-          <label style="display:flex; align-items:center; gap:6px; font-size:11.5px; color:#5f6368; margin:4px 0 6px 0; cursor:pointer;">
+          <label style="display:flex; align-items:center; gap:6px; font-size:11.5px; color:#5f6368; margin:4px 0 4px 0; cursor:pointer;">
             <input type="checkbox" id="chkVocabSkipDup" checked onchange="updateVocabImportPreview()" />
             <span>Tự động bỏ qua các từ đã tồn tại trong bộ này</span>
+          </label>
+          <label style="display:flex; align-items:center; gap:6px; font-size:11.5px; color:#880e4f; font-weight:700; margin:2px 0 6px 0; cursor:pointer;">
+            <input type="checkbox" id="chkVocabAutoFetchIpa" checked />
+            <span>✨ Tự động tra & điền phiên âm IPA chuẩn từ điển cho từ chưa có IPA</span>
           </label>
 
           <div id="vocabImportPreviewBox" class="vocab-preview-box">
@@ -7297,7 +7575,17 @@
     // HỆ THỐNG CHUỖI NGÀY (STREAK), XP, CẤP ĐỘ (LEVEL) & HUY HIỆU (BADGES)
     // =========================================================================
     const GAMIFY_STORAGE_KEY = 'POMO_GAMIFICATION_V1';
-    const XP_PER_MINUTE = 10; // 1 phút học = 10 XP
+    const XP_PER_HOUR = 10;             // Quy đổi chuẩn: 1 giờ học = 10 XP
+    const XP_PER_MINUTE = XP_PER_HOUR / 60; // 6 phút = 1 XP, 30 phút = 5 XP, 60 phút = 10 XP
+
+    function formatXpNum(val) {
+      const n = Math.max(0, Number(val) || 0);
+      const rounded = Math.round(n * 10) / 10;
+      if (Math.abs(rounded - Math.round(rounded)) < 0.001) {
+        return Math.round(rounded).toLocaleString('vi-VN');
+      }
+      return rounded.toLocaleString('vi-VN', { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+    }
 
     const BADGE_DEFINITIONS = [
       {
@@ -7929,11 +8217,11 @@
       }
 
       if (nextStage) {
-        const xpNeededTotal = Math.max(0, getTotalXpForLevel(nextStage.minLevel) - st.totalXP);
-        const estHrs = xpNeededTotal / (XP_PER_MINUTE * 60);
+        const xpNeededTotal = Math.max(0, Math.round((getTotalXpForLevel(nextStage.minLevel) - st.totalXP) * 10) / 10);
+        const estHrs = xpNeededTotal / XP_PER_HOUR;
         const estText = estHrs >= 1 ? ('≈ ' + estHrs.toFixed(1) + 'g') : ('≈ ' + Math.max(1, Math.ceil(xpNeededTotal / XP_PER_MINUTE)) + 'p');
         nextEl.textContent = nextStage.icon + ' Mốc kế: ' + nextStage.name + ' (Lv. ' + nextStage.minLevel +
-          ' • còn ' + xpNeededTotal.toLocaleString('vi-VN') + ' XP ' + estText + ')';
+          ' • còn ' + formatXpNum(xpNeededTotal) + ' XP ' + estText + ')';
       } else {
         nextEl.textContent = '🌌 Đã đạt đỉnh cao tối thượng • Thánh Mộc Tinh Tú (Lv. 50+)!';
       }
@@ -7950,10 +8238,10 @@
           (stg.cardTier ? (' ' + stg.cardTier) : '') +
           (isCurrent ? ' current' : (isUnlocked ? ' unlocked' : ''));
         const totalXpReq = getTotalXpForLevel(stg.minLevel);
-        const hrsReq = totalXpReq / (XP_PER_MINUTE * 60);
+        const hrsReq = totalXpReq / XP_PER_HOUR;
         const hrsLabel = stg.minLevel === 1
           ? 'Bắt đầu'
-          : (hrsReq >= 1 ? (hrsReq.toFixed(hrsReq >= 10 ? 0 : 1) + ' giờ học') : (Math.round(totalXpReq / XP_PER_MINUTE) + ' phút học'));
+          : (hrsReq >= 1 ? (hrsReq.toFixed(hrsReq >= 10 ? 0 : 1) + ' giờ (' + formatXpNum(totalXpReq) + ' XP)') : (Math.round(totalXpReq / XP_PER_MINUTE) + ' phút (' + formatXpNum(totalXpReq) + ' XP)'));
 
         rmHtml +=
           '<div class="' + cls + '">' +
@@ -8066,7 +8354,7 @@
       const html =
         '<h3 class="ypt-detail-title" style="font-size:18px; color:#2e7d32;">🌳 Khu Vườn Tri Thức</h3>' +
         '<div class="ypt-detail-range" style="font-size:12px; margin-bottom:10px;">' +
-          escapeHtml(curStage.icon + ' ' + curStage.name) + ' • Lv. ' + lv.level + ' (' + lv.currentLevelXP.toLocaleString('vi-VN') + '/' + lv.nextLevelXP.toLocaleString('vi-VN') + ' XP)' +
+          escapeHtml(curStage.icon + ' ' + curStage.name) + ' • Lv. ' + lv.level + ' (' + formatXpNum(lv.currentLevelXP) + '/' + formatXpNum(lv.nextLevelXP) + ' XP)' +
         '</div>' +
         '<div class="garden-hero">' +
           '<div class="garden-hero-svg">' + buildTreeSVG(curStage.stage, sp.id, lv.level) + '</div>' +
@@ -8129,10 +8417,10 @@
     }
 
     function xpNeededForLevel(lvl) {
-      // Độ khó tăng lũy tiến theo bậc 2:
-      // Lv.1->2: 300 XP (30p) | Lv.10->11: 2,370 XP | Lv.23->24: 8,220 XP | Lv.50: tổng ~559,580 XP (~933 giờ học)
+      // Quy đổi 1 giờ = 10 XP — Độ khó tăng lũy tiến đều qua 12 giai đoạn:
+      // Lv.1->2: 5 XP (30p) | Lv.10: 161 XP (16.1g) | Lv.23: 1,202 XP (120.2g) | Lv.50: 9,414 XP (~941.4g)
       const k = Math.max(1, Number(lvl) || 1) - 1;
-      return 300 + k * 140 + (k * k) * 10;
+      return Math.max(5, Math.round(5 + k * 2.3 + (k * k) * 0.17));
     }
 
     function getTotalXpForLevel(targetLvl) {
@@ -8169,14 +8457,15 @@
     }
 
     function getLevelInfo(totalXP) {
-      let rem = Math.max(0, Math.floor(Number(totalXP) || 0));
+      let rem = Math.max(0, Number(totalXP) || 0);
       let level = 1;
       let needed = xpNeededForLevel(level);
-      while (rem >= needed) {
-        rem -= needed;
+      while (rem + 1e-6 >= needed) {
+        rem = Math.max(0, rem - needed);
         level += 1;
         needed = xpNeededForLevel(level);
       }
+      rem = Math.round(rem * 10) / 10;
       const pct = Math.min(100, Math.round((rem / needed) * 100));
       return {
         level: level,
@@ -8200,15 +8489,23 @@
         unlockedBadges: [],
         treeSpecies: 'sakura',
         treeName: '',
-        totalWateredDays: 0
+        totalWateredDays: 0,
+        xpScaleVersion: 2
       };
       try {
         const raw = localStorage.getItem(GAMIFY_STORAGE_KEY);
         if (!raw) return fallback;
         const parsed = JSON.parse(raw);
-        return Object.assign(fallback, parsed || {}, {
+        const merged = Object.assign(fallback, parsed || {}, {
           unlockedBadges: Array.isArray(parsed && parsed.unlockedBadges) ? parsed.unlockedBadges : []
         });
+        // Tự động quy đổi XP cũ (600 XP/giờ) sang thang mới (10 XP/giờ) để giữ nguyên cấp độ cây
+        if (parsed && parsed.xpScaleVersion !== 2) {
+          merged.totalXP = Math.round(((Number(parsed.totalXP) || 0) / 60) * 10) / 10;
+          merged.xpScaleVersion = 2;
+          saveGamifyState(merged);
+        }
+        return merged;
       } catch (e) {
         return fallback;
       }
@@ -8265,8 +8562,8 @@
       streakEl.textContent = '🔥 ' + st.streak + ' ngày';
       streakEl.className = 'streak-pill' + (studiedToday && st.streak > 0 ? ' lit' : '');
 
-      xpProgEl.textContent = '✨ ' + lv.currentLevelXP.toLocaleString('vi-VN') + ' / ' + lv.nextLevelXP.toLocaleString('vi-VN') + ' XP';
-      totalXpEl.textContent = 'Tổng: ' + st.totalXP.toLocaleString('vi-VN') + ' XP';
+      xpProgEl.textContent = '✨ ' + formatXpNum(lv.currentLevelXP) + ' / ' + formatXpNum(lv.nextLevelXP) + ' XP';
+      totalXpEl.textContent = 'Tổng: ' + formatXpNum(st.totalXP) + ' XP';
       barFill.style.width = lv.progressPct + '%';
 
       const bonusPill = document.getElementById('gamifyStreakBonusPill');
@@ -8344,10 +8641,12 @@
       }
 
       const mins = sec / 60;
+      const hours = sec / 3600;
       const bonusPct = getStreakBonusPercent(st.streak);
-      const baseXP = Math.max(1, Math.round(mins * XP_PER_MINUTE));
-      const earnedXP = Math.max(1, Math.round(baseXP * (1 + bonusPct / 100)));
-      st.totalXP += earnedXP;
+      // Quy đổi chính xác: 1 giờ = 10 XP (làm tròn 1 chữ số thập phân, tối thiểu 0.1 XP)
+      const baseXP = hours * XP_PER_HOUR;
+      const earnedXP = Math.max(0.1, Math.round(baseXP * (1 + bonusPct / 100) * 10) / 10);
+      st.totalXP = Math.round((Number(st.totalXP || 0) + earnedXP) * 10) / 10;
       st.totalMinutes = Number((st.totalMinutes + mins).toFixed(2));
       st.totalSessions += 1;
 
@@ -8391,7 +8690,7 @@
 
     function formatGamifyRewardSuffix(reward) {
       if (!reward) return '';
-      let parts = ['+' + reward.earnedXP + ' XP' + (reward.bonusPct > 0 ? ' (⚡+' + reward.bonusPct + '%)' : '')];
+      let parts = ['+' + formatXpNum(reward.earnedXP) + ' XP' + (reward.bonusPct > 0 ? ' (⚡+' + reward.bonusPct + '%)' : '')];
       if (reward.streakIncreased) parts.push('🔥 Chuỗi ' + reward.streak + ' ngày');
       if (reward.leveledUp) parts.push('🎉 Lên Cấp ' + reward.level + '!');
       if (reward.treeEvolved) parts.push(reward.newTreeStageIcon + ' Cây lớn lên: ' + reward.newTreeStageName + '!');
@@ -8425,7 +8724,7 @@
       const html =
         '<h3 class="ypt-detail-title" style="font-size:18px; color:#880e4f;">🏆 Thành Tích & Huy Hiệu</h3>' +
         '<div class="ypt-detail-range" style="font-size:12px; margin-bottom:12px;">' +
-          'Lv. ' + lv.level + ' • ' + escapeHtml(lv.rankTitle) + ' (' + lv.currentLevelXP.toLocaleString('vi-VN') + '/' + lv.nextLevelXP.toLocaleString('vi-VN') + ' XP)' +
+          'Lv. ' + lv.level + ' • ' + escapeHtml(lv.rankTitle) + ' (' + formatXpNum(lv.currentLevelXP) + '/' + formatXpNum(lv.nextLevelXP) + ' XP)' +
         '</div>' +
         '<div class="gamify-stats-grid">' +
           '<div class="gamify-stat-box">' +
@@ -8433,7 +8732,7 @@
             '<div class="gamify-stat-lbl">Chuỗi (Kỷ lục: ' + st.longestStreak + ')</div>' +
           '</div>' +
           '<div class="gamify-stat-box">' +
-            '<div class="gamify-stat-val">' + st.totalXP.toLocaleString('vi-VN') + '</div>' +
+            '<div class="gamify-stat-val">' + formatXpNum(st.totalXP) + '</div>' +
             '<div class="gamify-stat-lbl">Tổng XP</div>' +
           '</div>' +
           '<div class="gamify-stat-box">' +
@@ -8588,8 +8887,11 @@
         updateGardenTabDot();
       }
 
+      const pendingPark = highlightParkingCardIfPending();
       showNotice(
-        '📌 Đã lưu 3 điều tóm tắt vào Sổ tay!' + (info.rewardSuffix || '') + ' ☕ Bắt đầu nghỉ ' + breakTargetMinutes + ' phút.',
+        '📌 Đã lưu 3 điều tóm tắt vào Sổ tay!' + (info.rewardSuffix || '') +
+        (pendingPark > 0 ? (' 📝 Bạn có ' + pendingPark + ' ghi chú gác lại đang chờ xem ở mục Pomodoro!') : '') +
+        ' ☕ Bắt đầu nghỉ ' + breakTargetMinutes + ' phút.',
         'success'
       );
       startBreak(true);
@@ -9719,42 +10021,401 @@
       btn.classList.toggle('slow', !!isSlow);
     }
 
-    function speakVocabWord(text, btnEl, overrideLang) {
-      const clean = String(text || '').trim();
-      if (!clean) return;
+    const VOCAB_IPA_CACHE_KEY = 'POMO_VOCAB_IPA_CACHE_V2';
+    let vocabNativeAudioEl = null;
+
+    // Từ điển dạng yếu (weak forms) chuẩn Cambridge cho cụm từ / collocations tiếng Anh
+    const EN_FUNCTION_WORD_IPA = {
+      uk: {
+        'the': 'ðə', 'a': 'ə', 'an': 'ən', 'of': 'əv', 'to': 'tə', 'in': 'ɪn', 'on': 'ɒn',
+        'for': 'fɔː(r)', 'with': 'wɪð', 'and': 'ənd', 'at': 'æt', 'by': 'baɪ', 'from': 'frəm',
+        'into': 'ˈɪn.tuː', 'onto': 'ˈɒn.tuː', 'out': 'aʊt', 'up': 'ʌp', 'down': 'daʊn',
+        'over': 'ˈəʊ.və(r)', 'under': 'ˈʌn.də(r)', 'about': 'əˈbaʊt', 'as': 'əz', 'or': 'ɔː(r)',
+        'not': 'nɒt', 'be': 'biː', 'is': 'ɪz', 'are': 'ɑː(r)', 'was': 'wɒz', 'were': 'wɜː(r)',
+        'been': 'biːn', 'have': 'hæv', 'has': 'hæz', 'had': 'hæd', 'do': 'duː', 'does': 'dʌz',
+        'make': 'meɪk', 'take': 'teɪk', 'give': 'ɡɪv', 'get': 'ɡet', 'keep': 'kiːp', 'put': 'pʊt',
+        'one': 'wʌn', "one's": 'wʌnz', 'its': 'ɪts', 'their': 'ðeə(r)', 'your': 'jɔː(r)', 'my': 'maɪ',
+        'it': 'ɪt', 'this': 'ðɪs', 'that': 'ðæt', 'than': 'ðæn', 'off': 'ɒf', 'through': 'θruː'
+      },
+      us: {
+        'the': 'ðə', 'a': 'ə', 'an': 'ən', 'of': 'əv', 'to': 'tə', 'in': 'ɪn', 'on': 'ɑːn',
+        'for': 'fɔːr', 'with': 'wɪð', 'and': 'ənd', 'at': 'æt', 'by': 'baɪ', 'from': 'frʌm',
+        'into': 'ˈɪn.tuː', 'onto': 'ˈɑːn.tuː', 'out': 'aʊt', 'up': 'ʌp', 'down': 'daʊn',
+        'over': 'ˈoʊ.vɚ', 'under': 'ˈʌn.dɚ', 'about': 'əˈbaʊt', 'as': 'æz', 'or': 'ɔːr',
+        'not': 'nɑːt', 'be': 'biː', 'is': 'ɪz', 'are': 'ɑːr', 'was': 'wʌz', 'were': 'wɜːr',
+        'been': 'bɪn', 'have': 'hæv', 'has': 'hæz', 'had': 'hæd', 'do': 'duː', 'does': 'dʌz',
+        'make': 'meɪk', 'take': 'teɪk', 'give': 'ɡɪv', 'get': 'ɡet', 'keep': 'kiːp', 'put': 'pʊt',
+        'one': 'wʌn', "one's": 'wʌnz', 'its': 'ɪts', 'their': 'ðer', 'your': 'jʊr', 'my': 'maɪ',
+        'it': 'ɪt', 'this': 'ðɪs', 'that': 'ðæt', 'than': 'ðæn', 'off': 'ɔːf', 'through': 'θruː'
+      }
+    };
+
+    function loadVocabIpaCache() {
+      try {
+        const raw = localStorage.getItem(VOCAB_IPA_CACHE_KEY);
+        if (!raw) return {};
+        const parsed = JSON.parse(raw);
+        return (parsed && typeof parsed === 'object') ? parsed : {};
+      } catch (e) { return {}; }
+    }
+
+    function saveVocabIpaCache(cacheObj) {
+      try {
+        const keys = Object.keys(cacheObj || {});
+        if (keys.length > 600) {
+          keys.slice(0, keys.length - 500).forEach(function(k) { delete cacheObj[k]; });
+        }
+        localStorage.setItem(VOCAB_IPA_CACHE_KEY, JSON.stringify(cacheObj || {}));
+      } catch (e) {}
+    }
+
+    // Làm sạch từ vựng trước khi phát âm hoặc tra từ điển (loại bỏ (n), (adj), [C], /IPA/...)
+    function cleanTermForPhonetics(rawText) {
+      let s = String(rawText || '').trim();
+      if (!s) return '';
+      s = s.replace(/\/[^/]+\//g, ' ');
+      s = s.replace(/\[[^\]]+\]/g, ' ');
+      s = s.replace(/\(\s*(n|v|adj|adv|prep|conj|pron|det|interj|idm|phr|pl|sb|sth|c|u|vi|vt|noun|verb)\.?\s*\)/gi, ' ');
+      s = s.replace(/\bsb\/sth\b|\bsth\/sb\b|\bsb\b|\bsth\b/gi, ' ');
+      s = s.replace(/[•·]+/g, ' ');
+      s = s.replace(/\s+/g, ' ').trim();
+      return s;
+    }
+
+    // Chuẩn hóa ký tự IPA về chuẩn quốc tế (ˈ, ˌ, ː, ɡ, bọc trong /.../)
+    function normalizeIpaString(rawIpa) {
+      let s = String(rawIpa || '').trim();
+      if (!s) return '';
+      s = s.replace(/^[\[\(\/]+|[\]\)\/]+$/g, '').trim();
+      if (!s) return '';
+      s = s.replace(/:/g, 'ː')
+           .replace(/ʼ|'/g, 'ˈ')
+           .replace(/g/g, 'ɡ')
+           .replace(/\s+/g, ' ')
+           .trim();
+      return '/' + s + '/';
+    }
+
+    function stripIpaSlashes(rawIpa) {
+      return normalizeIpaString(rawIpa).replace(/^\/|\/$/g, '');
+    }
+
+    async function fetchSingleEnglishWordPhonetics(wordLower) {
+      const w = String(wordLower || '').toLowerCase().replace(/^[^a-z']+|[^a-z']+$/g, '');
+      if (!w) return null;
+
+      const cache = loadVocabIpaCache();
+      if (cache[w] && (cache[w].uk || cache[w].us || cache[w].ipa)) {
+        return cache[w];
+      }
+
+      const result = { uk: '', us: '', ipa: '', audioUk: '', audioUs: '', audioAny: '' };
+
+      // Nguồn 1: Free Dictionary API (dữ liệu từ điển Oxford/Wiktionary có kèm audio bản xứ UK/US)
+      try {
+        const res = await fetch('https://api.dictionaryapi.dev/api/v2/entries/en/' + encodeURIComponent(w));
+        if (res.ok) {
+          const data = await res.json();
+          if (Array.isArray(data)) {
+            data.forEach(function(entry) {
+              if (entry.phonetic && !result.ipa) {
+                result.ipa = normalizeIpaString(entry.phonetic);
+              }
+              (entry.phonetics || []).forEach(function(ph) {
+                const txt = ph && ph.text ? normalizeIpaString(ph.text) : '';
+                const aud = ph && ph.audio ? String(ph.audio).trim() : '';
+                const isUk = /-uk\b|\/uk\/|_uk\b|british/i.test(aud);
+                const isUs = /-us\b|\/us\/|_us\b|american/i.test(aud);
+                if (aud) {
+                  if (isUk && !result.audioUk) result.audioUk = aud;
+                  else if (isUs && !result.audioUs) result.audioUs = aud;
+                  else if (!result.audioAny) result.audioAny = aud;
+                }
+                if (txt) {
+                  if (isUk && !result.uk) result.uk = txt;
+                  else if (isUs && !result.us) result.us = txt;
+                  else if (!result.ipa) result.ipa = txt;
+                }
+              });
+            });
+          }
+        }
+      } catch (e) {}
+
+      // Nguồn 2 (Dự phòng chính xác cao): Wiktionary API lấy đúng chuẩn RP/UK & General American/US
+      if (!result.uk && !result.us && !result.ipa) {
+        try {
+          const wUrl = 'https://en.wiktionary.org/w/api.php?action=parse&page=' + encodeURIComponent(w) + '&prop=wikitext&format=json&origin=*';
+          const wRes = await fetch(wUrl);
+          if (wRes.ok) {
+            const wJson = await wRes.json();
+            const wiki = (wJson && wJson.parse && wJson.parse.wikitext && wJson.parse.wikitext['*']) || '';
+            const matches = wiki.match(/\{\{IPA\|en\|[^}]+\}\}/g) || [];
+            matches.forEach(function(m) {
+              const slashMatches = m.match(/\/[^/|}]+\//g) || [];
+              if (slashMatches.length > 0) {
+                const candidate = normalizeIpaString(slashMatches[0]);
+                if (/a=RP|a=UK|a=British/i.test(m) && !result.uk) result.uk = candidate;
+                else if (/a=GA|a=US|a=General American/i.test(m) && !result.us) result.us = candidate;
+                else if (!result.ipa) result.ipa = candidate;
+              }
+            });
+          }
+        } catch (e) {}
+      }
+
+      if (result.uk || result.us || result.ipa || result.audioUk || result.audioUs || result.audioAny) {
+        cache[w] = result;
+        saveVocabIpaCache(cache);
+        return result;
+      }
+      return null;
+    }
+
+    async function lookupAccurateIpa(term, langCode) {
+      const cleaned = cleanTermForPhonetics(term);
+      if (!cleaned) return null;
+
+      const lang = String(langCode || vocabPrefs.lang || 'en-GB').toLowerCase();
+      if (!lang.startsWith('en')) return null;
+
+      const preferUk = (lang === 'en-gb' || lang === 'en-au');
+      const fnDict = preferUk ? EN_FUNCTION_WORD_IPA.uk : EN_FUNCTION_WORD_IPA.us;
+      const tokens = cleaned.split(/\s+/).filter(Boolean);
+      if (tokens.length === 0) return null;
+
+      // Trường hợp 1 từ đơn
+      if (tokens.length === 1) {
+        const wLower = tokens[0].toLowerCase().replace(/^[^a-z'-]+|[^a-z'-]+$/g, '');
+        const info = await fetchSingleEnglishWordPhonetics(wLower);
+        if (!info) return null;
+        const chosenIpa = preferUk
+          ? (info.uk || info.ipa || info.us)
+          : (info.us || info.ipa || info.uk);
+        const chosenAudio = preferUk
+          ? (info.audioUk || info.audioAny || info.audioUs)
+          : (info.audioUs || info.audioAny || info.audioUk);
+        return { ipa: chosenIpa || '', audio: chosenAudio || '' };
+      }
+
+      // Trường hợp cụm từ / collocation (tối đa 7 từ)
+      const limited = tokens.slice(0, 7);
+      const ipaParts = [];
+      let foundCount = 0;
+
+      for (let i = 0; i < limited.length; i++) {
+        const wLower = limited[i].toLowerCase().replace(/^[^a-z'-]+|[^a-z'-]+$/g, '');
+        if (!wLower) continue;
+        if (fnDict[wLower]) {
+          ipaParts.push(fnDict[wLower]);
+          foundCount += 1;
+          continue;
+        }
+        const info = await fetchSingleEnglishWordPhonetics(wLower);
+        if (info) {
+          const picked = preferUk ? (info.uk || info.ipa || info.us) : (info.us || info.ipa || info.uk);
+          if (picked) {
+            ipaParts.push(stripIpaSlashes(picked));
+            foundCount += 1;
+            continue;
+          }
+        }
+        ipaParts.push(wLower);
+      }
+
+      if (foundCount === 0) return null;
+      return { ipa: normalizeIpaString(ipaParts.join(' ')), audio: '' };
+    }
+
+    function pickBestSpeechVoice(targetLang) {
+      refreshSpeechVoices();
+      if (!cachedSpeechVoices || cachedSpeechVoices.length === 0) return null;
+      const tl = String(targetLang || 'en-GB').toLowerCase();
+      const prefix = tl.slice(0, 2);
+
+      let bestVoice = null;
+      let bestScore = -999;
+
+      cachedSpeechVoices.forEach(function(v) {
+        if (!v || !v.lang) return;
+        const vl = v.lang.toLowerCase().replace('_', '-');
+        const vn = String(v.name || '');
+        let score = 0;
+
+        if (vl === tl) score += 100;
+        else if (vl.startsWith(prefix + '-') || vl === prefix) score += 40;
+        else return;
+
+        // Ưu tiên giọng đọc chuẩn tự nhiên / neural (Google, Microsoft Natural Online, Apple Enhanced)
+        if (/natural|online|neural|premium|enhanced/i.test(vn)) score += 45;
+        if (/google/i.test(vn)) score += 35;
+        if (tl === 'en-gb' && /libby|sonia|ryan|daniel|martha|arthur|serena|uk english/i.test(vn)) score += 30;
+        if (tl === 'en-us' && /aria|jenny|guy|samantha|ava|allison|us english/i.test(vn)) score += 30;
+        if (tl === 'en-au' && /karen|natasha|william|australian/i.test(vn)) score += 30;
+        if (/espeak|compact|whisper|trinoids|zarvox|boing|albert/i.test(vn)) score -= 80;
+        if (v.localService === false) score += 10;
+
+        if (score > bestScore) {
+          bestScore = score;
+          bestVoice = v;
+        }
+      });
+
+      return bestVoice;
+    }
+
+    function speakViaWebSpeech(cleanText, targetLang, btnEl) {
       if (!('speechSynthesis' in window)) {
         showNotice('Trình duyệt của bạn chưa hỗ trợ phát âm trực tiếp (Web Speech API).', 'warning');
         return;
       }
       try {
         window.speechSynthesis.cancel();
-        refreshSpeechVoices();
-        const utt = new SpeechSynthesisUtterance(clean);
-        const targetLang = overrideLang || vocabPrefs.lang || 'en-GB';
+        const utt = new SpeechSynthesisUtterance(cleanText);
         utt.lang = targetLang;
         utt.rate = vocabPrefs.rate || 1.0;
 
-        if (cachedSpeechVoices.length > 0) {
-          const langPrefix = targetLang.slice(0, 2).toLowerCase();
-          let voice = cachedSpeechVoices.find(function(v) {
-            return v.lang && v.lang.toLowerCase() === targetLang.toLowerCase() && /google|samantha|daniel|arthur|serena|natural|enhanced/i.test(v.name);
-          }) || cachedSpeechVoices.find(function(v) {
-            return v.lang && v.lang.toLowerCase() === targetLang.toLowerCase();
-          }) || cachedSpeechVoices.find(function(v) {
-            return v.lang && v.lang.toLowerCase().startsWith(langPrefix);
-          });
-          if (voice) utt.voice = voice;
-        }
+        const voice = pickBestSpeechVoice(targetLang);
+        if (voice) utt.voice = voice;
 
         if (btnEl) {
           btnEl.classList.add('speaking');
           const clearCls = function() { btnEl.classList.remove('speaking'); };
           utt.onend = clearCls;
           utt.onerror = clearCls;
-          setTimeout(clearCls, 3500);
+          setTimeout(clearCls, 4000);
         }
         window.speechSynthesis.speak(utt);
       } catch (e) {}
+    }
+
+    function speakVocabWord(text, btnEl, overrideLang) {
+      const clean = cleanTermForPhonetics(text);
+      if (!clean) return;
+      const targetLang = overrideLang || vocabPrefs.lang || 'en-GB';
+      const tl = String(targetLang).toLowerCase();
+
+      // Dừng audio bản xứ cũ nếu đang phát
+      if (vocabNativeAudioEl) {
+        try { vocabNativeAudioEl.pause(); vocabNativeAudioEl.currentTime = 0; } catch (e) {}
+      }
+
+      // Ưu tiên phát âm thanh thu âm bản xứ từ điển cho từ đơn tiếng Anh nếu đã có trong bộ nhớ đệm
+      if (tl.startsWith('en') && clean.indexOf(' ') === -1) {
+        const key = clean.toLowerCase().replace(/^[^a-z'-]+|[^a-z'-]+$/g, '');
+        const cache = loadVocabIpaCache();
+        const entry = cache[key];
+        const preferUk = (tl === 'en-gb' || tl === 'en-au');
+        const audioUrl = entry && (preferUk
+          ? (entry.audioUk || entry.audioAny)
+          : (entry.audioUs || entry.audioAny));
+
+        if (audioUrl) {
+          try {
+            if (!vocabNativeAudioEl) vocabNativeAudioEl = new Audio();
+            vocabNativeAudioEl.src = audioUrl;
+            vocabNativeAudioEl.playbackRate = vocabPrefs.rate || 1.0;
+            if (btnEl) btnEl.classList.add('speaking');
+            const doneFn = function() { if (btnEl) btnEl.classList.remove('speaking'); };
+            vocabNativeAudioEl.onended = doneFn;
+            vocabNativeAudioEl.onerror = function() {
+              doneFn();
+              speakViaWebSpeech(clean, targetLang, btnEl);
+            };
+            const playProm = vocabNativeAudioEl.play();
+            if (playProm && typeof playProm.catch === 'function') {
+              playProm.catch(function() {
+                doneFn();
+                speakViaWebSpeech(clean, targetLang, btnEl);
+              });
+            }
+            return;
+          } catch (e) {}
+        }
+      }
+
+      speakViaWebSpeech(clean, targetLang, btnEl);
+    }
+
+    async function autoFillSingleAddIpa(silent) {
+      const termEl = document.getElementById('vAddTerm');
+      const ipaEl = document.getElementById('vAddIpa');
+      const btn = document.getElementById('btnFetchAddIpa');
+      if (!termEl || !ipaEl) return;
+      const term = termEl.value.trim();
+      if (!term) {
+        if (!silent) showNotice('Hãy nhập từ tiếng Anh trước rồi bấm ✨ IPA nhé!', 'warning');
+        return;
+      }
+      if (btn) { btn.disabled = true; btn.textContent = '⏳...'; }
+      const res = await lookupAccurateIpa(term, vocabPrefs.lang);
+      if (btn) { btn.disabled = false; btn.textContent = '✨ IPA'; }
+      if (res && res.ipa) {
+        ipaEl.value = res.ipa;
+        if (!silent) showNotice('✨ Đã tra phiên âm chuẩn: ' + res.ipa, 'success');
+      } else if (!silent) {
+        showNotice('Chưa tìm thấy phiên âm từ điển cho "' + term + '" (hiện hỗ trợ tự tra tiếng Anh).', 'warning');
+      }
+    }
+
+    async function autoFillEditCardIpa() {
+      const termEl = document.getElementById('editVcTerm');
+      const ipaEl = document.getElementById('editVcIpa');
+      const btn = document.getElementById('btnFetchEditIpa');
+      if (!termEl || !ipaEl) return;
+      const term = termEl.value.trim();
+      if (!term) return;
+      if (btn) { btn.disabled = true; btn.textContent = '⏳...'; }
+      const res = await lookupAccurateIpa(term, vocabPrefs.lang);
+      if (btn) { btn.disabled = false; btn.textContent = '✨ IPA'; }
+      if (res && res.ipa) {
+        ipaEl.value = res.ipa;
+        showNotice('✨ Đã cập nhật phiên âm chuẩn: ' + res.ipa, 'success');
+      } else {
+        showNotice('Không tìm thấy phiên âm tự động cho "' + term + '".', 'warning');
+      }
+    }
+
+    async function enrichActiveDeckIpa(onlyMissing) {
+      const deck = getActiveVocabDeck();
+      if (!deck || !deck.cards || deck.cards.length === 0) {
+        showNotice('Bộ từ hiện đang trống.', 'warning');
+        return;
+      }
+      const lang = String(vocabPrefs.lang || 'en-GB').toLowerCase();
+      if (!lang.startsWith('en')) {
+        showNotice('Tính năng tự tra từ điển IPA hiện hỗ trợ tốt nhất cho tiếng Anh (Anh-Anh / Anh-Mỹ / Anh-Úc).', 'warning');
+        return;
+      }
+
+      const btn = document.getElementById('btnEnrichDeckIpa');
+      const targets = deck.cards.filter(function(c) {
+        return onlyMissing ? !String(c.ipa || '').trim() : true;
+      });
+      if (targets.length === 0) {
+        showNotice('✅ Toàn bộ từ trong bộ này đều đã có phiên âm IPA!', 'success');
+        return;
+      }
+
+      if (btn) btn.disabled = true;
+      let updated = 0;
+      for (let i = 0; i < targets.length; i++) {
+        const card = targets[i];
+        if (btn) btn.textContent = '⏳ ' + (i + 1) + '/' + targets.length;
+        const res = await lookupAccurateIpa(card.term, vocabPrefs.lang);
+        if (res && res.ipa) {
+          card.ipa = res.ipa;
+          updated += 1;
+        } else if (card.ipa) {
+          card.ipa = normalizeIpaString(card.ipa);
+        }
+      }
+      saveVocabState();
+      if (btn) { btn.disabled = false; btn.textContent = '✨ Tra IPA chuẩn'; }
+      renderVocabList();
+      if (vocabSubtab === 'flashcard') renderFlashcardUI(false);
+      else if (vocabSubtab === 'srs') renderVocabSrsUI(false);
+      showNotice('✨ Đã chuẩn hóa & cập nhật phiên âm IPA chuẩn từ điển (' + (lang === 'en-us' ? 'Anh-Mỹ' : 'Anh-Anh') + ') cho ' + updated + '/' + targets.length + ' từ!', 'success');
     }
 
     function loadVocabRecords() {
@@ -9771,12 +10432,12 @@
     }
 
     function awardVocabXP(xpAmount, reasonLabel) {
-      const pts = Math.max(1, Math.round(Number(xpAmount) || 0));
+      const pts = Math.max(0.5, Math.round((Number(xpAmount) || 0) * 10) / 10);
       if (!pts) return;
       const st = refreshGamifyStreakState();
       const prevLv = getLevelInfo(st.totalXP).level;
       const prevStage = getTreeStageForLevel(prevLv).current.stage;
-      st.totalXP += pts;
+      st.totalXP = Math.round((Number(st.totalXP || 0) + pts) * 10) / 10;
       const newLv = getLevelInfo(st.totalXP);
       const newStageObj = getTreeStageForLevel(newLv.level).current;
       BADGE_DEFINITIONS.forEach(function(b) {
@@ -9810,7 +10471,7 @@
               { id: 'vc_4', term: 'ubiquitous', ipa: '/juːˈbɪk.wɪ.təs/', meaning: 'phổ biến, xuất hiện ở khắp mọi nơi', example: 'Smartphones have become ubiquitous in daily life.', mastered: false },
               { id: 'vc_5', term: 'alleviate', ipa: '/əˈliː.vi.eɪt/', meaning: 'làm giảm bớt (đau đớn, khó khăn)', example: 'Public transport helps alleviate traffic congestion.', mastered: false },
               { id: 'vc_6', term: 'pivotal', ipa: '/ˈpɪv.ə.təl/', meaning: 'then chốt, mang tính quyết định', example: 'Education plays a pivotal role in economic growth.', mastered: false },
-              { id: 'vc_7', term: 'foster', ipa: '/ˈfɒs.tər/', meaning: 'thúc đẩy, nuôi dưỡng (sự phát triển, hợp tác)', example: 'Group projects foster creativity and teamwork.', mastered: false },
+              { id: 'vc_7', term: 'foster', ipa: '/ˈfɒs.tə(r)/', meaning: 'thúc đẩy, nuôi dưỡng (sự phát triển, hợp tác)', example: 'Group projects foster creativity and teamwork.', mastered: false },
               { id: 'vc_8', term: 'detrimental', ipa: '/ˌdet.rɪˈmen.təl/', meaning: 'có hại, gây tổn hại', example: 'Lack of sleep has a detrimental impact on memory.', mastered: false }
             ]
           }
@@ -10273,7 +10934,7 @@
 
       if (srsQueue.length === 0 || srsIndex >= srsQueue.length) {
         const finishedJustNow = srsSessionDone > 0;
-        const xpEarn = Math.min(45, Math.max(8, srsSessionPassed * 4));
+        const xpEarn = Math.min(3.0, Math.max(0.5, Math.round(srsSessionPassed * 0.25 * 10) / 10));
         area.innerHTML = scopeAndStatsHtml +
           '<div class="card" style="text-align:center;padding:20px 14px;">' +
             '<div style="font-size:38px;margin-bottom:6px;">' + (finishedJustNow ? '🎉' : '✨') + '</div>' +
@@ -10551,7 +11212,7 @@
 
     function addSingleVocabCard() {
       const term = (document.getElementById('vAddTerm').value || '').trim();
-      const ipa = (document.getElementById('vAddIpa').value || '').trim();
+      const ipa = normalizeIpaString(document.getElementById('vAddIpa').value || '');
       const meaning = (document.getElementById('vAddMeaning').value || '').trim();
       const example = (document.getElementById('vAddExample').value || '').trim();
       if (!term || !meaning) {
@@ -10609,7 +11270,7 @@
       const html =
         '<h3 class="ypt-detail-title" style="font-size:17px; color:#880e4f;">✏️ Sửa thẻ từ vựng</h3>' +
         '<div style="margin-bottom:8px;"><label>Từ vựng / Cụm từ</label><input type="text" id="editVcTerm" value="' + escapeHtml(c.term) + '" /></div>' +
-        '<div style="margin-bottom:8px;"><label>Phiên âm IPA</label><input type="text" id="editVcIpa" value="' + escapeHtml(c.ipa || '') + '" /></div>' +
+        '<div style="margin-bottom:8px;"><label>Phiên âm IPA</label><div class="ipa-input-wrap"><input type="text" id="editVcIpa" value="' + escapeHtml(c.ipa || '') + '" /><button type="button" id="btnFetchEditIpa" class="btn-ipa-fetch" onclick="autoFillEditCardIpa()">✨ Tra IPA</button></div></div>' +
         '<div style="margin-bottom:8px;"><label>Nghĩa</label><input type="text" id="editVcMeaning" value="' + escapeHtml(c.meaning) + '" /></div>' +
         '<div style="margin-bottom:11px;"><label>Ví dụ</label><input type="text" id="editVcExample" value="' + escapeHtml(c.example || '') + '" /></div>' +
         '<button class="btn btn-start" onclick="saveEditedVocabCard(\'' + escapeJs(c.id) + '\')">💾 Lưu thay đổi</button>';
@@ -10627,7 +11288,7 @@
         return;
       }
       c.term = t;
-      c.ipa = (document.getElementById('editVcIpa').value || '').trim();
+      c.ipa = normalizeIpaString(document.getElementById('editVcIpa').value || '');
       c.meaning = m;
       c.example = (document.getElementById('editVcExample').value || '').trim();
       saveVocabState();
@@ -10749,7 +11410,7 @@
         const cleanParts = parts.map(function(p) { return p.trim(); }).filter(function(p) { return p.length > 0; });
         if (cleanParts.length < 2) return;
 
-        const term = cleanParts[0];
+        let term = cleanParts[0];
         let ipa = '';
         let meaning = '';
         let example = '';
@@ -10774,6 +11435,22 @@
             example = cleanParts.slice(2).join(' ');
           }
         }
+
+        // Tự tách phiên âm /.../ nếu dán dính chung với cột Từ hoặc đầu cột Nghĩa
+        if (!ipa) {
+          const mTerm = term.match(/\s*(\/[^/]+\/)\s*$/);
+          if (mTerm) {
+            ipa = mTerm[1];
+            term = term.slice(0, mTerm.index).trim();
+          } else {
+            const mMean = meaning.match(/^(\/[^/]+\/)\s+(.+)$/);
+            if (mMean) {
+              ipa = mMean[1];
+              meaning = mMean[2].trim();
+            }
+          }
+        }
+        if (ipa) ipa = normalizeIpaString(ipa);
 
         if (term && meaning) {
           parsed.push({ term: term, ipa: ipa, meaning: meaning, example: example });
@@ -10866,7 +11543,11 @@
       renderVocabDeckBar();
       updateVocabImportPreview();
       switchVocabSubtab('list');
-      showNotice('🎉 Đã nhập nhanh thành công ' + added + ' từ vựng vào bộ "' + deck.name + '"!', 'success');
+      const wantAutoIpa = document.getElementById('chkVocabAutoFetchIpa') && document.getElementById('chkVocabAutoFetchIpa').checked;
+      showNotice('🎉 Đã nhập nhanh thành công ' + added + ' từ vựng vào bộ "' + deck.name + '"!' + (wantAutoIpa ? ' Đang tự tra phiên âm IPA chuẩn...' : ''), 'success');
+      if (wantAutoIpa && added > 0) {
+        enrichActiveDeckIpa(true);
+      }
     }
 
     function copyVocabExport(sepKind) {
@@ -11030,7 +11711,7 @@
       }
 
       if (fcIndex >= fcQueue.length) {
-        const xpEarn = Math.min(35, Math.max(5, fcSessionRemembered * 3));
+        const xpEarn = Math.min(2.5, Math.max(0.5, Math.round(fcSessionRemembered * 0.2 * 10) / 10));
         area.innerHTML = toolbar +
           '<div class="card" style="text-align:center;padding:22px 14px;">' +
             '<div style="font-size:36px;margin-bottom:6px;">🌟</div>' +
@@ -11231,7 +11912,7 @@
 
       if (mcqIndex >= mcqQueue.length) {
         const acc = Math.round((mcqScore / Math.max(1, mcqQueue.length)) * 100);
-        const xpGain = Math.min(40, Math.max(5, mcqScore * 4));
+        const xpGain = Math.min(3.0, Math.max(0.5, Math.round(mcqScore * 0.25 * 10) / 10));
         area.innerHTML = modeBar +
           '<div class="card" style="text-align:center;padding:20px 14px;">' +
             '<div style="font-size:38px;margin-bottom:4px;">' + (acc >= 80 ? '🏆' : '🌸') + '</div>' +
@@ -11549,7 +12230,7 @@
             recs[key] = finalSec;
             saveVocabRecords(recs);
           }
-          const xp = Math.max(10, matchState.totalPairs * 3);
+          const xp = Math.min(2.5, Math.max(0.5, Math.round(matchState.totalPairs * 0.25 * 10) / 10));
           awardVocabXP(xp, 'Ghép Cặp Tốc Độ');
 
           const area = document.getElementById('vocabGamesArea');
@@ -11907,7 +12588,7 @@
         saveVocabRecords(recs);
       }
 
-      const xp = Math.min(40, Math.max(5, Math.round(finalScore / 5)));
+      const xp = Math.min(3.0, Math.max(0.5, Math.round((finalScore / 60) * 10) / 10));
       if (finalScore > 0) awardVocabXP(xp, 'Mưa Sao Băng Từ Vựng');
 
       let missedHtml = '';
@@ -12124,7 +12805,7 @@
         recs[key] = finalScore;
         saveVocabRecords(recs);
       }
-      const xp = Math.min(35, Math.max(8, Math.round(finalScore / 5)));
+      const xp = Math.min(2.5, Math.max(0.5, Math.round((finalScore / 70) * 10) / 10));
       awardVocabXP(xp, 'Xếp Chữ Săn Điểm');
 
       const area = document.getElementById('vocabGamesArea');
@@ -12284,7 +12965,7 @@
         saveVocabRecords(recs);
       }
 
-      const xp = Math.min(40, Math.max(5, Math.round(finalScore / 8)));
+      const xp = Math.min(3.0, Math.max(0.5, Math.round((finalScore / 80) * 10) / 10));
       if (finalScore > 0) awardVocabXP(xp, 'Đúng Hay Sai 45s');
 
       let wrongHtml = '';
@@ -15172,6 +15853,9 @@
       renderSpacedRepetition();
       initVocabModule();
       initStudyRecordModule();
+      document.getElementById('pomoNotesDatePicker').value = getLocalTodayIso();
+      renderPomoNotesList();
+      updatePomoElapsedStrip(0);
       updateDiaryDateBarUI(getLocalTodayIso());
       applyLocalDiaryToForm(getLocalTodayIso());
       renderPastDiariesList();
@@ -15928,6 +16612,8 @@
         renderCurrentStatsSubtab();
       } else if (tabName === 'record') {
         renderStudyRecordUI();
+      } else if (tabName === 'pomo') {
+        renderPomoNotesList();
       }
     }
 
@@ -17396,8 +18082,270 @@
       }
     }
 
+
+    // =========================================================================
+    // BỘ ĐẾM THỜI GIAN ĐÃ CHẠY TỪ LÚC BẮT ĐẦU PHIÊN & SỔ TAY GÁC Ý TƯỞNG (PARKING LOT)
+    // =========================================================================
+    const POMO_PARKING_STORAGE_KEY = 'POMO_PARKING_NOTES_V1';
+
+    function formatElapsedVi(totalSec) {
+      const s = Math.max(0, Math.floor(Number(totalSec) || 0));
+      const h = Math.floor(s / 3600);
+      const m = Math.floor((s % 3600) / 60);
+      const remS = s % 60;
+      if (h > 0) return h + ' giờ ' + pad(m) + ' phút ' + pad(remS) + ' giây';
+      return m + ' phút ' + pad(remS) + ' giây';
+    }
+
+    function updatePomoElapsedStrip(elapsedSec) {
+      const strip = document.getElementById('pomoElapsedStrip');
+      const startVal = document.getElementById('pomoStartClockVal');
+      const lbl = document.getElementById('pomoElapsedLabel');
+      const val = document.getElementById('pomoElapsedVal');
+      if (!strip || !startVal || !lbl || !val) return;
+
+      if (!isRunning) {
+        strip.className = 'pomo-elapsed-strip';
+        startVal.textContent = '--:--';
+        lbl.textContent = '⏱️ Đã qua:';
+        val.textContent = '0 phút 00 giây';
+        return;
+      }
+
+      startVal.textContent = sessionStartMs ? formatClockTime(new Date(sessionStartMs)) : '--:--';
+      val.textContent = formatElapsedVi(elapsedSec);
+
+      if (isPaused) {
+        strip.className = 'pomo-elapsed-strip paused';
+        lbl.textContent = mode === 'break' ? '⏸ Đã nghỉ:' : '⏸ Đã học:';
+      } else if (mode === 'break') {
+        strip.className = 'pomo-elapsed-strip breaking';
+        lbl.textContent = '☕ Đã nghỉ:';
+      } else {
+        strip.className = 'pomo-elapsed-strip active';
+        lbl.textContent = '⏱️ Đã học:';
+      }
+    }
+
+    function loadPomoParkingMap() {
+      try {
+        const raw = localStorage.getItem(POMO_PARKING_STORAGE_KEY);
+        if (!raw) return {};
+        const parsed = JSON.parse(raw);
+        return (parsed && typeof parsed === 'object' && !Array.isArray(parsed)) ? parsed : {};
+      } catch (e) { return {}; }
+    }
+
+    function savePomoParkingMap(mapObj) {
+      try {
+        localStorage.setItem(POMO_PARKING_STORAGE_KEY, JSON.stringify(mapObj || {}));
+      } catch (e) {}
+    }
+
+    function getSelectedPomoNotesDateIso() {
+      const picker = document.getElementById('pomoNotesDatePicker');
+      if (picker && picker.value) return picker.value;
+      const today = getLocalTodayIso();
+      if (picker) picker.value = today;
+      return today;
+    }
+
+    function shiftPomoNotesDate(deltaDays) {
+      const cur = getSelectedPomoNotesDateIso();
+      const next = offsetIsoDate(cur, deltaDays);
+      document.getElementById('pomoNotesDatePicker').value = next;
+      renderPomoNotesList();
+    }
+
+    function jumpPomoNotesToToday() {
+      document.getElementById('pomoNotesDatePicker').value = getLocalTodayIso();
+      renderPomoNotesList();
+    }
+
+    function selectPomoNotesDate(dateIso) {
+      const picker = document.getElementById('pomoNotesDatePicker');
+      if (picker) picker.value = dateIso || getLocalTodayIso();
+      renderPomoNotesList();
+    }
+
+    function addPomoParkingNote() {
+      const inp = document.getElementById('pomoNoteInput');
+      const tagSel = document.getElementById('pomoNoteTagSelect');
+      const text = (inp && inp.value || '').trim();
+      if (!text) {
+        if (inp) inp.focus();
+        return;
+      }
+      const dateIso = getSelectedPomoNotesDateIso();
+      const map = loadPomoParkingMap();
+      if (!Array.isArray(map[dateIso])) map[dateIso] = [];
+
+      const subj = (document.getElementById('subjectSelect') && document.getElementById('subjectSelect').value) || '';
+      map[dateIso].unshift({
+        id: 'pn_' + Date.now() + '_' + Math.floor(Math.random() * 1000),
+        tag: (tagSel && tagSel.value) || '💡 Ý tưởng',
+        text: text,
+        timeStr: formatClockTime(new Date()),
+        subject: subj,
+        done: false,
+        createdAt: Date.now()
+      });
+
+      savePomoParkingMap(map);
+      inp.value = '';
+      renderPomoNotesList();
+      inp.focus();
+    }
+
+    function togglePomoParkingNote(dateIso, noteId) {
+      const map = loadPomoParkingMap();
+      const list = Array.isArray(map[dateIso]) ? map[dateIso] : [];
+      for (let i = 0; i < list.length; i++) {
+        if (list[i].id === noteId) {
+          list[i].done = !list[i].done;
+          break;
+        }
+      }
+      savePomoParkingMap(map);
+      renderPomoNotesList();
+    }
+
+    function deletePomoParkingNote(dateIso, noteId) {
+      const map = loadPomoParkingMap();
+      const list = Array.isArray(map[dateIso]) ? map[dateIso] : [];
+      map[dateIso] = list.filter(function(x) { return x.id !== noteId; });
+      if (map[dateIso].length === 0) delete map[dateIso];
+      savePomoParkingMap(map);
+      renderPomoNotesList();
+    }
+
+    function movePomoNoteToTodo(dateIso, noteId) {
+      const map = loadPomoParkingMap();
+      const list = Array.isArray(map[dateIso]) ? map[dateIso] : [];
+      const note = list.find(function(x) { return x.id === noteId; });
+      if (!note) return;
+
+      const todayIso = getLocalTodayIso();
+      const todoMap = loadAllTodosMap();
+      if (!Array.isArray(todoMap[todayIso])) todoMap[todayIso] = [];
+      todoMap[todayIso].push({
+        id: 'td_' + Date.now() + '_' + Math.floor(Math.random() * 1000),
+        subject: note.subject || GENERAL_TODO_SUBJECT,
+        text: note.text,
+        done: false,
+        createdAt: Date.now()
+      });
+      saveAllTodosMap(todoMap);
+      note.done = true;
+      savePomoParkingMap(map);
+      renderPomoNotesList();
+      renderTodoList();
+      showNotice('✅ Đã chuyển "' + note.text + '" sang To-Do hôm nay!', 'success');
+    }
+
+    function getPendingTodayParkingNotesCount() {
+      const todayIso = getLocalTodayIso();
+      const map = loadPomoParkingMap();
+      const list = Array.isArray(map[todayIso]) ? map[todayIso] : [];
+      return list.filter(function(x) { return !x.done; }).length;
+    }
+
+    function highlightParkingCardIfPending() {
+      const pending = getPendingTodayParkingNotesCount();
+      const card = document.getElementById('pomoParkingCard');
+      if (!card) return pending;
+      if (pending > 0) {
+        card.classList.add('pulse-remind');
+        setTimeout(function() { if (card) card.classList.remove('pulse-remind'); }, 4500);
+      }
+      return pending;
+    }
+
+    function renderPomoNotesList() {
+      const listEl = document.getElementById('pomoNotesList');
+      const countEl = document.getElementById('pomoNotesCountPill');
+      const chipsEl = document.getElementById('pomoNotesRecentChips');
+      const todayBtn = document.getElementById('pomoNotesTodayBtn');
+      if (!listEl) return;
+
+      const selectedIso = getSelectedPomoNotesDateIso();
+      const todayIso = getLocalTodayIso();
+      const yestIso = offsetIsoDate(todayIso, -1);
+      const map = loadPomoParkingMap();
+
+      if (todayBtn) todayBtn.style.display = (selectedIso !== todayIso) ? 'inline-block' : 'none';
+
+      // Render các chip chọn nhanh: Hôm nay, Hôm qua, và tối đa 5 ngày gần nhất có ghi chú
+      if (chipsEl) {
+        const datedKeys = Object.keys(map).filter(function(k) {
+          return Array.isArray(map[k]) && map[k].length > 0;
+        }).sort(function(a, b) { return a < b ? 1 : -1; });
+
+        const chipDates = [todayIso, yestIso];
+        datedKeys.forEach(function(k) {
+          if (chipDates.indexOf(k) === -1 && chipDates.length < 7) chipDates.push(k);
+        });
+        if (chipDates.indexOf(selectedIso) === -1) chipDates.push(selectedIso);
+
+        let chHtml = '';
+        chipDates.forEach(function(dIso) {
+          const cnt = Array.isArray(map[dIso]) ? map[dIso].length : 0;
+          let lbl = dIso === todayIso ? 'Hôm nay' : (dIso === yestIso ? 'Hôm qua' : formatShortDDMM(dIso));
+          if (cnt > 0) lbl += ' (' + cnt + ')';
+          chHtml += '<button type="button" class="parking-day-chip' + (dIso === selectedIso ? ' active' : '') + '" onclick="selectPomoNotesDate(\'' + escapeJs(dIso) + '\')">' + escapeHtml(lbl) + '</button>';
+        });
+        chipsEl.innerHTML = chHtml;
+      }
+
+      const items = Array.isArray(map[selectedIso]) ? map[selectedIso] : [];
+      const pendingCnt = items.filter(function(x) { return !x.done; }).length;
+      if (countEl) {
+        countEl.textContent = items.length === 0
+          ? '0 ghi chú'
+          : (pendingCnt > 0 ? (pendingCnt + ' chưa xem lại / ' + items.length) : ('✅ Xong ' + items.length + '/' + items.length));
+        countEl.classList.toggle('all-done', items.length > 0 && pendingCnt === 0);
+      }
+
+      if (items.length === 0) {
+        const dayText = selectedIso === todayIso ? 'hôm nay' : ('ngày ' + formatFullDDMMYYYY(selectedIso));
+        listEl.innerHTML =
+          '<div style="text-align:center;color:#9e6b7f;font-size:12px;padding:10px 6px;border:1px dashed #f2c8da;border-radius:11px;">' +
+            '✨ Chưa có ghi chú gác lại nào cho <b>' + escapeHtml(dayText) + '</b>.' +
+          '</div>';
+        return;
+      }
+
+      // Đưa ghi chú chưa xử lý lên trên, đã tick xuống dưới
+      const sorted = items.slice().sort(function(a, b) {
+        if (!!a.done !== !!b.done) return a.done ? 1 : -1;
+        return (b.createdAt || 0) - (a.createdAt || 0);
+      });
+
+      let html = '';
+      sorted.forEach(function(n) {
+        html +=
+          '<div class="parking-item' + (n.done ? ' done' : '') + '">' +
+            '<button class="todo-checkbox" style="' + (n.done ? 'background:#43a047;border-color:#43a047;' : 'border-color:#f48fb1;') + '" title="Đánh dấu đã xử lý" onclick="togglePomoParkingNote(\'' + escapeJs(selectedIso) + '\', \'' + escapeJs(n.id) + '\')">' + (n.done ? '✓' : '') + '</button>' +
+            '<div class="parking-item-body" onclick="togglePomoParkingNote(\'' + escapeJs(selectedIso) + '\', \'' + escapeJs(n.id) + '\')">' +
+              '<div class="parking-item-text">' + escapeHtml(n.text) + '</div>' +
+              '<div class="parking-item-meta">' +
+                '<span class="parking-tag-pill">' + escapeHtml(n.tag || '💡 Ý tưởng') + '</span>' +
+                (n.timeStr ? '<span>🕒 ' + escapeHtml(n.timeStr) + '</span>' : '') +
+                (n.subject ? '<span>📚 ' + escapeHtml(n.subject) + '</span>' : '') +
+              '</div>' +
+            '</div>' +
+            '<div class="todo-item-actions">' +
+              (!n.done ? '<button class="todo-act-btn focus-btn" title="Chuyển sang To-Do hôm nay" onclick="movePomoNoteToTodo(\'' + escapeJs(selectedIso) + '\', \'' + escapeJs(n.id) + '\')">✅</button>' : '') +
+              '<button class="todo-act-btn del-btn" title="Xóa ghi chú" onclick="deletePomoParkingNote(\'' + escapeJs(selectedIso) + '\', \'' + escapeJs(n.id) + '\')">✕</button>' +
+            '</div>' +
+          '</div>';
+      });
+      listEl.innerHTML = html;
+    }
+
     function updateClock() {
       const elapsedSec = getElapsedSeconds();
+      updatePomoElapsedStrip(elapsedSec);
       const targetSec = studyTargetMinutes * 60;
       const breakSec = breakTargetMinutes * 60;
       const display = document.getElementById('timerDisplay');
@@ -17485,6 +18433,7 @@
         badge.className = mode === 'study' ? (hasReachedTarget ? 'mode-badge overtime' : 'mode-badge') : 'mode-badge breaking';
         timerInterval = setInterval(updateClock, 250);
       }
+      updatePomoElapsedStrip(getElapsedSeconds());
       updateProfileLiveStats();
     }
 
@@ -17525,6 +18474,7 @@
       document.getElementById('btnPause').textContent = '⏸ Tạm dừng';
       document.getElementById('btnStopSave').textContent = '💾 Dừng & Lưu';
       setControlState(false);
+      updatePomoElapsedStrip(0);
       refreshIdleTimerLabels();
       updateProfileLiveStats();
     }
