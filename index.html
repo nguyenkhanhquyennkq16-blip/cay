@@ -3227,10 +3227,101 @@
       vertical-align: middle;
       line-height: 1.3;
     }
-    .btn-break .fc-kbd {
+    .btn-break .fc-kbd,
+    .btn-start .fc-kbd,
+    .btn-tf-true .fc-kbd,
+    .btn-tf-false .fc-kbd {
       background: rgba(255, 255, 255, 0.22);
       border-color: rgba(255, 255, 255, 0.45);
       color: #ffffff;
+    }
+    .key-press-pop {
+      transform: scale(0.94) !important;
+      filter: brightness(1.12) !important;
+      box-shadow: 0 0 0 3px rgba(236, 64, 122, 0.35) !important;
+    }
+    .rain-hint-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-top: 8px;
+      padding-top: 8px;
+      border-top: 1px dashed #f4c8db;
+    }
+    .rain-hint-text {
+      flex: 1;
+      min-width: 0;
+      font-size: 12px;
+      font-weight: 700;
+      color: #c2185b;
+      text-align: right;
+      word-break: break-word;
+    }
+
+    /* Thanh chọn ngày & Kho lưu trữ Nhật ký các ngày trước */
+    .diary-top-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .diary-archive-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      max-height: 360px;
+      overflow-y: auto;
+      padding-right: 2px;
+    }
+    .diary-archive-item {
+      background: #fffbfd;
+      border: 1.5px solid #f4d6e3;
+      border-left: 4px solid #f48fb1;
+      border-radius: 12px;
+      padding: 9px 11px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .diary-archive-item:hover {
+      background: #fff4f8;
+      border-color: #ec407a;
+      transform: translateY(-1px);
+    }
+    .diary-archive-item.active-day {
+      background: #fce4ec;
+      border-color: #ec407a;
+      border-left-color: #ad1457;
+      box-shadow: 0 2px 8px rgba(236, 64, 122, 0.14);
+    }
+    .diary-archive-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      margin-bottom: 4px;
+    }
+    .diary-archive-date {
+      font-size: 12.5px;
+      font-weight: 800;
+      color: #880e4f;
+    }
+    .diary-archive-preview {
+      font-size: 12px;
+      color: #3c4043;
+      line-height: 1.4;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+      word-break: break-word;
+    }
+    .diary-archive-sub {
+      margin-top: 4px;
+      font-size: 10.5px;
+      font-weight: 700;
+      color: #9e6b7f;
     }
     .fc-shortcut-legend {
       display: none;
@@ -5699,6 +5790,22 @@
          TAB 3: NHẬT KÝ, LỊCH SỬ HỌC TRONG NGÀY & ALBUM ẢNH
          ========================================================= -->
     <div id="panelDiary" class="tab-panel">
+      <!-- Thanh chọn ngày xem lại nhật ký cũ -->
+      <div class="card">
+        <div class="diary-top-bar">
+          <div class="todo-date-nav">
+            <button class="todo-nav-btn" title="Ngày trước" onclick="shiftDiaryDate(-1)">‹</button>
+            <input type="date" id="diaryDatePicker" onchange="onDiaryDatePickerChange()" />
+            <button class="todo-nav-btn" title="Ngày sau" onclick="shiftDiaryDate(1)">›</button>
+            <button id="diaryTodayBtn" class="todo-today-btn" onclick="jumpDiaryToToday()">Hôm nay</button>
+          </div>
+          <div style="display:flex;align-items:center;gap:6px;">
+            <span id="diaryStatusPill" class="todo-stat-pill">📖 Hôm nay</span>
+            <button class="btn-icon" title="Tải lại nhật ký ngày này" onclick="loadDiaryForDate(getSelectedDiaryDateIso())">↻</button>
+          </div>
+        </div>
+      </div>
+
       <div class="diary-desktop-grid">
       <div class="diary-col-left">
       <div class="card">
@@ -5714,6 +5821,22 @@
         <button id="btnSaveSummary" class="btn btn-start" style="margin-top:7px;" onclick="submitDailySummary()">
           💾 Lưu Nhật ký cuối ngày
         </button>
+      </div>
+
+      <!-- Danh sách Nhật ký các ngày trước để mở lại nhanh -->
+      <div class="card">
+        <div class="notebook-summary-row" style="margin-bottom:8px;">
+          <label style="margin:0; font-size:13px;">📖 Nhật ký các ngày trước</label>
+          <span id="diaryArchiveCountPill" class="notebook-count-pill">0 ngày</span>
+        </div>
+        <input
+          type="text"
+          id="diaryArchiveSearch"
+          placeholder="🔍 Tìm lại nhật ký cũ theo từ khóa, ngày..."
+          oninput="renderPastDiariesList()"
+          style="margin-bottom:8px;"
+        />
+        <div id="pastDiariesList" class="diary-archive-list"></div>
       </div>
       </div>
 
@@ -8171,6 +8294,9 @@
 
     function jumpTodoToToday() {
       document.getElementById('todoDatePicker').value = getLocalTodayIso();
+      updateDiaryDateBarUI(getLocalTodayIso());
+      applyLocalDiaryToForm(getLocalTodayIso());
+      renderPastDiariesList();
       renderTodoList();
     }
 
@@ -10415,6 +10541,73 @@
 
     // ==================== CHẾ ĐỘ 4: MULTIPLE CHOICE (TRẮC NGHIỆM) ====================
 
+    function playMcqFeedbackSound(isCorrect) {
+      try {
+        if (!audioCtx) {
+          const Ctx = window.AudioContext || window.webkitAudioContext;
+          if (Ctx) audioCtx = new Ctx();
+        }
+        if (audioCtx && audioCtx.state === 'suspended') audioCtx.resume();
+        if (!audioCtx) return;
+
+        const now = audioCtx.currentTime;
+
+        if (isCorrect) {
+          // Âm thanh chúc mừng tươi sáng (arpeggio C5 -> E5 -> G5 -> C6)
+          const notes = [
+            { f: 523.25, t: 0.00, d: 0.13, v: 0.18 },
+            { f: 659.25, t: 0.08, d: 0.14, v: 0.18 },
+            { f: 783.99, t: 0.16, d: 0.16, v: 0.20 },
+            { f: 1046.50, t: 0.24, d: 0.34, v: 0.22 }
+          ];
+          notes.forEach(function(n) {
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+            osc.type = 'triangle';
+            osc.frequency.setValueAtTime(n.f, now + n.t);
+
+            gain.gain.setValueAtTime(0.0001, now + n.t);
+            gain.gain.linearRampToValueAtTime(n.v, now + n.t + 0.018);
+            gain.gain.exponentialRampToValueAtTime(0.0001, now + n.t + n.d);
+
+            osc.connect(gain);
+            gain.connect(audioCtx.destination);
+            osc.start(now + n.t);
+            osc.stop(now + n.t + n.d + 0.02);
+          });
+        } else {
+          // Âm thanh "tẹt tẹt" báo chọn sai (2 nhịp buzzer trầm liên tiếp)
+          const buzzes = [
+            { f1: 165, f2: 145, t: 0.00, d: 0.13 },
+            { f1: 145, f2: 118, t: 0.17, d: 0.18 }
+          ];
+          buzzes.forEach(function(b) {
+            const osc = audioCtx.createOscillator();
+            const filter = audioCtx.createBiquadFilter();
+            const gain = audioCtx.createGain();
+
+            osc.type = 'sawtooth';
+            osc.frequency.setValueAtTime(b.f1, now + b.t);
+            osc.frequency.linearRampToValueAtTime(b.f2, now + b.t + b.d);
+
+            filter.type = 'lowpass';
+            filter.frequency.setValueAtTime(720, now + b.t);
+
+            gain.gain.setValueAtTime(0.0001, now + b.t);
+            gain.gain.linearRampToValueAtTime(0.20, now + b.t + 0.015);
+            gain.gain.setValueAtTime(0.18, now + b.t + b.d - 0.03);
+            gain.gain.exponentialRampToValueAtTime(0.0001, now + b.t + b.d);
+
+            osc.connect(filter);
+            filter.connect(gain);
+            gain.connect(audioCtx.destination);
+            osc.start(now + b.t);
+            osc.stop(now + b.t + b.d + 0.02);
+          });
+        }
+      } catch (e) {}
+    }
+
     function getAllVocabCardsAcrossDecks() {
       const all = [];
       (vocabState && vocabState.decks || []).forEach(function(d) {
@@ -10469,11 +10662,11 @@
       const modeBar =
         '<div class="mcq-header-bar">' +
           '<div class="todo-filter-chips">' +
-            '<button class="todo-filter-chip' + (mcqMode === 'en2vi' ? ' active' : '') + '" onclick="setMcqMode(\'en2vi\')">Anh → Việt</button>' +
-            '<button class="todo-filter-chip' + (mcqMode === 'vi2en' ? ' active' : '') + '" onclick="setMcqMode(\'vi2en\')">Việt → Anh</button>' +
-            '<button class="todo-filter-chip' + (mcqMode === 'listen' ? ' active' : '') + '" onclick="setMcqMode(\'listen\')">🎧 Nghe → Nghĩa</button>' +
+            '<button class="todo-filter-chip' + (mcqMode === 'en2vi' ? ' active' : '') + '" onclick="this.blur(); setMcqMode(\'en2vi\')">Anh → Việt</button>' +
+            '<button class="todo-filter-chip' + (mcqMode === 'vi2en' ? ' active' : '') + '" onclick="this.blur(); setMcqMode(\'vi2en\')">Việt → Anh</button>' +
+            '<button class="todo-filter-chip' + (mcqMode === 'listen' ? ' active' : '') + '" onclick="this.blur(); setMcqMode(\'listen\')">🎧 Nghe → Nghĩa</button>' +
           '</div>' +
-          '<span class="game-hud-pill">🔥 x' + mcqCombo + ' • ' + mcqScore + '/' + mcqQueue.length + '</span>' +
+          '<span id="mcqHudPill" class="game-hud-pill">🔥 x' + mcqCombo + ' • ' + mcqScore + '/' + mcqQueue.length + '</span>' +
         '</div>';
 
       if (mcqIndex >= mcqQueue.length) {
@@ -10504,7 +10697,7 @@
       if (mcqMode === 'listen') {
         promptHtml =
           '<div style="font-size:11.5px;font-weight:700;color:#8d6374;margin-bottom:8px;">🎧 Nghe phát âm và chọn nghĩa đúng (Câu ' + (mcqIndex + 1) + '/' + mcqQueue.length + ')</div>' +
-          '<button class="btn-speak" style="height:44px;padding:0 18px;font-size:15px;" onclick="speakVocabWord(\'' + escapeJs(cur.term) + '\', this)">🔊 Nghe phát âm</button>' +
+          '<button id="mcqSpeakBtn" class="btn-speak" style="height:44px;padding:0 18px;font-size:15px;" onclick="this.blur(); speakVocabWord(\'' + escapeJs(cur.term) + '\', this)">🔊 Nghe phát âm<kbd class="fc-kbd">M</kbd></button>' +
           (mcqAnswered ? '<div style="margin-top:8px;font-size:15px;font-weight:800;color:#880e4f;">' + escapeHtml(cur.term) + (cur.ipa ? ' <small>' + escapeHtml(cur.ipa) + '</small>' : '') + '</div>' : '');
       } else if (mcqMode === 'vi2en') {
         promptHtml =
@@ -10515,7 +10708,7 @@
           '<div style="font-size:11px;font-weight:700;color:#8d6374;margin-bottom:5px;">Câu ' + (mcqIndex + 1) + '/' + mcqQueue.length + ' • Chọn nghĩa đúng:</div>' +
           '<div class="mcq-prompt-word">' + escapeHtml(cur.term) + '</div>' +
           (cur.ipa ? '<div style="font-size:12px;color:#7b6170;margin-bottom:6px;">' + escapeHtml(cur.ipa) + '</div>' : '') +
-          '<button class="btn-speak" onclick="speakVocabWord(\'' + escapeJs(cur.term) + '\', this)">🔊 Phát âm</button>';
+          '<button id="mcqSpeakBtn" class="btn-speak" onclick="this.blur(); speakVocabWord(\'' + escapeJs(cur.term) + '\', this)">🔊 Phát âm<kbd class="fc-kbd">M</kbd></button>';
       }
 
       const letters = ['A', 'B', 'C', 'D'];
@@ -10523,7 +10716,7 @@
       mcqCurrentOptions.forEach(function(opt, idx) {
         const label = (mcqMode === 'vi2en') ? opt.term : opt.meaning;
         optsHtml +=
-          '<button id="mcqOptBtn' + idx + '" class="mcq-opt-btn" onclick="selectMcqOption(' + idx + ')">' +
+          '<button id="mcqOptBtn' + idx + '" class="mcq-opt-btn" onclick="this.blur(); selectMcqOption(' + idx + ')">' +
             '<span class="mcq-opt-key">' + letters[idx] + '</span>' +
             '<span style="flex:1;">' + escapeHtml(label) + '</span>' +
           '</button>';
@@ -10535,7 +10728,13 @@
         '<div class="todo-progress-track" style="margin-bottom:9px;"><div class="todo-progress-fill" style="width:' + pct + '%;"></div></div>' +
         '<div class="mcq-prompt-box">' + promptHtml + '</div>' +
         optsHtml +
-        '<div id="mcqFeedbackRow" style="display:none;"></div>';
+        '<div id="mcqFeedbackRow" style="display:none;"></div>' +
+        '<div class="fc-shortcut-legend">' +
+          '⌨️ Phím tắt Trắc nghiệm: ' +
+          '<kbd>A</kbd> <kbd>B</kbd> <kbd>C</kbd> <kbd>D</kbd> Chọn đáp án • ' +
+          '<kbd>Enter</kbd> Câu tiếp theo • ' +
+          '<kbd>M</kbd> Nghe phát âm' +
+        '</div>';
 
       if (shouldAutoSpeak && (mcqMode === 'listen' || (vocabPrefs.autoSpeak && mcqMode === 'en2vi'))) {
         setTimeout(function() { speakVocabWord(cur.term); }, 140);
@@ -10547,7 +10746,9 @@
       mcqAnswered = true;
       const cur = mcqQueue[mcqIndex];
       const chosen = mcqCurrentOptions[optIdx];
-      const isRight = chosen && chosen.id === cur.id;
+      if (!cur || !chosen) { mcqAnswered = false; return; }
+      const isRight = chosen.id === cur.id;
+      playMcqFeedbackSound(isRight);
 
       mcqCurrentOptions.forEach(function(opt, idx) {
         const btn = document.getElementById('mcqOptBtn' + idx);
@@ -10589,8 +10790,13 @@
         }
       }
 
+      const hudPill = document.getElementById('mcqHudPill');
+      if (hudPill) {
+        hudPill.textContent = '🔥 x' + mcqCombo + ' • ' + mcqScore + '/' + mcqQueue.length;
+      }
+
       if (mcqMode === 'vi2en' || mcqMode === 'listen') {
-        speakVocabWord(cur.term);
+        setTimeout(function() { speakVocabWord(cur.term); }, 340);
       }
 
       const fb = document.getElementById('mcqFeedbackRow');
@@ -10603,7 +10809,7 @@
             '</div>' +
             (mcqSrsNote ? '<div style="font-size:11.5px;font-weight:700;color:#6a1b9a;margin-bottom:5px;">' + mcqSrsNote + '</div>' : '') +
             (cur.example ? '<div style="font-size:11.5px;font-style:italic;color:#5d4037;margin-bottom:7px;">“' + escapeHtml(cur.example) + '”</div>' : '') +
-            '<button class="btn btn-start" onclick="nextMcqQuestion()">' + (mcqIndex + 1 < mcqQueue.length ? 'Câu tiếp theo ▸' : 'Xem kết quả 🏆') + '</button>' +
+            '<button class="btn btn-start" onclick="this.blur(); nextMcqQuestion()">' + (mcqIndex + 1 < mcqQueue.length ? 'Câu tiếp theo ▸' : 'Xem kết quả 🏆') + '<kbd class="fc-kbd">Enter</kbd></button>' +
           '</div>';
       }
     }
@@ -10861,10 +11067,14 @@
       const controlsHtml = rainState.inputMode === 'type'
         ? '<div class="todo-add-row" style="margin-top:0;">' +
             '<input type="text" id="rainTypeInput" placeholder="Gõ từ tiếng Anh để bắn sao băng..." autocomplete="off" oninput="onRainTypeInput()" onkeydown="if(event.key===\'Enter\'){ event.preventDefault(); submitRainTypeInput(); }" />' +
-            '<button class="btn-mini btn-mini-soft" onclick="giveRainHint()" title="Gợi ý chữ cái">💡</button>' +
+            '<button id="btnRainHint" class="btn-mini btn-mini-soft" style="white-space:nowrap;" onclick="this.blur(); giveRainHint()" title="Gợi ý chữ cái (Phím Shift)">💡 Gợi ý<kbd class="fc-kbd">Shift</kbd></button>' +
           '</div>' +
-          '<div id="rainHintLine" style="font-size:11.5px;font-weight:700;color:#c2185b;margin-top:5px;min-height:16px;text-align:center;"></div>'
-        : '<div id="rainTapGrid" class="rain-tap-grid"></div>';
+          '<div id="rainHintLine" style="font-size:12px;font-weight:700;color:#c2185b;margin-top:6px;min-height:17px;text-align:center;"></div>'
+        : '<div id="rainTapGrid" class="rain-tap-grid"></div>' +
+          '<div class="rain-hint-bar">' +
+            '<button id="btnRainHint" class="btn-mini btn-mini-soft" style="white-space:nowrap;" onclick="this.blur(); giveRainHint()" title="Gợi ý chữ cái & phát âm (Phím Shift)">💡 Gợi ý<kbd class="fc-kbd">Shift</kbd></button>' +
+            '<span id="rainHintLine" class="rain-hint-text"></span>' +
+          '</div>';
 
       area.innerHTML =
         '<div class="game-stage-header">' +
@@ -10880,7 +11090,12 @@
           '<span id="rainScoreHud" class="game-hud-pill green">Điểm: 0</span>' +
         '</div>' +
         '<div id="rainSkyArena" class="rain-sky"><div class="rain-ground-line"></div></div>' +
-        '<div class="card" style="padding:10px;">' + controlsHtml + '</div>';
+        '<div class="card" style="padding:10px;">' + controlsHtml + '</div>' +
+        '<div class="fc-shortcut-legend">' +
+          '⌨️ Phím tắt Mưa Sao Băng: ' +
+          '<kbd>Shift</kbd> Bấm nút Gợi ý 💡 (hiện chữ & phát âm)' +
+          (rainState.inputMode === 'type' ? ' • <kbd>Enter</kbd> Kiểm tra từ' : '') +
+        '</div>';
 
       if (rainState.inputMode === 'type') {
         setTimeout(function() {
@@ -11039,7 +11254,16 @@
       const masked = term.slice(0, revealCount) + term.slice(revealCount).replace(/[^\s]/g, '_');
       const hintEl = document.getElementById('rainHintLine');
       if (hintEl) hintEl.textContent = '💡 Gợi ý: ' + masked;
+      const hintBtn = document.getElementById('btnRainHint');
+      if (hintBtn) {
+        hintBtn.classList.add('key-press-pop');
+        setTimeout(function() { if (hintBtn) hintBtn.classList.remove('key-press-pop'); }, 180);
+      }
       speakVocabWord(term);
+      if (rainState.inputMode === 'type') {
+        const inp = document.getElementById('rainTypeInput');
+        if (inp) inp.focus();
+      }
     }
 
     function updateRainHud() {
@@ -11371,7 +11595,8 @@
         bestCombo: 0,
         correctCount: 0,
         wrongList: [],
-        currentPair: null
+        currentPair: null,
+        locked: false
       };
       nextTrueFalsePair(true);
       tfTimerInt = setInterval(function() {
@@ -11402,6 +11627,7 @@
         }
       }
 
+      tfState.locked = false;
       tfState.currentPair = {
         card: card,
         shownMeaning: shownMeaning,
@@ -11434,13 +11660,25 @@
         '</div>' +
         '<div id="tfQuickMsg" style="text-align:center;font-size:11.5px;font-weight:700;min-height:18px;margin-bottom:7px;color:#8d6374;">Đúng: +1.5s • Sai: -3s</div>' +
         '<div class="tf-btns-row">' +
-          '<button class="btn-tf-false" onclick="answerTrueFalse(false)">❌ SAI</button>' +
-          '<button class="btn-tf-true" onclick="answerTrueFalse(true)">✅ ĐÚNG</button>' +
+          '<button id="btnTfFalse" class="btn-tf-false" onclick="this.blur(); answerTrueFalse(false)">❌ SAI<kbd class="fc-kbd">←</kbd></button>' +
+          '<button id="btnTfTrue" class="btn-tf-true" onclick="this.blur(); answerTrueFalse(true)">✅ ĐÚNG<kbd class="fc-kbd">→</kbd></button>' +
+        '</div>' +
+        '<div class="fc-shortcut-legend">' +
+          '⌨️ Phím tắt Đúng Hay Sai: ' +
+          '<kbd>←</kbd> Chọn SAI ❌ • ' +
+          '<kbd>→</kbd> Chọn ĐÚNG ✅ • ' +
+          '<kbd>M</kbd> Nghe phát âm' +
         '</div>';
     }
 
     function answerTrueFalse(userSaysTrue) {
-      if (!tfState || !tfState.running || !tfState.currentPair) return;
+      if (!tfState || !tfState.running || !tfState.currentPair || tfState.locked) return;
+      tfState.locked = true;
+      const pressedBtn = document.getElementById(userSaysTrue ? 'btnTfTrue' : 'btnTfFalse');
+      if (pressedBtn) {
+        pressedBtn.classList.add('key-press-pop');
+        setTimeout(function() { if (pressedBtn) pressedBtn.classList.remove('key-press-pop'); }, 150);
+      }
       const pair = tfState.currentPair;
       const right = (userSaysTrue === pair.isTrue);
       const box = document.getElementById('tfCardBox');
@@ -11545,7 +11783,30 @@
       }
     }
 
+    let rainShiftTapAlone = false;
+
+    function isRainGameActiveNow() {
+      const panelVocab = document.getElementById('panelVocab');
+      if (!panelVocab || !panelVocab.classList.contains('active')) return false;
+      if (isAnyOverlayModalOpen()) return false;
+      return vocabSubtab === 'games' && activeVocabGame === 'rain' && !!(rainState && rainState.running);
+    }
+
     document.addEventListener('keydown', function(e) {
+      // Mưa Sao Băng: nhấn phím Shift (kể cả khi con trỏ đang nằm trong ô gõ từ) sẽ bấm nút Gợi ý 💡
+      if (isRainGameActiveNow()) {
+        if (e.key === 'Shift') {
+          if (!e.repeat && !e.ctrlKey && !e.altKey && !e.metaKey) {
+            rainShiftTapAlone = true;
+          }
+          return;
+        }
+        // Nếu bấm phím khác cùng lúc (VD: Shift + A để viết hoa) thì hủy cờ bấm đơn lẻ
+        rainShiftTapAlone = false;
+      } else {
+        rainShiftTapAlone = false;
+      }
+
       if (!canUseVocabShortcuts(e)) {
         fcShiftTapAlone = false;
         return;
@@ -11630,10 +11891,57 @@
           blurFocusedButton();
           moveSrsCard(1);
         }
+      } else if (vocabSubtab === 'mcq' && mcqQueue.length > 0 && mcqIndex < mcqQueue.length) {
+        fcShiftTapAlone = false;
+        if (e.ctrlKey || e.altKey || e.metaKey) return;
+
+        if (!mcqAnswered) {
+          let chosenIdx = -1;
+          if (e.code === 'KeyA' || e.key === 'a' || e.key === 'A') chosenIdx = 0;
+          else if (e.code === 'KeyB' || e.key === 'b' || e.key === 'B') chosenIdx = 1;
+          else if (e.code === 'KeyC' || e.key === 'c' || e.key === 'C') chosenIdx = 2;
+          else if (e.code === 'KeyD' || e.key === 'd' || e.key === 'D') chosenIdx = 3;
+
+          if (chosenIdx >= 0 && chosenIdx < mcqCurrentOptions.length) {
+            e.preventDefault();
+            if (e.repeat) return;
+            blurFocusedButton();
+            selectMcqOption(chosenIdx);
+            return;
+          }
+        } else if (e.key === 'Enter' || e.code === 'Enter' || e.code === 'NumpadEnter') {
+          e.preventDefault();
+          if (e.repeat) return;
+          blurFocusedButton();
+          nextMcqQuestion();
+          return;
+        }
+
+        if (e.code === 'KeyM' || e.key === 'm' || e.key === 'M') {
+          e.preventDefault();
+          blurFocusedButton();
+          speakVocabWord(mcqQueue[mcqIndex].term, document.getElementById('mcqSpeakBtn'));
+        }
       } else if (vocabSubtab === 'games' && activeVocabGame === 'tf' && tfState && tfState.running) {
         fcShiftTapAlone = false;
-        if (e.key === 'ArrowLeft') { e.preventDefault(); answerTrueFalse(false); }
-        else if (e.key === 'ArrowRight') { e.preventDefault(); answerTrueFalse(true); }
+        if (e.ctrlKey || e.altKey || e.metaKey) return;
+        if (e.key === 'ArrowLeft') {
+          e.preventDefault();
+          if (e.repeat) return;
+          blurFocusedButton();
+          answerTrueFalse(false);
+        } else if (e.key === 'ArrowRight') {
+          e.preventDefault();
+          if (e.repeat) return;
+          blurFocusedButton();
+          answerTrueFalse(true);
+        } else if (e.code === 'KeyM' || e.key === 'm' || e.key === 'M') {
+          e.preventDefault();
+          blurFocusedButton();
+          if (tfState.currentPair && tfState.currentPair.card) {
+            speakVocabWord(tfState.currentPair.card.term);
+          }
+        }
       } else {
         fcShiftTapAlone = false;
       }
@@ -11641,6 +11949,16 @@
 
     document.addEventListener('keyup', function(e) {
       if (e.key !== 'Shift') return;
+
+      if (rainShiftTapAlone) {
+        rainShiftTapAlone = false;
+        if (isRainGameActiveNow()) {
+          e.preventDefault();
+          giveRainHint();
+          return;
+        }
+      }
+
       if (!fcShiftTapAlone) return;
       fcShiftTapAlone = false;
 
@@ -13761,7 +14079,15 @@
       }
 
       if (tabName === 'timeline' || tabName === 'diary') {
-        loadTimeline();
+        if (tabName === 'diary') {
+          const curIso = getSelectedDiaryDateIso();
+          updateDiaryDateBarUI(curIso);
+          applyLocalDiaryToForm(curIso);
+          renderPastDiariesList();
+        }
+        if (isGasEmbedded || apiUrl) {
+          loadTimeline();
+        }
       } else if (tabName === 'notebook') {
         renderRecallNotebook();
       } else if (tabName === 'todo') {
@@ -13912,8 +14238,8 @@
         .then(function(data) {
           currentTimelineData = data;
           document.getElementById('timelineDatePicker').value = data.dateIso;
+          updateDiaryDateBarUI(data.dateIso);
           document.getElementById('yptDateTitle').textContent = formatVietnameseDateHeader(data.dateIso);
-          document.getElementById('diaryDateLabel').textContent = formatVietnameseDateHeader(data.dateIso);
           document.getElementById('yptDDayPill').textContent = data.dDayBadge;
 
           const th = Math.floor(data.totalStudyMinutes / 60);
@@ -13927,11 +14253,19 @@
           if (data.dailySummary && data.dailySummary.text) {
             document.getElementById('moodSelect').value = data.dailySummary.mood || '✨ Rất tập trung';
             document.getElementById('dailySummaryInput').value = data.dailySummary.text || '';
+            upsertLocalDiarySummary(data.dateIso, data.dailySummary.mood || '✨ Rất tập trung', data.dailySummary.text);
+          } else {
+            applyLocalDiaryToForm(data.dateIso);
+          }
+
+          if (data.entries && data.entries.length > 0) {
+            upsertLocalDiaryCheckins(data.dateIso, data.entries);
           }
 
           renderTimelineCanvas(data, true);
           renderStudyFeed(data.studyBlocks || [], data.totalStudyMinutes || 0);
           renderDiaryFeed(data.entries || []);
+          renderPastDiariesList();
           syncProfileStatsFromTimelineData(data);
         })
         .catch(function(err) {
@@ -14630,29 +14964,254 @@
         });
     }
 
+
+    // ==================== XEM LẠI NHẬT KÝ CÁC NGÀY TRƯỚC (LOCAL + SHEETS) ====================
+    const DIARY_ARCHIVE_STORAGE_KEY = 'POMO_DIARY_ARCHIVE_V1';
+
+    function loadDiaryArchiveMap() {
+      try {
+        const raw = localStorage.getItem(DIARY_ARCHIVE_STORAGE_KEY);
+        if (!raw) return {};
+        const parsed = JSON.parse(raw);
+        return (parsed && typeof parsed === 'object' && !Array.isArray(parsed)) ? parsed : {};
+      } catch (e) {
+        return {};
+      }
+    }
+
+    function saveDiaryArchiveMap(mapObj) {
+      try {
+        localStorage.setItem(DIARY_ARCHIVE_STORAGE_KEY, JSON.stringify(mapObj || {}));
+      } catch (e) {}
+    }
+
+    function upsertLocalDiarySummary(dateIso, mood, text) {
+      const iso = dateIso || getLocalTodayIso();
+      const cleanText = String(text || '').trim();
+      if (!cleanText) return;
+      const map = loadDiaryArchiveMap();
+      const prev = map[iso] || {};
+      map[iso] = {
+        mood: mood || prev.mood || '✨ Rất tập trung',
+        text: cleanText,
+        checkins: Array.isArray(prev.checkins) ? prev.checkins : [],
+        updatedAt: Date.now()
+      };
+      saveDiaryArchiveMap(map);
+    }
+
+    function upsertLocalDiaryCheckins(dateIso, entries) {
+      const iso = dateIso || getLocalTodayIso();
+      const textEntries = (entries || []).filter(function(e) { return e && (e.noteText || e.mood); }).map(function(e) {
+        return { timeStr: e.timeStr || '', mood: e.mood || '', noteText: e.noteText || '' };
+      });
+      if (textEntries.length === 0) return;
+      const map = loadDiaryArchiveMap();
+      const prev = map[iso] || {};
+      map[iso] = {
+        mood: prev.mood || (textEntries[0] && textEntries[0].mood) || '✨ Rất tập trung',
+        text: prev.text || '',
+        checkins: textEntries,
+        updatedAt: prev.updatedAt || Date.now()
+      };
+      saveDiaryArchiveMap(map);
+    }
+
+    function getSelectedDiaryDateIso() {
+      const dp = document.getElementById('diaryDatePicker');
+      if (dp && dp.value) return dp.value;
+      const tp = document.getElementById('timelineDatePicker');
+      const fallback = (tp && tp.value) || getLocalTodayIso();
+      if (dp) dp.value = fallback;
+      return fallback;
+    }
+
+    function updateDiaryDateBarUI(dateIso) {
+      const iso = dateIso || getSelectedDiaryDateIso();
+      const todayIso = getLocalTodayIso();
+      const dp = document.getElementById('diaryDatePicker');
+      const tp = document.getElementById('timelineDatePicker');
+      if (dp) dp.value = iso;
+      if (tp && tp.value !== iso) tp.value = iso;
+
+      const labelEl = document.getElementById('diaryDateLabel');
+      if (labelEl) labelEl.textContent = formatVietnameseDateHeader(iso);
+
+      const todayBtn = document.getElementById('diaryTodayBtn');
+      if (todayBtn) todayBtn.style.display = (iso !== todayIso) ? 'inline-block' : 'none';
+
+      const pill = document.getElementById('diaryStatusPill');
+      if (pill) {
+        if (iso === todayIso) {
+          pill.textContent = '📖 Hôm nay';
+        } else {
+          pill.textContent = '📖 ' + formatFullDDMMYYYY(iso);
+        }
+      }
+
+      const saveBtn = document.getElementById('btnSaveSummary');
+      if (saveBtn && !saveBtn.disabled) {
+        saveBtn.textContent = (iso === todayIso)
+          ? '💾 Lưu Nhật ký cuối ngày'
+          : ('💾 Lưu / Cập nhật ngày ' + formatShortDDMM(iso));
+      }
+    }
+
+    function applyLocalDiaryToForm(dateIso) {
+      const map = loadDiaryArchiveMap();
+      const rec = map[dateIso];
+      const moodEl = document.getElementById('moodSelect');
+      const textEl = document.getElementById('dailySummaryInput');
+      if (!moodEl || !textEl) return;
+
+      if (rec && rec.text) {
+        moodEl.value = rec.mood || '✨ Rất tập trung';
+        textEl.value = rec.text;
+      } else {
+        textEl.value = '';
+      }
+
+      // Nếu chạy offline (không kết nối Sheets), vẫn hiển thị các dòng check-in đã lưu cục bộ
+      if (!isGasEmbedded && !apiUrl) {
+        renderDiaryFeed((rec && rec.checkins) || []);
+        renderStudyFeed([], 0);
+      }
+    }
+
+    function loadDiaryForDate(dateIso) {
+      const iso = dateIso || getLocalTodayIso();
+      updateDiaryDateBarUI(iso);
+      applyLocalDiaryToForm(iso);
+      renderPastDiariesList();
+
+      if (isGasEmbedded || apiUrl) {
+        loadTimeline();
+      }
+    }
+
+    function onDiaryDatePickerChange() {
+      const dp = document.getElementById('diaryDatePicker');
+      const iso = (dp && dp.value) || getLocalTodayIso();
+      loadDiaryForDate(iso);
+    }
+
+    function shiftDiaryDate(deltaDays) {
+      const cur = getSelectedDiaryDateIso();
+      const next = offsetIsoDate(cur, deltaDays);
+      loadDiaryForDate(next);
+    }
+
+    function jumpDiaryToToday() {
+      loadDiaryForDate(getLocalTodayIso());
+    }
+
+    function openPastDiaryDate(dateIso) {
+      loadDiaryForDate(dateIso);
+      const textEl = document.getElementById('dailySummaryInput');
+      if (textEl && textEl.scrollIntoView) {
+        try { textEl.scrollIntoView({ behavior: 'smooth', block: 'center' }); } catch (e) {}
+      }
+    }
+
+    function renderPastDiariesList() {
+      const listEl = document.getElementById('pastDiariesList');
+      const countEl = document.getElementById('diaryArchiveCountPill');
+      if (!listEl) return;
+
+      const selectedIso = getSelectedDiaryDateIso();
+      const map = loadDiaryArchiveMap();
+      const query = ((document.getElementById('diaryArchiveSearch') && document.getElementById('diaryArchiveSearch').value) || '').trim().toLowerCase();
+
+      const allDates = Object.keys(map).filter(function(iso) {
+        const r = map[iso];
+        return r && ((r.text && r.text.trim()) || (Array.isArray(r.checkins) && r.checkins.length > 0));
+      }).sort(function(a, b) {
+        return a < b ? 1 : (a > b ? -1 : 0);
+      });
+
+      if (countEl) countEl.textContent = allDates.length + ' ngày';
+
+      const filteredDates = allDates.filter(function(iso) {
+        if (!query) return true;
+        const r = map[iso] || {};
+        const dateDisp = formatFullDDMMYYYY(iso) + ' ' + formatVietnameseDateHeader(iso) + ' ' + iso;
+        const checkinTxt = (r.checkins || []).map(function(c) { return c.noteText || ''; }).join(' ');
+        const haystack = (dateDisp + ' ' + (r.mood || '') + ' ' + (r.text || '') + ' ' + checkinTxt).toLowerCase();
+        return haystack.indexOf(query) !== -1;
+      });
+
+      if (allDates.length === 0) {
+        listEl.innerHTML =
+          '<div style="text-align:center;color:#8d6374;font-size:12px;padding:12px 6px;line-height:1.45;">' +
+            'Chưa có nhật ký nào được lưu.<br/>' +
+            'Chọn ngày bất kỳ ở thanh trên hoặc viết nhật ký hôm nay để lưu lại nhé!' +
+          '</div>';
+        return;
+      }
+
+      if (filteredDates.length === 0) {
+        listEl.innerHTML = '<div style="text-align:center;color:#8d6374;font-size:12px;padding:10px;">Không tìm thấy nhật ký nào khớp từ khóa.</div>';
+        return;
+      }
+
+      let html = '';
+      filteredDates.forEach(function(iso) {
+        const rec = map[iso] || {};
+        const isSel = (iso === selectedIso);
+        const checkinsCount = Array.isArray(rec.checkins) ? rec.checkins.length : 0;
+        const previewText = (rec.text && rec.text.trim())
+          ? rec.text.trim()
+          : (checkinsCount > 0 ? ('Check-in: ' + (rec.checkins[0].noteText || '')) : '');
+
+        html +=
+          '<div class="diary-archive-item' + (isSel ? ' active-day' : '') + '" onclick="openPastDiaryDate(\'' + escapeJs(iso) + '\')">' +
+            '<div class="diary-archive-head">' +
+              '<span class="diary-archive-date">📅 ' + escapeHtml(formatVietnameseDateHeader(iso)) + ' (' + escapeHtml(formatFullDDMMYYYY(iso)) + ')</span>' +
+              (rec.mood ? '<span class="mood-chip">' + escapeHtml(rec.mood) + '</span>' : '') +
+            '</div>' +
+            (previewText ? '<div class="diary-archive-preview">' + escapeHtml(previewText) + '</div>' : '') +
+            (checkinsCount > 0 ? '<div class="diary-archive-sub">📸 ' + checkinsCount + ' ghi chú check-in trong ngày</div>' : '') +
+          '</div>';
+      });
+      listEl.innerHTML = html;
+    }
+
     function submitDailySummary() {
       const noteText = document.getElementById('dailySummaryInput').value.trim();
       if (!noteText) {
         showNotice('Hãy viết vài dòng cảm nhận trước khi lưu nhé.', 'warning');
         return;
       }
+      const dateIso = getSelectedDiaryDateIso();
+      const mood = document.getElementById('moodSelect').value;
+
+      upsertLocalDiarySummary(dateIso, mood, noteText);
+      renderPastDiariesList();
+
+      if (!isGasEmbedded && !apiUrl) {
+        showNotice('🌸 Đã lưu Nhật ký ngày ' + formatFullDDMMYYYY(dateIso) + ' vào máy!', 'success');
+        return;
+      }
+
       const btn = document.getElementById('btnSaveSummary');
       btn.disabled = true; btn.textContent = 'Đang lưu...';
 
       callApi('saveDailySummary', {
         payload: {
-          dateIso: document.getElementById('timelineDatePicker').value,
-          mood: document.getElementById('moodSelect').value,
+          dateIso: dateIso,
+          mood: mood,
           noteText: noteText
         }
       })
         .then(function() {
-          btn.disabled = false; btn.textContent = '💾 Lưu Nhật ký cuối ngày';
-          showNotice('🌸 Đã lưu Nhật ký cuối ngày vào Nhat_Ky_Log & Timeline_Ngay!', 'success');
+          btn.disabled = false;
+          updateDiaryDateBarUI(dateIso);
+          showNotice('🌸 Đã lưu Nhật ký ngày ' + formatFullDDMMYYYY(dateIso) + ' vào Nhat_Ky_Log & Timeline_Ngay!', 'success');
         })
         .catch(function(err) {
-          btn.disabled = false; btn.textContent = '💾 Lưu Nhật ký cuối ngày';
-          showNotice('Lỗi lưu nhật ký: ' + err.message, 'error');
+          btn.disabled = false;
+          updateDiaryDateBarUI(dateIso);
+          showNotice('⚠️ Đã lưu nhật ký trên máy, nhưng chưa đồng bộ được lên Sheets: ' + err.message, 'warning');
         });
     }
 
