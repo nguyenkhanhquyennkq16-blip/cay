@@ -6065,6 +6065,212 @@
       padding: 2px 6px;
       flex-shrink: 0;
     }
+
+    /* Trình nghe thử & chọn đoạn A -> B (chọn đúng 1 section trước khi tạo phụ đề) */
+    .dict-trimmer-box {
+      display: none;
+      background: linear-gradient(155deg, #ffffff 0%, #fff4f8 100%);
+      border: 1.5px solid #f4a4c0;
+      border-radius: 15px;
+      padding: 12px 13px;
+      margin-bottom: 10px;
+      box-shadow: 0 3px 12px rgba(236, 64, 122, 0.08);
+    }
+    .dict-trimmer-box.show { display: block; }
+    .dict-trimmer-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-bottom: 8px;
+    }
+    .dict-trimmer-title {
+      font-size: 12.5px;
+      font-weight: 800;
+      color: #880e4f;
+    }
+    .dict-trimmer-dur-pill {
+      font-family: 'SF Mono', 'Consolas', 'Courier New', monospace;
+      font-size: 11px;
+      font-weight: 800;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: #fce4ec;
+      color: #ad1457;
+    }
+    .dict-preview-controls {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-bottom: 8px;
+    }
+    .dict-seek-mini {
+      border: 1px solid #f2bdd3;
+      background: #ffffff;
+      color: #880e4f;
+      border-radius: 8px;
+      padding: 5px 8px;
+      font-size: 11.5px;
+      font-weight: 800;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.13s;
+    }
+    .dict-seek-mini:hover { background: #fce4ec; border-color: #ec407a; }
+    .dict-seek-mini:active { transform: scale(0.94); }
+    .dict-stage-card.dark-mode .dict-seek-mini {
+      background: #232832;
+      border-color: #3f4758;
+      color: #cbd5e1;
+    }
+    .dict-stage-card.dark-mode .dict-seek-mini:hover {
+      background: #313847;
+      border-color: #60a5fa;
+      color: #ffffff;
+    }
+
+    .dict-visual-bar-wrap {
+      position: relative;
+      padding: 8px 0 6px 0;
+      margin-bottom: 8px;
+    }
+    .dict-visual-track {
+      position: relative;
+      height: 10px;
+      background: #f6dce7;
+      border-radius: 999px;
+      overflow: hidden;
+      pointer-events: none;
+    }
+    .dict-visual-selection {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 0%;
+      width: 100%;
+      background: linear-gradient(90deg, #f48fb1, #ec407a);
+      border-radius: 999px;
+    }
+    .dict-visual-range-input {
+      position: absolute;
+      top: 1px;
+      left: 0;
+      width: 100%;
+      height: 24px;
+      margin: 0;
+      opacity: 0.95;
+      accent-color: #ad1457;
+      background: transparent;
+      cursor: pointer;
+    }
+
+    .dict-ab-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+    .dict-ab-field {
+      background: #ffffff;
+      border: 1px solid #f2c6da;
+      border-radius: 11px;
+      padding: 7px 8px;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+    .dict-ab-field-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 5px;
+      font-size: 11px;
+      font-weight: 800;
+      color: #880e4f;
+    }
+    .dict-ab-field input[type="text"] {
+      padding: 6px 8px;
+      font-family: 'SF Mono', 'Consolas', 'Courier New', monospace;
+      font-size: 13.5px;
+      font-weight: 800;
+      text-align: center;
+      color: #ad1457;
+    }
+    .dict-ab-actions {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    /* Thanh tua toàn bài & lọc phạm vi câu trong sân khấu Dictation */
+    .dict-jump-strip {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      background: #fff9fc;
+      border: 1px dashed #f2bdd3;
+      border-radius: 12px;
+      padding: 7px 10px;
+      margin-bottom: 11px;
+      font-size: 11.5px;
+      font-weight: 700;
+      color: #7b5365;
+    }
+    .dict-stage-card.dark-mode .dict-jump-strip {
+      background: #1c2028;
+      border-color: #3a4252;
+      color: #b6c0d0;
+    }
+    .dict-range-filter-inline {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      flex-wrap: wrap;
+    }
+    .dict-range-num-inp {
+      width: 54px !important;
+      padding: 4px 5px !important;
+      font-family: 'SF Mono', 'Consolas', 'Courier New', monospace;
+      font-size: 12px !important;
+      font-weight: 800;
+      text-align: center;
+      border-radius: 7px !important;
+    }
+    .dict-stage-card.dark-mode .dict-range-num-inp {
+      background: #272c36;
+      border-color: #414959;
+      color: #f1f5f9;
+    }
+    .dict-full-seek-inline {
+      flex: 1;
+      min-width: 170px;
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+    .dict-seg-ts-pill {
+      font-family: 'SF Mono', 'Consolas', 'Courier New', monospace;
+      font-size: 10.5px;
+      font-weight: 800;
+      padding: 3px 7px;
+      border-radius: 999px;
+      background: #fff0f5;
+      color: #ad1457;
+      border: 1px solid #f4c2d7;
+      white-space: nowrap;
+    }
+    .dict-stage-card.dark-mode .dict-seg-ts-pill {
+      background: #2b313d;
+      color: #93c5fd;
+      border-color: #3f485a;
+    }
+
     .dict-tr-time {
       font-family: 'SF Mono', 'Consolas', 'Courier New', monospace;
       font-size: 10.5px;
@@ -7834,9 +8040,64 @@
             >
               <div class="dict-upload-ico">🎧✨</div>
               <div class="dict-upload-title">Chọn hoặc kéo thả file Audio (.mp3, .wav, .m4a, .ogg...)</div>
-              <div class="dict-upload-sub">Web tự động nhận diện giọng nói, tách từng câu 3–8 giây có mốc thời gian chuẩn & lưu vào máy để luyện chép chính tả ngay!</div>
+              <div class="dict-upload-sub">Hỗ trợ file dài cả 4 Section — nghe thử, tua nhanh và chọn đúng đoạn (VD: chỉ Section 1) để tạo phụ đề siêu nhanh không bị đơ máy!</div>
               <div id="dictSelectedFilePill" class="dict-selected-file-pill"></div>
               <input type="file" id="dictAudioFileInput" accept="audio/*" onchange="handleDictationAudioPicked(event)" />
+            </div>
+
+            <!-- Trình nghe thử, tua nhanh & cắt chọn đoạn A -> B (VD: chỉ lấy 1 Section) -->
+            <div id="dictTrimmerBox" class="dict-trimmer-box">
+              <div class="dict-trimmer-head">
+                <span class="dict-trimmer-title">✂️ Nghe thử, tua & chọn đoạn muốn chép (từ A → B)</span>
+                <span id="dictTrimSummaryPill" class="dict-trimmer-dur-pill">Toàn bộ file</span>
+              </div>
+
+              <div class="dict-preview-controls">
+                <button type="button" id="dictPrevPlayBtn" class="dict-play-btn" style="width:34px;height:34px;font-size:13px;" onclick="toggleDictPreviewPlay()">▶</button>
+                <button type="button" class="dict-seek-mini" onclick="seekDictPreview(-15)">⏪ -15s</button>
+                <button type="button" class="dict-seek-mini" onclick="seekDictPreview(-5)">-5s</button>
+                <button type="button" class="dict-seek-mini" onclick="seekDictPreview(5)">+5s</button>
+                <button type="button" class="dict-seek-mini" onclick="seekDictPreview(15)">+15s ⏩</button>
+                <span id="dictPrevTimeReadout" class="dict-time-readout" style="margin-left:auto;">00:00 / 00:00</span>
+                <select id="dictPrevSpeedSel" class="dict-speed-select" onchange="onDictPreviewSpeedChange()" title="Tốc độ nghe dò Section">
+                  <option value="1">1x</option>
+                  <option value="1.5">1.5x</option>
+                  <option value="2">2x</option>
+                </select>
+              </div>
+
+              <div class="dict-visual-bar-wrap">
+                <div class="dict-visual-track">
+                  <div id="dictVisualSelection" class="dict-visual-selection"></div>
+                </div>
+                <input type="range" id="dictPrevScrubber" class="dict-visual-range-input" min="0" max="1000" value="0" oninput="onDictPreviewScrub(this.value)" />
+              </div>
+
+              <div class="dict-ab-grid">
+                <div class="dict-ab-field">
+                  <div class="dict-ab-field-top">
+                    <span>📍 Bắt đầu (A)</span>
+                    <button type="button" class="btn-link-tag" style="font-size:11px;padding:0;" onclick="captureDictTrimPoint('start')">Lấy mốc đang nghe</button>
+                  </div>
+                  <input type="text" id="dictTrimStartInput" value="00:00" placeholder="MM:SS" onchange="onDictTrimTextChanged()" />
+                </div>
+                <div class="dict-ab-field">
+                  <div class="dict-ab-field-top">
+                    <span>🏁 Kết thúc (B)</span>
+                    <button type="button" class="btn-link-tag" style="font-size:11px;padding:0;" onclick="captureDictTrimPoint('end')">Lấy mốc đang nghe</button>
+                  </div>
+                  <input type="text" id="dictTrimEndInput" value="00:00" placeholder="MM:SS" onchange="onDictTrimTextChanged()" />
+                </div>
+              </div>
+
+              <div class="dict-ab-actions">
+                <div style="display:flex;gap:6px;flex-wrap:wrap;">
+                  <button type="button" class="dict-seek-mini" onclick="playDictPreviewRangeAB()">🎧 Nghe thử đoạn A→B</button>
+                  <button type="button" class="dict-seek-mini" onclick="resetDictTrimFull()">🔄 Chọn cả file</button>
+                </div>
+                <button type="button" class="btn-link-tag" style="color:#c62828;" onclick="clearDictPendingAudioFile()">✕ Đổi file khác</button>
+              </div>
+              <audio id="dictPreviewAudio" preload="metadata"></audio>
             </div>
 
             <div class="dict-engine-grid">
@@ -7847,12 +8108,13 @@
               <div>
                 <label for="dictEngineSelect">Chế độ tạo phụ đề tự động</label>
                 <select id="dictEngineSelect" onchange="onDictEngineChange()">
-                  <option value="whisper_local_en">🤖 AI Whisper miễn phí trên trình duyệt (Tiếng Anh • Nhanh ~40MB)</option>
-                  <option value="whisper_local_base_en">🤖 AI Whisper Base trên trình duyệt (IELTS chuẩn hơn ~75MB)</option>
-                  <option value="whisper_local_multi">🌍 AI Whisper Đa ngôn ngữ trên trình duyệt (Anh/Pháp/Trung/Hàn/Nga)</option>
-                  <option value="groq_api">⚡ Groq Whisper Large v3 Turbo (Siêu chuẩn ~2 giây • Cần API key miễn phí)</option>
+                  <option value="whisper_local_en">🤖 AI Whisper chạy ngầm miễn phí (Tiếng Anh • Nhanh ~40MB)</option>
+                  <option value="whisper_local_base_en">🤖 AI Whisper Base chạy ngầm (IELTS chuẩn hơn ~75MB)</option>
+                  <option value="whisper_local_multi">🌍 AI Whisper Đa ngôn ngữ chạy ngầm (Anh/Pháp/Trung/Hàn/Nga)</option>
+                  <option value="groq_api">⚡ Groq Whisper Large v3 Turbo (Siêu chuẩn ~3 giây • Cần API key miễn phí)</option>
                   <option value="openai_api">⚡ OpenAI Whisper API (Cần OpenAI API key)</option>
-                  <option value="manual_srt">📝 Tự nhập phụ đề (.srt / .vtt) hoặc dán Transcript để cắt tự động</option>
+                  <option value="manual_srt">📝 Nhập phụ đề (.srt / .vtt) hoặc dán Transcript khớp tự động</option>
+                  <option value="silence_only">⚡ Cắt nhanh theo khoảng lặng (0.5 giây • Không cần AI, tự nghe & điền)</option>
                 </select>
               </div>
             </div>
@@ -7895,7 +8157,10 @@
             <div id="dictProgressCard" class="dict-progress-card">
               <div class="dict-progress-text">
                 <span id="dictProgressMsg">⏳ Đang khởi tạo...</span>
-                <span id="dictProgressPct">0%</span>
+                <span style="display:inline-flex;align-items:center;gap:8px;">
+                  <span id="dictProgressPct">0%</span>
+                  <button type="button" id="btnCancelDictTranscribe" class="btn-link-tag" style="color:#c62828;font-size:11px;padding:0;" onclick="cancelDictTranscription()">⏹ Hủy</button>
+                </span>
               </div>
               <div class="todo-progress-track">
                 <div id="dictProgressFill" class="todo-progress-fill"></div>
@@ -7950,13 +8215,31 @@
             </div>
           </div>
 
+          <!-- Thanh tua toàn bài & chọn phạm vi câu muốn chép (VD: chỉ chép Section 2) -->
+          <div class="dict-jump-strip">
+            <div class="dict-full-seek-inline">
+              <span style="white-space:nowrap;">⏩ Tua bài:</span>
+              <input type="range" id="dictFullTrackSlider" class="dict-scrubber" min="0" max="1000" value="0" title="Kéo để tua nhanh tới bất kỳ vị trí nào trong file audio" oninput="onDictFullTrackScrub(this.value)" />
+              <span id="dictSegTsPill" class="dict-seg-ts-pill">00:00–00:03</span>
+            </div>
+            <div class="dict-range-filter-inline">
+              <span>🎯 Phạm vi câu:</span>
+              <input type="number" id="dictRangeFromInp" class="dict-range-num-inp" min="1" value="1" onchange="applyDictPracticeRange()" />
+              <span>→</span>
+              <input type="number" id="dictRangeToInp" class="dict-range-num-inp" min="1" value="1" onchange="applyDictPracticeRange()" />
+              <button type="button" id="dictRangeResetBtn" class="dict-seek-mini" style="display:none;padding:3px 7px;font-size:10.5px;" onclick="resetDictPracticeRange()">Cả bài</button>
+            </div>
+          </div>
+
           <!-- Trình phát đoạn băng -->
           <div class="dict-player-bar">
             <button id="dictPlayBtn" class="dict-play-btn" title="Phát / Tạm dừng (hoặc bấm phím Ctrl để lặp)" onclick="toggleDictSegmentPlay()">▶</button>
+            <button type="button" class="dict-seek-mini" title="Lùi lại 3 giây trong đoạn đang nghe" onclick="seekDictSegmentDelta(-3)">↺ -3s</button>
             <span id="dictTimeReadout" class="dict-time-readout">0:00 / 0:00</span>
             <div class="dict-scrubber-wrap">
               <input type="range" id="dictScrubber" class="dict-scrubber" min="0" max="1000" value="0" oninput="onDictScrubInput(this.value)" />
             </div>
+            <button type="button" class="dict-seek-mini" title="Tua nhanh 3 giây" onclick="seekDictSegmentDelta(3)">+3s ↻</button>
             <span id="dictRepeatLiveBadge" class="dict-repeat-live-badge">🔁 1/5</span>
             <select id="dictSpeedSelect" class="dict-speed-select" onchange="onDictSpeedChange()" title="Tốc độ phát">
               <option value="0.5">0.5x</option>
@@ -14201,7 +14484,16 @@
     let dictSegmentSolved = false;
     let dictHasCheckedOnce = false;
     let dictLastCheckResult = null;
-    let dictWhisperPipelines = {};
+    let dictWhisperWorker = null;
+    let dictTranscribeAborted = false;
+    let dictPreviewObjectUrl = null;
+    let dictPreviewDuration = 0;
+    let dictTrimStartSec = 0;
+    let dictTrimEndSec = 0;
+    let dictPreviewRafId = null;
+    let dictPreviewPlayEndGuard = null;
+    let dictPracticeRangeStart = 0;
+    let dictPracticeRangeEnd = -1;
 
     function openDictAudioDB() {
       return new Promise(function(resolve, reject) {
@@ -14445,6 +14737,26 @@
       if (ta) ta.focus();
     }
 
+    function formatMmSsSec(sec) {
+      const s = Math.max(0, Math.floor(Number(sec) || 0));
+      const h = Math.floor(s / 3600);
+      const m = Math.floor((s % 3600) / 60);
+      const r = s % 60;
+      if (h > 0) return h + ':' + pad(m) + ':' + pad(r);
+      return pad(m) + ':' + pad(r);
+    }
+
+    function parseFlexibleTimeSec(str) {
+      const clean = String(str || '').trim();
+      if (!clean) return NaN;
+      if (/^\d+(\.\d+)?$/.test(clean)) return parseFloat(clean);
+      const parts = clean.split(':').map(function(p) { return parseFloat(p); });
+      if (parts.some(function(n) { return isNaN(n) || n < 0; })) return NaN;
+      if (parts.length === 2) return parts[0] * 60 + parts[1];
+      if (parts.length === 3) return parts[0] * 3600 + parts[1] * 60 + parts[2];
+      return NaN;
+    }
+
     function handleDictationAudioDrop(ev) {
       ev.preventDefault();
       const drop = document.getElementById('dictUploadDrop');
@@ -14458,8 +14770,38 @@
       if (f) setDictPendingAudioFile(f);
     }
 
+    function stopDictPreviewPlayback() {
+      dictPreviewPlayEndGuard = null;
+      if (dictPreviewRafId) { cancelAnimationFrame(dictPreviewRafId); dictPreviewRafId = null; }
+      const pa = document.getElementById('dictPreviewAudio');
+      if (pa) { try { pa.pause(); } catch (e) {} }
+      const btn = document.getElementById('dictPrevPlayBtn');
+      if (btn) btn.textContent = '▶';
+    }
+
+    function clearDictPendingAudioFile() {
+      stopDictPreviewPlayback();
+      dictPendingAudioFile = null;
+      dictPreviewDuration = 0;
+      dictTrimStartSec = 0;
+      dictTrimEndSec = 0;
+      if (dictPreviewObjectUrl) {
+        try { URL.revokeObjectURL(dictPreviewObjectUrl); } catch (e) {}
+        dictPreviewObjectUrl = null;
+      }
+      const pa = document.getElementById('dictPreviewAudio');
+      if (pa) { pa.removeAttribute('src'); pa.load(); }
+      const fileInp = document.getElementById('dictAudioFileInput');
+      if (fileInp) fileInp.value = '';
+      const pill = document.getElementById('dictSelectedFilePill');
+      if (pill) { pill.innerHTML = ''; pill.classList.remove('show'); }
+      const box = document.getElementById('dictTrimmerBox');
+      if (box) box.classList.remove('show');
+    }
+
     function setDictPendingAudioFile(file) {
       if (!file) return;
+      stopDictPreviewPlayback();
       dictPendingAudioFile = file;
       const pill = document.getElementById('dictSelectedFilePill');
       const mb = (file.size / (1024 * 1024)).toFixed(2);
@@ -14468,9 +14810,164 @@
         pill.classList.add('show');
       }
       const titleInp = document.getElementById('dictExTitleInput');
-      if (titleInp && !titleInp.value.trim()) {
+      if (titleInp) {
         titleInp.value = file.name.replace(/\.[^.]+$/, '').replace(/[_-]+/g, ' ').trim();
       }
+
+      // Nạp ngay vào trình nghe thử & chọn đoạn A -> B
+      if (dictPreviewObjectUrl) {
+        try { URL.revokeObjectURL(dictPreviewObjectUrl); } catch (e) {}
+      }
+      dictPreviewObjectUrl = URL.createObjectURL(file);
+      const pa = document.getElementById('dictPreviewAudio');
+      const box = document.getElementById('dictTrimmerBox');
+      if (pa && box) {
+        pa.src = dictPreviewObjectUrl;
+        pa.playbackRate = Number((document.getElementById('dictPrevSpeedSel') && document.getElementById('dictPrevSpeedSel').value) || 1);
+        pa.onloadedmetadata = function() {
+          dictPreviewDuration = isFinite(pa.duration) ? pa.duration : 0;
+          dictTrimStartSec = 0;
+          dictTrimEndSec = dictPreviewDuration;
+          updateDictTrimmerUI();
+          if (dictPreviewDuration > 600) {
+            showNotice('💡 File này dài ' + formatMmSsSec(dictPreviewDuration) + ' — bạn hãy tua & đặt mốc A → B (VD: chỉ chọn 1 Section) để web tạo phụ đề siêu nhanh nhé!', 'goal');
+          }
+        };
+        pa.onended = function() { stopDictPreviewPlayback(); };
+        box.classList.add('show');
+      }
+    }
+
+    function updateDictTrimmerUI() {
+      const dur = Math.max(0.1, dictPreviewDuration || 0);
+      const pa = document.getElementById('dictPreviewAudio');
+      const cur = pa ? (pa.currentTime || 0) : 0;
+
+      dictTrimStartSec = Math.max(0, Math.min(dictTrimStartSec, dur));
+      dictTrimEndSec = Math.max(dictTrimStartSec, Math.min(dictTrimEndSec || dur, dur));
+
+      const sInp = document.getElementById('dictTrimStartInput');
+      const eInp = document.getElementById('dictTrimEndInput');
+      if (sInp && document.activeElement !== sInp) sInp.value = formatMmSsSec(dictTrimStartSec);
+      if (eInp && document.activeElement !== eInp) eInp.value = formatMmSsSec(dictTrimEndSec);
+
+      const selBar = document.getElementById('dictVisualSelection');
+      if (selBar) {
+        const leftPct = (dictTrimStartSec / dur) * 100;
+        const widthPct = Math.max(1, ((dictTrimEndSec - dictTrimStartSec) / dur) * 100);
+        selBar.style.left = leftPct.toFixed(2) + '%';
+        selBar.style.width = Math.min(100 - leftPct, widthPct).toFixed(2) + '%';
+      }
+
+      const scrub = document.getElementById('dictPrevScrubber');
+      if (scrub) scrub.value = String(Math.round(Math.max(0, Math.min(1, cur / dur)) * 1000));
+
+      const ro = document.getElementById('dictPrevTimeReadout');
+      if (ro) ro.textContent = formatMmSsSec(cur) + ' / ' + formatMmSsSec(dur);
+
+      const sumPill = document.getElementById('dictTrimSummaryPill');
+      if (sumPill) {
+        const span = Math.max(0, dictTrimEndSec - dictTrimStartSec);
+        const isFull = dictTrimStartSec <= 0.5 && Math.abs(dictTrimEndSec - dur) <= 1.0;
+        sumPill.textContent = isFull
+          ? ('Toàn bộ file (' + formatMmSsSec(dur) + ')')
+          : ('✂️ ' + formatMmSsSec(dictTrimStartSec) + ' → ' + formatMmSsSec(dictTrimEndSec) + ' (' + formatMmSsSec(span) + ')');
+      }
+    }
+
+    function monitorDictPreviewLoop() {
+      const pa = document.getElementById('dictPreviewAudio');
+      if (!pa || pa.paused) {
+        dictPreviewRafId = null;
+        return;
+      }
+      updateDictTrimmerUI();
+      if (dictPreviewPlayEndGuard !== null && pa.currentTime >= dictPreviewPlayEndGuard) {
+        stopDictPreviewPlayback();
+        return;
+      }
+      dictPreviewRafId = requestAnimationFrame(monitorDictPreviewLoop);
+    }
+
+    function toggleDictPreviewPlay() {
+      const pa = document.getElementById('dictPreviewAudio');
+      const btn = document.getElementById('dictPrevPlayBtn');
+      if (!pa || !pa.src) return;
+      if (!pa.paused) {
+        stopDictPreviewPlayback();
+      } else {
+        stopDictPlayback();
+        dictPreviewPlayEndGuard = null;
+        pa.playbackRate = Number((document.getElementById('dictPrevSpeedSel') && document.getElementById('dictPrevSpeedSel').value) || 1);
+        pa.play().catch(function() {});
+        if (btn) btn.textContent = '⏸';
+        dictPreviewRafId = requestAnimationFrame(monitorDictPreviewLoop);
+      }
+    }
+
+    function seekDictPreview(deltaSec) {
+      const pa = document.getElementById('dictPreviewAudio');
+      if (!pa || !dictPreviewDuration) return;
+      pa.currentTime = Math.max(0, Math.min(dictPreviewDuration, (pa.currentTime || 0) + deltaSec));
+      updateDictTrimmerUI();
+    }
+
+    function onDictPreviewScrub(val) {
+      const pa = document.getElementById('dictPreviewAudio');
+      if (!pa || !dictPreviewDuration) return;
+      pa.currentTime = (Number(val) / 1000) * dictPreviewDuration;
+      updateDictTrimmerUI();
+    }
+
+    function onDictPreviewSpeedChange() {
+      const pa = document.getElementById('dictPreviewAudio');
+      const sel = document.getElementById('dictPrevSpeedSel');
+      if (pa && sel) pa.playbackRate = Number(sel.value) || 1;
+    }
+
+    function captureDictTrimPoint(which) {
+      const pa = document.getElementById('dictPreviewAudio');
+      if (!pa || !dictPreviewDuration) return;
+      const t = Math.max(0, Math.min(dictPreviewDuration, pa.currentTime || 0));
+      if (which === 'start') {
+        dictTrimStartSec = t;
+        if (dictTrimEndSec <= dictTrimStartSec + 1) dictTrimEndSec = dictPreviewDuration;
+      } else {
+        dictTrimEndSec = t;
+        if (dictTrimStartSec >= dictTrimEndSec) dictTrimStartSec = Math.max(0, dictTrimEndSec - 10);
+      }
+      updateDictTrimmerUI();
+    }
+
+    function onDictTrimTextChanged() {
+      if (!dictPreviewDuration) return;
+      const s = parseFlexibleTimeSec(document.getElementById('dictTrimStartInput').value);
+      const e = parseFlexibleTimeSec(document.getElementById('dictTrimEndInput').value);
+      if (!isNaN(s)) dictTrimStartSec = Math.max(0, Math.min(dictPreviewDuration, s));
+      if (!isNaN(e)) dictTrimEndSec = Math.max(0, Math.min(dictPreviewDuration, e));
+      if (dictTrimEndSec <= dictTrimStartSec) {
+        dictTrimEndSec = Math.min(dictPreviewDuration, dictTrimStartSec + 5);
+      }
+      updateDictTrimmerUI();
+    }
+
+    function playDictPreviewRangeAB() {
+      const pa = document.getElementById('dictPreviewAudio');
+      const btn = document.getElementById('dictPrevPlayBtn');
+      if (!pa || !pa.src) return;
+      stopDictPlayback();
+      pa.currentTime = dictTrimStartSec;
+      dictPreviewPlayEndGuard = dictTrimEndSec;
+      pa.playbackRate = Number((document.getElementById('dictPrevSpeedSel') && document.getElementById('dictPrevSpeedSel').value) || 1);
+      pa.play().catch(function() {});
+      if (btn) btn.textContent = '⏸';
+      dictPreviewRafId = requestAnimationFrame(monitorDictPreviewLoop);
+    }
+
+    function resetDictTrimFull() {
+      dictTrimStartSec = 0;
+      dictTrimEndSec = dictPreviewDuration || 0;
+      updateDictTrimmerUI();
     }
 
     function handleDictSubFilePicked(ev) {
@@ -14498,40 +14995,112 @@
       if (fill) fill.style.width = p + '%';
     }
 
-    async function decodeAudioFileTo16kMono(file) {
+    function cancelDictTranscription() {
+      dictTranscribeAborted = true;
+      if (dictWhisperWorker) {
+        try { dictWhisperWorker.terminate(); } catch (e) {}
+        dictWhisperWorker = null;
+      }
+      setDictProgress(false, '', 0);
+      const btn = document.getElementById('btnStartDictTranscribe');
+      if (btn) { btn.disabled = false; btn.textContent = '✨ Tự tạo phụ đề & Bắt đầu chép'; }
+      showNotice('⏹ Đã hủy tiến trình tạo phụ đề.', 'warning');
+    }
+
+    // Giải mã Audio và cắt ĐÚNG khoảng [rangeStart, rangeEnd] sang 16kHz Mono bằng thuật toán nhẹ (không dùng OfflineAudioContext tránh tràn RAM)
+    async function decodeAudioSliceTo16kMono(file, rangeStartSec, rangeEndSec) {
       const arrayBuf = await file.arrayBuffer();
       const Ctx = window.AudioContext || window.webkitAudioContext;
       const tmpCtx = new Ctx();
-      const decoded = await tmpCtx.decodeAudioData(arrayBuf.slice(0));
-      const duration = decoded.duration;
-      try { await tmpCtx.close(); } catch (e) {}
+      let decoded = null;
+      try {
+        decoded = await tmpCtx.decodeAudioData(arrayBuf.slice(0));
+      } finally {
+        try { await tmpCtx.close(); } catch (e) {}
+      }
+
+      const fullDuration = decoded.duration;
+      const srcRate = decoded.sampleRate;
+      const sSec = Math.max(0, Math.min(fullDuration, Number(rangeStartSec) || 0));
+      const eSec = (rangeEndSec && rangeEndSec > sSec) ? Math.min(fullDuration, Number(rangeEndSec)) : fullDuration;
+      const sliceDuration = Math.max(0.2, eSec - sSec);
+
+      const startSample = Math.floor(sSec * srcRate);
+      const endSample = Math.min(decoded.length, Math.ceil(eSec * srcRate));
+      const numChannels = decoded.numberOfChannels || 1;
+      const ch0 = decoded.getChannelData(0);
+      const ch1 = numChannels > 1 ? decoded.getChannelData(1) : null;
 
       const targetRate = 16000;
-      const frameCount = Math.max(1, Math.ceil(duration * targetRate));
-      const OffCtx = window.OfflineAudioContext || window.webkitOfflineAudioContext;
-      const offCtx = new OffCtx(1, frameCount, targetRate);
-      const src = offCtx.createBufferSource();
-      src.buffer = decoded;
-      src.connect(offCtx.destination);
-      src.start(0);
-      const rendered = await offCtx.startRendering();
-      return { pcm16k: rendered.getChannelData(0), duration: duration };
+      const outLen = Math.max(1, Math.floor((endSample - startSample) * (targetRate / srcRate)));
+      const pcm16k = new Float32Array(outLen);
+      const ratio = srcRate / targetRate;
+
+      for (let i = 0; i < outLen; i++) {
+        const srcPos = startSample + i * ratio;
+        const idx0 = Math.floor(srcPos);
+        const idx1 = Math.min(endSample - 1, idx0 + 1);
+        const frac = srcPos - idx0;
+        const v0 = ch1 ? (ch0[idx0] + ch1[idx0]) * 0.5 : ch0[idx0];
+        const v1 = ch1 ? (ch0[idx1] + ch1[idx1]) * 0.5 : ch0[idx1];
+        pcm16k[i] = v0 + (v1 - v0) * frac;
+      }
+
+      return {
+        pcm16k: pcm16k,
+        fullDuration: fullDuration,
+        sliceStart: sSec,
+        sliceEnd: eSec,
+        sliceDuration: sliceDuration
+      };
     }
 
-    function splitWordChunksIntoSentences(chunks, totalDuration) {
+    // Mã hóa mảng Float32 16kHz Mono thành file .WAV nhỏ gọn (1 phút ~ 1.9MB) để gửi Groq / OpenAI API cực nhanh & không vượt giới hạn 25MB
+    function encodePcm16kToWavBlob(pcmFloat32, sampleRate) {
+      const sr = sampleRate || 16000;
+      const numSamples = pcmFloat32.length;
+      const buffer = new ArrayBuffer(44 + numSamples * 2);
+      const view = new DataView(buffer);
+
+      const writeStr = function(offset, str) {
+        for (let i = 0; i < str.length; i++) view.setUint8(offset + i, str.charCodeAt(i));
+      };
+      writeStr(0, 'RIFF');
+      view.setUint32(4, 36 + numSamples * 2, true);
+      writeStr(8, 'WAVE');
+      writeStr(12, 'fmt ');
+      view.setUint32(16, 16, true);
+      view.setUint16(20, 1, true);   // PCM
+      view.setUint16(22, 1, true);   // Mono
+      view.setUint32(24, sr, true);
+      view.setUint32(28, sr * 2, true);
+      view.setUint16(32, 2, true);
+      view.setUint16(34, 16, true);
+      writeStr(36, 'data');
+      view.setUint32(40, numSamples * 2, true);
+
+      let pos = 44;
+      for (let i = 0; i < numSamples; i++) {
+        let s = Math.max(-1, Math.min(1, pcmFloat32[i]));
+        view.setInt16(pos, s < 0 ? s * 0x8000 : s * 0x7FFF, true);
+        pos += 2;
+      }
+      return new Blob([buffer], { type: 'audio/wav' });
+    }
+
+    function splitWordChunksIntoSentences(chunks, totalDuration, offsetSec) {
+      const baseOff = Number(offsetSec) || 0;
       const valid = (chunks || []).filter(function(c) {
         return c && String(c.text || '').trim().length > 0;
       });
       if (valid.length === 0) return [];
 
-      // Phát hiện xem Whisper trả về chunk cấp từ (word) hay cấp câu (segment)
       const avgWords = valid.reduce(function(acc, c) {
         return acc + String(c.text || '').trim().split(/\s+/).length;
       }, 0) / valid.length;
 
       const rawSegments = [];
       if (avgWords <= 1.8) {
-        // Gom các từ thành câu chép chính tả 3–8 giây tự nhiên
         let curWords = [];
         let curStart = null;
         let curEnd = 0;
@@ -14570,7 +15139,6 @@
           rawSegments.push({ start: curStart || 0, end: Math.min(totalDuration, curEnd), text: curWords.join(' ').replace(/\s+([.,!?;:])/g, '$1') });
         }
       } else {
-        // Chunk đã ở cấp câu / mệnh đề — chia nhỏ nếu đoạn quá dài (> 18 từ hoặc > 9s)
         valid.forEach(function(item) {
           const txt = String(item.text || '').trim();
           const ts = Array.isArray(item.timestamp) ? item.timestamp : [0, totalDuration];
@@ -14579,7 +15147,7 @@
           const dur = Math.max(0.6, e - s);
           const subSentences = txt.match(/[^.!?]+[.!?]+|[^.!?]+$/g) || [txt];
 
-          if (subSentences.length > 1 && dur >= 4.5) {
+          if (subSentences.length > 1 && dur >= 4.2) {
             const totalChars = subSentences.reduce(function(a, b) { return a + b.trim().length; }, 0) || 1;
             let cursor = s;
             subSentences.forEach(function(sub) {
@@ -14595,12 +15163,12 @@
         });
       }
 
-      // Chuẩn hóa thời gian & thêm đệm 0.12s đầu/cuối để âm không bị cụt chữ
+      const maxAbs = baseOff + totalDuration;
       return rawSegments.filter(function(r) { return r.text && r.text.trim().length > 0; }).map(function(r, idx) {
-        const start = Math.max(0, Number((r.start - 0.12).toFixed(2)));
-        const end = Math.min(totalDuration, Math.max(start + 0.8, Number((r.end + 0.18).toFixed(2))));
+        const start = Math.max(0, Number((baseOff + r.start - 0.12).toFixed(2)));
+        const end = Math.min(maxAbs + 0.25, Math.max(start + 0.8, Number((baseOff + r.end + 0.18).toFixed(2))));
         return {
-          id: 'ds_' + Date.now() + '_' + idx,
+          id: 'ds_' + Date.now() + '_' + idx + '_' + Math.floor(Math.random() * 99),
           start: start,
           end: end,
           text: r.text.trim(),
@@ -14611,97 +15179,244 @@
       });
     }
 
-    async function transcribeWithBrowserWhisper(file, engineId) {
-      setDictProgress(true, '🔊 Đang giải mã âm thanh 16kHz...', 8);
-      const decoded = await decodeAudioFileTo16kMono(file);
+    // Tạo Web Worker chạy AI Whisper hoàn toàn ở luồng nền (không bao giờ đơ tab trình duyệt)
+    function ensureDictWhisperWorker() {
+      if (dictWhisperWorker) return dictWhisperWorker;
+      const workerCode = [
+        'let loadedModule = null;',
+        'const pipelines = {};',
+        'async function loadTfLib() {',
+        '  if (loadedModule) return loadedModule;',
+        '  const cdns = [',
+        '    "https://cdn.jsdelivr.net/npm/@xenova/transformers@2.17.2/dist/transformers.min.js",',
+        '    "https://unpkg.com/@xenova/transformers@2.17.2/dist/transformers.min.js",',
+        '    "https://cdn.jsdelivr.net/npm/@huggingface/transformers@3.4.1/dist/transformers.min.js"',
+        '  ];',
+        '  let lastErr = null;',
+        '  for (const url of cdns) {',
+        '    try {',
+        '      const mod = await import(url);',
+        '      if (mod && mod.pipeline) {',
+        '        if (mod.env) {',
+        '          mod.env.allowLocalModels = false;',
+        '          mod.env.useBrowserCache = true;',
+        '          if (mod.env.backends && mod.env.backends.onnx && mod.env.backends.onnx.wasm) {',
+        '            mod.env.backends.onnx.wasm.numThreads = 1;',
+        '          }',
+        '        }',
+        '        loadedModule = mod;',
+        '        return mod;',
+        '      }',
+        '    } catch (e) { lastErr = e; }',
+        '  }',
+        '  throw new Error("Không tải được thư viện Whisper AI: " + (lastErr ? lastErr.message : "Lỗi mạng"));',
+        '}',
+        'self.onmessage = async function(ev) {',
+        '  const msg = ev.data || {};',
+        '  if (msg.type !== "transcribe") return;',
+        '  try {',
+        '    self.postMessage({ type: "status", text: "🤖 Đang nạp lõi AI Whisper (chạy ngầm)...", pct: 12 });',
+        '    const mod = await loadTfLib();',
+        '    const modelId = msg.modelId || "Xenova/whisper-tiny.en";',
+        '    if (!pipelines[modelId]) {',
+        '      self.postMessage({ type: "status", text: "📥 Đang tải mô hình " + modelId.split("/")[1] + " (chỉ tải 1 lần đầu)...", pct: 18 });',
+        '      pipelines[modelId] = await mod.pipeline("automatic-speech-recognition", modelId, {',
+        '        quantized: true,',
+        '        progress_callback: function(info) {',
+        '          if (info && typeof info.progress === "number") {',
+        '            const pct = 18 + Math.round(info.progress * 0.34);',
+        '            const fn = info.file ? (" " + info.file.split("/").pop()) : "";',
+        '            self.postMessage({ type: "status", text: "📥 Đang tải mô hình AI" + fn + "...", pct: pct });',
+        '          }',
+        '        }',
+        '      });',
+        '    }',
+        '    const pipe = pipelines[modelId];',
+        '    const pcm = msg.pcm;',
+        '    const sr = 16000;',
+        '    const winSec = 45;',
+        '    const winSamples = winSec * sr;',
+        '    const totalWins = Math.max(1, Math.ceil(pcm.length / winSamples));',
+        '    const allChunks = [];',
+        '    for (let w = 0; w < totalWins; w++) {',
+        '      const startS = w * winSamples;',
+        '      const endS = Math.min(pcm.length, startS + winSamples);',
+        '      const subPcm = pcm.subarray(startS, endS);',
+        '      const offSec = startS / sr;',
+        '      const pct = 54 + Math.round((w / totalWins) * 40);',
+        '      self.postMessage({ type: "status", text: "✨ AI đang nhận diện đoạn " + (w + 1) + "/" + totalWins + "...", pct: pct });',
+        '      const opts = { chunk_length_s: 30, stride_length_s: 5, return_timestamps: true };',
+        '      if (msg.isMulti) opts.task = "transcribe";',
+        '      const out = await pipe(subPcm, opts);',
+        '      if (out && Array.isArray(out.chunks) && out.chunks.length > 0) {',
+        '        for (const ch of out.chunks) {',
+        '          const ts = Array.isArray(ch.timestamp) ? ch.timestamp : [0, subPcm.length / sr];',
+        '          const cs = (typeof ts[0] === "number" && !isNaN(ts[0])) ? (offSec + ts[0]) : offSec;',
+        '          const ce = (typeof ts[1] === "number" && !isNaN(ts[1])) ? (offSec + ts[1]) : (offSec + subPcm.length / sr);',
+        '          if (ch.text && ch.text.trim()) {',
+        '            allChunks.push({ timestamp: [cs, ce], text: ch.text.trim() });',
+        '          }',
+        '        }',
+        '      } else if (out && out.text && out.text.trim()) {',
+        '        allChunks.push({ timestamp: [offSec, offSec + (subPcm.length / sr)], text: out.text.trim() });',
+        '      }',
+        '    }',
+        '    self.postMessage({ type: "done", chunks: allChunks });',
+        '  } catch (err) {',
+        '    self.postMessage({ type: "error", message: (err && err.message) ? err.message : String(err) });',
+        '  }',
+        '};'
+      ].join('\n');
+      const blob = new Blob([workerCode], { type: 'text/javascript' });
+      const url = URL.createObjectURL(blob);
+      dictWhisperWorker = new Worker(url, { type: 'module' });
+      return dictWhisperWorker;
+    }
+
+    async function transcribeWithBrowserWhisper(file, engineId, rangeStartSec, rangeEndSec) {
+      setDictProgress(true, '🔊 Đang cắt & giải mã đoạn audio đã chọn (16kHz)...', 6);
+      const decoded = await decodeAudioSliceTo16kMono(file, rangeStartSec, rangeEndSec);
+      if (dictTranscribeAborted) return [];
 
       let modelId = 'Xenova/whisper-tiny.en';
       let isMulti = false;
       if (engineId === 'whisper_local_base_en') modelId = 'Xenova/whisper-base.en';
       else if (engineId === 'whisper_local_multi') { modelId = 'Xenova/whisper-tiny'; isMulti = true; }
 
-      setDictProgress(true, '🤖 Đang nạp thư viện Whisper AI trên trình duyệt...', 18);
-      const tfModule = await import('https://cdn.jsdelivr.net/npm/@huggingface/transformers@3.0.2');
-      if (tfModule.env) {
-        tfModule.env.allowLocalModels = false;
-      }
-
-      if (!dictWhisperPipelines[modelId]) {
-        setDictProgress(true, '📥 Đang tải mô hình ' + modelId.split('/')[1] + ' (chỉ tải 1 lần, tự lưu cache)...', 24);
-        dictWhisperPipelines[modelId] = await tfModule.pipeline('automatic-speech-recognition', modelId, {
-          progress_callback: function(info) {
-            if (info && typeof info.progress === 'number') {
-              const pct = 24 + Math.round(info.progress * 0.48);
-              const fname = info.file ? (' (' + info.file.split('/').pop() + ')') : '';
-              setDictProgress(true, '📥 Đang tải AI Whisper' + fname + '...', pct);
-            }
+      const worker = ensureDictWhisperWorker();
+      const chunks = await new Promise(function(resolve, reject) {
+        worker.onmessage = function(ev) {
+          const d = ev.data || {};
+          if (dictTranscribeAborted) { resolve([]); return; }
+          if (d.type === 'status') {
+            setDictProgress(true, d.text, d.pct);
+          } else if (d.type === 'done') {
+            resolve(d.chunks || []);
+          } else if (d.type === 'error') {
+            reject(new Error(d.message || 'Lỗi nhận diện giọng nói AI Whisper'));
           }
-        });
-      }
+        };
+        worker.onerror = function(err) {
+          reject(new Error('Lỗi Web Worker AI: ' + (err && err.message ? err.message : 'Không khởi tạo được Worker')));
+        };
+        // Truyền bản sao mảng PCM sang Worker bằng Transferable để không tốn RAM gấp đôi
+        const copy = new Float32Array(decoded.pcm16k);
+        worker.postMessage({ type: 'transcribe', pcm: copy, modelId: modelId, isMulti: isMulti }, [copy.buffer]);
+      });
 
-      setDictProgress(true, '✨ AI đang nghe & tạo phụ đề có mốc thời gian chuẩn...', 78);
-      const transcriber = dictWhisperPipelines[modelId];
-      const opts = {
-        chunk_length_s: 30,
-        stride_length_s: 5,
-        return_timestamps: 'word'
-      };
-      if (isMulti) {
-        opts.task = 'transcribe';
-      }
-
-      let output = null;
-      try {
-        output = await transcriber(decoded.pcm16k, opts);
-      } catch (e) {
-        opts.return_timestamps = true;
-        output = await transcriber(decoded.pcm16k, opts);
-      }
-
-      setDictProgress(true, '✂️ Đang chia đoạn bài tập chép chính tả...', 94);
-      let segments = splitWordChunksIntoSentences(output && output.chunks, decoded.duration);
-      if (segments.length === 0 && output && output.text) {
-        segments = alignPlainTranscriptWithAudio(output.text, decoded.pcm16k, decoded.duration);
-      }
-      return segments;
+      if (dictTranscribeAborted) return [];
+      setDictProgress(true, '✂️ Đang chia từng câu chép chính tả chuẩn...', 95);
+      return splitWordChunksIntoSentences(chunks, decoded.sliceDuration, decoded.sliceStart);
     }
 
-    async function transcribeWithRemoteWhisperApi(file, provider) {
+    async function transcribeWithRemoteWhisperApi(file, provider, rangeStartSec, rangeEndSec) {
       const apiKeyVal = (provider === 'groq_api' ? dictPrefs.groqKey : dictPrefs.openaiKey) || '';
       if (!apiKeyVal) {
         throw new Error('Bạn chưa nhập API Key cho ' + (provider === 'groq_api' ? 'Groq' : 'OpenAI') + '!');
       }
       const langVal = (document.getElementById('dictApiLangSelect') && document.getElementById('dictApiLangSelect').value) || '';
-      setDictProgress(true, '🚀 Đang gửi file audio tới ' + (provider === 'groq_api' ? 'Groq Whisper Large v3' : 'OpenAI Whisper') + '...', 35);
+      setDictProgress(true, '🔊 Đang cắt đoạn audio & nén chuẩn 16kHz...', 14);
+      const decoded = await decodeAudioSliceTo16kMono(file, rangeStartSec, rangeEndSec);
+      if (dictTranscribeAborted) return [];
 
       const endpoint = provider === 'groq_api'
         ? 'https://api.groq.com/openai/v1/audio/transcriptions'
         : 'https://api.openai.com/v1/audio/transcriptions';
       const modelName = provider === 'groq_api' ? 'whisper-large-v3-turbo' : 'whisper-1';
 
-      const form = new FormData();
-      form.append('file', file, file.name || 'audio.mp3');
-      form.append('model', modelName);
-      form.append('response_format', 'verbose_json');
-      form.append('timestamp_granularities[]', 'segment');
-      if (langVal) form.append('language', langVal);
+      // Tự chia thành từng khúc 10 phút (< 19MB WAV) để không bao giờ vượt giới hạn 25MB của API
+      const maxChunkSamples = 600 * 16000;
+      const totalParts = Math.max(1, Math.ceil(decoded.pcm16k.length / maxChunkSamples));
+      const allChunks = [];
 
-      const res = await fetch(endpoint, {
-        method: 'POST',
-        headers: { 'Authorization': 'Bearer ' + apiKeyVal },
-        body: form
-      });
-      if (!res.ok) {
-        const errTxt = await res.text().catch(function() { return ''; });
-        throw new Error('API trả lỗi (' + res.status + '): ' + errTxt.slice(0, 140));
+      for (let p = 0; p < totalParts; p++) {
+        if (dictTranscribeAborted) return [];
+        const sIdx = p * maxChunkSamples;
+        const eIdx = Math.min(decoded.pcm16k.length, sIdx + maxChunkSamples);
+        const subPcm = decoded.pcm16k.subarray(sIdx, eIdx);
+        const partOffsetSec = sIdx / 16000;
+        const wavBlob = encodePcm16kToWavBlob(subPcm, 16000);
+
+        const pct = 25 + Math.round((p / totalParts) * 62);
+        setDictProgress(true, '🚀 Đang gửi phần ' + (p + 1) + '/' + totalParts + ' tới ' + (provider === 'groq_api' ? 'Groq Whisper' : 'OpenAI Whisper') + '...', pct);
+
+        const form = new FormData();
+        form.append('file', wavBlob, 'slice_' + (p + 1) + '.wav');
+        form.append('model', modelName);
+        form.append('response_format', 'verbose_json');
+        form.append('timestamp_granularities[]', 'segment');
+        if (langVal) form.append('language', langVal);
+
+        const res = await fetch(endpoint, {
+          method: 'POST',
+          headers: { 'Authorization': 'Bearer ' + apiKeyVal },
+          body: form
+        });
+        if (!res.ok) {
+          const errTxt = await res.text().catch(function() { return ''; });
+          throw new Error('API trả lỗi (' + res.status + '): ' + errTxt.slice(0, 150));
+        }
+        const data = await res.json();
+        (data.segments || []).forEach(function(seg) {
+          const txt = String(seg.text || '').trim();
+          if (txt) {
+            allChunks.push({
+              timestamp: [partOffsetSec + (Number(seg.start) || 0), partOffsetSec + (Number(seg.end) || 0)],
+              text: txt
+            });
+          }
+        });
       }
-      setDictProgress(true, '✂️ Đang chia nhỏ các câu luyện chép...', 82);
-      const data = await res.json();
-      const totalDur = Number(data.duration) || 60;
-      const chunks = (data.segments || []).map(function(s) {
-        return { timestamp: [Number(s.start) || 0, Number(s.end) || 0], text: String(s.text || '').trim() };
+
+      setDictProgress(true, '✂️ Đang chia nhỏ các câu luyện chép...', 94);
+      return splitWordChunksIntoSentences(allChunks, decoded.sliceDuration, decoded.sliceStart);
+    }
+
+    // Chế độ dự phòng siêu tốc (0.5s): tự cắt audio theo khoảng lặng không cần tải AI
+    async function sliceAudioBySilenceOnly(file, rangeStartSec, rangeEndSec) {
+      setDictProgress(true, '⚡ Đang phân tích khoảng lặng trong đoạn audio đã chọn...', 40);
+      const decoded = await decodeAudioSliceTo16kMono(file, rangeStartSec, rangeEndSec);
+      const pauses = detectSilenceSplitPoints(decoded.pcm16k, decoded.sliceDuration);
+      const cuts = [0];
+      pauses.forEach(function(p) {
+        const last = cuts[cuts.length - 1];
+        if (p - last >= 3.2) cuts.push(p);
       });
-      return splitWordChunksIntoSentences(chunks, totalDur);
+      // Đảm bảo không có đoạn nào dài quá 8 giây
+      const refined = [0];
+      for (let i = 1; i < cuts.length; i++) {
+        let prev = refined[refined.length - 1];
+        const next = cuts[i];
+        while (next - prev > 8.0) {
+          prev += 5.5;
+          refined.push(prev);
+        }
+        refined.push(next);
+      }
+      let tail = refined[refined.length - 1];
+      while (decoded.sliceDuration - tail > 8.0) {
+        tail += 5.5;
+        refined.push(tail);
+      }
+      if (decoded.sliceDuration - refined[refined.length - 1] >= 1.0) {
+        refined.push(decoded.sliceDuration);
+      }
+
+      const segs = [];
+      for (let k = 0; k < refined.length - 1; k++) {
+        const s = Math.max(0, Number((decoded.sliceStart + refined[k] - 0.08).toFixed(2)));
+        const e = Math.max(s + 0.8, Number((decoded.sliceStart + refined[k + 1] + 0.12).toFixed(2)));
+        segs.push({
+          id: 'ds_' + Date.now() + '_' + k,
+          start: s,
+          end: e,
+          text: '(Đoạn ' + (k + 1) + ' — bấm ✏️ ở Full Transcript để điền đáp án nếu muốn chấm tự động)',
+          translation: '',
+          note: '',
+          done: false
+        });
+      }
+      return segs;
     }
 
     function parseSrtOrVttTime(str) {
@@ -14841,19 +15556,38 @@
         return;
       }
 
+      stopDictPreviewPlayback();
+      onDictTrimTextChanged();
+      dictTranscribeAborted = false;
+
+      const rStart = dictPendingAudioFile ? Math.max(0, Number(dictTrimStartSec) || 0) : 0;
+      const rEnd = dictPendingAudioFile ? ((dictTrimEndSec && dictTrimEndSec > rStart) ? Number(dictTrimEndSec) : dictPreviewDuration) : 0;
+      const isTrimmed = dictPendingAudioFile && dictPreviewDuration > 0 && (rStart > 0.5 || Math.abs(rEnd - dictPreviewDuration) > 1.0);
+
       const btn = document.getElementById('btnStartDictTranscribe');
-      if (btn) { btn.disabled = true; btn.textContent = '⏳ Đang tạo bài tập...'; }
+      if (btn) { btn.disabled = true; btn.textContent = '⏳ Đang xử lý...'; }
 
       try {
         let segments = [];
         if (eng === 'manual_srt') {
           setDictProgress(true, '📄 Đang phân tích phụ đề...', 35);
           segments = parseSrtOrVttSubtitles(manualText);
+          if (segments.length > 0 && isTrimmed) {
+            const inRange = segments.filter(function(sg) {
+              return sg.end >= rStart - 0.5 && sg.start <= rEnd + 0.5;
+            });
+            if (inRange.length > 0) segments = inRange;
+          }
           if (segments.length === 0) {
             if (dictPendingAudioFile) {
-              setDictProgress(true, '🔊 Đang dò khoảng lặng trong Audio để khớp từng câu...', 55);
-              const dec = await decodeAudioFileTo16kMono(dictPendingAudioFile);
-              segments = alignPlainTranscriptWithAudio(manualText, dec.pcm16k, dec.duration);
+              setDictProgress(true, '🔊 Đang dò khoảng lặng trong đoạn audio đã chọn để khớp từng câu...', 55);
+              const dec = await decodeAudioSliceTo16kMono(dictPendingAudioFile, rStart, rEnd);
+              segments = alignPlainTranscriptWithAudio(manualText, dec.pcm16k, dec.sliceDuration).map(function(sg) {
+                return Object.assign({}, sg, {
+                  start: Number((dec.sliceStart + sg.start).toFixed(2)),
+                  end: Number((dec.sliceStart + sg.end).toFixed(2))
+                });
+              });
             } else {
               const lines = manualText.split(/\r?\n/).map(function(x) { return x.trim(); }).filter(Boolean);
               segments = lines.map(function(ln, idx) {
@@ -14861,14 +15595,18 @@
               });
             }
           }
+        } else if (eng === 'silence_only') {
+          segments = await sliceAudioBySilenceOnly(dictPendingAudioFile, rStart, rEnd);
         } else if (eng === 'groq_api' || eng === 'openai_api') {
-          segments = await transcribeWithRemoteWhisperApi(dictPendingAudioFile, eng);
+          segments = await transcribeWithRemoteWhisperApi(dictPendingAudioFile, eng, rStart, rEnd);
         } else {
-          segments = await transcribeWithBrowserWhisper(dictPendingAudioFile, eng);
+          segments = await transcribeWithBrowserWhisper(dictPendingAudioFile, eng, rStart, rEnd);
         }
 
+        if (dictTranscribeAborted) return;
+
         if (!segments || segments.length === 0) {
-          throw new Error('Không tách được câu nào từ file audio. Bạn thử đổi sang Whisper Base hoặc Groq API nhé!');
+          throw new Error('Không tách được câu nào trong đoạn audio đã chọn. Bạn hãy kiểm tra lại mốc A → B hoặc thử chọn Whisper Base / Groq API nhé!');
         }
 
         setDictProgress(true, '💾 Đang lưu bài nghe & audio vào thư viện...', 97);
@@ -14878,12 +15616,18 @@
           storedAudio = await saveDictAudioBlob(exId, dictPendingAudioFile);
         }
 
+        const rangeTag = isTrimmed ? (' [' + formatMmSsSec(rStart) + '–' + formatMmSsSec(rEnd) + ']') : '';
+        const baseTitle = titleRaw || (dictPendingAudioFile ? dictPendingAudioFile.name.replace(/\.[^.]+$/, '') : ('Bài nghe ' + formatShortDDMM(getLocalTodayIso())));
+        const finalTitle = (baseTitle.indexOf('[') === -1 && rangeTag) ? (baseTitle + rangeTag) : baseTitle;
+
         const newEx = {
           id: exId,
-          title: titleRaw || (dictPendingAudioFile ? dictPendingAudioFile.name.replace(/\.[^.]+$/, '') : ('Bài nghe ' + formatShortDDMM(getLocalTodayIso()))),
+          title: finalTitle,
           hasAudioBlob: storedAudio,
           lang: vocabPrefs.lang || 'en-GB',
           currentIndex: 0,
+          rangeStart: rStart,
+          rangeEnd: rEnd,
           createdAt: Date.now(),
           segments: segments
         };
@@ -14892,16 +15636,7 @@
         dictState.activeId = newEx.id;
         saveDictState();
 
-        // Dọn dẹp form upload & thu gọn khung upload
-        dictPendingAudioFile = null;
-        const fileInp = document.getElementById('dictAudioFileInput');
-        if (fileInp) fileInp.value = '';
-        const pill = document.getElementById('dictSelectedFilePill');
-        if (pill) { pill.innerHTML = ''; pill.classList.remove('show'); }
-        const titleInp = document.getElementById('dictExTitleInput');
-        if (titleInp) titleInp.value = '';
-        const manTa = document.getElementById('dictManualSubTextarea');
-        if (manTa) manTa.value = '';
+        // Thu gọn khung upload nhưng vẫn giữ file trong trình nghe thử nếu bạn muốn cắt tiếp Section khác
         const det = document.getElementById('dictUploadDetails');
         if (det) det.open = false;
 
@@ -14909,10 +15644,12 @@
         renderDictLibraryStrip();
         switchDictView('practice');
         await loadActiveDictExerciseIntoPlayer(true);
-        showNotice('🎉 Đã tạo xong bài chép chính tả "' + newEx.title + '" gồm ' + segments.length + ' đoạn! Bấm Ctrl để nghe lặp nhé.', 'success');
+        showNotice('🎉 Đã tạo xong "' + newEx.title + '" gồm ' + segments.length + ' câu! Bấm Ctrl để nghe lặp ' + dictPrefs.repeatCount + ' lần nhé.', 'success');
       } catch (err) {
-        setDictProgress(false, '', 0);
-        showNotice('Lỗi tạo phụ đề: ' + (err && err.message ? err.message : String(err)), 'error');
+        if (!dictTranscribeAborted) {
+          setDictProgress(false, '', 0);
+          showNotice('Lỗi tạo phụ đề: ' + (err && err.message ? err.message : String(err)) + ' — Mẹo: nếu mạng chặn AI hoặc file quá dài, bạn có thể cắt ngắn A→B hoặc chọn Groq API miễn phí / Cắt nhanh theo khoảng lặng.', 'error');
+        }
       } finally {
         if (btn) { btn.disabled = false; btn.textContent = '✨ Tự tạo phụ đề & Bắt đầu chép'; }
       }
@@ -14944,6 +15681,8 @@
 
     async function selectDictExercise(exId) {
       stopDictPlayback();
+      dictPracticeRangeStart = 0;
+      dictPracticeRangeEnd = -1;
       dictState.activeId = exId;
       saveDictState();
       renderDictLibraryStrip();
@@ -15176,6 +15915,144 @@
       updateDictTimeAndScrubber(rel, dur);
     }
 
+    function seekDictSegmentDelta(deltaSec) {
+      const seg = getCurrentDictSegment();
+      const player = document.getElementById('dictAudioPlayer');
+      if (!seg) return;
+      if (!player || !player.src) {
+        playDictSegmentPass(1);
+        return;
+      }
+      const segStart = Math.max(0, Number(seg.start) || 0);
+      const segEnd = Math.max(segStart + 0.5, Number(seg.end) || (segStart + 3));
+      const segDur = Math.max(0.1, segEnd - segStart);
+      const cur = (player.currentTime >= segStart && player.currentTime <= segEnd) ? player.currentTime : segStart;
+      const nextT = Math.max(segStart, Math.min(segEnd - 0.1, cur + deltaSec));
+      try { player.currentTime = nextT; } catch (e) {}
+      updateDictTimeAndScrubber(nextT - segStart, segDur);
+      if (player.paused) {
+        playDictSegmentFromTime(nextT);
+      }
+    }
+
+    function playDictSegmentFromTime(fromSec) {
+      const ex = getActiveDictExercise();
+      const seg = getCurrentDictSegment();
+      const player = document.getElementById('dictAudioPlayer');
+      if (!ex || !seg || !player || !player.src) return;
+
+      stopDictPlayback();
+      dictLoopTotal = 1;
+      dictLoopRemaining = 1;
+      dictLoopActive = true;
+      updateDictRepeatBadgeUI();
+
+      const segStart = Math.max(0, Number(seg.start) || 0);
+      const segEnd = Math.max(segStart + 0.5, Number(seg.end) || (segStart + 3));
+      const segDur = Math.max(0.1, segEnd - segStart);
+      player.playbackRate = Number(dictPrefs.playbackRate) || 1;
+      try { player.currentTime = Math.max(segStart, Math.min(segEnd - 0.08, fromSec)); } catch (e) {}
+      player.play().catch(function() {});
+      updateDictPlayButtonUI(true);
+
+      const monitor = function() {
+        if (!dictLoopActive) return;
+        const cur = player.currentTime || segStart;
+        updateDictTimeAndScrubber(Math.max(0, Math.min(segDur, cur - segStart)), segDur);
+        if (cur >= segEnd - 0.04 || player.ended) {
+          stopDictPlayback();
+          return;
+        }
+        if (!player.paused) dictRafMonitorId = requestAnimationFrame(monitor);
+      };
+      dictRafMonitorId = requestAnimationFrame(monitor);
+    }
+
+    function getActiveDictRangeBounds(ex) {
+      const total = (ex && ex.segments) ? ex.segments.length : 0;
+      if (total === 0) return { minIdx: 0, maxIdx: 0 };
+      const minIdx = Math.max(0, Math.min(total - 1, Number(dictPracticeRangeStart) || 0));
+      const maxIdx = (dictPracticeRangeEnd >= 0 && dictPracticeRangeEnd < total && dictPracticeRangeEnd >= minIdx)
+        ? dictPracticeRangeEnd
+        : (total - 1);
+      return { minIdx: minIdx, maxIdx: maxIdx };
+    }
+
+    function syncDictRangeControlsUI() {
+      const ex = getActiveDictExercise();
+      const fromInp = document.getElementById('dictRangeFromInp');
+      const toInp = document.getElementById('dictRangeToInp');
+      const resetBtn = document.getElementById('dictRangeResetBtn');
+      if (!ex || !ex.segments || !fromInp || !toInp) return;
+
+      const total = ex.segments.length;
+      const bounds = getActiveDictRangeBounds(ex);
+      fromInp.max = String(total);
+      toInp.max = String(total);
+      fromInp.value = String(bounds.minIdx + 1);
+      toInp.value = String(bounds.maxIdx + 1);
+      if (resetBtn) {
+        resetBtn.style.display = (bounds.minIdx > 0 || bounds.maxIdx < total - 1) ? 'inline-block' : 'none';
+      }
+    }
+
+    function applyDictPracticeRange() {
+      const ex = getActiveDictExercise();
+      if (!ex || !ex.segments || ex.segments.length === 0) return;
+      const total = ex.segments.length;
+      let f = parseInt(document.getElementById('dictRangeFromInp').value, 10);
+      let t = parseInt(document.getElementById('dictRangeToInp').value, 10);
+      if (isNaN(f) || f < 1) f = 1;
+      if (isNaN(t) || t > total) t = total;
+      if (f > t) { const tmp = f; f = t; t = tmp; }
+
+      dictPracticeRangeStart = f - 1;
+      dictPracticeRangeEnd = t - 1;
+      if ((ex.currentIndex || 0) < dictPracticeRangeStart || (ex.currentIndex || 0) > dictPracticeRangeEnd) {
+        ex.currentIndex = dictPracticeRangeStart;
+        saveDictState();
+      }
+      renderDictCurrentSegment(true);
+      showNotice('🎯 Đã giới hạn luyện chép từ câu ' + f + ' → câu ' + t + '!', 'success');
+    }
+
+    function resetDictPracticeRange() {
+      const ex = getActiveDictExercise();
+      dictPracticeRangeStart = 0;
+      dictPracticeRangeEnd = -1;
+      syncDictRangeControlsUI();
+      if (ex) renderDictCurrentSegment(false);
+    }
+
+    function onDictFullTrackScrub(sliderVal) {
+      const ex = getActiveDictExercise();
+      if (!ex || !ex.segments || ex.segments.length === 0) return;
+      const bounds = getActiveDictRangeBounds(ex);
+      const segMin = ex.segments[bounds.minIdx];
+      const segMax = ex.segments[bounds.maxIdx];
+      const minT = Number(segMin.start) || 0;
+      const maxT = Math.max(minT + 1, Number(segMax.end) || (minT + 10));
+      const targetT = minT + (Number(sliderVal) / 1000) * (maxT - minT);
+
+      let chosenIdx = bounds.minIdx;
+      let bestDist = Infinity;
+      for (let i = bounds.minIdx; i <= bounds.maxIdx; i++) {
+        const s = ex.segments[i];
+        if (targetT >= s.start && targetT <= s.end) {
+          chosenIdx = i;
+          break;
+        }
+        const mid = ((Number(s.start) || 0) + (Number(s.end) || 0)) * 0.5;
+        const d = Math.abs(mid - targetT);
+        if (d < bestDist) { bestDist = d; chosenIdx = i; }
+      }
+      if (chosenIdx !== ex.currentIndex) {
+        ex.currentIndex = chosenIdx;
+        saveDictState();
+        renderDictCurrentSegment(true);
+      }
+    }
+
     function updateDictTimeAndScrubber(relSec, durSec) {
       const readout = document.getElementById('dictTimeReadout');
       const scrub = document.getElementById('dictScrubber');
@@ -15217,15 +16094,33 @@
       const seg = getCurrentDictSegment();
       if (!ex || !seg) return;
 
-      const idx = ex.currentIndex || 0;
+      const bounds = getActiveDictRangeBounds(ex);
+      let idx = ex.currentIndex || 0;
+      if (idx < bounds.minIdx) idx = bounds.minIdx;
+      if (idx > bounds.maxIdx) idx = bounds.maxIdx;
+      ex.currentIndex = idx;
       const total = ex.segments.length;
       dictSegmentSolved = false;
       dictHasCheckedOnce = false;
       dictLastCheckResult = null;
 
-      document.getElementById('dictCounterBtn').textContent = (idx + 1) + ' / ' + total;
-      document.getElementById('dictBtnPrev').disabled = (idx <= 0);
-      document.getElementById('dictBtnNextNav').disabled = (idx >= total - 1);
+      const isSubRange = bounds.minIdx > 0 || bounds.maxIdx < total - 1;
+      document.getElementById('dictCounterBtn').textContent = isSubRange
+        ? ((idx + 1) + ' (' + (bounds.minIdx + 1) + '–' + (bounds.maxIdx + 1) + ')')
+        : ((idx + 1) + ' / ' + total);
+      document.getElementById('dictBtnPrev').disabled = (idx <= bounds.minIdx);
+      document.getElementById('dictBtnNextNav').disabled = (idx >= bounds.maxIdx);
+      syncDictRangeControlsUI();
+
+      const tsPill = document.getElementById('dictSegTsPill');
+      if (tsPill) tsPill.textContent = formatMmSsSec(seg.start) + '–' + formatMmSsSec(seg.end);
+      const fullSlider = document.getElementById('dictFullTrackSlider');
+      if (fullSlider) {
+        const minT = Number(ex.segments[bounds.minIdx].start) || 0;
+        const maxT = Math.max(minT + 1, Number(ex.segments[bounds.maxIdx].end) || (minT + 10));
+        const pct = Math.max(0, Math.min(1, ((Number(seg.start) || 0) - minT) / (maxT - minT)));
+        fullSlider.value = String(Math.round(pct * 1000));
+      }
 
       const dur = Math.max(0.5, (Number(seg.end) || 3) - (Number(seg.start) || 0));
       updateDictTimeAndScrubber(0, dur);
@@ -15256,7 +16151,8 @@
     function moveDictSegment(delta) {
       const ex = getActiveDictExercise();
       if (!ex || !ex.segments || ex.segments.length === 0) return;
-      const next = Math.max(0, Math.min(ex.segments.length - 1, (ex.currentIndex || 0) + delta));
+      const bounds = getActiveDictRangeBounds(ex);
+      const next = Math.max(bounds.minIdx, Math.min(bounds.maxIdx, (ex.currentIndex || 0) + delta));
       if (next === ex.currentIndex) return;
       ex.currentIndex = next;
       saveDictState();
@@ -15266,14 +16162,16 @@
     function goNextDictSegment() {
       const ex = getActiveDictExercise();
       if (!ex || !ex.segments) return;
-      if ((ex.currentIndex || 0) < ex.segments.length - 1) {
+      const bounds = getActiveDictRangeBounds(ex);
+      if ((ex.currentIndex || 0) < bounds.maxIdx) {
         ex.currentIndex += 1;
         saveDictState();
         renderDictCurrentSegment(true);
       } else {
         stopDictPlayback();
-        const doneCnt = ex.segments.filter(function(s) { return !!s.done; }).length;
-        showNotice('🏆 Chúc mừng! Bạn đã đi hết bài "' + ex.title + '" (' + doneCnt + '/' + ex.segments.length + ' câu chuẩn)!', 'success');
+        const slice = ex.segments.slice(bounds.minIdx, bounds.maxIdx + 1);
+        const doneCnt = slice.filter(function(s) { return !!s.done; }).length;
+        showNotice('🏆 Chúc mừng! Bạn đã hoàn thành phạm vi câu ' + (bounds.minIdx + 1) + '–' + (bounds.maxIdx + 1) + ' (' + doneCnt + '/' + slice.length + ' câu chuẩn)!', 'success');
       }
     }
 
@@ -19185,7 +20083,7 @@
     function switchTab(tabName) {
       closeBottomSheet();
       if (tabName !== 'vocab') stopAllVocabGames();
-      if (tabName !== 'dictation') stopDictPlayback();
+      if (tabName !== 'dictation') { stopDictPlayback(); stopDictPreviewPlayback(); }
       const mapBtns = {
         profile: 'tabBtnProfile',
         stats: 'tabBtnStats',
