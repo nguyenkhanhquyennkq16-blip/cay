@@ -611,9 +611,189 @@
       display: flex; align-items: center; justify-content: space-between;
       font-size: 11.5px; color: #880e4f; font-weight: 600; margin-bottom: 7px;
     }
-    .mood-picker-row { display: flex; align-items: center; gap: 6px; margin-bottom: 6px; }
+    .mood-composer-wrap { margin-bottom: 7px; }
+    .mood-picker-row { display: flex; align-items: center; gap: 6px; }
     .mood-picker-label { font-size: 11.5px; font-weight: 700; color: #880e4f; white-space: nowrap; flex-shrink: 0; }
-    .mood-picker-row select { flex: 1; padding: 6px 8px; font-size: 12px; font-weight: 600; }
+    .mood-input-group {
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      background: #ffffff;
+      border: 1.5px solid #f2bdd3;
+      border-radius: 11px;
+      padding: 3px 5px;
+      transition: border-color 0.15s, box-shadow 0.15s;
+    }
+    .mood-input-group:focus-within {
+      border-color: #ec407a;
+      box-shadow: 0 0 0 2.5px rgba(236, 64, 122, 0.12);
+    }
+    .mood-emoji-btn {
+      width: 32px;
+      height: 30px;
+      border: 1px solid #f5cde0;
+      border-radius: 8px;
+      background: #fff5f9;
+      font-size: 16px;
+      line-height: 1;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      padding: 0;
+      transition: transform 0.12s, background 0.14s, border-color 0.14s;
+    }
+    .mood-emoji-btn:hover,
+    .mood-emoji-btn.open {
+      background: #fce4ec;
+      border-color: #ec407a;
+    }
+    .mood-emoji-btn:active { transform: scale(0.92); }
+    .mood-text-input {
+      flex: 1;
+      min-width: 0;
+      border: none !important;
+      background: transparent !important;
+      padding: 5px 4px !important;
+      font-size: 12.5px !important;
+      font-weight: 700;
+      color: #202124;
+      outline: none;
+      box-shadow: none !important;
+    }
+    .mood-text-input::placeholder { font-weight: 500; color: #a78494; }
+    .mood-preset-btn {
+      width: 28px;
+      height: 30px;
+      border: none;
+      border-radius: 8px;
+      background: transparent;
+      color: #ad1457;
+      font-size: 12px;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      padding: 0;
+      transition: background 0.14s;
+    }
+    .mood-preset-btn:hover,
+    .mood-preset-btn.open { background: #fce4ec; }
+
+    .mood-tray {
+      display: none;
+      margin-top: 6px;
+      padding: 8px 9px;
+      border-radius: 12px;
+      background: #ffffff;
+      border: 1.5px solid #f4c2d7;
+      box-shadow: 0 5px 16px rgba(236, 64, 122, 0.11);
+    }
+    .mood-tray.open { display: block; }
+    .mood-tray-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      font-size: 11px;
+      font-weight: 800;
+      color: #880e4f;
+      margin-bottom: 6px;
+    }
+    .mood-emoji-grid {
+      display: grid;
+      grid-template-columns: repeat(9, 1fr);
+      gap: 4px;
+    }
+    .mood-emoji-opt {
+      height: 30px;
+      border: 1px solid transparent;
+      border-radius: 8px;
+      background: #fff9fc;
+      font-size: 16px;
+      line-height: 1;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0;
+      transition: transform 0.1s, background 0.12s, border-color 0.12s;
+    }
+    .mood-emoji-opt:hover {
+      background: #fce4ec;
+      border-color: #f48fb1;
+      transform: scale(1.1);
+    }
+    .mood-emoji-opt.active {
+      background: #fce4ec;
+      border-color: #ec407a;
+      box-shadow: 0 0 0 1.5px rgba(236, 64, 122, 0.25);
+    }
+    .mood-custom-emoji-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: 7px;
+      padding-top: 7px;
+      border-top: 1px dashed #f4d0e0;
+    }
+    .mood-custom-emoji-row input {
+      width: 90px;
+      padding: 4px 8px;
+      font-size: 13px;
+      text-align: center;
+      border-radius: 8px;
+    }
+    .mood-presets-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+    }
+    .mood-preset-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      border: 1px solid #f4c2d7;
+      background: #fff6f9;
+      color: #880e4f;
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 4px 9px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: background 0.14s, border-color 0.14s;
+    }
+    .mood-preset-chip:hover { background: #fce4ec; border-color: #ec407a; }
+    .mood-preset-chip.active {
+      background: #ec407a;
+      color: #ffffff;
+      border-color: #ec407a;
+    }
+    .mood-preset-del {
+      border: none;
+      background: rgba(136, 14, 79, 0.14);
+      color: inherit;
+      width: 15px;
+      height: 15px;
+      border-radius: 50%;
+      font-size: 9px;
+      font-weight: 800;
+      line-height: 1;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0;
+      margin-left: 2px;
+    }
+    .mood-preset-chip.active .mood-preset-del {
+      background: rgba(255, 255, 255, 0.28);
+    }
 
     .preview-wrap { display: none; margin: 6px 0; position: relative; }
     .preview-wrap img {
@@ -6485,6 +6665,361 @@
       margin-top: 2px;
     }
 
+    /* Chỉnh sửa inline cho Ghi chú gác lại lúc học */
+    .parking-edit-box {
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .parking-edit-row {
+      display: flex;
+      gap: 6px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+    .parking-edit-row select {
+      width: auto;
+      min-width: 118px;
+      padding: 6px 8px;
+      font-size: 12px;
+      font-weight: 700;
+    }
+    .parking-edit-row input[type="text"] {
+      flex: 1;
+      min-width: 160px;
+      padding: 7px 9px;
+      font-size: 13px;
+    }
+
+    /* Full Transcript 2 cột: Transcript tiếng Anh bên trái | Bản dịch tiếng Việt bên phải */
+    .dict-complete-banner {
+      display: none;
+      background: linear-gradient(135deg, #e8f5e9 0%, #fff0f6 100%);
+      border: 1.5px solid #81c784;
+      border-radius: 15px;
+      padding: 12px 14px;
+      margin-bottom: 12px;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .dict-complete-banner.show { display: flex; }
+    .dict-complete-title {
+      font-size: 14px;
+      font-weight: 800;
+      color: #1b5e20;
+      margin-bottom: 2px;
+    }
+    .dict-complete-sub {
+      font-size: 12px;
+      font-weight: 600;
+      color: #4e342e;
+    }
+
+    .dict-bilingual-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+    }
+    .dict-bilingual-head-cols {
+      display: none;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      padding: 8px 12px;
+      border-radius: 11px;
+      background: linear-gradient(90deg, #fce4ec 0%, #f3e5f5 100%);
+      color: #880e4f;
+      font-size: 12px;
+      font-weight: 800;
+      margin-bottom: 8px;
+    }
+    .dict-tr-side-row {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 8px;
+      background: #fffbfd;
+      border: 1.5px solid #f4d6e3;
+      border-left: 4px solid #f48fb1;
+      border-radius: 13px;
+      padding: 10px 12px;
+      transition: all 0.14s;
+    }
+    .dict-tr-side-row:hover {
+      background: #fff4f8;
+      border-color: #ec407a;
+    }
+    .dict-tr-side-row.current {
+      background: #fce4ec;
+      border-color: #ec407a;
+      border-left-color: #ad1457;
+    }
+    .dict-tr-side-row.done { border-left-color: #43a047; }
+    .dict-tr-col-en {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      min-width: 0;
+      cursor: pointer;
+    }
+    .dict-tr-col-vi {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 8px;
+      min-width: 0;
+      padding-top: 6px;
+      border-top: 1px dashed #f2c8da;
+    }
+    .dict-tr-vi-text {
+      flex: 1;
+      min-width: 0;
+      font-size: 13px;
+      font-weight: 600;
+      color: #5d3247;
+      line-height: 1.5;
+      word-break: break-word;
+    }
+    .dict-tr-vi-empty {
+      font-size: 12px;
+      color: #a48594;
+      font-style: italic;
+    }
+
+    /* Chế độ đọc liền mạch 2 cột (trái full English, phải full Vietnamese) */
+    .dict-article-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+    .dict-article-pane {
+      background: #fffbfd;
+      border: 1.5px solid #f4d6e3;
+      border-radius: 14px;
+      padding: 14px 16px;
+      max-height: 540px;
+      overflow-y: auto;
+      line-height: 1.75;
+      font-size: 14px;
+      color: #202124;
+    }
+    .dict-article-pane.vi-pane {
+      background: #fff8fb;
+      color: #4a2335;
+    }
+    .dict-article-pane-title {
+      font-size: 12px;
+      font-weight: 800;
+      color: #ad1457;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+      padding-bottom: 8px;
+      margin-bottom: 10px;
+      border-bottom: 1.5px solid #f5cde0;
+      position: sticky;
+      top: 0;
+      background: inherit;
+      z-index: 2;
+    }
+    .dict-inline-sent {
+      display: inline;
+      padding: 2px 3px;
+      border-radius: 5px;
+      cursor: pointer;
+      transition: background 0.14s, color 0.14s;
+    }
+    .dict-inline-sent:hover {
+      background: rgba(236, 64, 122, 0.12);
+    }
+    .dict-inline-sent.active-hl {
+      background: #fce4ec;
+      color: #880e4f;
+      font-weight: 700;
+      box-shadow: 0 0 0 1.5px rgba(236, 64, 122, 0.35);
+    }
+
+    /* Khung Câu hỏi Trắc nghiệm hiểu bài thông minh (Mid-Dictation Comprehension Quiz) */
+    .dict-quiz-card {
+      display: none;
+      margin-top: 12px;
+      margin-bottom: 12px;
+      padding: 15px 16px;
+      border-radius: 17px;
+      background: linear-gradient(155deg, #fffdf9 0%, #fff3f8 60%, #f3f6ff 100%);
+      border: 2px solid #ec407a;
+      box-shadow: 0 8px 24px rgba(216, 27, 96, 0.16);
+      animation: popIn 0.2s ease-out;
+    }
+    .dict-quiz-card.show { display: block; }
+    .dict-stage-card.dark-mode .dict-quiz-card {
+      background: linear-gradient(155deg, #272d3a 0%, #1f2430 100%);
+      border-color: #60a5fa;
+      color: #f1f5f9;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.42);
+    }
+    .dict-quiz-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 9px;
+    }
+    .dict-quiz-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: #ec407a;
+      color: #ffffff;
+      font-size: 11px;
+      font-weight: 800;
+    }
+    .dict-stage-card.dark-mode .dict-quiz-badge {
+      background: #2563eb;
+    }
+    .dict-quiz-qtext {
+      font-size: 15px;
+      font-weight: 800;
+      color: #2d1f26;
+      line-height: 1.48;
+      margin-bottom: 11px;
+    }
+    .dict-stage-card.dark-mode .dict-quiz-qtext { color: #f8fafc; }
+    .dict-quiz-opts {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 8px;
+      margin-bottom: 11px;
+    }
+    .dict-quiz-opt {
+      width: 100%;
+      text-align: left;
+      padding: 10px 12px;
+      border-radius: 12px;
+      border: 1.5px solid #f2bdd3;
+      background: #ffffff;
+      color: #202124;
+      font-size: 13.5px;
+      font-weight: 700;
+      line-height: 1.4;
+      cursor: pointer;
+      display: flex;
+      align-items: flex-start;
+      gap: 9px;
+      transition: all 0.14s;
+    }
+    .dict-quiz-opt:hover:not(:disabled) {
+      border-color: #ec407a;
+      background: #fff5f9;
+      transform: translateY(-1px);
+    }
+    .dict-stage-card.dark-mode .dict-quiz-opt {
+      background: #1b2029;
+      border-color: #3d4658;
+      color: #e2e8f0;
+    }
+    .dict-stage-card.dark-mode .dict-quiz-opt:hover:not(:disabled) {
+      border-color: #60a5fa;
+      background: #262e3d;
+    }
+    .dict-quiz-opt.correct {
+      background: #e8f5e9 !important;
+      border-color: #43a047 !important;
+      color: #1b5e20 !important;
+    }
+    .dict-quiz-opt.wrong {
+      background: #ffebee !important;
+      border-color: #e53935 !important;
+      color: #b71c1c !important;
+    }
+    .dict-stage-card.dark-mode .dict-quiz-opt.correct {
+      background: #173124 !important;
+      border-color: #22c55e !important;
+      color: #dcfce7 !important;
+    }
+    .dict-stage-card.dark-mode .dict-quiz-opt.wrong {
+      background: #381b20 !important;
+      border-color: #f87171 !important;
+      color: #fecaca !important;
+    }
+    .dict-quiz-explain {
+      display: none;
+      padding: 10px 12px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.9);
+      border: 1px dashed #f48fb1;
+      font-size: 12.5px;
+      line-height: 1.5;
+      color: #3a1f2d;
+      margin-bottom: 10px;
+    }
+    .dict-quiz-explain.show { display: block; }
+    .dict-stage-card.dark-mode .dict-quiz-explain {
+      background: #181c24;
+      border-color: #475569;
+      color: #cbd5e1;
+    }
+    .dict-quiz-score-pill {
+      display: none;
+      font-family: 'SF Mono', 'Consolas', 'Courier New', monospace;
+      font-size: 11px;
+      font-weight: 800;
+      padding: 4px 9px;
+      border-radius: 999px;
+      background: #e8f5e9;
+      color: #2e7d32;
+      border: 1px solid #a5d6a7;
+      white-space: nowrap;
+    }
+    .dict-quiz-score-pill.show { display: inline-flex; align-items: center; gap: 4px; }
+    .dict-stage-card.dark-mode .dict-quiz-score-pill {
+      background: rgba(34, 197, 94, 0.18);
+      color: #86efac;
+      border-color: rgba(34, 197, 94, 0.35);
+    }
+
+    /* Panel quản lý / dán Quiz AI tùy chỉnh */
+    .dict-quiz-bank-panel {
+      display: none;
+      background: linear-gradient(155deg, #ffffff 0%, #f5f7ff 100%);
+      border: 1.5px solid #9fa8da;
+      border-radius: 17px;
+      padding: 14px 15px;
+      margin-bottom: 12px;
+      box-shadow: 0 6px 20px rgba(63, 81, 181, 0.1);
+    }
+    .dict-quiz-bank-panel.open { display: block; }
+
+    @media (min-width: 768px) {
+      .dict-bilingual-head-cols { display: grid; }
+      .dict-tr-side-row {
+        grid-template-columns: 1fr 1fr;
+        gap: 16px;
+        align-items: start;
+      }
+      .dict-tr-col-vi {
+        padding-top: 0;
+        border-top: none;
+        padding-left: 14px;
+        border-left: 1.5px dashed #f2c8da;
+      }
+      .dict-article-grid {
+        grid-template-columns: 1fr 1fr;
+        gap: 16px;
+      }
+      .dict-quiz-opts {
+        grid-template-columns: 1fr 1fr;
+        gap: 10px;
+      }
+    }
+
     @media (min-width: 768px) {
       body {
         padding: 20px 28px;
@@ -7630,15 +8165,47 @@
           <span>📸 Check-in góc học tập (<b id="currentSlot10Label">--:--</b>)</span>
         </div>
 
-        <div class="mood-picker-row">
-          <span class="mood-picker-label">💭 Tâm trạng:</span>
-          <select id="quickMoodSelect" onchange="syncMood('quick')">
-            <option value="✨ Rất tập trung">✨ Rất tập trung</option>
-            <option value="🌸 Vui vẻ & ổn định">🌸 Vui vẻ & ổn định</option>
-            <option value="🔥 Năng suất cao">🔥 Năng suất cao</option>
-            <option value="☕ Hơi mệt nhưng cố gắng">☕ Hơi mệt nhưng cố gắng</option>
-            <option value="🌧️ Hơi xao nhãng">🌧️ Hơi xao nhãng</option>
-          </select>
+        <div class="mood-composer-wrap">
+          <div class="mood-picker-row">
+            <span class="mood-picker-label">💭 Tâm trạng:</span>
+            <div class="mood-input-group">
+              <button type="button" id="quickMoodEmojiBtn" class="mood-emoji-btn" title="Chọn emoji tâm trạng" onclick="toggleMoodTray('quick', 'emoji')">✨</button>
+              <input
+                type="text"
+                id="quickMoodTextInput"
+                class="mood-text-input"
+                value="Rất tập trung"
+                maxlength="60"
+                placeholder="Tự ghi tâm trạng của bạn..."
+                oninput="onMoodInputChanged('quick')"
+              />
+              <button type="button" id="quickMoodPresetBtn" class="mood-preset-btn" title="Chọn nhanh tâm trạng gợi ý / đã lưu" onclick="toggleMoodTray('quick', 'presets')">▾</button>
+            </div>
+          </div>
+
+          <div id="quickMoodEmojiTray" class="mood-tray">
+            <div class="mood-tray-head">
+              <span>😊 Chọn emoji tâm trạng</span>
+              <button type="button" class="btn-link-tag" style="padding:0;font-size:11px;" onclick="closeAllMoodTrays()">✕ Đóng</button>
+            </div>
+            <div id="quickMoodEmojiGrid" class="mood-emoji-grid"></div>
+            <div class="mood-custom-emoji-row">
+              <span style="font-size:11px;font-weight:700;color:#8d6374;">Hoặc nhập emoji khác:</span>
+              <input type="text" id="quickCustomEmojiInp" maxlength="8" placeholder="VD: 🍓" oninput="applyCustomEmojiFromInput('quick', this)" />
+              <button type="button" class="btn-link-tag" style="font-size:11px;margin-left:auto;color:#8d6374;" onclick="selectMoodEmoji('quick', '')">Bỏ emoji</button>
+            </div>
+          </div>
+
+          <div id="quickMoodPresetTray" class="mood-tray">
+            <div class="mood-tray-head">
+              <span>✨ Tâm trạng gợi ý & của bạn</span>
+              <div style="display:flex;gap:8px;align-items:center;">
+                <button type="button" class="btn-link-tag" style="padding:0;font-size:11px;" onclick="saveCurrentMoodAsPreset('quick')">＋ Lưu mẫu này</button>
+                <button type="button" class="btn-link-tag" style="padding:0;font-size:11px;" onclick="closeAllMoodTrays()">✕</button>
+              </div>
+            </div>
+            <div id="quickMoodPresetWrap" class="mood-presets-wrap"></div>
+          </div>
         </div>
 
         <input type="text" id="quickNoteInput" placeholder="Ghi nhật ký ngắn (VD: Xong Passage 1...)" style="margin-bottom:6px;" />
@@ -7707,13 +8274,47 @@
           <label style="margin:0;">🌸 Nhật ký cuối ngày (<span id="diaryDateLabel">Hôm nay</span>)</label>
           <button type="button" id="diaryStartTimePill" class="diary-start-time-pill empty" title="Thời gian bắt đầu viết nhật ký ngày này (bấm để chỉnh giờ nếu muốn)" onclick="editDiaryStartTime()">🕒 Tự ghi giờ khi bắt đầu viết</button>
         </div>
-        <select id="moodSelect" onchange="syncMood('diary')" style="margin-bottom:7px;">
-          <option value="✨ Rất tập trung">✨ Rất tập trung</option>
-          <option value="🌸 Vui vẻ & ổn định">🌸 Vui vẻ & ổn định</option>
-          <option value="🔥 Năng suất cao">🔥 Năng suất cao</option>
-          <option value="☕ Hơi mệt nhưng cố gắng">☕ Hơi mệt nhưng cố gắng</option>
-          <option value="🌧️ Hơi xao nhãng">🌧️ Hơi xao nhãng</option>
-        </select>
+        <div class="mood-composer-wrap">
+          <div class="mood-picker-row">
+            <div class="mood-input-group">
+              <button type="button" id="diaryMoodEmojiBtn" class="mood-emoji-btn" title="Chọn emoji tâm trạng" onclick="toggleMoodTray('diary', 'emoji')">✨</button>
+              <input
+                type="text"
+                id="diaryMoodTextInput"
+                class="mood-text-input"
+                value="Rất tập trung"
+                maxlength="60"
+                placeholder="Tự ghi tâm trạng hôm nay..."
+                oninput="onMoodInputChanged('diary')"
+              />
+              <button type="button" id="diaryMoodPresetBtn" class="mood-preset-btn" title="Chọn nhanh tâm trạng gợi ý / đã lưu" onclick="toggleMoodTray('diary', 'presets')">▾</button>
+            </div>
+          </div>
+
+          <div id="diaryMoodEmojiTray" class="mood-tray">
+            <div class="mood-tray-head">
+              <span>😊 Chọn emoji tâm trạng</span>
+              <button type="button" class="btn-link-tag" style="padding:0;font-size:11px;" onclick="closeAllMoodTrays()">✕ Đóng</button>
+            </div>
+            <div id="diaryMoodEmojiGrid" class="mood-emoji-grid"></div>
+            <div class="mood-custom-emoji-row">
+              <span style="font-size:11px;font-weight:700;color:#8d6374;">Hoặc nhập emoji khác:</span>
+              <input type="text" id="diaryCustomEmojiInp" maxlength="8" placeholder="VD: 🍓" oninput="applyCustomEmojiFromInput('diary', this)" />
+              <button type="button" class="btn-link-tag" style="font-size:11px;margin-left:auto;color:#8d6374;" onclick="selectMoodEmoji('diary', '')">Bỏ emoji</button>
+            </div>
+          </div>
+
+          <div id="diaryMoodPresetTray" class="mood-tray">
+            <div class="mood-tray-head">
+              <span>✨ Tâm trạng gợi ý & của bạn</span>
+              <div style="display:flex;gap:8px;align-items:center;">
+                <button type="button" class="btn-link-tag" style="padding:0;font-size:11px;" onclick="saveCurrentMoodAsPreset('diary')">＋ Lưu mẫu này</button>
+                <button type="button" class="btn-link-tag" style="padding:0;font-size:11px;" onclick="closeAllMoodTrays()">✕</button>
+              </div>
+            </div>
+            <div id="diaryMoodPresetWrap" class="mood-presets-wrap"></div>
+          </div>
+        </div>
         <textarea id="dailySummaryInput" oninput="onDiarySummaryInputChange()" placeholder="Hôm nay bạn đã hoàn thành những gì, rút kinh nghiệm gì cho ngày mai?"></textarea>
         <button id="btnSaveSummary" class="btn btn-start" style="margin-top:7px;" onclick="submitDailySummary()">
           💾 Lưu Nhật ký cuối ngày
@@ -8408,6 +9009,8 @@
           <button id="dictTabBtnTranscript" class="dict-mode-btn" onclick="switchDictView('transcript')">📜 Full Transcript</button>
         </div>
         <div class="dict-top-actions">
+          <button type="button" id="dictQuizToggleBtn" class="dict-toggle-pill active" title="Bật/tắt tự động xuất hiện câu hỏi trắc nghiệm hiểu bài thông minh ở giữa đoạn băng" onclick="toggleDictQuizEnabled()">🧠 Quiz hiểu bài: Bật</button>
+          <button type="button" id="dictQuizBankBtn" class="dict-toggle-pill" title="Test câu hỏi hiểu bài ngay hoặc tạo/dán bộ câu hỏi siêu khôn từ AI" onclick="toggleDictQuizBankPanel()">🎯 Tạo / Test Quiz</button>
           <button type="button" id="dictAssistToggleBtn" class="dict-toggle-pill" title="Dán Transcript và/hoặc Bản dịch từ AI của bạn để hỗ trợ bài nghe này" onclick="toggleDictAssistPanel()">📝 Dán Script + Dịch</button>
           <button type="button" id="dictEnterModeBtn" class="dict-toggle-pill" title="Chế độ phím Enter: Bấm để đổi giữa Chấm rồi qua câu hoặc Enter qua câu nhanh" onclick="toggleDictQuickEnter()">⏩ Enter: Chuẩn</button>
           <button type="button" id="dictThemeToggleBtn" class="btn-mini btn-mini-soft" onclick="toggleDictDarkMode()">🌙 Chế độ tối</button>
@@ -8480,6 +9083,36 @@
         </div>
       </div>
 
+      <!-- Khung Quản lý / Tạo & Test nhanh Câu hỏi hiểu bài (Multiple Choice thông minh) -->
+      <div id="dictQuizBankPanel" class="dict-quiz-bank-panel">
+        <div class="srec-section-head" style="margin-bottom:8px;">
+          <span class="srec-section-title" style="color:#283593;">🧠 Trắc nghiệm hiểu bài thông minh (giữa đoạn băng)</span>
+          <div class="srec-head-actions">
+            <button type="button" class="btn-mini btn-mini-primary" onclick="triggerManualDictQuizNow()">⚡ Test 1 câu ngay</button>
+            <button type="button" class="btn-mini btn-mini-soft" onclick="toggleDictQuizBankPanel(false)">✕ Đóng</button>
+          </div>
+        </div>
+        <div style="font-size:12px;color:#4a3d5c;line-height:1.45;margin-bottom:9px;">
+          Mặc định web tự chọn các vị trí ngẫu nhiên trong bài và sinh câu hỏi thông minh (<b>bẫy đổi ý IELTS, mạch đại từ, lý do/mục đích, bẫy số liệu, thái độ người nói, kiểm tra hiểu nghĩa</b>).
+          Nếu muốn câu hỏi xoáy sâu cấp độ IELTS Part 3–4, bạn có thể bấm tạo tự động bằng Groq/OpenAI Key hoặc copy gửi AI rồi dán vào dưới đây:
+        </div>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px;">
+          <button type="button" id="btnGenAiDictQuiz" class="btn-mini btn-mini-primary" onclick="generateAiQuizzesForActiveDict()">🤖 Tạo 4 câu siêu khôn bằng AI Key</button>
+          <button type="button" class="btn-mini btn-mini-soft" onclick="copyDictScriptForQuizAi()">📋 Copy Script + Prompt tạo Quiz gửi AI</button>
+          <button type="button" class="btn-mini btn-mini-soft" style="color:#c62828;" onclick="clearCustomDictQuizzes()">🗑️ Xóa Quiz dán</button>
+        </div>
+        <textarea
+          id="dictQuizPasteInput"
+          class="dict-assist-textarea"
+          style="min-height:105px;margin-bottom:8px;border-color:#c5cae9;"
+          placeholder='(Tùy chọn) Dán JSON câu hỏi do Gemini/ChatGPT tạo vào đây rồi bấm "Lưu bộ Quiz AI"...&#10;VD: [{"afterSentence": 5, "question": "...", "options": ["A...", "B...", "C...", "D..."], "correctIndex": 1, "explanation": "..."}]'
+        ></textarea>
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;">
+          <span id="dictQuizBankStatus" style="font-size:11.5px;font-weight:700;color:#3949ab;">✨ Đang bật bộ sinh câu hỏi thông minh tự động</span>
+          <button type="button" class="btn-mini btn-mini-primary" onclick="importPastedDictQuizzes()">💾 Lưu bộ Quiz AI vào bài này</button>
+        </div>
+      </div>
+
       <!-- View 1: Dictation Practice -->
       <div id="dictPracticeView">
         <div id="dictStageCard" class="dict-stage-card">
@@ -8488,6 +9121,7 @@
               <button id="dictBtnPrev" class="dict-nav-arrow" title="Câu trước (Alt + ←)" onclick="moveDictSegment(-1)">←</button>
               <button id="dictCounterBtn" class="dict-counter-btn" title="Bấm để nhảy tới câu bất kỳ" onclick="jumpToDictSegmentPrompt()">1 / 1</button>
               <button id="dictBtnNextNav" class="dict-nav-arrow" title="Câu tiếp (Alt + →)" onclick="moveDictSegment(1)">→</button>
+              <span id="dictQuizScorePill" class="dict-quiz-score-pill" title="Điểm trắc nghiệm hiểu bài trong bài nghe này">🧠 0/0</span>
             </div>
 
             <div class="dict-nav-group">
@@ -8618,6 +9252,24 @@
             </div>
           </div>
 
+          <!-- Khung Câu hỏi Trắc nghiệm hiểu bài bất ngờ giữa đoạn băng -->
+          <div id="dictQuizCard" class="dict-quiz-card">
+            <div class="dict-quiz-top">
+              <span id="dictQuizBadge" class="dict-quiz-badge">🧠 Kiểm tra hiểu bài</span>
+              <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;">
+                <button type="button" class="dict-seek-mini" onclick="replayDictQuizEvidenceAudio()">🎧 Nghe lại đoạn liên quan</button>
+                <button type="button" class="dict-seek-mini" onclick="dismissDictQuizAndContinue()">Bỏ qua ▸</button>
+              </div>
+            </div>
+            <div id="dictQuizQuestion" class="dict-quiz-qtext"></div>
+            <div id="dictQuizOptions" class="dict-quiz-opts"></div>
+            <div id="dictQuizExplain" class="dict-quiz-explain"></div>
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;">
+              <span id="dictQuizHintMeta" style="font-size:11px;opacity:0.78;font-weight:700;">💡 Bấm phím 1–4 (hoặc A–D) để chọn đáp án</span>
+              <button type="button" id="dictQuizContinueBtn" class="dict-btn dict-btn-next" style="display:none;" onclick="dismissDictQuizAndContinue()">Tiếp tục chép câu tiếp →<kbd class="fc-kbd">Enter</kbd></button>
+            </div>
+          </div>
+
           <div class="fc-shortcut-legend" style="margin-top:12px;">
             ⌨️ Phím tắt Nghe chép:
             <kbd>Ctrl</kbd> Lặp đoạn băng (<span id="dictLegendRepVal">5</span> lần) •
@@ -8628,21 +9280,44 @@
         </div>
       </div>
 
-      <!-- View 2: Full Transcript -->
+      <!-- View 2: Full Transcript & Bản dịch song song 2 cột (Trái: Transcript | Phải: Bản dịch) -->
       <div id="dictTranscriptView" style="display:none;">
         <div class="card">
+          <div id="dictCompleteBanner" class="dict-complete-banner">
+            <div>
+              <div id="dictCompleteTitle" class="dict-complete-title">🏆 Tuyệt vời! Bạn đã hoàn thành toàn bộ bài nghe!</div>
+              <div id="dictCompleteSub" class="dict-complete-sub">Xem đối chiếu toàn bộ Transcript bên trái và Bản dịch tiếng Việt bên phải để củng cố kiến thức nhé.</div>
+            </div>
+            <div style="display:flex;gap:6px;flex-wrap:wrap;">
+              <button type="button" class="btn-mini btn-mini-primary" onclick="toggleDictFullAudioPlayback()">🔊 Nghe lại cả bài</button>
+              <button type="button" class="btn-mini btn-mini-soft" onclick="restartDictationFromBeginning()">🔄 Chép lại từ đầu</button>
+            </div>
+          </div>
+
           <div class="srec-section-head">
-            <span id="dictFullTrTitle" class="srec-section-title">📜 Toàn bộ phụ đề bài nghe</span>
+            <span id="dictFullTrTitle" class="srec-section-title">📜 Full Transcript & Bản dịch song song</span>
             <div class="srec-head-actions">
-              <button type="button" class="btn-mini btn-mini-primary" onclick="toggleDictAssistPanel(true)">📝 Dán Script + Dịch AI</button>
+              <button type="button" id="btnDictPlayFullAll" class="btn-mini btn-mini-primary" onclick="toggleDictFullAudioPlayback()">▶ Nghe cả bài</button>
+              <button type="button" class="btn-mini btn-mini-soft" onclick="toggleDictAssistPanel(true)">📝 Dán Script + Dịch AI</button>
               <button id="btnDictTranslateAll" class="btn-mini btn-mini-soft" onclick="translateAllActiveDictSegments(true)">🌐 Tự dịch toàn bộ</button>
               <button class="btn-mini btn-mini-soft" onclick="openAddDictSegmentSheet()">＋ Thêm đoạn</button>
               <button class="btn-mini btn-mini-soft" onclick="exportActiveDictationSrt()">⬇️ Tải .SRT</button>
             </div>
           </div>
-          <div style="font-size:11.5px;color:#8d6374;margin-bottom:9px;">
-            👆 Chạm vào bất kỳ câu nào để nhảy tới luyện chép ngay • Bấm ✏️ để chỉnh sửa chữ hoặc mốc thời gian nếu AI nhận diện lệch.
+
+          <div class="dict-bilingual-toolbar">
+            <div class="dict-mode-tabs">
+              <button type="button" id="dictTrLayoutSplitBtn" class="dict-mode-btn active" onclick="setDictTranscriptLayout('split')">📑 Song song từng câu (Trái | Phải)</button>
+              <button type="button" id="dictTrLayoutArticleBtn" class="dict-mode-btn" onclick="setDictTranscriptLayout('article')">📖 Đọc liền mạch 2 cột</button>
+            </div>
+            <span style="font-size:11.5px;color:#8d6374;">👆 Chạm câu tiếng Anh để nghe / luyện chép • Chạm bản dịch để sửa nhanh</span>
           </div>
+
+          <div id="dictBilingualColHeads" class="dict-bilingual-head-cols">
+            <span>🇬🇧 FULL TRANSCRIPT (TIẾNG ANH)</span>
+            <span>🇻🇳 BẢN DỊCH TIẾNG VIỆT</span>
+          </div>
+
           <div id="dictFullTranscriptList" class="dict-transcript-list"></div>
         </div>
       </div>
@@ -15122,6 +15797,8 @@
       autoPlayNext: true,
       showImmediate: true,
       quickEnterNext: false,   // false: Enter chấm -> đúng/lần 2 chưa sửa qua câu; true: Enter qua câu nhanh
+      quizEnabled: true,       // Tự động đặt câu hỏi trắc nghiệm hiểu bài thông minh giữa đoạn băng
+      transcriptLayout: 'split', // 'split' (song song từng câu Trái|Phải) | 'article' (đọc liền mạch 2 cột)
       darkMode: false,
       engine: 'whisper_local_en',
       groqKey: '',
@@ -15257,6 +15934,17 @@
         entBtn.classList.toggle('active', qMode);
         entBtn.textContent = qMode ? '⏩ Enter: Qua câu ngay' : '⏩ Enter: Chấm → Qua câu';
       }
+      const qzBtn = document.getElementById('dictQuizToggleBtn');
+      if (qzBtn) {
+        const qOn = dictPrefs.quizEnabled !== false;
+        qzBtn.classList.toggle('active', qOn);
+        qzBtn.textContent = qOn ? '🧠 Quiz hiểu bài: Bật' : '🧠 Quiz hiểu bài: Tắt';
+      }
+      const laySplit = document.getElementById('dictTrLayoutSplitBtn');
+      const layArt = document.getElementById('dictTrLayoutArticleBtn');
+      const isArt = dictPrefs.transcriptLayout === 'article';
+      if (laySplit) laySplit.classList.toggle('active', !isArt);
+      if (layArt) layArt.classList.toggle('active', isArt);
 
       const engSel = document.getElementById('dictEngineSelect');
       if (engSel && dictPrefs.engine) engSel.value = dictPrefs.engine;
@@ -17004,6 +17692,11 @@
         }
       }
 
+      hideDictQuizCard();
+      dictExerciseCompletedBannerVisible = false;
+      ensureDictQuizCheckpointsForExercise(ex);
+      updateDictQuizScoreUI();
+      updateDictQuizBankStatusUI();
       renderDictCurrentSegment(!!autoPlayFirst);
       renderDictFullTranscript();
     }
@@ -17021,6 +17714,9 @@
       if ('speechSynthesis' in window) {
         try { window.speechSynthesis.cancel(); } catch (e) {}
       }
+      dictFullPlayActive = false;
+      const fullBtn = document.getElementById('btnDictPlayFullAll');
+      if (fullBtn) fullBtn.textContent = '▶ Nghe cả bài';
       updateDictPlayButtonUI(false);
       updateDictRepeatBadgeUI();
     }
@@ -18077,19 +18773,55 @@
       renderDictCurrentSegment(true);
     }
 
-    function goNextDictSegment() {
+    function goNextDictSegment(bypassQuizCheck) {
       const ex = getActiveDictExercise();
       if (!ex || !ex.segments) return;
+      const curIdx = ex.currentIndex || 0;
       const bounds = getActiveDictRangeBounds(ex);
-      if ((ex.currentIndex || 0) < bounds.maxIdx) {
-        ex.currentIndex += 1;
+
+      // Kiểm tra xem tại câu vừa hoàn thành có điểm dừng Quiz hiểu bài thông minh không
+      if (!bypassQuizCheck && dictPrefs.quizEnabled !== false && shouldTriggerDictQuizAt(ex, curIdx)) {
+        const qObj = getOrBuildDictQuizAt(ex, curIdx);
+        if (qObj) {
+          showDictQuizCard(qObj, curIdx >= bounds.maxIdx);
+          return;
+        }
+      }
+
+      if (curIdx < bounds.maxIdx) {
+        ex.currentIndex = curIdx + 1;
         saveDictState();
         renderDictCurrentSegment(true);
       } else {
-        stopDictPlayback();
-        const slice = ex.segments.slice(bounds.minIdx, bounds.maxIdx + 1);
-        const doneCnt = slice.filter(function(s) { return !!s.done; }).length;
-        showNotice('🏆 Chúc mừng! Bạn đã hoàn thành phạm vi câu ' + (bounds.minIdx + 1) + '–' + (bounds.maxIdx + 1) + ' (' + doneCnt + '/' + slice.length + ' câu chuẩn)!', 'success');
+        finishDictationAndOpenBilingualTranscript(ex, bounds);
+      }
+    }
+
+    function finishDictationAndOpenBilingualTranscript(ex, bounds) {
+      stopDictPlayback();
+      const slice = ex.segments.slice(bounds.minIdx, bounds.maxIdx + 1);
+      const doneCnt = slice.filter(function(s) { return !!s.done; }).length;
+      const qStats = getExerciseQuizStats(ex);
+      const quizSuffix = qStats.total > 0 ? (' • 🧠 Hiểu bài: ' + qStats.correct + '/' + qStats.total) : '';
+
+      dictExerciseCompletedBannerVisible = true;
+      const bannerTitle = document.getElementById('dictCompleteTitle');
+      const bannerSub = document.getElementById('dictCompleteSub');
+      if (bannerTitle) {
+        bannerTitle.textContent = '🏆 Hoàn thành bài nghe! (' + doneCnt + '/' + slice.length + ' câu chuẩn' + quizSuffix + ')';
+      }
+      if (bannerSub) {
+        bannerSub.textContent = 'Bản Transcript đầy đủ (trái) và Bản dịch tiếng Việt (phải) đã sẵn sàng để bạn đọc đối chiếu & nghe lại cả bài!';
+      }
+
+      // Chuyển sang màn hình Full Transcript 2 cột (Trái: Transcript | Phải: Bản dịch)
+      switchDictView('transcript');
+      showNotice('🏆 Hoàn thành trọn bài! Đã mở Full Transcript (trái) & Bản dịch (phải)' + quizSuffix, 'success');
+
+      // Tự dịch nền bất kỳ câu nào chưa có bản dịch để cột bên phải đầy đủ 100%
+      const hasMissingVi = ex.segments.some(function(sg) { return sg && sg.text && !String(sg.translation || '').trim(); });
+      if (hasMissingVi) {
+        translateExerciseSegmentsInBackground(ex.id, false);
       }
     }
 
@@ -18455,43 +19187,1047 @@
 
     // ==================== FULL TRANSCRIPT VIEW & EDITING / EXPORT .SRT ====================
 
+    let dictExerciseCompletedBannerVisible = false;
+    let dictFullPlayActive = false;
+    let dictQuizActive = false;
+    let dictActiveQuizObj = null;
+    let dictActiveQuizAnswered = false;
+    let dictActiveQuizFinishAfter = false;
+
+    function setDictTranscriptLayout(layoutName) {
+      dictPrefs.transcriptLayout = (layoutName === 'article') ? 'article' : 'split';
+      saveDictPrefs();
+      applyDictPrefsToUI();
+      renderDictFullTranscript();
+    }
+
+    function restartDictationFromBeginning() {
+      const ex = getActiveDictExercise();
+      if (!ex || !ex.segments || ex.segments.length === 0) return;
+      const bounds = getActiveDictRangeBounds(ex);
+      ex.currentIndex = bounds.minIdx;
+      ex.quizTriggeredMap = {};
+      ex.quizStats = { correct: 0, total: 0 };
+      dictExerciseCompletedBannerVisible = false;
+      ensureDictQuizCheckpointsForExercise(ex, true);
+      saveDictState();
+      updateDictQuizScoreUI();
+      switchDictView('practice');
+      renderDictCurrentSegment(true);
+    }
+
+    function editTranscriptSegmentTranslation(idx) {
+      const ex = getActiveDictExercise();
+      if (!ex || !ex.segments[idx]) return;
+      const seg = ex.segments[idx];
+      const next = prompt('Sửa bản dịch tiếng Việt cho câu #' + (idx + 1) + ':\n"' + seg.text + '"', seg.translation || '');
+      if (next === null) return;
+      seg.translation = next.trim();
+      seg.translationEdited = true;
+      saveDictState();
+      renderDictFullTranscript();
+    }
+
+    function highlightTranscriptActiveRow(activeIdx) {
+      document.querySelectorAll('.dict-tr-side-row, .dict-inline-sent').forEach(function(el) {
+        const rowIdx = Number(el.dataset.segIdx);
+        el.classList.toggle('active-hl', rowIdx === activeIdx);
+        if (el.classList.contains('dict-tr-side-row')) {
+          el.classList.toggle('current', rowIdx === activeIdx);
+        }
+      });
+    }
+
+    function toggleDictFullAudioPlayback() {
+      const ex = getActiveDictExercise();
+      const player = document.getElementById('dictAudioPlayer');
+      const btn = document.getElementById('btnDictPlayFullAll');
+      if (!ex || !ex.segments || ex.segments.length === 0) return;
+
+      if (dictFullPlayActive) {
+        stopDictPlayback();
+        return;
+      }
+
+      stopDictPlayback();
+      dictFullPlayActive = true;
+      if (btn) btn.textContent = '⏸ Dừng nghe cả bài';
+
+      const myToken = ++dictTtsLoopToken;
+      if (ex.hasAudioBlob && player && player.src) {
+        player.playbackRate = Number(dictPrefs.playbackRate) || 1;
+        try { player.currentTime = Math.max(0, Number(ex.segments[0].start) || 0); } catch (e) {}
+        const prom = player.play();
+        if (prom && typeof prom.catch === 'function') {
+          prom.catch(function() { stopDictPlayback(); });
+        }
+        const monitorFull = function() {
+          if (!dictFullPlayActive || myToken !== dictTtsLoopToken) return;
+          const t = player.currentTime || 0;
+          let foundIdx = -1;
+          for (let i = 0; i < ex.segments.length; i++) {
+            if (t >= (ex.segments[i].start || 0) - 0.15 && t <= (ex.segments[i].end || 999999) + 0.15) {
+              foundIdx = i;
+              break;
+            }
+          }
+          if (foundIdx !== -1) highlightTranscriptActiveRow(foundIdx);
+          if (player.ended) {
+            stopDictPlayback();
+            return;
+          }
+          dictRafMonitorId = requestAnimationFrame(monitorFull);
+        };
+        dictRafMonitorId = requestAnimationFrame(monitorFull);
+      } else {
+        // Đọc lần lượt bằng giọng TTS cho bài mẫu không có file audio
+        let cursor = 0;
+        const speakNext = function() {
+          if (!dictFullPlayActive || myToken !== dictTtsLoopToken || cursor >= ex.segments.length) {
+            stopDictPlayback();
+            return;
+          }
+          highlightTranscriptActiveRow(cursor);
+          const text = ex.segments[cursor].text || '';
+          cursor += 1;
+          if (!('speechSynthesis' in window) || !text) {
+            setTimeout(speakNext, 400);
+            return;
+          }
+          try {
+            window.speechSynthesis.cancel();
+            const u = new SpeechSynthesisUtterance(text);
+            u.lang = ex.lang || vocabPrefs.lang || 'en-GB';
+            u.rate = Number(dictPrefs.playbackRate) || 1;
+            u.onend = function() {
+              if (dictFullPlayActive && myToken === dictTtsLoopToken) setTimeout(speakNext, 250);
+            };
+            u.onerror = function() { stopDictPlayback(); };
+            window.speechSynthesis.speak(u);
+          } catch (e) { stopDictPlayback(); }
+        };
+        speakNext();
+      }
+    }
+
     function renderDictFullTranscript() {
       const listEl = document.getElementById('dictFullTranscriptList');
       const titleEl = document.getElementById('dictFullTrTitle');
+      const bannerEl = document.getElementById('dictCompleteBanner');
+      const colHeadsEl = document.getElementById('dictBilingualColHeads');
       const ex = getActiveDictExercise();
       if (!listEl || !ex) return;
-      if (titleEl) titleEl.textContent = '📜 ' + ex.title + ' (' + ex.segments.length + ' đoạn)';
+
+      const doneTotal = ex.segments.filter(function(s) { return !!s.done; }).length;
+      if (titleEl) {
+        titleEl.textContent = '📜 ' + ex.title + ' (' + doneTotal + '/' + ex.segments.length + ' câu)';
+      }
+      if (bannerEl) {
+        const allDone = ex.segments.length > 0 && doneTotal >= ex.segments.length;
+        bannerEl.classList.toggle('show', !!(dictExerciseCompletedBannerVisible || allDone));
+      }
+
+      const isArticle = dictPrefs.transcriptLayout === 'article';
+      if (colHeadsEl) colHeadsEl.style.display = isArticle ? 'none' : '';
 
       const fmt = function(s) {
         const sec = Math.max(0, Math.floor(Number(s) || 0));
         return Math.floor(sec / 60) + ':' + pad(sec % 60);
       };
 
+      // CHẾ ĐỘ 2: Đọc liền mạch 2 cột (Trái: toàn bộ bài tiếng Anh | Phải: toàn bộ bản dịch tiếng Việt)
+      if (isArticle) {
+        let enSpans = '';
+        let viSpans = '';
+        ex.segments.forEach(function(seg, idx) {
+          const isCur = idx === (ex.currentIndex || 0);
+          const hlCls = isCur ? ' active-hl' : '';
+          enSpans +=
+            '<span class="dict-inline-sent' + hlCls + '" data-seg-idx="' + idx + '" title="Câu #' + (idx + 1) + ' (' + fmt(seg.start) + ') — Bấm để nghe câu này" ' +
+            'onclick="highlightTranscriptActiveRow(' + idx + '); previewTranscriptSegment(' + idx + ');">' +
+              escapeHtml(seg.text) +
+            '</span> ';
+          viSpans +=
+            '<span class="dict-inline-sent' + hlCls + '" data-seg-idx="' + idx + '" title="Câu #' + (idx + 1) + ' — Bấm để sửa bản dịch" ' +
+            'onclick="highlightTranscriptActiveRow(' + idx + '); editTranscriptSegmentTranslation(' + idx + ');">' +
+              (seg.translation ? escapeHtml(seg.translation) : '<i style="opacity:0.55;">[Chưa dịch #' + (idx + 1) + ']</i>') +
+            '</span> ';
+        });
+        listEl.innerHTML =
+          '<div class="dict-article-grid">' +
+            '<div class="dict-article-pane">' +
+              '<div class="dict-article-pane-title">🇬🇧 Full Transcript (bấm từng câu để nghe)</div>' +
+              '<div>' + enSpans + '</div>' +
+            '</div>' +
+            '<div class="dict-article-pane vi-pane">' +
+              '<div class="dict-article-pane-title">🇻🇳 Bản dịch tiếng Việt (bấm từng câu để sửa)</div>' +
+              '<div>' + viSpans + '</div>' +
+            '</div>' +
+          '</div>';
+        return;
+      }
+
+      // CHẾ ĐỘ 1 (Mặc định): Song song từng câu — Trái: Transcript tiếng Anh | Phải: Bản dịch tiếng Việt
       let html = '';
       ex.segments.forEach(function(seg, idx) {
         const isCur = idx === (ex.currentIndex || 0);
         html +=
-          '<div class="dict-tr-row' + (isCur ? ' current' : '') + (seg.done ? ' done' : '') + '" onclick="jumpFromTranscriptToDict(' + idx + ')">' +
-            '<div>' +
-              '<div class="dict-tr-idx">#' + (idx + 1) + (seg.done ? ' ✓' : '') + '</div>' +
-              '<div class="dict-tr-time">' + fmt(seg.start) + '–' + fmt(seg.end) + '</div>' +
+          '<div class="dict-tr-side-row' + (isCur ? ' current' : '') + (seg.done ? ' done' : '') + '" data-seg-idx="' + idx + '">' +
+            '<div class="dict-tr-col-en" onclick="jumpFromTranscriptToDict(' + idx + ')">' +
+              '<div>' +
+                '<div class="dict-tr-idx">#' + (idx + 1) + (seg.done ? ' ✓' : '') + '</div>' +
+                '<div class="dict-tr-time">' + fmt(seg.start) + '–' + fmt(seg.end) + '</div>' +
+              '</div>' +
+              '<div style="flex:1;min-width:0;">' +
+                '<div style="font-size:13.5px;font-weight:700;color:#202124;line-height:1.48;word-break:break-word;">' + escapeHtml(seg.text) + '</div>' +
+                (seg.note ? '<div style="font-size:11.5px;color:#c2185b;margin-top:3px;">📝 ' + escapeHtml(seg.note) + '</div>' : '') +
+              '</div>' +
+              '<div style="display:flex;gap:2px;flex-shrink:0;" onclick="event.stopPropagation()">' +
+                '<button class="todo-act-btn" title="Nghe thử đoạn băng này" onclick="highlightTranscriptActiveRow(' + idx + '); previewTranscriptSegment(' + idx + ');">🔊</button>' +
+                (idx < ex.segments.length - 1 ? '<button class="todo-act-btn" title="Gộp liền với câu tiếp theo" onclick="mergeDictSegmentWithNext(' + idx + ')">🔗</button>' : '') +
+                '<button class="todo-act-btn" title="Sửa câu / mốc thời gian" onclick="openEditDictSegmentSheet(' + idx + ')">✏️</button>' +
+                '<button class="todo-act-btn del-btn" title="Xóa đoạn này" onclick="deleteDictSegment(' + idx + ')">✕</button>' +
+              '</div>' +
             '</div>' +
-            '<div style="flex:1;min-width:0;">' +
-              '<div style="font-size:13.5px;font-weight:700;color:#202124;line-height:1.42;word-break:break-word;">' + escapeHtml(seg.text) + '</div>' +
-              (seg.translation
-                ? '<div style="font-size:12.5px;color:#6d3b52;margin-top:3px;line-height:1.4;">🇻🇳 ' + escapeHtml(seg.translation) + '</div>'
-                : '<div style="font-size:11px;color:#a08090;margin-top:2px;font-style:italic;">🇻🇳 Chưa dịch — bấm "🌐 Dịch toàn bộ" ở trên</div>') +
-              (seg.note ? '<div style="font-size:11.5px;color:#c2185b;margin-top:2px;">📝 ' + escapeHtml(seg.note) + '</div>' : '') +
-            '</div>' +
-            '<div style="display:flex;gap:3px;flex-shrink:0;" onclick="event.stopPropagation()">' +
-              '<button class="todo-act-btn" title="Nghe thử đoạn băng này" onclick="previewTranscriptSegment(' + idx + ')">🔊</button>' +
-              (idx < ex.segments.length - 1 ? '<button class="todo-act-btn" title="Gộp liền với câu tiếp theo" onclick="mergeDictSegmentWithNext(' + idx + ')">🔗</button>' : '') +
-              '<button class="todo-act-btn" title="Sửa câu / mốc thời gian" onclick="openEditDictSegmentSheet(' + idx + ')">✏️</button>' +
-              '<button class="todo-act-btn del-btn" title="Xóa đoạn này" onclick="deleteDictSegment(' + idx + ')">✕</button>' +
+            '<div class="dict-tr-col-vi">' +
+              '<div class="dict-tr-vi-text" style="cursor:pointer;" title="Bấm để chỉnh sửa bản dịch câu này" onclick="editTranscriptSegmentTranslation(' + idx + ')">' +
+                (seg.translation
+                  ? escapeHtml(seg.translation)
+                  : '<span class="dict-tr-vi-empty">Chưa dịch — bấm "🌐 Tự dịch toàn bộ" hoặc chạm vào đây để nhập</span>') +
+              '</div>' +
+              '<button type="button" class="todo-act-btn" title="Sửa bản dịch câu #' + (idx + 1) + '" onclick="editTranscriptSegmentTranslation(' + idx + ')">✏️</button>' +
             '</div>' +
           '</div>';
       });
       listEl.innerHTML = html;
+    }
+
+    // =========================================================================
+    // SMART COMPREHENSION CHECKPOINT ENGINE (TRẮC NGHIỆM HIỂU BÀI THÔNG MINH GIỮA BÀI NGHE)
+    // =========================================================================
+    function toggleDictQuizEnabled() {
+      dictPrefs.quizEnabled = !(dictPrefs.quizEnabled !== false);
+      saveDictPrefs();
+      applyDictPrefsToUI();
+      showNotice(
+        dictPrefs.quizEnabled
+          ? '🧠 Đã BẬT câu hỏi trắc nghiệm hiểu bài thông minh trong lúc nghe chép!'
+          : '⏸ Đã tạm tắt câu hỏi trắc nghiệm giữa bài nghe.',
+        'success'
+      );
+    }
+
+    function toggleDictQuizBankPanel(forceState) {
+      const panel = document.getElementById('dictQuizBankPanel');
+      const btn = document.getElementById('dictQuizBankBtn');
+      if (!panel) return;
+      const shouldOpen = (typeof forceState === 'boolean') ? forceState : !panel.classList.contains('open');
+      panel.classList.toggle('open', shouldOpen);
+      if (btn) btn.classList.toggle('active', shouldOpen);
+      if (shouldOpen) {
+        updateDictQuizBankStatusUI();
+        try { panel.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); } catch (e) {}
+      }
+    }
+
+    function getExerciseQuizStats(ex) {
+      if (!ex || !ex.quizStats) return { correct: 0, total: 0 };
+      return {
+        correct: Number(ex.quizStats.correct) || 0,
+        total: Number(ex.quizStats.total) || 0
+      };
+    }
+
+    function updateDictQuizScoreUI() {
+      const pill = document.getElementById('dictQuizScorePill');
+      const ex = getActiveDictExercise();
+      if (!pill || !ex) return;
+      const st = getExerciseQuizStats(ex);
+      if (st.total > 0) {
+        pill.textContent = '🧠 ' + st.correct + '/' + st.total + ' hiểu bài';
+        pill.classList.add('show');
+      } else {
+        pill.classList.remove('show');
+      }
+    }
+
+    function updateDictQuizBankStatusUI() {
+      const el = document.getElementById('dictQuizBankStatus');
+      const ex = getActiveDictExercise();
+      if (!el || !ex) return;
+      const customCnt = Array.isArray(ex.customQuizzes) ? ex.customQuizzes.length : 0;
+      const pts = Array.isArray(ex.quizCheckpoints) ? ex.quizCheckpoints : [];
+      if (customCnt > 0) {
+        el.textContent = '🤖 Đang dùng ' + customCnt + ' câu hỏi AI đã lưu (xuất hiện ở các câu: ' +
+          ex.customQuizzes.map(function(q) { return '#' + (Number(q.afterIdx) + 1); }).join(', ') + ')';
+      } else if (pts.length > 0) {
+        el.textContent = '✨ Tự động sinh câu hỏi thông minh tại ' + pts.length + ' mốc bất ngờ trong bài (câu ' +
+          pts.map(function(i) { return '#' + (i + 1); }).join(', ') + ')';
+      } else {
+        el.textContent = '✨ Bài ngắn — bạn vẫn có thể bấm "⚡ Test 1 câu ngay" bất cứ lúc nào!';
+      }
+    }
+
+    // Chấm điểm mức độ "giàu ý & nhiều bẫy hiểu bài" của từng vị trí trong đoạn băng để chọn mốc xuất hiện khôn ngoan
+    function scoreSegmentForSmartQuiz(segs, idx) {
+      const txt = String((segs[idx] && segs[idx].text) || '');
+      let sc = 1;
+      if (/\b(but|however|although|though|actually|instead|rather than|except|only|unfortunately|originally|used to|changed|not\s+\w+\s+but)\b/i.test(txt)) sc += 6;
+      if (/\b(because|since|so that|in order to|due to|therefore|that's why|unless|if you)\b/i.test(txt)) sc += 5;
+      if (/(\d{1,2}:\d{2}|[£$€]\s*\d+|\b\d+\s*(percent|%|minutes?|hours?|days?|weeks?|months?|years?|pounds?|dollars?|people|miles?|km)\b)/i.test(txt)) sc += 4;
+      if (idx > 0 && /\b(they|them|their|theirs|it|its|this|that|these|those|there)\b/i.test(txt)) sc += 3;
+      if (/\b(suggest|recommend|make sure|don't forget|be careful|mustn't|I'm afraid|prefer|better than)\b/i.test(txt)) sc += 3;
+      if (txt.split(/\s+/).length >= 8) sc += 1;
+      return sc;
+    }
+
+    function ensureDictQuizCheckpointsForExercise(ex, forceRebuild) {
+      if (!ex || !Array.isArray(ex.segments)) return;
+      const n = ex.segments.length;
+      if (!forceRebuild && Array.isArray(ex.quizCheckpoints) && ex.quizCheckpoints.length > 0) return;
+
+      if (Array.isArray(ex.customQuizzes) && ex.customQuizzes.length > 0) {
+        ex.quizCheckpoints = ex.customQuizzes.map(function(q) {
+          return Math.max(0, Math.min(n - 1, Number(q.afterIdx) || 0));
+        }).sort(function(a, b) { return a - b; });
+        return;
+      }
+
+      if (n < 3) {
+        ex.quizCheckpoints = [];
+        return;
+      }
+
+      // Chia bài thành 1–4 chặng, trong mỗi chặng chọn 1 câu có điểm "khôn ngoan" cao nhất + chút ngẫu nhiên
+      const targetCount = n < 6 ? 1 : (n < 12 ? 2 : (n < 22 ? 3 : 4));
+      const pts = [];
+      const usableStart = Math.min(n - 1, 2);
+      const span = Math.max(1, n - usableStart);
+      for (let k = 0; k < targetCount; k++) {
+        const segFrom = usableStart + Math.floor((k * span) / targetCount);
+        const segTo = Math.min(n - 1, usableStart + Math.floor(((k + 1) * span) / targetCount) - 1);
+        let bestI = segFrom;
+        let bestScore = -1;
+        for (let i = segFrom; i <= Math.max(segFrom, segTo); i++) {
+          const s = scoreSegmentForSmartQuiz(ex.segments, i) + Math.random() * 1.8;
+          if (s > bestScore) {
+            bestScore = s;
+            bestI = i;
+          }
+        }
+        if (pts.indexOf(bestI) === -1) pts.push(bestI);
+      }
+      ex.quizCheckpoints = pts.sort(function(a, b) { return a - b; });
+    }
+
+    function shouldTriggerDictQuizAt(ex, segIdx) {
+      if (!ex || !Array.isArray(ex.segments) || ex.segments.length < 3) return false;
+      ensureDictQuizCheckpointsForExercise(ex, false);
+      if (!ex.quizTriggeredMap) ex.quizTriggeredMap = {};
+      if (ex.quizTriggeredMap[segIdx]) return false;
+      return Array.isArray(ex.quizCheckpoints) && ex.quizCheckpoints.indexOf(segIdx) !== -1;
+    }
+
+    function shuffleArrayCopy(arr) {
+      const a = arr.slice();
+      for (let i = a.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        const tmp = a[i]; a[i] = a[j]; a[j] = tmp;
+      }
+      return a;
+    }
+
+    function extractKeyNounPhrases(text) {
+      const stop = {
+        the:1, a:1, an:1, this:1, that:1, these:1, those:1, my:1, your:1, his:1, her:1, our:1, their:1,
+        some:1, any:1, all:1, very:1, really:1, quite:1, just:1, only:1, also:1, too:1, well:1,
+        and:1, but:1, or:1, so:1, because:1, when:1, while:1, if:1, then:1, here:1, there:1,
+        they:1, them:1, it:1, we:1, you:1, he:1, she:1, who:1, which:1, what:1, where:1, how:1,
+        are:1, is:1, was:1, were:1, have:1, has:1, had:1, been:1, being:1, will:1, would:1, could:1, should:1,
+        not:1, yes:1, yeah:1, okay:1, right:1, actually:1, basically:1, probably:1, maybe:1, thing:1, things:1
+      };
+      const found = [];
+      const re = /\b(?:the|a|an|my|your|our|their|his|her|new|old|main|local|free|first|next|other|extra|special)\s+([a-z][a-z'-]+(?:\s+[a-z][a-z'-]+){0,2})/gi;
+      let m;
+      while ((m = re.exec(String(text || ''))) !== null) {
+        const phrase = m[0].replace(/[.,!?;:]+$/, '').trim();
+        const words = phrase.toLowerCase().split(/\s+/);
+        const lastW = words[words.length - 1];
+        if (phrase.length >= 5 && phrase.length <= 36 && !stop[lastW]) {
+          found.push(phrase);
+        }
+      }
+      // Bổ sung danh từ/cụm dài riêng lẻ nếu chưa đủ
+      if (found.length === 0) {
+        const tokens = String(text || '').replace(/[^a-zA-Z0-9' -]/g, ' ').split(/\s+/);
+        tokens.forEach(function(w) {
+          const lw = w.toLowerCase();
+          if (w.length >= 5 && !stop[lw] && !/ing$|ed$|ly$/.test(lw)) found.push(w);
+        });
+      }
+      return found;
+    }
+
+    function mutateVietnameseSentenceAsTrap(viText) {
+      const s = String(viText || '').trim();
+      if (s.length < 12) return null;
+      const rules = [
+        [/\bkhông thể\b/i, 'hoàn toàn có thể'],
+        [/\bcó thể\b/i, 'không thể'],
+        [/\bkhông cần\b/i, 'bắt buộc phải'],
+        [/\bphải\b/i, 'không cần phải'],
+        [/\bmiễn phí\b/i, 'phải trả thêm phí'],
+        [/\bbao gồm\b/i, 'không bao gồm'],
+        [/\bchưa bao giờ\b/i, 'đã từng nhiều lần'],
+        [/\btrước khi\b/i, 'sau khi'],
+        [/\bsau khi\b/i, 'trước khi'],
+        [/\bnhiều hơn\b/i, 'ít hơn'],
+        [/\bít hơn\b/i, 'nhiều hơn'],
+        [/\btăng\b/i, 'giảm mạnh'],
+        [/\bgiảm\b/i, 'tăng mạnh'],
+        [/\bchỉ\b/i, 'không chỉ'],
+        [/\bđều\b/i, 'không hề'],
+        [/\bsẽ\b/i, 'sẽ không'],
+        [/\bđã\b/i, 'vẫn chưa'],
+        [/\bđược\b/i, 'không được']
+      ];
+      for (let i = 0; i < rules.length; i++) {
+        if (rules[i][0].test(s)) {
+          const mutated = s.replace(rules[i][0], rules[i][1]);
+          if (mutated.toLowerCase() !== s.toLowerCase()) return mutated;
+        }
+      }
+      // Hoặc đổi nhẹ số liệu trong câu tiếng Việt để tạo bẫy số
+      const mNum = s.match(/\b(\d{1,4})\b/);
+      if (mNum) {
+        const n = parseInt(mNum[1], 10);
+        const alt = n >= 10 ? (n + (n % 2 === 0 ? 5 : -3)) : (n + 2);
+        return s.replace(mNum[0], String(Math.max(1, alt)));
+      }
+      return null;
+    }
+
+    function generateSmartNumericalDistractors(rawToken) {
+      const s = String(rawToken || '').trim();
+      // 1. Giờ (3:40 -> 3:14, 3:50, 4:40)
+      const mTime = s.match(/^(\d{1,2}):([0-5]\d)$/);
+      if (mTime) {
+        const h = parseInt(mTime[1], 10);
+        const m = parseInt(mTime[2], 10);
+        const cand = [
+          h + ':' + pad((m + 15) % 60),
+          ((h % 12) + 1) + ':' + pad(m),
+          h + ':' + pad(m >= 30 ? m - 20 : m + 25),
+          (h > 1 ? h - 1 : 12) + ':' + pad((m + 10) % 60)
+        ];
+        return cand.filter(function(x) { return x !== s; }).slice(0, 3);
+      }
+      // 2. Giá tiền (£15 -> £50, £14, £25 — bẫy -teen / -ty kinh điển của IELTS!)
+      const mMoney = s.match(/^([£$€])\s*(\d+(?:\.\d+)?)$/);
+      if (mMoney) {
+        const sym = mMoney[1];
+        const v = Number(mMoney[2]);
+        const teenTy = { 13:30, 14:40, 15:50, 16:60, 17:70, 18:80, 19:90, 30:13, 40:14, 50:15, 60:16, 70:17, 80:18, 90:19 };
+        const alts = [];
+        if (teenTy[v]) alts.push(sym + teenTy[v]);
+        alts.push(sym + Math.max(1, Math.round(v + (v >= 20 ? 10 : 5))));
+        alts.push(sym + Math.max(1, Math.round(v > 10 ? v - 5 : v + 2)));
+        alts.push(sym + Math.round(v * 2));
+        return alts.filter(function(x, i, a) { return x !== s && a.indexOf(x) === i; }).slice(0, 3);
+      }
+      // 3. Số + đơn vị
+      const mUnit = s.match(/^(\d+(?:\.\d+)?)\s*(.*)$/);
+      if (mUnit) {
+        const v = Number(mUnit[1]);
+        const unit = mUnit[2] ? (' ' + mUnit[2]) : '';
+        const teenTy = { 13:30, 14:40, 15:50, 16:60, 17:70, 18:80, 19:90, 30:13, 40:14, 50:15, 60:16, 70:17, 80:18, 90:19 };
+        const alts = [];
+        if (teenTy[v]) alts.push(teenTy[v] + unit);
+        alts.push(Math.max(1, Math.round(v + 2)) + unit);
+        alts.push(Math.max(1, Math.round(v > 3 ? v - 2 : v + 4)) + unit);
+        alts.push(Math.max(1, Math.round(v * 2)) + unit);
+        return alts.filter(function(x, i, a) { return x !== s && a.indexOf(x) === i; }).slice(0, 3);
+      }
+      return [];
+    }
+
+    function buildUniqueOptions4(correctText, distractorCandidates, fallbackPool) {
+      const cleanCorrect = String(correctText || '').trim();
+      if (!cleanCorrect) return null;
+      const opts = [cleanCorrect];
+      const seen = {};
+      seen[cleanCorrect.toLowerCase()] = true;
+
+      const pushIfNew = function(txt) {
+        const t = String(txt || '').trim();
+        if (!t || t.length < 2) return;
+        const k = t.toLowerCase();
+        if (seen[k]) return;
+        seen[k] = true;
+        opts.push(t);
+      };
+
+      (distractorCandidates || []).forEach(function(d) { if (opts.length < 4) pushIfNew(d); });
+      (fallbackPool || []).forEach(function(d) { if (opts.length < 4) pushIfNew(d); });
+      if (opts.length < 4) return null;
+
+      const shuffled = shuffleArrayCopy(opts);
+      return {
+        options: shuffled,
+        correctIndex: shuffled.indexOf(cleanCorrect)
+      };
+    }
+
+    // Sinh câu hỏi hiểu bài thông minh theo 6 chiến lược phân tích ngữ cảnh IELTS Listening
+    function buildSmartOfflineQuizForSegment(ex, segIdx) {
+      const segs = ex.segments || [];
+      const cur = segs[segIdx];
+      if (!cur || !cur.text) return null;
+
+      const winFrom = Math.max(0, segIdx - 3);
+      const winSegs = segs.slice(winFrom, segIdx + 1);
+      const otherSegs = segs.filter(function(_, i) { return i < winFrom || i > segIdx; });
+      const otherTexts = shuffleArrayCopy(otherSegs.map(function(s) { return s.text; }).filter(function(t) { return t && t.length >= 14; }));
+      const otherViTexts = shuffleArrayCopy(otherSegs.map(function(s) { return s.translation; }).filter(function(t) { return t && t.length >= 12; }));
+
+      const curText = String(cur.text || '').trim();
+      const curVi = String(cur.translation || '').trim();
+      const candidates = [];
+
+      // CHIẾN LƯỢC 1: BẪY ĐỔI Ý / TƯƠNG PHẢN / NGOẠI LỆ (but, however, although, instead, actually, except, only)
+      const contrastRe = /\b(but|however|although|though|instead|rather than|actually|except|unfortunately)\b/i;
+      const mCon = curText.match(contrastRe);
+      if (mCon) {
+        const splitPos = mCon.index;
+        const beforePart = curText.slice(0, splitPos).replace(/[,;\s]+$/, '').trim();
+        const afterPart = curText.slice(splitPos + mCon[0].length).replace(/^[,;:\s]+/, '').trim();
+        if (afterPart.length >= 12 && beforePart.length >= 8) {
+          const distractors = [];
+          distractors.push('Điều ngược lại hoàn toàn: ' + beforePart);
+          if (otherTexts[0]) distractors.push(otherTexts[0]);
+          if (otherTexts[1]) distractors.push(otherTexts[1]);
+          const built = buildUniqueOptions4(afterPart, distractors, [
+            'Người nói quyết định giữ nguyên phương án ban đầu mà không thay đổi gì',
+            'Thông tin này hoàn toàn bị hủy bỏ và không còn áp dụng nữa',
+            'Cả hai bên đều không chắc chắn nên hoãn sang tuần sau'
+          ]);
+          if (built) {
+            candidates.push({
+              score: 95,
+              typeLabel: '🎯 Bẫy đổi ý / Nhấn mạnh (IELTS)',
+              question: 'Trong câu vừa nghe, sau từ nối «' + mCon[0] + '», người nói thực sự muốn nhấn mạnh hoặc chốt lại ý nào?',
+              options: built.options,
+              correctIndex: built.correctIndex,
+              evidenceFrom: Math.max(0, segIdx - 1),
+              evidenceTo: segIdx,
+              explanation: 'Chú ý từ chuyển ý «' + mCon[0] + '» — trong bài nghe IELTS, đáp án thật thường nằm ngay phía sau các từ đổi ý/ngoại lệ này!'
+            });
+          }
+        }
+      }
+
+      // CHIẾN LƯỢC 2: NGUYÊN NHÂN / MỤC ĐÍCH / ĐIỀU KIỆN (because, so that, in order to, due to, if, unless)
+      const reasonRe = /\b(because|since|so that|in order to|due to|that's why|therefore)\b/i;
+      const mRea = curText.match(reasonRe);
+      if (mRea) {
+        const mainClause = curText.slice(0, mRea.index).replace(/[,;\s]+$/, '').trim();
+        const reasonClause = curText.slice(mRea.index + mRea[0].length).replace(/^[,;:\s]+/, '').trim();
+        if (reasonClause.length >= 10) {
+          const built = buildUniqueOptions4(reasonClause, otherTexts.slice(0, 3), [
+            'Vì thời tiết không thuận lợi vào cuối tuần',
+            'Để tiết kiệm chi phí và cắt giảm nhân sự',
+            'Do lịch trình đã được đặt kín từ tháng trước'
+          ]);
+          if (built) {
+            candidates.push({
+              score: 90,
+              typeLabel: '💡 Nguyên nhân & Mục đích',
+              question: mainClause.length >= 10
+                ? ('Theo đoạn vừa nghe, lý do / mục đích của việc «' + mainClause.slice(0, 85) + (mainClause.length > 85 ? '…' : '') + '» là gì?')
+                : 'Người nói đã đưa ra lý do hoặc mục đích nào ngay sau «' + mRea[0] + '»?',
+              options: built.options,
+              correctIndex: built.correctIndex,
+              evidenceFrom: Math.max(0, segIdx - 1),
+              evidenceTo: segIdx,
+              explanation: 'Mệnh đề nguyên nhân/mục đích đứng ngay sau «' + mRea[0] + '» trong câu #' + (segIdx + 1) + '.'
+            });
+          }
+        }
+      }
+
+      // CHIẾN LƯỢC 3: BẪY SỐ LIỆU / THỜI GIAN / CHI PHÍ (-teen/-ty, giờ giấc, số lượng)
+      const numMatch = curText.match(/\b(\d{1,2}:[0-5]\d)\b|([£$€]\s*\d+(?:\.\d+)?)|\b(\d+(?:\.\d+)?\s*(?:percent|%|minutes?|hours?|days?|weeks?|months?|years?|pounds?|dollars?|people|miles?|km|metres?|meters?))\b/i);
+      if (numMatch) {
+        const exactVal = numMatch[0].trim();
+        const dist = generateSmartNumericalDistractors(exactVal);
+        const maskedPrompt = curText.replace(exactVal, '_____');
+        const built = buildUniqueOptions4(exactVal, dist, []);
+        if (built) {
+          candidates.push({
+            score: 88,
+            typeLabel: '🔢 Bẫy chi tiết & Số liệu',
+            question: 'Chi tiết chính xác nào đã được nhắc đến trong ý: «' + maskedPrompt + '»?',
+            options: built.options,
+            correctIndex: built.correctIndex,
+            evidenceFrom: segIdx,
+            evidenceTo: segIdx,
+            explanation: 'Thông tin chính xác trong băng là «' + exactVal + '» — hãy cẩn thận các bẫy số gần giống (-teen/-ty hoặc lệch phút)!'
+          });
+        }
+      }
+
+      // CHIẾN LƯỢC 4: MẠCH NGỮ CẢNH ĐẠI TỪ (they / it / this / that / theirs đang nhắc tới đối tượng nào?)
+      if (segIdx >= 1) {
+        const mPron = curText.match(/\b(theirs|these|those|them|their|they|this|that|it)\b/i);
+        if (mPron) {
+          const prevText = segs.slice(Math.max(0, segIdx - 2), segIdx).map(function(s) { return s.text; }).join(' ');
+          const prevNPs = extractKeyNounPhrases(prevText);
+          if (prevNPs.length > 0) {
+            const targetNP = prevNPs[prevNPs.length - 1];
+            const otherNPs = [];
+            otherSegs.forEach(function(os) {
+              extractKeyNounPhrases(os.text).forEach(function(np) { otherNPs.push(np); });
+            });
+            const built = buildUniqueOptions4(targetNP, shuffleArrayCopy(otherNPs).slice(0, 6), [
+              'the weather forecast',
+              'the registration fee',
+              'the opening hours'
+            ]);
+            if (built) {
+              candidates.push({
+                score: 84,
+                typeLabel: '🧩 Hiểu mạch ngữ cảnh (Reference)',
+                question: 'Trong câu vừa nghe («' + curText.slice(0, 95) + (curText.length > 95 ? '…' : '') + '»), từ «' + mPron[0] + '» liên kết trực tiếp với đối tượng nào ở câu trước?',
+                options: built.options,
+                correctIndex: built.correctIndex,
+                evidenceFrom: Math.max(0, segIdx - 2),
+                evidenceTo: segIdx,
+                explanation: 'Theo mạch nói ngay trước đó (câu #' + Math.max(1, segIdx) + '), từ «' + mPron[0] + '» nối tiếp trực tiếp ý về «' + targetNP + '».'
+              });
+            }
+          }
+        }
+      }
+
+      // CHIẾN LƯỢC 5: THÁI ĐỘ & MỤC ĐÍCH GIAO TIẾP CỦA NGƯỜI NÓI (Pragmatic Intent)
+      const pragmaticMap = [
+        { re: /\b(why don't|how about|suggest|recommend|could try|worth|good idea|might like)\b/i, ans: 'Đưa ra lời gợi ý hoặc đề xuất một lựa chọn hữu ích' },
+        { re: /\b(make sure|don't forget|be careful|mustn't|remember to|have to|must|required|allowed)\b/i, ans: 'Nhắc nhở quy định, yêu cầu bắt buộc hoặc cảnh báo cần lưu ý' },
+        { re: /\b(i'm afraid|unfortunately|sorry|can't|won't be able|problem is|full|sold out)\b/i, ans: 'Từ chối lịch sự, báo tin bất lợi hoặc nêu một hạn chế' },
+        { re: /\b(prefer|better than|cheaper|more\s+\w+\s+than|whereas|compared)\b/i, ans: 'So sánh ưu/nhược điểm hoặc thể hiện sự ưu tiên lựa chọn' },
+        { re: /\b(might|probably|not sure|maybe|suppose|guess|depends)\b/i, ans: 'Đưa ra phỏng đoán hoặc bày tỏ sự chưa chắc chắn' }
+      ];
+      for (let p = 0; p < pragmaticMap.length; p++) {
+        if (pragmaticMap[p].re.test(curText)) {
+          const allIntents = [
+            'Đưa ra lời gợi ý hoặc đề xuất một lựa chọn hữu ích',
+            'Nhắc nhở quy định, yêu cầu bắt buộc hoặc cảnh báo cần lưu ý',
+            'Từ chối lịch sự, báo tin bất lợi hoặc nêu một hạn chế',
+            'So sánh ưu/nhược điểm hoặc thể hiện sự ưu tiên lựa chọn',
+            'Đưa ra phỏng đoán hoặc bày tỏ sự chưa chắc chắn',
+            'Phàn nàn gay gắt về chất lượng dịch vụ đã trải nghiệm'
+          ];
+          const built = buildUniqueOptions4(pragmaticMap[p].ans, shuffleArrayCopy(allIntents), []);
+          if (built) {
+            candidates.push({
+              score: 80,
+              typeLabel: '🗣️ Thái độ & Ý định người nói',
+              question: 'Khi nói câu #' + (segIdx + 1) + ', mục đích giao tiếp hoặc thái độ chính của người nói là gì?',
+              options: built.options,
+              correctIndex: built.correctIndex,
+              evidenceFrom: Math.max(0, segIdx - 1),
+              evidenceTo: segIdx,
+              explanation: 'Dấu hiệu ngôn ngữ trong câu cho thấy người nói đang: ' + pragmaticMap[p].ans.toLowerCase() + '.'
+            });
+          }
+          break;
+        }
+      }
+
+      // CHIẾN LƯỢC 6: KIỂM TRA HIỂU Ý BẰNG TIẾNG VIỆT (Chọn nhận định ĐÚNG vs các bẫy đảo nghĩa tinh vi)
+      const translatedWin = winSegs.filter(function(s) { return s.translation && s.translation.trim().length >= 14; });
+      if (translatedWin.length > 0) {
+        const targetSeg = translatedWin[translatedWin.length - 1];
+        const correctVi = targetSeg.translation.trim();
+        const traps = [];
+        winSegs.forEach(function(ws) {
+          if (ws.translation) {
+            const mutated = mutateVietnameseSentenceAsTrap(ws.translation);
+            if (mutated && mutated !== correctVi) traps.push(mutated);
+          }
+        });
+        // Đảo nghĩa chính các câu khác trong bài làm phương án nhiễu hợp ngữ cảnh
+        otherViTexts.slice(0, 5).forEach(function(ov) {
+          const mutO = mutateVietnameseSentenceAsTrap(ov);
+          if (mutO) traps.push(mutO);
+        });
+        const built = buildUniqueOptions4(correctVi, traps, [
+          'Người nói khẳng định nội dung này hoàn toàn không liên quan tới kế hoạch sắp tới',
+          'Mọi người đều bị cấm tham gia nếu chưa đăng ký trước ít nhất một tháng',
+          'Chương trình này đã ngừng hoạt động từ năm ngoái nên không còn tổ chức nữa'
+        ]);
+        if (built) {
+          candidates.push({
+            score: 78,
+            typeLabel: '🔍 Kiểm tra hiểu ý (Việt hóa)',
+            question: 'Theo đoạn băng bạn vừa nghe chép (câu #' + (winFrom + 1) + '–#' + (segIdx + 1) + '), nhận định nào sau đây ĐÚNG với nội dung bài nói?',
+            options: built.options,
+            correctIndex: built.correctIndex,
+            evidenceFrom: winFrom,
+            evidenceTo: segIdx,
+            explanation: 'Ý đúng khớp hoàn toàn với câu gốc: "' + targetSeg.text + '" (→ ' + correctVi + '). Các đáp án còn lại đã bị bẻ ngược nghĩa hoặc sai chi tiết!'
+          });
+        }
+      }
+
+      // Fallback cuối cùng (nếu bài chưa dịch và câu rất ngắn): hỏi ý chính của đoạn vừa nghe
+      if (candidates.length === 0) {
+        const built = buildUniqueOptions4(curText, otherTexts.slice(0, 3), [
+          'They decided to cancel the entire schedule immediately.',
+          'Nobody was allowed to enter without a special permit.',
+          'The fee has been doubled since last winter.'
+        ]);
+        if (!built) return null;
+        candidates.push({
+          score: 50,
+          typeLabel: '🎧 Nhớ lại nội dung vừa nghe',
+          question: 'Nội dung nào sau đây thực sự xuất hiện trong đoạn băng bạn vừa nghe (câu #' + (winFrom + 1) + '–#' + (segIdx + 1) + ')?',
+          options: built.options,
+          correctIndex: built.correctIndex,
+          evidenceFrom: winFrom,
+          evidenceTo: segIdx,
+          explanation: 'Đây chính là câu #' + (segIdx + 1) + ' bạn vừa chép trong đoạn băng.'
+        });
+      }
+
+      // Tránh lặp lại cùng 1 dạng câu hỏi liên tiếp để trải nghiệm thú vị hơn
+      const lastType = ex.lastQuizTypeLabel || '';
+      candidates.sort(function(a, b) {
+        const aPen = a.typeLabel === lastType ? -14 : 0;
+        const bPen = b.typeLabel === lastType ? -14 : 0;
+        return (b.score + bPen) - (a.score + aPen);
+      });
+
+      const picked = candidates[0];
+      ex.lastQuizTypeLabel = picked.typeLabel;
+      return picked;
+    }
+
+    function getOrBuildDictQuizAt(ex, segIdx) {
+      if (Array.isArray(ex.customQuizzes) && ex.customQuizzes.length > 0) {
+        const match = ex.customQuizzes.find(function(q) { return Number(q.afterIdx) === segIdx; });
+        if (match) {
+          return {
+            typeLabel: match.typeLabel || '🤖 AI Quiz hiểu bài',
+            question: match.question,
+            options: match.options,
+            correctIndex: Number(match.correctIndex) || 0,
+            evidenceFrom: Math.max(0, segIdx - 2),
+            evidenceTo: segIdx,
+            explanation: match.explanation || 'Đáp án đúng theo nội dung đoạn băng vừa nghe.'
+          };
+        }
+      }
+      return buildSmartOfflineQuizForSegment(ex, segIdx);
+    }
+
+    function showDictQuizCard(quizObj, finishAfterThis) {
+      const card = document.getElementById('dictQuizCard');
+      const badgeEl = document.getElementById('dictQuizBadge');
+      const qEl = document.getElementById('dictQuizQuestion');
+      const optsEl = document.getElementById('dictQuizOptions');
+      const expEl = document.getElementById('dictQuizExplain');
+      const contBtn = document.getElementById('dictQuizContinueBtn');
+      const hintMeta = document.getElementById('dictQuizHintMeta');
+      if (!card || !quizObj) return;
+
+      stopDictPlayback();
+      dictQuizActive = true;
+      dictActiveQuizObj = quizObj;
+      dictActiveQuizAnswered = false;
+      dictActiveQuizFinishAfter = !!finishAfterThis;
+
+      const ex = getActiveDictExercise();
+      if (ex) {
+        if (!ex.quizTriggeredMap) ex.quizTriggeredMap = {};
+        ex.quizTriggeredMap[ex.currentIndex || 0] = true;
+        saveDictState();
+      }
+
+      if (badgeEl) badgeEl.textContent = quizObj.typeLabel || '🧠 Kiểm tra hiểu bài';
+      if (qEl) qEl.textContent = quizObj.question;
+      if (expEl) { expEl.className = 'dict-quiz-explain'; expEl.innerHTML = ''; }
+      if (contBtn) {
+        contBtn.style.display = 'none';
+        contBtn.innerHTML = (finishAfterThis ? 'Xem Full Transcript & Bản dịch →' : 'Tiếp tục chép câu tiếp →') + '<kbd class="fc-kbd">Enter</kbd>';
+      }
+      if (hintMeta) hintMeta.textContent = '💡 Bấm phím 1–4 (hoặc A–D) để chọn đáp án';
+
+      const letters = ['A', 'B', 'C', 'D'];
+      let html = '';
+      (quizObj.options || []).forEach(function(optTxt, idx) {
+        html +=
+          '<button type="button" class="dict-quiz-opt" data-qopt="' + idx + '" onclick="answerDictQuizOption(' + idx + ')">' +
+            '<span class="mcq-opt-key">' + letters[idx] + '</span>' +
+            '<span style="flex:1;">' + escapeHtml(optTxt) + '</span>' +
+          '</button>';
+      });
+      if (optsEl) optsEl.innerHTML = html;
+
+      card.classList.add('show');
+      try { card.scrollIntoView({ behavior: 'smooth', block: 'center' }); } catch (e) {}
+    }
+
+    function hideDictQuizCard() {
+      dictQuizActive = false;
+      dictActiveQuizObj = null;
+      dictActiveQuizAnswered = false;
+      const card = document.getElementById('dictQuizCard');
+      if (card) card.classList.remove('show');
+    }
+
+    function answerDictQuizOption(chosenIdx) {
+      if (!dictQuizActive || !dictActiveQuizObj || dictActiveQuizAnswered) return;
+      dictActiveQuizAnswered = true;
+
+      const correctIdx = Number(dictActiveQuizObj.correctIndex) || 0;
+      const isRight = chosenIdx === correctIdx;
+
+      document.querySelectorAll('#dictQuizOptions .dict-quiz-opt').forEach(function(btn) {
+        btn.disabled = true;
+        const idx = Number(btn.dataset.qopt);
+        if (idx === correctIdx) btn.classList.add('correct');
+        else if (idx === chosenIdx && !isRight) btn.classList.add('wrong');
+      });
+
+      const ex = getActiveDictExercise();
+      if (ex) {
+        if (!ex.quizStats) ex.quizStats = { correct: 0, total: 0 };
+        ex.quizStats.total += 1;
+        if (isRight) {
+          ex.quizStats.correct += 1;
+          awardVocabXP(0.5, 'Quiz hiểu bài Nghe chép');
+        }
+        saveDictState();
+        updateDictQuizScoreUI();
+      }
+
+      const expEl = document.getElementById('dictQuizExplain');
+      const contBtn = document.getElementById('dictQuizContinueBtn');
+      const hintMeta = document.getElementById('dictQuizHintMeta');
+      if (expEl && ex) {
+        const evFrom = Math.max(0, Number(dictActiveQuizObj.evidenceFrom) || 0);
+        const evTo = Math.min(ex.segments.length - 1, Number(dictActiveQuizObj.evidenceTo) || evFrom);
+        const evSeg = ex.segments[evTo] || ex.segments[evFrom];
+        expEl.innerHTML =
+          '<div style="font-weight:800;margin-bottom:4px;color:' + (isRight ? '#2e7d32' : '#c62828') + ';">' +
+            (isRight ? '✅ Chuẩn xác! Bạn hiểu rất chắc ý của đoạn băng này (+0.5 XP)' : '❌ Chưa đúng rồi — xem lại dẫn chứng bên dưới nhé!') +
+          '</div>' +
+          '<div style="margin-bottom:4px;">' + escapeHtml(dictActiveQuizObj.explanation || '') + '</div>' +
+          (evSeg
+            ? '<div style="font-size:12px;opacity:0.9;"><b>🎧 Dẫn chứng (câu #' + (evTo + 1) + '):</b> "' + escapeHtml(evSeg.text) + '"' +
+              (evSeg.translation ? '<br/>🇻🇳 ' + escapeHtml(evSeg.translation) : '') + '</div>'
+            : '');
+        expEl.classList.add('show');
+      }
+      if (contBtn) contBtn.style.display = 'inline-flex';
+      if (hintMeta) hintMeta.textContent = '✨ Nhấn Enter để tiếp tục ngay!';
+    }
+
+    function dismissDictQuizAndContinue() {
+      const shouldFinish = dictActiveQuizFinishAfter;
+      hideDictQuizCard();
+      if (shouldFinish) {
+        const ex = getActiveDictExercise();
+        if (ex) finishDictationAndOpenBilingualTranscript(ex, getActiveDictRangeBounds(ex));
+      } else {
+        goNextDictSegment(true);
+      }
+    }
+
+    function replayDictQuizEvidenceAudio() {
+      const ex = getActiveDictExercise();
+      const player = document.getElementById('dictAudioPlayer');
+      if (!ex || !dictActiveQuizObj) return;
+      const fromIdx = Math.max(0, Number(dictActiveQuizObj.evidenceFrom) || 0);
+      const toIdx = Math.min(ex.segments.length - 1, Number(dictActiveQuizObj.evidenceTo) || fromIdx);
+      const segA = ex.segments[fromIdx];
+      const segB = ex.segments[toIdx];
+      if (!segA || !segB) return;
+
+      stopDictPlayback();
+      const myToken = ++dictTtsLoopToken;
+      if (ex.hasAudioBlob && player && player.src) {
+        const sTime = Math.max(0, Number(segA.start) || 0);
+        const eTime = Math.max(sTime + 0.5, Number(segB.end) || (sTime + 4));
+        player.playbackRate = Number(dictPrefs.playbackRate) || 1;
+        try { player.currentTime = sTime; } catch (e) {}
+        const prom = player.play();
+        if (prom && typeof prom.catch === 'function') prom.catch(function() {});
+        const mon = function() {
+          if (myToken !== dictTtsLoopToken) return;
+          if ((player.currentTime || 0) >= eTime - 0.03 || player.ended) {
+            try { player.pause(); } catch (e) {}
+            return;
+          }
+          dictRafMonitorId = requestAnimationFrame(mon);
+        };
+        dictRafMonitorId = requestAnimationFrame(mon);
+      } else if ('speechSynthesis' in window) {
+        const joined = ex.segments.slice(fromIdx, toIdx + 1).map(function(s) { return s.text; }).join(' ');
+        try {
+          window.speechSynthesis.cancel();
+          const u = new SpeechSynthesisUtterance(joined);
+          u.lang = ex.lang || vocabPrefs.lang || 'en-GB';
+          u.rate = Number(dictPrefs.playbackRate) || 1;
+          window.speechSynthesis.speak(u);
+        } catch (e) {}
+      }
+    }
+
+    function triggerManualDictQuizNow() {
+      const ex = getActiveDictExercise();
+      if (!ex || !ex.segments || ex.segments.length === 0) {
+        showNotice('Chưa có bài nghe nào để kiểm tra!', 'warning');
+        return;
+      }
+      toggleDictQuizBankPanel(false);
+      switchDictView('practice');
+      const curIdx = ex.currentIndex || 0;
+      const qObj = getOrBuildDictQuizAt(ex, curIdx) || buildSmartOfflineQuizForSegment(ex, Math.min(ex.segments.length - 1, Math.max(curIdx, 1)));
+      if (!qObj) {
+        showNotice('Đoạn này hơi ngắn, hãy nghe thêm 1–2 câu rồi test tiếp nhé!', 'warning');
+        return;
+      }
+      const bounds = getActiveDictRangeBounds(ex);
+      showDictQuizCard(qObj, curIdx >= bounds.maxIdx && dictSegmentSolved);
+    }
+
+    function copyDictScriptForQuizAi() {
+      const ex = getActiveDictExercise();
+      if (!ex || !Array.isArray(ex.segments) || ex.segments.length === 0) {
+        showNotice('Chưa có bài nghe nào!', 'warning');
+        return;
+      }
+      const numbered = ex.segments.map(function(s, i) { return (i + 1) + '. ' + s.text; }).join('\n');
+      const promptTxt =
+        'Dựa vào transcript bài nghe IELTS dưới đây, hãy tạo 4 câu hỏi trắc nghiệm hiểu bài THẬT KHÔN NGOAN (kiểu IELTS Listening: bẫy đổi ý, suy luận ý định người nói, hiểu mạch đại từ, paraphrase chứ không hỏi chép lại nguyên văn).\n' +
+        'Phân bố đều 4 câu hỏi ở các vị trí khác nhau trong bài (ghi rõ sau câu số mấy thì hỏi: "afterSentence").\n' +
+        'CHỈ trả về 1 mảng JSON hợp lệ đúng cấu trúc sau (câu hỏi và giải thích bằng tiếng Việt):\n' +
+        '[{"afterSentence": 4, "question": "...", "options": ["...", "...", "...", "..."], "correctIndex": 0, "explanation": "..."}]\n\n' +
+        'TRANSCRIPT:\n' + numbered;
+
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(promptTxt).then(function() {
+          showNotice('📋 Đã copy Script + Prompt tạo Quiz siêu khôn! Gửi sang AI rồi dán JSON kết quả vào ô dưới nhé.', 'success');
+        }).catch(function() { prompt('Sao chép prompt:', promptTxt); });
+      } else {
+        prompt('Sao chép prompt:', promptTxt);
+      }
+    }
+
+    function importPastedDictQuizzes() {
+      const ex = getActiveDictExercise();
+      const ta = document.getElementById('dictQuizPasteInput');
+      const raw = (ta && ta.value || '').trim();
+      if (!ex || !raw) {
+        showNotice('Hãy dán mảng JSON câu hỏi vào ô trước nhé!', 'warning');
+        return;
+      }
+      try {
+        const jsonMatch = raw.match(/\[[\s\S]*\]/);
+        const arr = JSON.parse(jsonMatch ? jsonMatch[0] : raw);
+        if (!Array.isArray(arr) || arr.length === 0) throw new Error('Không thấy mảng câu hỏi hợp lệ.');
+        const n = ex.segments.length;
+        const parsed = arr.map(function(q, i) {
+          const opts = Array.isArray(q.options) ? q.options.map(function(x) { return String(x || '').trim(); }).filter(Boolean) : [];
+          if (!q.question || opts.length < 2) return null;
+          const afterNum = parseInt(q.afterSentence || q.afterIdx || Math.round(((i + 1) * n) / (arr.length + 1)), 10);
+          const afterIdx = Math.max(0, Math.min(n - 1, isNaN(afterNum) ? 0 : (q.afterSentence ? afterNum - 1 : afterNum)));
+          return {
+            afterIdx: afterIdx,
+            typeLabel: '🤖 AI Quiz hiểu bài',
+            question: String(q.question).trim(),
+            options: opts.slice(0, 4),
+            correctIndex: Math.max(0, Math.min(opts.length - 1, Number(q.correctIndex) || 0)),
+            explanation: String(q.explanation || '').trim()
+          };
+        }).filter(Boolean);
+
+        if (parsed.length === 0) throw new Error('Các câu hỏi thiếu trường question hoặc options.');
+        ex.customQuizzes = parsed;
+        ex.quizTriggeredMap = {};
+        ensureDictQuizCheckpointsForExercise(ex, true);
+        saveDictState();
+        ta.value = '';
+        updateDictQuizBankStatusUI();
+        showNotice('✅ Đã lưu ' + parsed.length + ' câu hỏi AI vào bài "' + ex.title + '"! Sẽ tự bật đúng mốc khi bạn nghe chép.', 'success');
+      } catch (err) {
+        showNotice('❌ Không đọc được JSON câu hỏi: ' + (err && err.message ? err.message : err), 'error');
+      }
+    }
+
+    function clearCustomDictQuizzes() {
+      const ex = getActiveDictExercise();
+      if (!ex) return;
+      delete ex.customQuizzes;
+      ex.quizTriggeredMap = {};
+      ensureDictQuizCheckpointsForExercise(ex, true);
+      saveDictState();
+      updateDictQuizBankStatusUI();
+      showNotice('🔄 Đã xóa bộ Quiz dán và quay về bộ sinh câu hỏi thông minh tự động.', 'success');
+    }
+
+    async function generateAiQuizzesForActiveDict() {
+      const ex = getActiveDictExercise();
+      if (!ex || !ex.segments || ex.segments.length < 3) {
+        showNotice('Bài nghe cần có ít nhất 3 câu để tạo Quiz!', 'warning');
+        return;
+      }
+      const useGroq = !!dictPrefs.groqKey;
+      const useOpenAi = !useGroq && !!dictPrefs.openaiKey;
+      if (!useGroq && !useOpenAi) {
+        showNotice('💡 Bạn chưa nhập Groq/OpenAI Key — hãy bấm "📋 Copy Script + Prompt tạo Quiz gửi AI" để tạo miễn phí bằng Gemini/ChatGPT rồi dán vào ô dưới nhé!', 'warning');
+        return;
+      }
+
+      const btn = document.getElementById('btnGenAiDictQuiz');
+      if (btn) { btn.disabled = true; btn.textContent = '⏳ AI đang soạn câu hỏi...'; }
+      try {
+        const numbered = ex.segments.map(function(s, i) { return (i + 1) + '. ' + s.text; }).join('\n');
+        const endpoint = useGroq ? 'https://api.groq.com/openai/v1/chat/completions' : 'https://api.openai.com/v1/chat/completions';
+        const model = useGroq ? 'llama-3.3-70b-versatile' : 'gpt-4o-mini';
+        const key = useGroq ? dictPrefs.groqKey : dictPrefs.openaiKey;
+
+        const resp = await fetch(endpoint, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + key },
+          body: JSON.stringify({
+            model: model,
+            temperature: 0.4,
+            messages: [
+              { role: 'system', content: 'You are an expert IELTS Listening teacher. Return ONLY a valid JSON array, no markdown fences.' },
+              {
+                role: 'user',
+                content:
+                  'Tạo 4 câu hỏi trắc nghiệm hiểu bài thông minh (IELTS Listening: bẫy đổi ý, suy luận, paraphrase, đại từ ngữ cảnh) phân bố rải rác trong bài nghe sau. ' +
+                  'Trả về mảng JSON: [{"afterSentence": number, "question": "tiếng Việt", "options": ["A", "B", "C", "D"], "correctIndex": 0-3, "explanation": "giải thích ngắn bằng tiếng Việt"}].\n\n' +
+                  numbered
+              }
+            ]
+          })
+        });
+        const data = await resp.json();
+        const content = data && data.choices && data.choices[0] && data.choices[0].message && data.choices[0].message.content;
+        if (!content) throw new Error('AI không trả về dữ liệu.');
+        const ta = document.getElementById('dictQuizPasteInput');
+        if (ta) ta.value = content;
+        importPastedDictQuizzes();
+      } catch (err) {
+        showNotice('❌ Lỗi gọi AI tạo Quiz: ' + (err && err.message ? err.message : err), 'error');
+      } finally {
+        if (btn) { btn.disabled = false; btn.textContent = '🤖 Tạo 4 câu siêu khôn bằng AI Key'; }
+      }
     }
 
     function jumpFromTranscriptToDict(idx) {
@@ -18698,6 +20434,10 @@
             '<span>⏩ Phím Enter qua câu nhanh (ô trống hoặc bấm Enter lần 2 là sang câu mới)</span>' +
           '</label>' +
           '<label style="display:flex;align-items:center;gap:8px;margin:0;cursor:pointer;">' +
+            '<input type="checkbox" ' + (dictPrefs.quizEnabled !== false ? 'checked' : '') + ' onchange="dictPrefs.quizEnabled=this.checked; saveDictPrefs(); applyDictPrefsToUI();" />' +
+            '<span>🧠 Tự động đặt câu hỏi trắc nghiệm hiểu bài giữa đoạn băng</span>' +
+          '</label>' +
+          '<label style="display:flex;align-items:center;gap:8px;margin:0;cursor:pointer;">' +
             '<input type="checkbox" ' + (dictPrefs.darkMode ? 'checked' : '') + ' onchange="dictPrefs.darkMode=this.checked; saveDictPrefs(); applyDictPrefsToUI();" />' +
             '<span>🌙 Giao diện nền tối tập trung (giống DailyDictation)</span>' +
           '</label>' +
@@ -18803,6 +20543,33 @@
     document.addEventListener('keydown', function(e) {
       if (!isDictationPracticeActiveNow()) {
         dictCtrlPressedAlone = false;
+        return;
+      }
+
+      // 0. Nếu khung Câu hỏi hiểu bài (Mid-Dictation Quiz) đang mở -> xử lý phím 1–4 / A–D / Enter / Esc
+      if (dictQuizActive) {
+        if (isTypingInAuxiliaryDictField(e.target)) return;
+        const kLow = String(e.key || '').toLowerCase();
+        if (!dictActiveQuizAnswered) {
+          const mapIdx = { '1': 0, '2': 1, '3': 2, '4': 3, 'a': 0, 'b': 1, 'c': 2, 'd': 3 };
+          if (typeof mapIdx[kLow] === 'number' && !e.ctrlKey && !e.altKey && !e.metaKey) {
+            e.preventDefault();
+            e.stopPropagation();
+            answerDictQuizOption(mapIdx[kLow]);
+            return;
+          }
+        } else if (e.key === 'Enter') {
+          e.preventDefault();
+          e.stopPropagation();
+          dismissDictQuizAndContinue();
+          return;
+        }
+        if (e.key === 'Escape') {
+          e.preventDefault();
+          e.stopPropagation();
+          dismissDictQuizAndContinue();
+          return;
+        }
         return;
       }
 
@@ -21500,6 +23267,7 @@
       updatePomoElapsedStrip(0);
       updateDiaryDateBarUI(getLocalTodayIso());
       applyLocalDiaryToForm(getLocalTodayIso());
+      initMoodComposers();
       renderPastDiariesList();
       renderProfileUI();
       lastKnownStudyDayIso = getLocalTodayIso();
@@ -22171,11 +23939,254 @@
       }
     }
 
+    // =========================================================================
+    // BỘ CHỌN EMOJI & TỰ GHI TÂM TRẠNG (TIMELINE + NHẬT KÝ ĐỒNG BỘ)
+    // =========================================================================
+    const CUSTOM_MOOD_PRESETS_KEY = 'POMO_CUSTOM_MOOD_PRESETS_V1';
+    const DEFAULT_MOOD_PRESETS = [
+      '✨ Rất tập trung',
+      '🌸 Vui vẻ & ổn định',
+      '🔥 Năng suất cao',
+      '☕ Hơi mệt nhưng cố gắng',
+      '🌧️ Hơi xao nhãng'
+    ];
+    const MOOD_EMOJI_CHOICES = [
+      '✨', '🌸', '🔥', '☕', '🌧️', '😊', '🥰', '🥳', '😎',
+      '😌', '🤩', '💪', '🧠', '📚', '🎯', '🎧', '🍵', '🫧',
+      '🌈', '🌙', '⭐', '❄️', '🍀', '🌊', '😴', '🥱', '😵‍💫',
+      '🥺', '😢', '😤', '🤯', '🫠', '🫶', '💖', '⚡', '🎉'
+    ];
+    const moodState = {
+      quick: { emoji: '✨', text: 'Rất tập trung' },
+      diary: { emoji: '✨', text: 'Rất tập trung' }
+    };
+
+    function loadCustomMoodPresets() {
+      try {
+        const raw = localStorage.getItem(CUSTOM_MOOD_PRESETS_KEY);
+        if (!raw) return [];
+        const arr = JSON.parse(raw);
+        return Array.isArray(arr) ? arr.filter(function(s) { return typeof s === 'string' && s.trim(); }) : [];
+      } catch (e) {
+        return [];
+      }
+    }
+
+    function saveCustomMoodPresets(arr) {
+      try {
+        localStorage.setItem(CUSTOM_MOOD_PRESETS_KEY, JSON.stringify(arr || []));
+      } catch (e) {}
+    }
+
+    function rememberMoodIfCustom(fullMoodStr) {
+      const clean = String(fullMoodStr || '').trim();
+      if (!clean) return;
+      if (DEFAULT_MOOD_PRESETS.indexOf(clean) !== -1) return;
+      const list = loadCustomMoodPresets();
+      const existsIdx = list.findIndex(function(x) { return x.toLowerCase() === clean.toLowerCase(); });
+      if (existsIdx !== -1) list.splice(existsIdx, 1);
+      list.unshift(clean);
+      if (list.length > 14) list.length = 14;
+      saveCustomMoodPresets(list);
+      renderMoodPresetChips('quick');
+      renderMoodPresetChips('diary');
+    }
+
+    function parseMoodParts(rawMood) {
+      const s = String(rawMood || '').trim();
+      if (!s) return { emoji: '✨', text: 'Rất tập trung' };
+      const firstSpace = s.indexOf(' ');
+      if (firstSpace > 0 && firstSpace <= 8) {
+        const head = s.slice(0, firstSpace).trim();
+        const tail = s.slice(firstSpace + 1).trim();
+        // Nếu phần đầu không chứa chữ cái / số thường -> coi là emoji
+        if (head && !/[A-Za-z0-9À-ỹ]/.test(head)) {
+          return { emoji: head, text: tail };
+        }
+      }
+      if (s.length <= 8 && !/[A-Za-z0-9À-ỹ]/.test(s)) {
+        return { emoji: s, text: '' };
+      }
+      return { emoji: '', text: s };
+    }
+
+    function getMoodComposerValue(target) {
+      const key = target === 'diary' ? 'diary' : 'quick';
+      const inp = document.getElementById(key + 'MoodTextInput');
+      const txt = inp ? inp.value.trim() : (moodState[key].text || '').trim();
+      const emo = (moodState[key].emoji || '').trim();
+      moodState[key].text = txt;
+      if (emo && txt) return emo + ' ' + txt;
+      if (txt) return txt;
+      if (emo) return emo;
+      return '✨ Rất tập trung';
+    }
+
+    function setMoodComposerValue(target, fullMoodStr, alsoSyncOther) {
+      const key = target === 'diary' ? 'diary' : 'quick';
+      const parsed = parseMoodParts(fullMoodStr);
+      moodState[key].emoji = parsed.emoji;
+      moodState[key].text = parsed.text;
+
+      const btn = document.getElementById(key + 'MoodEmojiBtn');
+      const inp = document.getElementById(key + 'MoodTextInput');
+      if (btn) btn.textContent = parsed.emoji || '😊';
+      if (inp) inp.value = parsed.text;
+
+      renderMoodEmojiGrid(key);
+      renderMoodPresetChips(key);
+
+      if (alsoSyncOther) {
+        const other = key === 'quick' ? 'diary' : 'quick';
+        setMoodComposerValue(other, fullMoodStr, false);
+      }
+    }
+
+    function onMoodInputChanged(target) {
+      const key = target === 'diary' ? 'diary' : 'quick';
+      const inp = document.getElementById(key + 'MoodTextInput');
+      moodState[key].text = inp ? inp.value.trim() : '';
+      syncMood(key);
+    }
+
     function syncMood(source) {
-      const quickEl = document.getElementById('quickMoodSelect');
-      const diaryEl = document.getElementById('moodSelect');
-      if (source === 'quick' && diaryEl) diaryEl.value = quickEl.value;
-      else if (source === 'diary' && quickEl) quickEl.value = diaryEl.value;
+      const src = source === 'diary' ? 'diary' : 'quick';
+      const dst = src === 'quick' ? 'diary' : 'quick';
+      moodState[dst].emoji = moodState[src].emoji;
+      moodState[dst].text = moodState[src].text;
+
+      const dstBtn = document.getElementById(dst + 'MoodEmojiBtn');
+      const dstInp = document.getElementById(dst + 'MoodTextInput');
+      if (dstBtn) dstBtn.textContent = moodState[dst].emoji || '😊';
+      if (dstInp && document.activeElement !== dstInp) {
+        dstInp.value = moodState[dst].text;
+      }
+      renderMoodEmojiGrid(dst);
+      renderMoodPresetChips(dst);
+    }
+
+    function closeAllMoodTrays() {
+      ['quick', 'diary'].forEach(function(k) {
+        const eT = document.getElementById(k + 'MoodEmojiTray');
+        const pT = document.getElementById(k + 'MoodPresetTray');
+        const eB = document.getElementById(k + 'MoodEmojiBtn');
+        const pB = document.getElementById(k + 'MoodPresetBtn');
+        if (eT) eT.classList.remove('open');
+        if (pT) pT.classList.remove('open');
+        if (eB) eB.classList.remove('open');
+        if (pB) pB.classList.remove('open');
+      });
+    }
+
+    function toggleMoodTray(target, trayType) {
+      const key = target === 'diary' ? 'diary' : 'quick';
+      const trayId = key + (trayType === 'emoji' ? 'MoodEmojiTray' : 'MoodPresetTray');
+      const btnId = key + (trayType === 'emoji' ? 'MoodEmojiBtn' : 'MoodPresetBtn');
+      const tray = document.getElementById(trayId);
+      const btn = document.getElementById(btnId);
+      if (!tray) return;
+
+      const wasOpen = tray.classList.contains('open');
+      closeAllMoodTrays();
+      if (!wasOpen) {
+        if (trayType === 'emoji') renderMoodEmojiGrid(key);
+        else renderMoodPresetChips(key);
+        tray.classList.add('open');
+        if (btn) btn.classList.add('open');
+      }
+    }
+
+    function renderMoodEmojiGrid(target) {
+      const key = target === 'diary' ? 'diary' : 'quick';
+      const grid = document.getElementById(key + 'MoodEmojiGrid');
+      if (!grid) return;
+      const curEmo = moodState[key].emoji || '';
+      let html = '';
+      MOOD_EMOJI_CHOICES.forEach(function(emo) {
+        const isAct = curEmo === emo;
+        html +=
+          '<button type="button" class="mood-emoji-opt' + (isAct ? ' active' : '') + '" ' +
+          'onclick="selectMoodEmoji(\'' + key + '\', \'' + escapeJs(emo) + '\')">' + emo + '</button>';
+      });
+      grid.innerHTML = html;
+    }
+
+    function selectMoodEmoji(target, emojiStr) {
+      const key = target === 'diary' ? 'diary' : 'quick';
+      moodState[key].emoji = String(emojiStr || '').trim();
+      const btn = document.getElementById(key + 'MoodEmojiBtn');
+      if (btn) btn.textContent = moodState[key].emoji || '😊';
+      const customInp = document.getElementById(key + 'CustomEmojiInp');
+      if (customInp) customInp.value = '';
+      renderMoodEmojiGrid(key);
+      syncMood(key);
+      closeAllMoodTrays();
+      const textInp = document.getElementById(key + 'MoodTextInput');
+      if (textInp) textInp.focus();
+    }
+
+    function applyCustomEmojiFromInput(target, inputEl) {
+      const val = (inputEl && inputEl.value || '').trim();
+      if (!val) return;
+      const key = target === 'diary' ? 'diary' : 'quick';
+      moodState[key].emoji = val;
+      const btn = document.getElementById(key + 'MoodEmojiBtn');
+      if (btn) btn.textContent = val;
+      renderMoodEmojiGrid(key);
+      syncMood(key);
+    }
+
+    function renderMoodPresetChips(target) {
+      const key = target === 'diary' ? 'diary' : 'quick';
+      const wrap = document.getElementById(key + 'MoodPresetWrap');
+      if (!wrap) return;
+      const curFull = getMoodComposerValue(key).toLowerCase();
+      const customList = loadCustomMoodPresets();
+
+      let html = '';
+      DEFAULT_MOOD_PRESETS.forEach(function(preset) {
+        const act = preset.toLowerCase() === curFull;
+        html +=
+          '<button type="button" class="mood-preset-chip' + (act ? ' active' : '') + '" ' +
+          'onclick="pickMoodPreset(\'' + key + '\', \'' + escapeJs(preset) + '\')">' +
+            escapeHtml(preset) +
+          '</button>';
+      });
+      customList.forEach(function(preset, idx) {
+        const act = preset.toLowerCase() === curFull;
+        html +=
+          '<span class="mood-preset-chip' + (act ? ' active' : '') + '" ' +
+          'onclick="pickMoodPreset(\'' + key + '\', \'' + escapeJs(preset) + '\')">' +
+            '<span>' + escapeHtml(preset) + '</span>' +
+            '<button type="button" class="mood-preset-del" title="Xóa mẫu này" onclick="event.stopPropagation(); deleteCustomMoodPreset(' + idx + ', \'' + key + '\')">✕</button>' +
+          '</span>';
+      });
+      wrap.innerHTML = html;
+    }
+
+    function pickMoodPreset(target, presetStr) {
+      setMoodComposerValue(target, presetStr, true);
+      closeAllMoodTrays();
+    }
+
+    function saveCurrentMoodAsPreset(target) {
+      const cur = getMoodComposerValue(target);
+      if (!cur) return;
+      rememberMoodIfCustom(cur);
+      showNotice('💾 Đã lưu mẫu tâm trạng "' + cur + '" để lần sau bấm chọn nhanh!', 'success');
+    }
+
+    function deleteCustomMoodPreset(idx, target) {
+      const list = loadCustomMoodPresets();
+      if (idx < 0 || idx >= list.length) return;
+      list.splice(idx, 1);
+      saveCustomMoodPresets(list);
+      renderMoodPresetChips('quick');
+      renderMoodPresetChips('diary');
+    }
+
+    function initMoodComposers() {
+      setMoodComposerValue('quick', '✨ Rất tập trung', true);
     }
 
     function switchTab(tabName) {
@@ -22494,7 +24505,7 @@
             '☕ ' + (bm >= 60 ? Math.floor(bm / 60) + 'h' + pad(bm % 60) : bm + 'p');
 
           if (!isDiaryDateDeleted(data.dateIso) && data.dailySummary && data.dailySummary.text) {
-            document.getElementById('moodSelect').value = data.dailySummary.mood || '✨ Rất tập trung';
+            setMoodComposerValue('diary', data.dailySummary.mood || '✨ Rất tập trung', false);
             document.getElementById('dailySummaryInput').value = data.dailySummary.text || '';
             upsertLocalDiarySummary(data.dateIso, data.dailySummary.mood || '✨ Rất tập trung', data.dailySummary.text, data.dailySummary.startedAt || '');
             updateDiaryStartTimeUI(data.dateIso);
@@ -23186,7 +25197,9 @@
       const dateIso = document.getElementById('timelineDatePicker').value || getLocalTodayIso();
       const timeStr = pad(now.getHours()) + ':' + pad(now.getMinutes());
       const slot10 = getCurrentSlot10();
-      const chosenMood = document.getElementById('quickMoodSelect').value;
+      const chosenMood = getMoodComposerValue('quick');
+      rememberMoodIfCustom(chosenMood);
+      closeAllMoodTrays();
 
       const btn = document.getElementById('btnPostTimeline');
       btn.disabled = true; btn.textContent = 'Đang đăng...';
@@ -23427,12 +25440,11 @@
     function applyLocalDiaryToForm(dateIso) {
       const map = loadDiaryArchiveMap();
       const rec = map[dateIso];
-      const moodEl = document.getElementById('moodSelect');
       const textEl = document.getElementById('dailySummaryInput');
-      if (!moodEl || !textEl) return;
+      if (!textEl) return;
 
       if (rec && rec.text) {
-        moodEl.value = rec.mood || '✨ Rất tập trung';
+        setMoodComposerValue('diary', rec.mood || '✨ Rất tập trung', false);
         textEl.value = rec.text;
       } else {
         textEl.value = '';
@@ -23588,7 +25600,9 @@
         return;
       }
       const dateIso = getSelectedDiaryDateIso();
-      const mood = document.getElementById('moodSelect').value;
+      const mood = getMoodComposerValue('diary');
+      rememberMoodIfCustom(mood);
+      closeAllMoodTrays();
 
       unmarkDiaryDateDeleted(dateIso);
       upsertLocalDiarySummary(dateIso, mood, noteText, diaryDraftStartTimes[dateIso] || '');
@@ -24174,6 +26188,51 @@
       return pending;
     }
 
+    let editingPomoNoteId = null;
+    const POMO_PARKING_TAGS = ['💡 Ý tưởng', '📌 Việc cần làm', '💭 Chợt nhớ', '🔍 Tra cứu sau'];
+
+    function startEditPomoParkingNote(dateIso, noteId) {
+      editingPomoNoteId = noteId;
+      renderPomoNotesList();
+      setTimeout(function() {
+        const inp = document.getElementById('pomoEditInp_' + noteId);
+        if (inp) {
+          inp.focus();
+          inp.setSelectionRange(inp.value.length, inp.value.length);
+        }
+      }, 40);
+    }
+
+    function cancelEditPomoParkingNote() {
+      editingPomoNoteId = null;
+      renderPomoNotesList();
+    }
+
+    function saveEditPomoParkingNote(dateIso, noteId) {
+      const inp = document.getElementById('pomoEditInp_' + noteId);
+      const tagSel = document.getElementById('pomoEditTag_' + noteId);
+      const newText = (inp && inp.value || '').trim();
+      if (!newText) {
+        showNotice('Nội dung ghi chú không được để trống nhé!', 'warning');
+        if (inp) inp.focus();
+        return;
+      }
+      const map = loadPomoParkingMap();
+      const list = Array.isArray(map[dateIso]) ? map[dateIso] : [];
+      for (let i = 0; i < list.length; i++) {
+        if (list[i].id === noteId) {
+          list[i].text = newText;
+          if (tagSel && tagSel.value) list[i].tag = tagSel.value;
+          list[i].editedAt = Date.now();
+          break;
+        }
+      }
+      savePomoParkingMap(map);
+      editingPomoNoteId = null;
+      renderPomoNotesList();
+      showNotice('✏️ Đã cập nhật ghi chú!', 'success');
+    }
+
     function renderPomoNotesList() {
       const listEl = document.getElementById('pomoNotesList');
       const countEl = document.getElementById('pomoNotesCountPill');
@@ -24236,18 +26295,44 @@
 
       let html = '';
       sorted.forEach(function(n) {
+        if (editingPomoNoteId === n.id) {
+          let tagOpts = '';
+          const curTag = n.tag || '💡 Ý tưởng';
+          const tagChoices = POMO_PARKING_TAGS.indexOf(curTag) === -1 ? [curTag].concat(POMO_PARKING_TAGS) : POMO_PARKING_TAGS;
+          tagChoices.forEach(function(tg) {
+            tagOpts += '<option value="' + escapeHtml(tg) + '"' + (tg === curTag ? ' selected' : '') + '>' + escapeHtml(tg) + '</option>';
+          });
+          html +=
+            '<div class="parking-item" style="border-color:#ec407a;background:#fff8fb;">' +
+              '<div class="parking-edit-box">' +
+                '<div class="parking-edit-row">' +
+                  '<select id="pomoEditTag_' + escapeHtml(n.id) + '">' + tagOpts + '</select>' +
+                  '<input type="text" id="pomoEditInp_' + escapeHtml(n.id) + '" value="' + escapeHtml(n.text) + '" ' +
+                    'onkeydown="if(event.key===\'Enter\'){ event.preventDefault(); saveEditPomoParkingNote(\'' + escapeJs(selectedIso) + '\', \'' + escapeJs(n.id) + '\'); } else if(event.key===\'Escape\'){ cancelEditPomoParkingNote(); }" />' +
+                '</div>' +
+                '<div style="display:flex;gap:6px;justify-content:flex-end;">' +
+                  '<button type="button" class="btn-mini btn-mini-primary" style="padding:5px 11px;" onclick="saveEditPomoParkingNote(\'' + escapeJs(selectedIso) + '\', \'' + escapeJs(n.id) + '\')">💾 Lưu</button>' +
+                  '<button type="button" class="btn-mini btn-mini-soft" style="padding:5px 10px;" onclick="cancelEditPomoParkingNote()">Hủy</button>' +
+                '</div>' +
+              '</div>' +
+            '</div>';
+          return;
+        }
+
         html +=
           '<div class="parking-item' + (n.done ? ' done' : '') + '">' +
             '<button class="todo-checkbox" style="' + (n.done ? 'background:#43a047;border-color:#43a047;' : 'border-color:#f48fb1;') + '" title="Đánh dấu đã xử lý" onclick="togglePomoParkingNote(\'' + escapeJs(selectedIso) + '\', \'' + escapeJs(n.id) + '\')">' + (n.done ? '✓' : '') + '</button>' +
-            '<div class="parking-item-body" onclick="togglePomoParkingNote(\'' + escapeJs(selectedIso) + '\', \'' + escapeJs(n.id) + '\')">' +
+            '<div class="parking-item-body" title="Bấm để đánh dấu xong • Bấm ✏️ để chỉnh sửa" onclick="togglePomoParkingNote(\'' + escapeJs(selectedIso) + '\', \'' + escapeJs(n.id) + '\')">' +
               '<div class="parking-item-text">' + escapeHtml(n.text) + '</div>' +
               '<div class="parking-item-meta">' +
                 '<span class="parking-tag-pill">' + escapeHtml(n.tag || '💡 Ý tưởng') + '</span>' +
                 (n.timeStr ? '<span>🕒 ' + escapeHtml(n.timeStr) + '</span>' : '') +
                 (n.subject ? '<span>📚 ' + escapeHtml(n.subject) + '</span>' : '') +
+                (n.editedAt ? '<span style="opacity:0.7;">(đã sửa)</span>' : '') +
               '</div>' +
             '</div>' +
             '<div class="todo-item-actions">' +
+              '<button type="button" class="todo-act-btn" title="Chỉnh sửa ghi chú này" onclick="startEditPomoParkingNote(\'' + escapeJs(selectedIso) + '\', \'' + escapeJs(n.id) + '\')">✏️</button>' +
               (!n.done ? '<button class="todo-act-btn focus-btn" title="Chuyển sang To-Do hôm nay" onclick="movePomoNoteToTodo(\'' + escapeJs(selectedIso) + '\', \'' + escapeJs(n.id) + '\')">✅</button>' : '') +
               '<button class="todo-act-btn del-btn" title="Xóa ghi chú" onclick="deletePomoParkingNote(\'' + escapeJs(selectedIso) + '\', \'' + escapeJs(n.id) + '\')">✕</button>' +
             '</div>' +
