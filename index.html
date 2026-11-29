@@ -8051,16 +8051,480 @@
       .dict-masked-line { font-size: 18px; }
     }
 
+    /* ============================================================
+       TAB SHADOWING SPEAKING (2 Ô HỎI/TRẢ LỜI + IN ĐẬM + CHỌN TỪ SAI + AI ĐỌC CẢ BÀI)
+       ============================================================ */
+    .sh-desktop-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+    .sh-date-filter-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-bottom: 8px;
+    }
+    .sh-recent-dates {
+      display: flex;
+      gap: 5px;
+      flex-wrap: wrap;
+      margin-bottom: 9px;
+    }
+    .sh-date-chip {
+      border: 1px solid #f2bdd3;
+      background: #ffffff;
+      color: #880e4f;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3.5px 9px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.14s;
+    }
+    .sh-date-chip:hover { background: #fff0f5; border-color: #ec407a; }
+    .sh-date-chip.active {
+      background: #ec407a;
+      color: #ffffff;
+      border-color: #ec407a;
+    }
+    .sh-lessons-list {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      max-height: 440px;
+      overflow-y: auto;
+      padding-right: 2px;
+    }
+    .sh-date-group-lbl {
+      font-size: 11px;
+      font-weight: 800;
+      color: #ad1457;
+      background: #fff0f5;
+      padding: 4px 9px;
+      border-radius: 8px;
+      margin-top: 4px;
+    }
+    .sh-lesson-item {
+      background: #fffbfd;
+      border: 1.5px solid #f4d6e3;
+      border-left: 4px solid #f48fb1;
+      border-radius: 12px;
+      padding: 9px 10px;
+      cursor: pointer;
+      transition: all 0.14s;
+    }
+    .sh-lesson-item:hover {
+      background: #fff3f8;
+      border-color: #ec407a;
+    }
+    .sh-lesson-item.active {
+      background: #fce4ec;
+      border-color: #ec407a;
+      border-left-color: #ad1457;
+      box-shadow: 0 3px 10px rgba(236, 64, 122, 0.15);
+    }
+    .sh-lesson-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      margin-bottom: 4px;
+    }
+    .sh-part-badge {
+      font-size: 10px;
+      font-weight: 800;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: #eef2ff;
+      color: #3949ab;
+      border: 1px solid #c5cae9;
+      white-space: nowrap;
+    }
+    .sh-lesson-q {
+      font-size: 12.5px;
+      font-weight: 800;
+      color: #2d1f26;
+      line-height: 1.35;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+      word-break: break-word;
+    }
+    .sh-lesson-meta {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 5px;
+      font-size: 10.5px;
+      font-weight: 700;
+      color: #8d6374;
+    }
+    .sh-mis-mini-pill {
+      background: #ffebee;
+      color: #c62828;
+      padding: 1.5px 6px;
+      border-radius: 999px;
+      font-size: 10px;
+      font-weight: 800;
+    }
+
+    /* Thanh định dạng In đậm & thông tin bài đang mở */
+    .sh-editor-meta-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+      padding-bottom: 9px;
+      border-bottom: 1px dashed #f4c8db;
+    }
+    .sh-editor-meta-left {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .sh-editor-meta-left input[type="date"],
+    .sh-editor-meta-left select {
+      width: auto;
+      padding: 6px 9px;
+      font-size: 12px;
+      font-weight: 700;
+    }
+    .sh-format-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      flex-wrap: wrap;
+      background: #fff6f9;
+      border: 1px solid #f4c8db;
+      border-radius: 11px;
+      padding: 6px 8px;
+      margin-bottom: 10px;
+    }
+    .sh-format-btns {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      flex-wrap: wrap;
+    }
+    .sh-fmt-btn {
+      border: 1.5px solid #f2bdd3;
+      background: #ffffff;
+      color: #880e4f;
+      border-radius: 8px;
+      padding: 5px 10px;
+      font-size: 12px;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      transition: all 0.13s;
+    }
+    .sh-fmt-btn:hover { background: #fce4ec; border-color: #ec407a; }
+    .sh-fmt-btn:active { transform: scale(0.95); }
+    .sh-fmt-btn.mis-btn {
+      background: #fff5f5;
+      border-color: #f4a4b4;
+      color: #c62828;
+    }
+    .sh-fmt-btn.mis-btn:hover { background: #ffebee; border-color: #e53935; }
+
+    .sh-box-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      margin-bottom: 5px;
+    }
+    .sh-rich-editor {
+      width: 100%;
+      min-height: 76px;
+      max-height: 280px;
+      overflow-y: auto;
+      padding: 11px 12px;
+      border: 1.5px solid #f2bdd3;
+      border-radius: 12px;
+      background: #fffbfd;
+      color: #202124;
+      font-size: 14px;
+      line-height: 1.62;
+      outline: none;
+      white-space: pre-wrap;
+      word-break: break-word;
+      transition: border-color 0.15s, box-shadow 0.15s, background 0.15s;
+    }
+    .sh-rich-editor.answer-box {
+      min-height: 148px;
+      max-height: 360px;
+    }
+    .sh-rich-editor:focus {
+      border-color: #ec407a;
+      background: #ffffff;
+      box-shadow: 0 0 0 3px rgba(236, 64, 122, 0.12);
+    }
+    .sh-rich-editor:empty::before {
+      content: attr(data-placeholder);
+      color: #a98b99;
+      font-weight: 500;
+      pointer-events: none;
+    }
+    .sh-rich-editor b, .sh-rich-editor strong {
+      font-weight: 900;
+      color: #880e4f;
+    }
+
+    /* Thanh phát AI Shadowing */
+    .sh-player-card {
+      background: linear-gradient(145deg, #ffffff 0%, #fff4f8 100%);
+      border: 1.5px solid #f4b6cd;
+    }
+    .sh-player-main-row {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      flex-wrap: wrap;
+      margin-bottom: 9px;
+    }
+    .sh-play-primary-btn {
+      border: none;
+      background: linear-gradient(135deg, #ec407a 0%, #c2185b 100%);
+      color: #ffffff;
+      font-size: 13px;
+      font-weight: 800;
+      padding: 9px 15px;
+      border-radius: 11px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      box-shadow: 0 3px 10px rgba(216, 27, 96, 0.25);
+      transition: transform 0.12s, filter 0.14s;
+    }
+    .sh-play-primary-btn:hover { filter: brightness(1.04); }
+    .sh-play-primary-btn:active { transform: scale(0.96); }
+    .sh-play-primary-btn.is-playing {
+      background: linear-gradient(135deg, #fb8c00 0%, #e65100 100%);
+      box-shadow: 0 3px 10px rgba(230, 81, 0, 0.28);
+    }
+    .sh-voice-row {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      flex-wrap: wrap;
+      margin-bottom: 9px;
+    }
+    .sh-voice-row select {
+      width: auto;
+      padding: 6px 9px;
+      font-size: 12px;
+      font-weight: 700;
+    }
+    .sh-speed-chips {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      background: #fce4ec;
+      padding: 3px;
+      border-radius: 10px;
+    }
+    .sh-speed-chip {
+      border: none;
+      background: transparent;
+      color: #880e4f;
+      font-size: 11px;
+      font-weight: 800;
+      padding: 4px 7px;
+      border-radius: 7px;
+      cursor: pointer;
+      transition: all 0.14s;
+    }
+    .sh-speed-chip.active {
+      background: #ec407a;
+      color: #ffffff;
+      box-shadow: 0 1px 4px rgba(236, 64, 122, 0.3);
+    }
+    .sh-live-status-bar {
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 6px 10px;
+      border-radius: 10px;
+      background: #ffffff;
+      border: 1px solid #f4c2d7;
+      font-size: 11.5px;
+      font-weight: 800;
+      color: #ad1457;
+      margin-bottom: 10px;
+    }
+    .sh-live-status-bar.show { display: flex; }
+
+    /* Khung hiển thị bài nói tương tác (giữ nguyên in đậm + bấm từ để đánh dấu sai & nghe) */
+    .sh-interactive-box {
+      background: #ffffff;
+      border: 1.5px solid #f3cde0;
+      border-radius: 14px;
+      padding: 13px 14px;
+      line-height: 1.85;
+      font-size: 15px;
+      color: #202124;
+    }
+    .sh-interactive-para {
+      margin: 0 0 10px 0;
+    }
+    .sh-interactive-para:last-child { margin-bottom: 0; }
+    .sh-sent-span {
+      display: inline;
+      padding: 2px 3px;
+      border-radius: 6px;
+      transition: background 0.18s, box-shadow 0.18s;
+    }
+    .sh-sent-span.speaking-now {
+      background: #fce4ec;
+      box-shadow: 0 0 0 2px rgba(236, 64, 122, 0.28);
+    }
+    .sh-sent-play-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 21px;
+      height: 21px;
+      border: 1px solid #f2bdd3;
+      border-radius: 50%;
+      background: #fff5f9;
+      color: #c2185b;
+      font-size: 10px;
+      cursor: pointer;
+      margin-right: 4px;
+      vertical-align: middle;
+      padding: 0;
+      transition: transform 0.12s, background 0.14s;
+    }
+    .sh-sent-play-btn:hover { background: #ec407a; color: #ffffff; border-color: #ec407a; }
+    .sh-word-tok {
+      display: inline;
+      padding: 1px 2.5px;
+      border-radius: 5px;
+      cursor: pointer;
+      transition: background 0.12s, color 0.12s;
+    }
+    .sh-word-tok:hover {
+      background: #fff0f5;
+      color: #ad1457;
+    }
+    .sh-word-tok.is-bold {
+      font-weight: 900;
+      color: #880e4f;
+    }
+    .sh-word-tok.is-mis {
+      background: #ffebee;
+      color: #c62828 !important;
+      border-bottom: 2px solid #e53935;
+      font-weight: 800;
+      padding: 1px 4px;
+    }
+    .sh-word-tok.is-mis:hover {
+      background: #ffcdd2;
+    }
+
+    /* Danh sách từ nói sai & phát âm */
+    .sh-mis-chips-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin-top: 8px;
+      margin-bottom: 10px;
+    }
+    .sh-mis-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      background: #fff5f6;
+      border: 1.5px solid #f4a4b4;
+      border-radius: 999px;
+      padding: 5px 8px 5px 10px;
+      transition: all 0.14s;
+    }
+    .sh-mis-chip.speaking {
+      background: #ec407a;
+      border-color: #c2185b;
+      color: #ffffff;
+      box-shadow: 0 3px 10px rgba(236, 64, 122, 0.3);
+    }
+    .sh-mis-word-btn {
+      border: none;
+      background: transparent;
+      color: #b71c1c;
+      font-size: 13px;
+      font-weight: 800;
+      cursor: pointer;
+      padding: 0;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+    .sh-mis-chip.speaking .sh-mis-word-btn,
+    .sh-mis-chip.speaking .sh-mis-ipa { color: #ffffff; }
+    .sh-mis-ipa {
+      font-size: 11px;
+      font-weight: 600;
+      color: #7b5d6b;
+    }
+    .sh-mis-mini-act {
+      border: none;
+      background: rgba(198, 40, 40, 0.1);
+      color: #b71c1c;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      font-size: 11px;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0;
+    }
+    .sh-mis-mini-act:hover { background: rgba(198, 40, 40, 0.2); }
+    .sh-mis-chip.speaking .sh-mis-mini-act {
+      background: rgba(255, 255, 255, 0.25);
+      color: #ffffff;
+    }
+
+    @media (min-width: 768px) {
+      .sh-desktop-grid {
+        grid-template-columns: 335px 1fr;
+        gap: 18px;
+        align-items: start;
+      }
+      .sh-col-left {
+        position: sticky;
+        top: 74px;
+      }
+      .sh-lessons-list { max-height: calc(100vh - 300px); }
+      .sh-rich-editor { font-size: 15px; padding: 13px 15px; }
+      .sh-interactive-box { font-size: 16px; padding: 16px 18px; line-height: 1.95; }
+    }
+
     /* Màn hình laptop / màn hình rộng >= 1060px: tinh chỉnh thêm độ thoáng & nhiều cột */
     @media (min-width: 1060px) {
       .tab-btn {
         flex-direction: row;
         justify-content: center;
-        gap: 5px;
-        font-size: 12px;
-        padding: 9px 7px;
+        gap: 4px;
+        font-size: 11.5px;
+        padding: 9px 5px;
       }
-      .tab-btn .tab-ico { font-size: 15.5px; }
+      .tab-btn .tab-ico { font-size: 14.5px; }
       .timer-display { font-size: 78px; }
       .game-launcher-grid { grid-template-columns: repeat(4, 1fr); }
       .srec-folders-grid { grid-template-columns: repeat(4, 1fr); }
@@ -8082,7 +8546,7 @@
 </head>
 <body>
   <div class="app-shell">
-    <!-- Thanh 12 Tab chính + nút Cài đặt kết nối -->
+    <!-- Thanh 13 Tab chính + nút Cài đặt kết nối -->
     <div class="top-bar">
       <div class="tabs">
         <button id="tabBtnProfile" class="tab-btn active" onclick="switchTab('profile')"><span class="tab-ico">👤</span><span>Cá nhân</span></button>
@@ -8098,6 +8562,7 @@
           <span id="srTabBadge" class="tab-due-badge">0</span>
         </button>
         <button id="tabBtnDictation" class="tab-btn" onclick="switchTab('dictation')"><span class="tab-ico">🎧</span><span>Nghe chép</span></button>
+        <button id="tabBtnShadowing" class="tab-btn" onclick="switchTab('shadowing')"><span class="tab-ico">🗣️</span><span>Shadowing</span></button>
         <button id="tabBtnRecord" class="tab-btn" onclick="switchTab('record')"><span class="tab-ico">📂</span><span>Bộ đề</span></button>
         <button id="tabBtnStats" class="tab-btn" onclick="switchTab('stats')"><span class="tab-ico">📊</span><span>Thống kê</span></button>
         <button id="tabBtnGarden" class="tab-btn" onclick="switchTab('garden')">
@@ -9763,6 +10228,215 @@
       <audio id="dictAudioPlayer" preload="auto"></audio>
     </div>
 
+    <!-- =========================================================
+         TAB 11: SHADOWING SPEAKING (CÂU HỎI + CÂU TRẢ LỜI + IN ĐẬM + NGÀY HỌC + TỪ NÓI SAI + AI ĐỌC CẢ BÀI)
+         ========================================================= -->
+    <div id="panelShadowing" class="tab-panel">
+      <div class="sh-desktop-grid">
+        <!-- Cột trái: Chọn ngày đã học & Danh sách các câu Speaking -->
+        <div class="sh-col-left">
+          <div class="card">
+            <div class="srec-section-head" style="margin-bottom:8px;">
+              <span class="srec-section-title">📅 Lịch học Shadowing</span>
+              <button type="button" class="btn-mini btn-mini-primary" onclick="createNewShadowingLesson()">＋ Câu mới</button>
+            </div>
+
+            <div class="todo-date-bar" style="margin-bottom:8px;">
+              <div class="todo-date-nav">
+                <button type="button" class="todo-nav-btn" title="Ngày trước" onclick="shiftShadowingDate(-1)">‹</button>
+                <input type="date" id="shDatePicker" onchange="onShadowingDateFilterChange()" />
+                <button type="button" class="todo-nav-btn" title="Ngày sau" onclick="shiftShadowingDate(1)">›</button>
+                <button type="button" id="shTodayBtn" class="todo-today-btn" onclick="jumpShadowingToToday()">Hôm nay</button>
+              </div>
+            </div>
+
+            <div class="sh-date-filter-row">
+              <div class="todo-filter-chips">
+                <button type="button" id="shModeByDateBtn" class="todo-filter-chip active" onclick="setShadowingListMode('date')">Theo ngày chọn</button>
+                <button type="button" id="shModeAllBtn" class="todo-filter-chip" onclick="setShadowingListMode('all')">Tất cả ngày</button>
+              </div>
+              <span id="shListCountPill" class="notebook-count-pill">0 bài</span>
+            </div>
+
+            <div id="shRecentDatesBar" class="sh-recent-dates"></div>
+
+            <input
+              type="text"
+              id="shSearchInput"
+              placeholder="🔍 Tìm câu hỏi, bài nói hoặc từ sai..."
+              oninput="renderShadowingSidebar()"
+              style="margin-bottom:9px;"
+            />
+
+            <div id="shLessonsList" class="sh-lessons-list"></div>
+          </div>
+        </div>
+
+        <!-- Cột phải: 2 ô Paste Câu hỏi & Câu trả lời (hỗ trợ In đậm) + Sân khấu AI Đọc & Chọn từ nói sai -->
+        <div class="sh-col-right">
+          <!-- Card 1: 2 ô Paste Câu hỏi & Câu trả lời + Thanh In đậm -->
+          <div class="card">
+            <div class="sh-editor-meta-bar">
+              <div class="sh-editor-meta-left">
+                <span style="font-size:12px;font-weight:800;color:#880e4f;">📅 Ngày học:</span>
+                <input type="date" id="shItemDateInput" onchange="onShadowingItemMetaChanged()" />
+                <select id="shItemPartSelect" onchange="onShadowingItemMetaChanged()" title="Phần Speaking">
+                  <option value="Part 1">Part 1</option>
+                  <option value="Part 2">Part 2</option>
+                  <option value="Part 3">Part 3</option>
+                  <option value="Speaking">Speaking</option>
+                </select>
+              </div>
+              <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
+                <span id="shPracticeRepPill" class="todo-stat-pill" style="cursor:pointer;" title="Bấm để cộng thêm 1 lần luyện" onclick="incrementShadowingPracticeCount()">🗣️ 0 lần</span>
+                <button type="button" class="btn-mini btn-mini-primary" onclick="saveCurrentShadowingLesson(true)">💾 Lưu bài</button>
+                <button type="button" class="btn-mini btn-mini-soft" style="color:#c62828;" title="Xóa bài đang mở" onclick="deleteCurrentShadowingLesson()">🗑️</button>
+              </div>
+            </div>
+
+            <!-- Thanh công cụ In đậm văn bản & Đánh dấu từ sai -->
+            <div class="sh-format-toolbar">
+              <div class="sh-format-btns">
+                <button type="button" class="sh-fmt-btn" title="In đậm đoạn văn bản đang bôi đen (Ctrl + B)" onmousedown="event.preventDefault(); execShadowingBold();">
+                  <b style="font-size:14px;">B</b> In đậm
+                </button>
+                <button type="button" class="sh-fmt-btn" title="Xóa in đậm đoạn đang bôi đen" onmousedown="event.preventDefault(); execShadowingUnbold();">
+                  🧹 Bỏ đậm
+                </button>
+                <button type="button" class="sh-fmt-btn mis-btn" title="Bôi đen từ/cụm từ bạn nói sai trong ô Câu trả lời rồi bấm để lưu & nghe phát âm" onmousedown="event.preventDefault(); markSelectedTextAsMispronounced();">
+                  🔴 Chọn từ sai &amp; Đọc
+                </button>
+              </div>
+              <span style="font-size:11px;font-weight:600;color:#8d6374;">💡 Bôi đen chữ rồi bấm <b>B</b> hoặc <b>Ctrl+B</b></span>
+            </div>
+
+            <!-- Ô 1: Paste Câu hỏi Speaking -->
+            <div style="margin-bottom:11px;">
+              <div class="sh-box-header">
+                <label style="margin:0;">❓ Ô 1: Câu hỏi Speaking</label>
+                <button type="button" class="btn-speak" style="height:26px;font-size:11.5px;padding:0 9px;" onclick="speakShadowingQuestion(this)">🔊 Nghe câu hỏi</button>
+              </div>
+              <div
+                id="shQuestionEditor"
+                class="sh-rich-editor"
+                contenteditable="true"
+                spellcheck="false"
+                data-placeholder="Paste câu hỏi Speaking vào đây (VD: Describe a quiet place where you like to spend time...) — Hỗ trợ bôi đen in đậm Ctrl+B"
+                oninput="onShadowingEditorInput()"
+                onpaste="handleShadowingCleanPaste(event)"
+                onkeydown="handleShadowingEditorKeydown(event)"
+              ></div>
+            </div>
+
+            <!-- Ô 2: Paste Câu trả lời Speaking -->
+            <div>
+              <div class="sh-box-header">
+                <label style="margin:0;">💬 Ô 2: Câu trả lời Speaking (Bài nói của bạn)</label>
+                <span id="shAnswerWordStats" style="font-size:11px;font-weight:700;color:#8d6374;">0 từ • ~0 giây</span>
+              </div>
+              <div
+                id="shAnswerEditor"
+                class="sh-rich-editor answer-box"
+                contenteditable="true"
+                spellcheck="false"
+                data-placeholder="Paste bài nói / câu trả lời Speaking vào đây... Bạn có thể bôi đen từ khóa, collocations rồi bấm B (hoặc Ctrl+B) để in đậm!"
+                oninput="onShadowingEditorInput()"
+                onpaste="handleShadowingCleanPaste(event)"
+                onkeydown="handleShadowingEditorKeydown(event)"
+              ></div>
+            </div>
+          </div>
+
+          <!-- Card 2: AI đọc hết bài nói (Shadowing) + Bấm trực tiếp vào từ để chọn từ nói sai -->
+          <div class="card sh-player-card">
+            <div class="srec-section-head" style="margin-bottom:8px;">
+              <span class="srec-section-title">🗣️ AI Đọc Bài Nói &amp; Luyện Shadowing</span>
+              <span style="font-size:11px;font-weight:700;color:#ad1457;">👆 Bấm vào từ bất kỳ trong bài để chọn từ nói sai &amp; nghe phát âm</span>
+            </div>
+
+            <div class="sh-player-main-row">
+              <button type="button" id="btnShPlayAll" class="sh-play-primary-btn" onclick="toggleShadowingFullRead()">
+                ▶ Đọc cả bài (Shadowing)
+              </button>
+              <button type="button" id="btnShStopAll" class="btn-mini btn-mini-soft" onclick="stopShadowingSpeech(true)" style="display:none;">
+                ⏹ Dừng
+              </button>
+              <button type="button" id="btnShPauseGap" class="dict-toggle-pill" title="Đọc xong 1 câu tự nghỉ 2.5 giây để bạn nhại lại rồi mới đọc câu tiếp theo" onclick="toggleShadowingPauseGapMode()">
+                ⏳ Dừng chờ nhại: Tắt
+              </button>
+              <button type="button" id="btnShLoopAll" class="dict-toggle-pill" title="Đọc xong cả bài tự lặp lại từ đầu" onclick="toggleShadowingLoopMode()">
+                🔁 Lặp bài: Tắt
+              </button>
+            </div>
+
+            <div class="sh-voice-row">
+              <select id="shAccentSelect" onchange="onShadowingAccentChange()" title="Chọn giọng / ngôn ngữ">
+                <option value="en-GB">🇬🇧 Anh - Anh (IELTS)</option>
+                <option value="en-US">🇺🇸 Anh - Mỹ</option>
+                <option value="en-AU">🇦🇺 Anh - Úc</option>
+                <option value="fr-FR">🇫🇷 Tiếng Pháp</option>
+                <option value="zh-CN">🇨🇳 Tiếng Trung</option>
+                <option value="ko-KR">🇰🇷 Tiếng Hàn</option>
+                <option value="ru-RU">🇷🇺 Tiếng Nga</option>
+              </select>
+              <select id="shVoiceSelect" onchange="onShadowingVoicePickChange()" title="Chọn giọng đọc AI trên máy" style="flex:1;min-width:145px;">
+                <option value="">✨ Giọng tự nhiên tốt nhất</option>
+              </select>
+              <div class="sh-speed-chips" title="Tốc độ đọc Shadowing">
+                <button type="button" class="sh-speed-chip" data-rate="0.7" onclick="setShadowingRate(0.7)">0.7x</button>
+                <button type="button" class="sh-speed-chip" data-rate="0.85" onclick="setShadowingRate(0.85)">0.85x</button>
+                <button type="button" class="sh-speed-chip active" data-rate="1" onclick="setShadowingRate(1)">1.0x</button>
+                <button type="button" class="sh-speed-chip" data-rate="1.15" onclick="setShadowingRate(1.15)">1.15x</button>
+                <button type="button" class="sh-speed-chip" data-rate="1.25" onclick="setShadowingRate(1.25)">1.25x</button>
+              </div>
+            </div>
+
+            <div id="shLiveStatusBar" class="sh-live-status-bar">
+              <span id="shLiveStatusText">🔊 Đang đọc câu 1 / 1...</span>
+              <span id="shLiveStatusSub">Nhại theo giọng đọc nhé!</span>
+            </div>
+
+            <div id="shInteractiveScript" class="sh-interactive-box"></div>
+
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-top:8px;">
+              <span style="font-size:11px;color:#8d6374;font-weight:600;">
+                💡 Bấm <b>🔊</b> đầu mỗi câu để nghe riêng câu đó • Bôi đen cụm nhiều từ rồi bấm nút bên phải nếu nói sai cả cụm:
+              </span>
+              <button type="button" class="sh-fmt-btn mis-btn" style="padding:4px 9px;font-size:11.5px;" onmousedown="event.preventDefault(); markSelectedTextAsMispronounced();">
+                🔴 Chọn cụm đang bôi đen &amp; Đọc
+              </button>
+            </div>
+          </div>
+
+          <!-- Card 3: Danh sách từ tôi đã nói sai (bấm để nghe phát âm / đọc chậm / đọc lần lượt) -->
+          <div class="card">
+            <div class="srec-section-head" style="margin-bottom:6px;">
+              <span class="srec-section-title">🔴 Từ tôi đã nói sai (<span id="shMisCount">0</span>)</span>
+              <div class="srec-head-actions">
+                <button type="button" id="btnShDrillMis" class="btn-mini btn-mini-primary" onclick="drillAllShadowingMisWords()">🔊 Đọc tất cả từ sai</button>
+                <button type="button" class="btn-mini btn-mini-soft" style="color:#c62828;" onclick="clearAllShadowingMisWords()">🧹 Xóa hết</button>
+              </div>
+            </div>
+            <div style="font-size:11.5px;color:#8d6374;margin-bottom:6px;">
+              Bấm vào từ để nghe lại phát âm chuẩn • Bấm <b>🐢</b> để nghe đọc chậm từng âm • Bấm <b>📖</b> để lưu vào mục Từ vựng.
+            </div>
+
+            <div id="shMisWordsWrap" class="sh-mis-chips-wrap"></div>
+
+            <div class="todo-add-row">
+              <input
+                type="text"
+                id="shManualMisInput"
+                placeholder="+ Hoặc gõ từ / cụm từ bạn nói sai rồi nhấn Enter để thêm & nghe phát âm..."
+                onkeydown="if(event.key==='Enter'){ event.preventDefault(); addManualShadowingMisWord(); }"
+              />
+              <button type="button" class="btn-mini btn-mini-primary" style="white-space:nowrap;" onclick="addManualShadowingMisWord()">🔊 Thêm &amp; Đọc</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
 
   </div>
 
@@ -10272,6 +10946,9 @@
       if (srP) srP.value = todayIso;
       const pnP = document.getElementById('pomoNotesDatePicker');
       if (pnP) pnP.value = todayIso;
+      const shP = document.getElementById('shDatePicker');
+      if (shP) shP.value = todayIso;
+      if (typeof renderShadowingSidebar === 'function') renderShadowingSidebar();
 
       const badge = document.getElementById('yptDayStartBadge');
       if (badge) badge.textContent = '🌅 ' + formatDayStartShort(h);
@@ -13598,6 +14275,9 @@
       try {
         if ('speechSynthesis' in window) {
           cachedSpeechVoices = window.speechSynthesis.getVoices() || [];
+          if (typeof populateShadowingVoiceSelect === 'function') {
+            populateShadowingVoiceSelect();
+          }
         }
       } catch (e) {}
     }
@@ -24322,6 +25002,7 @@
       initVocabModule();
       initStudyRecordModule();
       initDictationModule();
+      initShadowingModule();
       document.getElementById('pomoNotesDatePicker').value = getLocalTodayIso();
       renderPomoNotesList();
       updatePomoElapsedStrip(0);
@@ -25356,12 +26037,14 @@
       closeBottomSheet();
       if (tabName !== 'vocab') stopAllVocabGames();
       if (tabName !== 'dictation') { stopDictPlayback(); stopDictPreviewPlayback(); }
+      if (tabName !== 'shadowing') { stopShadowingSpeech(false); }
       const mapBtns = {
         profile: 'tabBtnProfile',
         stats: 'tabBtnStats',
         pomo: 'tabBtnPomo',
         record: 'tabBtnRecord',
         dictation: 'tabBtnDictation',
+        shadowing: 'tabBtnShadowing',
         vocab: 'tabBtnVocab',
         garden: 'tabBtnGarden',
         todo: 'tabBtnTodo',
@@ -25376,6 +26059,7 @@
         pomo: 'panelPomo',
         record: 'panelRecord',
         dictation: 'panelDictation',
+        shadowing: 'panelShadowing',
         vocab: 'panelVocab',
         garden: 'panelGarden',
         todo: 'panelTodo',
@@ -25444,6 +26128,11 @@
             if (ta) ta.focus();
           }, 80);
         }
+      } else if (tabName === 'shadowing') {
+        populateShadowingVoiceSelect();
+        renderShadowingSidebar();
+        renderShadowingInteractiveScript();
+        renderShadowingMisWords();
       }
     }
 
@@ -27805,6 +28494,1281 @@
       const box = document.getElementById('noticeBox');
       box.textContent = msg; box.className = type; box.style.display = 'block';
     }
+
+    // =========================================================================
+    // TAB SHADOWING SPEAKING (CÂU HỎI + CÂU TRẢ LỜI + IN ĐẬM + NGÀY HỌC + TỪ NÓI SAI + AI ĐỌC HẾT BÀI)
+    // =========================================================================
+    const SHADOWING_STORE_KEY = 'POMO_SHADOWING_LESSONS_V1';
+    const SHADOWING_PREFS_KEY = 'POMO_SHADOWING_PREFS_V1';
+
+    let shadowingLessons = [];
+    let activeShadowingId = null;
+    let shadowingListMode = 'date'; // 'date' | 'all'
+    let shadowingPrefs = {
+      lang: 'en-GB',
+      voiceName: '',
+      rate: 1.0,
+      pauseBetweenSentences: false,
+      loopAll: false
+    };
+    let shadowingAutosaveTimer = null;
+
+    // Trạng thái trình đọc AI cả bài (Shadowing Speech Engine)
+    let shParsedSentences = [];
+    let shSpeechState = {
+      playing: false,
+      paused: false,
+      mode: 'idle', // 'idle' | 'full' | 'single' | 'drill'
+      sentIdx: -1,
+      runToken: 0,
+      pauseTimeout: null
+    };
+
+    function loadShadowingPrefs() {
+      try {
+        const raw = localStorage.getItem(SHADOWING_PREFS_KEY);
+        if (raw) {
+          shadowingPrefs = Object.assign(shadowingPrefs, JSON.parse(raw) || {});
+        }
+      } catch (e) {}
+    }
+
+    function saveShadowingPrefs() {
+      try {
+        localStorage.setItem(SHADOWING_PREFS_KEY, JSON.stringify(shadowingPrefs));
+      } catch (e) {}
+    }
+
+    function loadShadowingLessons() {
+      try {
+        const raw = localStorage.getItem(SHADOWING_STORE_KEY);
+        if (raw) {
+          const arr = JSON.parse(raw);
+          if (Array.isArray(arr)) return arr;
+        }
+      } catch (e) {}
+      return null;
+    }
+
+    function saveShadowingLessons() {
+      try {
+        localStorage.setItem(SHADOWING_STORE_KEY, JSON.stringify(shadowingLessons));
+      } catch (e) {}
+    }
+
+    function createSampleShadowingLesson(dateIso) {
+      return {
+        id: 'sh_' + Date.now() + '_sample',
+        dateIso: dateIso,
+        part: 'Part 2',
+        questionHtml: 'Describe a <b>quiet place</b> you like to go to relax or study.',
+        answerHtml:
+          'One of my favourite places to unwind is a <b>quiet stretch of beach</b> near my hometown. ' +
+          'I usually go there in the late afternoon when the sun starts to set and the air becomes <b>remarkably cool and refreshing</b>.<br>' +
+          'Unlike crowded tourist spots, this little corner gives me a genuine <b>sense of tranquillity</b>. ' +
+          'Listening to the gentle rhythm of the waves helps me <b>clear my mind</b> and recharge my batteries after long hours of studying.',
+        misWords: [
+          { word: 'tranquillity', ipa: '/træŋˈkwɪl.ə.ti/' },
+          { word: 'remarkably', ipa: '/rɪˈmɑː.kə.bli/' }
+        ],
+        practiceCount: 0,
+        createdAt: Date.now(),
+        updatedAt: Date.now()
+      };
+    }
+
+    function initShadowingModule() {
+      loadShadowingPrefs();
+      const todayIso = getLocalTodayIso();
+      const loaded = loadShadowingLessons();
+      if (loaded === null) {
+        shadowingLessons = [createSampleShadowingLesson(todayIso)];
+        saveShadowingLessons();
+      } else {
+        shadowingLessons = loaded;
+      }
+
+      const dp = document.getElementById('shDatePicker');
+      if (dp) dp.value = todayIso;
+
+      const accentSel = document.getElementById('shAccentSelect');
+      if (accentSel) accentSel.value = shadowingPrefs.lang || 'en-GB';
+
+      populateShadowingVoiceSelect();
+      updateShadowingSpeedUI();
+      updateShadowingTogglePillsUI();
+
+      // Mở bài gần nhất của hôm nay (hoặc bài mới nhất bất kỳ)
+      const todayItems = shadowingLessons.filter(function(x) { return x.dateIso === todayIso; });
+      if (todayItems.length > 0) {
+        selectShadowingLesson(todayItems[0].id, true);
+      } else if (shadowingLessons.length > 0) {
+        const sorted = shadowingLessons.slice().sort(function(a, b) {
+          return String(b.dateIso || '').localeCompare(String(a.dateIso || '')) || (b.updatedAt || 0) - (a.updatedAt || 0);
+        });
+        selectShadowingLesson(sorted[0].id, true);
+      } else {
+        createNewShadowingLesson(true);
+      }
+      renderShadowingSidebar();
+    }
+
+    function getActiveShadowingLesson() {
+      if (!activeShadowingId) return null;
+      return shadowingLessons.find(function(x) { return x.id === activeShadowingId; }) || null;
+    }
+
+    // Làm sạch HTML trong ô contenteditable: chỉ giữ văn bản, <b> (in đậm) và xuống dòng <br>
+    function sanitizeShadowingHtml(rawHtml) {
+      const box = document.createElement('div');
+      box.innerHTML = String(rawHtml || '');
+
+      const walk = function(node, inheritBold) {
+        if (node.nodeType === 3) {
+          return escapeHtml(node.nodeValue || '');
+        }
+        if (node.nodeType !== 1) return '';
+        const tag = node.tagName.toUpperCase();
+        if (tag === 'BR') return '<br>';
+        if (tag === 'SCRIPT' || tag === 'STYLE') return '';
+
+        let isBold = inheritBold;
+        if (tag === 'B' || tag === 'STRONG') {
+          isBold = true;
+        } else if (node.style && node.style.fontWeight) {
+          const fw = String(node.style.fontWeight).toLowerCase();
+          if (fw === 'bold' || fw === 'bolder' || parseInt(fw, 10) >= 600) isBold = true;
+        }
+
+        let inner = '';
+        for (let i = 0; i < node.childNodes.length; i++) {
+          inner += walk(node.childNodes[i], isBold);
+        }
+
+        const isBlock = (tag === 'DIV' || tag === 'P' || tag === 'LI' || tag === 'H1' || tag === 'H2' || tag === 'H3');
+        if (!inheritBold && isBold && inner) {
+          inner = '<b>' + inner + '</b>';
+        }
+        if (isBlock) {
+          return (inner ? inner : '') + '<br>';
+        }
+        return inner;
+      };
+
+      let out = '';
+      for (let i = 0; i < box.childNodes.length; i++) {
+        out += walk(box.childNodes[i], false);
+      }
+      // Dọn bớt <br> thừa ở cuối và lặp quá nhiều
+      out = out.replace(/(?:<br>\s*){3,}/gi, '<br><br>').replace(/(?:<br>\s*)+$/i, '');
+      return out;
+    }
+
+    function htmlToPlainText(rawHtml) {
+      const div = document.createElement('div');
+      div.innerHTML = String(rawHtml || '').replace(/<br\s*\/?>/gi, '\n').replace(/<\/(p|div|li)>/gi, '\n');
+      return (div.textContent || div.innerText || '').replace(/\n{3,}/g, '\n\n').trim();
+    }
+
+    function handleShadowingCleanPaste(e) {
+      if (!e || !e.clipboardData) return;
+      e.preventDefault();
+      const htmlClip = e.clipboardData.getData('text/html');
+      const textClip = e.clipboardData.getData('text/plain');
+      let toInsert = '';
+      if (htmlClip && /<(b|strong)\b|font-weight\s*:\s*(bold|[6-9]00)/i.test(htmlClip)) {
+        toInsert = sanitizeShadowingHtml(htmlClip);
+      } else {
+        toInsert = escapeHtml(textClip || '').replace(/\r?\n/g, '<br>');
+      }
+      try {
+        document.execCommand('insertHTML', false, toInsert);
+      } catch (err) {
+        try { document.execCommand('insertText', false, textClip || ''); } catch (e2) {}
+      }
+      onShadowingEditorInput();
+    }
+
+    function handleShadowingEditorKeydown(e) {
+      if ((e.ctrlKey || e.metaKey) && String(e.key || '').toLowerCase() === 'b') {
+        e.preventDefault();
+        execShadowingBold();
+      }
+    }
+
+    function isSelectionInsideShadowingEditor() {
+      const sel = window.getSelection();
+      if (!sel || sel.rangeCount === 0) return null;
+      const qEl = document.getElementById('shQuestionEditor');
+      const aEl = document.getElementById('shAnswerEditor');
+      const node = sel.anchorNode;
+      if (qEl && qEl.contains(node)) return qEl;
+      if (aEl && aEl.contains(node)) return aEl;
+      return null;
+    }
+
+    function execShadowingBold() {
+      const target = isSelectionInsideShadowingEditor();
+      if (!target) {
+        showNotice('Hãy bôi đen đoạn chữ trong ô Câu hỏi hoặc Câu trả lời rồi bấm In đậm (B) nhé!', 'warning');
+        return;
+      }
+      try {
+        document.execCommand('bold', false, null);
+      } catch (e) {}
+      onShadowingEditorInput();
+    }
+
+    function execShadowingUnbold() {
+      const target = isSelectionInsideShadowingEditor();
+      if (!target) {
+        showNotice('Hãy bôi đen đoạn chữ cần bỏ in đậm trước nhé!', 'warning');
+        return;
+      }
+      try {
+        document.execCommand('removeFormat', false, null);
+      } catch (e) {}
+      onShadowingEditorInput();
+    }
+
+    function updateShadowingAnswerStats() {
+      const el = document.getElementById('shAnswerWordStats');
+      const aEd = document.getElementById('shAnswerEditor');
+      if (!el || !aEd) return;
+      const plain = htmlToPlainText(aEd.innerHTML);
+      const words = plain ? plain.split(/\s+/).filter(Boolean).length : 0;
+      // Tốc độ nói IELTS tự nhiên ~145 từ/phút
+      const estSec = Math.round((words / 145) * 60);
+      const estStr = estSec >= 60
+        ? (Math.floor(estSec / 60) + ' phút ' + pad(estSec % 60) + ' giây')
+        : (estSec + ' giây');
+      el.textContent = words + ' từ • ~' + estStr;
+    }
+
+    function onShadowingEditorInput() {
+      updateShadowingAnswerStats();
+      syncCurrentEditorsToLessonObject(false);
+      renderShadowingInteractiveScript();
+      clearTimeout(shadowingAutosaveTimer);
+      shadowingAutosaveTimer = setTimeout(function() {
+        saveCurrentShadowingLesson(false);
+      }, 380);
+    }
+
+    function onShadowingItemMetaChanged() {
+      const lesson = getActiveShadowingLesson();
+      if (!lesson) return;
+      const dInp = document.getElementById('shItemDateInput');
+      const pSel = document.getElementById('shItemPartSelect');
+      if (dInp && dInp.value) {
+        lesson.dateIso = dInp.value;
+        const filterDp = document.getElementById('shDatePicker');
+        if (filterDp && shadowingListMode === 'date') filterDp.value = lesson.dateIso;
+      }
+      if (pSel) lesson.part = pSel.value || 'Speaking';
+      lesson.updatedAt = Date.now();
+      saveShadowingLessons();
+      renderShadowingSidebar();
+    }
+
+    function syncCurrentEditorsToLessonObject(sanitizeEditors) {
+      let lesson = getActiveShadowingLesson();
+      if (!lesson) {
+        const dp = document.getElementById('shDatePicker');
+        const dateIso = (dp && dp.value) || getLocalTodayIso();
+        lesson = {
+          id: 'sh_' + Date.now() + '_' + Math.floor(Math.random() * 10000),
+          dateIso: dateIso,
+          part: (document.getElementById('shItemPartSelect') && document.getElementById('shItemPartSelect').value) || 'Part 2',
+          questionHtml: '',
+          answerHtml: '',
+          misWords: [],
+          practiceCount: 0,
+          createdAt: Date.now(),
+          updatedAt: Date.now()
+        };
+        shadowingLessons.unshift(lesson);
+        activeShadowingId = lesson.id;
+      }
+      const qEd = document.getElementById('shQuestionEditor');
+      const aEd = document.getElementById('shAnswerEditor');
+      const dInp = document.getElementById('shItemDateInput');
+      const pSel = document.getElementById('shItemPartSelect');
+
+      const cleanQ = sanitizeShadowingHtml(qEd ? qEd.innerHTML : '');
+      const cleanA = sanitizeShadowingHtml(aEd ? aEd.innerHTML : '');
+      if (sanitizeEditors) {
+        if (qEd) qEd.innerHTML = cleanQ;
+        if (aEd) aEd.innerHTML = cleanA;
+      }
+      lesson.questionHtml = cleanQ;
+      lesson.answerHtml = cleanA;
+      if (dInp && dInp.value) lesson.dateIso = dInp.value;
+      if (pSel && pSel.value) lesson.part = pSel.value;
+      lesson.updatedAt = Date.now();
+      return lesson;
+    }
+
+    function saveCurrentShadowingLesson(showToast) {
+      const lesson = syncCurrentEditorsToLessonObject(!!showToast);
+      saveShadowingLessons();
+      renderShadowingSidebar();
+      renderShadowingInteractiveScript();
+      if (showToast) {
+        showNotice('💾 Đã lưu bài Shadowing cho ngày ' + formatFullDDMMYYYY(lesson.dateIso) + '!', 'success');
+      }
+    }
+
+    function createNewShadowingLesson(silent) {
+      stopShadowingSpeech(false);
+      const dp = document.getElementById('shDatePicker');
+      const dateIso = (dp && dp.value) || getLocalTodayIso();
+      const newLesson = {
+        id: 'sh_' + Date.now() + '_' + Math.floor(Math.random() * 10000),
+        dateIso: dateIso,
+        part: 'Part 2',
+        questionHtml: '',
+        answerHtml: '',
+        misWords: [],
+        practiceCount: 0,
+        createdAt: Date.now(),
+        updatedAt: Date.now()
+      };
+      shadowingLessons.unshift(newLesson);
+      saveShadowingLessons();
+      selectShadowingLesson(newLesson.id, true);
+      renderShadowingSidebar();
+      if (!silent) {
+        showNotice('✨ Đã tạo bài Shadowing mới cho ngày ' + formatFullDDMMYYYY(dateIso) + ' — paste câu hỏi & câu trả lời vào nhé!', 'goal');
+        setTimeout(function() {
+          const qEd = document.getElementById('shQuestionEditor');
+          if (qEd) qEd.focus();
+        }, 60);
+      }
+    }
+
+    function selectShadowingLesson(lessonId, skipSidebarRender) {
+      stopShadowingSpeech(false);
+      const lesson = shadowingLessons.find(function(x) { return x.id === lessonId; });
+      if (!lesson) return;
+      activeShadowingId = lesson.id;
+
+      const qEd = document.getElementById('shQuestionEditor');
+      const aEd = document.getElementById('shAnswerEditor');
+      const dInp = document.getElementById('shItemDateInput');
+      const pSel = document.getElementById('shItemPartSelect');
+      const repPill = document.getElementById('shPracticeRepPill');
+
+      if (qEd) qEd.innerHTML = lesson.questionHtml || '';
+      if (aEd) aEd.innerHTML = lesson.answerHtml || '';
+      if (dInp) dInp.value = lesson.dateIso || getLocalTodayIso();
+      if (pSel) pSel.value = lesson.part || 'Part 2';
+      if (repPill) repPill.textContent = '🗣️ ' + (lesson.practiceCount || 0) + ' lần';
+
+      updateShadowingAnswerStats();
+      renderShadowingInteractiveScript();
+      renderShadowingMisWords();
+      if (!skipSidebarRender) renderShadowingSidebar();
+    }
+
+    function deleteCurrentShadowingLesson() {
+      const lesson = getActiveShadowingLesson();
+      if (!lesson) return;
+      const qTitle = htmlToPlainText(lesson.questionHtml).slice(0, 60) || 'bài Shadowing này';
+      if (!confirm('Xóa bài "' + qTitle + '"?')) return;
+      deleteShadowingLessonById(lesson.id);
+    }
+
+    function deleteShadowingLessonById(lessonId) {
+      stopShadowingSpeech(false);
+      shadowingLessons = shadowingLessons.filter(function(x) { return x.id !== lessonId; });
+      saveShadowingLessons();
+      if (activeShadowingId === lessonId) {
+        activeShadowingId = null;
+        if (shadowingLessons.length > 0) {
+          selectShadowingLesson(shadowingLessons[0].id, true);
+        } else {
+          createNewShadowingLesson(true);
+        }
+      }
+      renderShadowingSidebar();
+      showNotice('🗑️ Đã xóa bài Shadowing.', 'warning');
+    }
+
+    function incrementShadowingPracticeCount() {
+      const lesson = getActiveShadowingLesson();
+      if (!lesson) return;
+      lesson.practiceCount = (Number(lesson.practiceCount) || 0) + 1;
+      lesson.updatedAt = Date.now();
+      saveShadowingLessons();
+      const repPill = document.getElementById('shPracticeRepPill');
+      if (repPill) repPill.textContent = '🗣️ ' + lesson.practiceCount + ' lần';
+      renderShadowingSidebar();
+      showNotice('🔥 Tuyệt vời! Đã ghi nhận lần luyện thứ ' + lesson.practiceCount + '!', 'success');
+    }
+
+    // Điều hướng ngày & danh sách lịch sử câu hỏi đã học theo ngày
+    function onShadowingDateFilterChange() {
+      shadowingListMode = 'date';
+      updateShadowingListModeButtons();
+      renderShadowingSidebar();
+      const dp = document.getElementById('shDatePicker');
+      const selDate = (dp && dp.value) || getLocalTodayIso();
+      const dayItems = shadowingLessons.filter(function(x) { return x.dateIso === selDate; });
+      if (dayItems.length > 0 && (!activeShadowingId || !dayItems.some(function(x) { return x.id === activeShadowingId; }))) {
+        selectShadowingLesson(dayItems[0].id, false);
+      }
+    }
+
+    function shiftShadowingDate(deltaDays) {
+      const dp = document.getElementById('shDatePicker');
+      const cur = (dp && dp.value) || getLocalTodayIso();
+      if (dp) dp.value = offsetIsoDate(cur, deltaDays);
+      onShadowingDateFilterChange();
+    }
+
+    function jumpShadowingToToday() {
+      const dp = document.getElementById('shDatePicker');
+      if (dp) dp.value = getLocalTodayIso();
+      onShadowingDateFilterChange();
+    }
+
+    function setShadowingListMode(modeStr) {
+      shadowingListMode = (modeStr === 'all') ? 'all' : 'date';
+      updateShadowingListModeButtons();
+      renderShadowingSidebar();
+    }
+
+    function updateShadowingListModeButtons() {
+      const bDate = document.getElementById('shModeByDateBtn');
+      const bAll = document.getElementById('shModeAllBtn');
+      if (bDate) bDate.classList.toggle('active', shadowingListMode === 'date');
+      if (bAll) bAll.classList.toggle('active', shadowingListMode === 'all');
+    }
+
+    function jumpShadowingToSpecificDate(dateIso) {
+      const dp = document.getElementById('shDatePicker');
+      if (dp) dp.value = dateIso;
+      shadowingListMode = 'date';
+      updateShadowingListModeButtons();
+      const dayItems = shadowingLessons.filter(function(x) { return x.dateIso === dateIso; });
+      if (dayItems.length > 0) selectShadowingLesson(dayItems[0].id, true);
+      renderShadowingSidebar();
+    }
+
+    function renderShadowingSidebar() {
+      const listEl = document.getElementById('shLessonsList');
+      const chipsEl = document.getElementById('shRecentDatesBar');
+      const countEl = document.getElementById('shListCountPill');
+      const todayBtn = document.getElementById('shTodayBtn');
+      if (!listEl) return;
+
+      const dp = document.getElementById('shDatePicker');
+      const todayIso = getLocalTodayIso();
+      const selDate = (dp && dp.value) || todayIso;
+      if (todayBtn) todayBtn.style.display = (selDate !== todayIso) ? 'inline-block' : 'none';
+
+      // Đếm số bài theo từng ngày để làm chip chọn nhanh ngày đã học
+      const dateCountMap = {};
+      shadowingLessons.forEach(function(item) {
+        const d = item.dateIso || todayIso;
+        dateCountMap[d] = (dateCountMap[d] || 0) + 1;
+      });
+      const sortedDates = Object.keys(dateCountMap).sort(function(a, b) { return b.localeCompare(a); });
+      if (chipsEl) {
+        if (sortedDates.length === 0) {
+          chipsEl.innerHTML = '';
+        } else {
+          let cHtml = '';
+          sortedDates.slice(0, 8).forEach(function(dIso) {
+            const parts = dIso.split('-');
+            const shortLbl = (dIso === todayIso) ? 'Hôm nay' : (parts[2] + '/' + parts[1]);
+            const isAct = (shadowingListMode === 'date' && dIso === selDate);
+            cHtml +=
+              '<button type="button" class="sh-date-chip' + (isAct ? ' active' : '') + '" onclick="jumpShadowingToSpecificDate(\'' + escapeJs(dIso) + '\')">' +
+                escapeHtml(shortLbl) + ' (' + dateCountMap[dIso] + ')' +
+              '</button>';
+          });
+          chipsEl.innerHTML = cHtml;
+        }
+      }
+
+      const qSearch = (document.getElementById('shSearchInput') && document.getElementById('shSearchInput').value || '').trim().toLowerCase();
+      let filtered = shadowingLessons.filter(function(item) {
+        if (shadowingListMode === 'date' && !qSearch && item.dateIso !== selDate) return false;
+        if (!qSearch) return true;
+        const qTxt = htmlToPlainText(item.questionHtml).toLowerCase();
+        const aTxt = htmlToPlainText(item.answerHtml).toLowerCase();
+        const mTxt = (item.misWords || []).map(function(m) { return String(m.word || '').toLowerCase(); }).join(' ');
+        return qTxt.indexOf(qSearch) !== -1 || aTxt.indexOf(qSearch) !== -1 || mTxt.indexOf(qSearch) !== -1 || String(item.dateIso || '').indexOf(qSearch) !== -1;
+      });
+
+      filtered.sort(function(a, b) {
+        const cmp = String(b.dateIso || '').localeCompare(String(a.dateIso || ''));
+        if (cmp !== 0) return cmp;
+        return (b.updatedAt || 0) - (a.updatedAt || 0);
+      });
+
+      if (countEl) countEl.textContent = filtered.length + ' bài';
+
+      if (filtered.length === 0) {
+        listEl.innerHTML =
+          '<div class="todo-empty-card" style="padding:14px 10px;">' +
+            (qSearch
+              ? 'Không tìm thấy bài Speaking nào khớp từ khóa.'
+              : ('Chưa có câu Speaking nào trong ngày <b>' + escapeHtml(formatFullDDMMYYYY(selDate)) + '</b>.<br/>Bấm <b>＋ Câu mới</b> để thêm bài luyện cho ngày này nhé!')) +
+          '</div>';
+        return;
+      }
+
+      let htmlOut = '';
+      let lastDateHeader = '';
+      filtered.forEach(function(item) {
+        if ((shadowingListMode === 'all' || qSearch) && item.dateIso !== lastDateHeader) {
+          lastDateHeader = item.dateIso;
+          const lbl = (item.dateIso === todayIso)
+            ? ('📅 Hôm nay (' + formatFullDDMMYYYY(item.dateIso) + ')')
+            : ('📅 ' + formatVietnameseDateHeader(item.dateIso) + ' (' + formatFullDDMMYYYY(item.dateIso) + ')');
+          htmlOut += '<div class="sh-date-group-lbl">' + escapeHtml(lbl) + '</div>';
+        }
+
+        const qPlain = htmlToPlainText(item.questionHtml) || '(Chưa nhập câu hỏi)';
+        const misCnt = Array.isArray(item.misWords) ? item.misWords.length : 0;
+        const isAct = item.id === activeShadowingId;
+
+        htmlOut +=
+          '<div class="sh-lesson-item' + (isAct ? ' active' : '') + '" onclick="selectShadowingLesson(\'' + escapeJs(item.id) + '\')">' +
+            '<div class="sh-lesson-head">' +
+              '<span class="sh-part-badge">' + escapeHtml(item.part || 'Speaking') + '</span>' +
+              '<button type="button" class="diary-del-btn" title="Xóa bài này" onclick="event.stopPropagation(); deleteShadowingLessonById(\'' + escapeJs(item.id) + '\')">✕</button>' +
+            '</div>' +
+            '<div class="sh-lesson-q">' + escapeHtml(qPlain) + '</div>' +
+            '<div class="sh-lesson-meta">' +
+              '<span>📅 ' + escapeHtml(formatFullDDMMYYYY(item.dateIso)) + '</span>' +
+              (misCnt > 0 ? '<span class="sh-mis-mini-pill">🔴 ' + misCnt + ' từ sai</span>' : '') +
+              '<span>🗣️ ' + (item.practiceCount || 0) + ' lần</span>' +
+            '</div>' +
+          '</div>';
+      });
+      listEl.innerHTML = htmlOut;
+    }
+
+    // =========================================================================
+    // PHÂN TÁCH BÀI NÓI GIỮ NGUYÊN IN ĐẬM THÀNH CÂU & TỪ CÓ THỂ BẤM CHỌN TỪ SAI
+    // =========================================================================
+    function normalizeShadowingWordKey(w) {
+      return String(w || '').trim().toLowerCase().replace(/^[^a-zA-Z0-9À-ỹ]+|[^a-zA-Z0-9À-ỹ]+$/g, '');
+    }
+
+    function parseShadowingHtmlToParagraphs(sanitizedHtml) {
+      const box = document.createElement('div');
+      box.innerHTML = String(sanitizedHtml || '');
+      const paragraphs = [[]]; // array of paragraphs, each is array of {text, bold}
+
+      const pushRun = function(txt, bold) {
+        if (!txt) return;
+        const parts = txt.split(/\r?\n/);
+        parts.forEach(function(p, idx) {
+          if (idx > 0) paragraphs.push([]);
+          if (p) paragraphs[paragraphs.length - 1].push({ text: p, bold: !!bold });
+        });
+      };
+
+      const walk = function(node, bold) {
+        if (node.nodeType === 3) {
+          pushRun(node.nodeValue || '', bold);
+          return;
+        }
+        if (node.nodeType !== 1) return;
+        const tag = node.tagName.toUpperCase();
+        if (tag === 'BR') {
+          paragraphs.push([]);
+          return;
+        }
+        const isBold = bold || tag === 'B' || tag === 'STRONG';
+        const isBlock = (tag === 'DIV' || tag === 'P' || tag === 'LI');
+        if (isBlock && paragraphs[paragraphs.length - 1].length > 0) {
+          paragraphs.push([]);
+        }
+        for (let i = 0; i < node.childNodes.length; i++) {
+          walk(node.childNodes[i], isBold);
+        }
+        if (isBlock && paragraphs[paragraphs.length - 1].length > 0) {
+          paragraphs.push([]);
+        }
+      };
+
+      for (let i = 0; i < box.childNodes.length; i++) {
+        walk(box.childNodes[i], false);
+      }
+
+      // Chuyển mỗi đoạn văn thành danh sách câu giữ nguyên cờ bold từng ký tự
+      const outParas = [];
+      let globalSentIdx = 0;
+      const flatSentences = [];
+
+      paragraphs.forEach(function(runs) {
+        const joined = runs.map(function(r) { return r.text; }).join('');
+        if (!joined.trim()) return;
+
+        // Xây mảng cờ bold theo từng vị trí ký tự
+        const boldFlags = [];
+        runs.forEach(function(r) {
+          for (let i = 0; i < r.text.length; i++) boldFlags.push(!!r.bold);
+        });
+
+        // Tách câu theo . ! ? (tránh cắt nhầm Mr. Mrs. Dr. e.g. i.e. v.v.)
+        const sentBounds = [];
+        let startIdx = 0;
+        const len = joined.length;
+        for (let i = 0; i < len; i++) {
+          const ch = joined[i];
+          if (ch === '.' || ch === '!' || ch === '?') {
+            let endPos = i + 1;
+            while (endPos < len && /["'”’)\]]/.test(joined[endPos])) endPos++;
+            const nextCh = endPos < len ? joined[endPos] : '';
+            const beforeWord = joined.slice(Math.max(0, i - 5), i + 1).toLowerCase();
+            const isAbbr = /(?:^|[\s(])(?:mr|mrs|ms|dr|prof|sr|jr|st|vs|etc|e\.g|i\.e)\.$/.test(beforeWord);
+            if (!isAbbr && (!nextCh || /\s/.test(nextCh))) {
+              sentBounds.push([startIdx, endPos]);
+              let nextStart = endPos;
+              while (nextStart < len && /\s/.test(joined[nextStart])) nextStart++;
+              startIdx = nextStart;
+              i = Math.max(i, nextStart - 1);
+            }
+          }
+        }
+        if (startIdx < len) {
+          sentBounds.push([startIdx, len]);
+        }
+
+        const paraSents = [];
+        sentBounds.forEach(function(b) {
+          const sliceText = joined.slice(b[0], b[1]);
+          if (!sliceText.trim()) return;
+          const sentRuns = [];
+          let curBold = boldFlags[b[0]];
+          let buf = '';
+          for (let k = b[0]; k < b[1]; k++) {
+            if (boldFlags[k] !== curBold) {
+              if (buf) sentRuns.push({ text: buf, bold: curBold });
+              curBold = boldFlags[k];
+              buf = joined[k];
+            } else {
+              buf += joined[k];
+            }
+          }
+          if (buf) sentRuns.push({ text: buf, bold: curBold });
+
+          const sObj = {
+            index: globalSentIdx++,
+            plainText: sliceText.trim(),
+            runs: sentRuns
+          };
+          paraSents.push(sObj);
+          flatSentences.push(sObj);
+        });
+
+        if (paraSents.length > 0) outParas.push(paraSents);
+      });
+
+      return { paragraphs: outParas, sentences: flatSentences };
+    }
+
+    function renderShadowingInteractiveScript() {
+      const box = document.getElementById('shInteractiveScript');
+      if (!box) return;
+      const lesson = getActiveShadowingLesson();
+      const rawAnswer = (lesson && lesson.answerHtml) || (document.getElementById('shAnswerEditor') && document.getElementById('shAnswerEditor').innerHTML) || '';
+      const cleanHtml = sanitizeShadowingHtml(rawAnswer);
+
+      const parsed = parseShadowingHtmlToParagraphs(cleanHtml);
+      shParsedSentences = parsed.sentences;
+
+      if (parsed.sentences.length === 0) {
+        box.innerHTML = '<div style="color:#9e6b7f;font-size:13px;text-align:center;padding:12px 6px;">Paste câu trả lời Speaking vào <b>Ô 2</b> ở trên — bài nói sẽ hiện ra tại đây để AI đọc cả bài và bạn bấm chọn từ nói sai nhé!</div>';
+        return;
+      }
+
+      const misSet = new Set();
+      ((lesson && lesson.misWords) || []).forEach(function(m) {
+        const k = normalizeShadowingWordKey(m.word);
+        if (k) misSet.add(k);
+      });
+
+      let htmlOut = '';
+      parsed.paragraphs.forEach(function(paraSents) {
+        htmlOut += '<p class="sh-interactive-para">';
+        paraSents.forEach(function(sent) {
+          const isCur = shSpeechState.playing && shSpeechState.sentIdx === sent.index;
+          htmlOut +=
+            '<span class="sh-sent-span' + (isCur ? ' speaking-now' : '') + '" id="shSentSpan_' + sent.index + '">' +
+              '<button type="button" class="sh-sent-play-btn" title="Nghe riêng câu này" onclick="speakSingleShadowingSentence(' + sent.index + ')">🔊</button>';
+
+          sent.runs.forEach(function(run) {
+            const pieces = run.text.match(/[A-Za-zÀ-ỹ0-9'’-]+|[^A-Za-zÀ-ỹ0-9'’-]+/g) || [run.text];
+            pieces.forEach(function(tok) {
+              if (/^[A-Za-zÀ-ỹ0-9'’-]+$/.test(tok)) {
+                const key = normalizeShadowingWordKey(tok);
+                const isMis = key && misSet.has(key);
+                const cls = 'sh-word-tok' + (run.bold ? ' is-bold' : '') + (isMis ? ' is-mis' : '');
+                htmlOut += '<span class="' + cls + '" title="Bấm để chọn là từ nói sai & nghe phát âm" onclick="onShadowingWordClicked(\'' + escapeJs(tok) + '\', this)">' + escapeHtml(tok) + '</span>';
+              } else {
+                htmlOut += run.bold ? ('<b>' + escapeHtml(tok) + '</b>') : escapeHtml(tok);
+              }
+            });
+          });
+
+          htmlOut += '</span> ';
+        });
+        htmlOut += '</p>';
+      });
+
+      box.innerHTML = htmlOut;
+    }
+
+    // =========================================================================
+    // CHỌN TỪ NÓI SAI & PHÁT ÂM TỪ ĐÓ NGAY LẬP TỨC
+    // =========================================================================
+    function onShadowingWordClicked(rawWord, el) {
+      // Nếu người dùng đang bôi đen cụm nhiều từ thì không tự bấm 1 từ đơn
+      const sel = window.getSelection();
+      if (sel && sel.toString().trim().indexOf(' ') !== -1) return;
+
+      const clean = String(rawWord || '').trim().replace(/^[^a-zA-Z0-9À-ỹ]+|[^a-zA-Z0-9À-ỹ]+$/g, '');
+      if (!clean) return;
+      addMispronouncedWordAndSpeak(clean, el);
+    }
+
+    function markSelectedTextAsMispronounced() {
+      const sel = window.getSelection();
+      const chosen = sel ? sel.toString().trim().replace(/\s+/g, ' ') : '';
+      if (!chosen) {
+        showNotice('Hãy bôi đen từ hoặc cụm từ bạn vừa nói sai trước, hoặc bấm trực tiếp vào từ trong khung Luyện Shadowing bên dưới!', 'warning');
+        return;
+      }
+      if (chosen.length > 80) {
+        showNotice('Hãy chọn 1 từ hoặc cụm từ ngắn (dưới 80 ký tự) để luyện phát âm chuẩn nhé!', 'warning');
+        return;
+      }
+      addMispronouncedWordAndSpeak(chosen, null);
+    }
+
+    function addManualShadowingMisWord() {
+      const inp = document.getElementById('shManualMisInput');
+      if (!inp) return;
+      const w = inp.value.trim().replace(/\s+/g, ' ');
+      if (!w) return;
+      inp.value = '';
+      addMispronouncedWordAndSpeak(w, null);
+    }
+
+    function addMispronouncedWordAndSpeak(wordText, triggerEl) {
+      const lesson = getActiveShadowingLesson() || syncCurrentEditorsToLessonObject(false);
+      if (!Array.isArray(lesson.misWords)) lesson.misWords = [];
+      const key = normalizeShadowingWordKey(wordText);
+      if (!key) return;
+
+      let existing = lesson.misWords.find(function(m) { return normalizeShadowingWordKey(m.word) === key; });
+      if (!existing) {
+        existing = { word: wordText, ipa: '' };
+        lesson.misWords.push(existing);
+        lesson.updatedAt = Date.now();
+        saveShadowingLessons();
+        renderShadowingInteractiveScript();
+        renderShadowingMisWords();
+        renderShadowingSidebar();
+
+        // Tự động tra phiên âm IPA chuẩn từ điển ở nền
+        if (typeof lookupAccurateIpa === 'function') {
+          lookupAccurateIpa(wordText, shadowingPrefs.lang || 'en-GB').then(function(info) {
+            if (info && info.ipa) {
+              existing.ipa = info.ipa;
+              saveShadowingLessons();
+              renderShadowingMisWords();
+            }
+          }).catch(function() {});
+        }
+      }
+
+      // Dừng bài đang đọc nếu có, và đọc ngay phát âm của từ vừa chọn!
+      stopShadowingSpeech(false);
+      speakShadowingMisWord(existing.word, shadowingPrefs.rate || 1.0, triggerEl);
+    }
+
+    function speakShadowingMisWord(wordText, rateOverride, chipEl) {
+      const clean = String(wordText || '').trim();
+      if (!clean) return;
+      stopShadowingSpeech(false);
+
+      const targetLang = shadowingPrefs.lang || 'en-GB';
+      const useRate = Number(rateOverride) || 1.0;
+
+      // Nếu là tốc độ chuẩn (1.0x) và từ đơn tiếng Anh có âm thanh thu âm từ điển bản xứ đã cache -> dùng âm thanh bản xứ
+      if (Math.abs(useRate - 1.0) < 0.05 && clean.indexOf(' ') === -1 && String(targetLang).toLowerCase().startsWith('en') && typeof loadVocabIpaCache === 'function') {
+        const key = clean.toLowerCase().replace(/^[^a-z'-]+|[^a-z'-]+$/g, '');
+        const cache = loadVocabIpaCache();
+        const entry = cache[key];
+        const preferUk = (targetLang === 'en-GB' || targetLang === 'en-AU');
+        const audioUrl = entry && (preferUk ? (entry.audioUk || entry.audioAny) : (entry.audioUs || entry.audioAny));
+        if (audioUrl) {
+          try {
+            if (!vocabNativeAudioEl) vocabNativeAudioEl = new Audio();
+            vocabNativeAudioEl.pause();
+            vocabNativeAudioEl.src = audioUrl;
+            vocabNativeAudioEl.playbackRate = 1.0;
+            if (chipEl) chipEl.classList.add('speaking');
+            const clearFn = function() { if (chipEl) chipEl.classList.remove('speaking'); };
+            vocabNativeAudioEl.onended = clearFn;
+            vocabNativeAudioEl.onerror = function() {
+              clearFn();
+              speakShadowingViaWebSpeech(clean, useRate, chipEl, null);
+            };
+            const pr = vocabNativeAudioEl.play();
+            if (pr && pr.catch) {
+              pr.catch(function() {
+                clearFn();
+                speakShadowingViaWebSpeech(clean, useRate, chipEl, null);
+              });
+            }
+            return;
+          } catch (e) {}
+        }
+      }
+
+      speakShadowingViaWebSpeech(clean, useRate, chipEl, null);
+    }
+
+    function removeShadowingMisWord(idx) {
+      const lesson = getActiveShadowingLesson();
+      if (!lesson || !Array.isArray(lesson.misWords)) return;
+      lesson.misWords.splice(idx, 1);
+      lesson.updatedAt = Date.now();
+      saveShadowingLessons();
+      renderShadowingInteractiveScript();
+      renderShadowingMisWords();
+      renderShadowingSidebar();
+    }
+
+    function clearAllShadowingMisWords() {
+      const lesson = getActiveShadowingLesson();
+      if (!lesson || !lesson.misWords || lesson.misWords.length === 0) return;
+      if (!confirm('Xóa toàn bộ ' + lesson.misWords.length + ' từ nói sai của bài này?')) return;
+      lesson.misWords = [];
+      lesson.updatedAt = Date.now();
+      saveShadowingLessons();
+      renderShadowingInteractiveScript();
+      renderShadowingMisWords();
+      renderShadowingSidebar();
+    }
+
+    function saveShadowingMisWordToVocab(idx) {
+      const lesson = getActiveShadowingLesson();
+      if (!lesson || !lesson.misWords || !lesson.misWords[idx]) return;
+      const item = lesson.misWords[idx];
+      const meaning = prompt('Nhập nghĩa tiếng Việt để lưu "' + item.word + '" vào mục Từ vựng:', '');
+      if (meaning === null) return;
+      const deck = typeof getActiveVocabDeck === 'function' ? getActiveVocabDeck() : null;
+      if (!deck) {
+        showNotice('Chưa tìm thấy bộ từ vựng để lưu.', 'warning');
+        return;
+      }
+      const dup = (deck.cards || []).some(function(c) { return String(c.term || '').trim().toLowerCase() === item.word.toLowerCase(); });
+      if (dup) {
+        showNotice('Từ "' + item.word + '" đã có trong bộ từ "' + deck.name + '" rồi!', 'warning');
+        return;
+      }
+      deck.cards.unshift({
+        id: 'vc_' + Date.now() + '_' + Math.floor(Math.random() * 10000),
+        term: item.word,
+        ipa: item.ipa || '',
+        meaning: meaning.trim() || '(Từ luyện phát âm Shadowing)',
+        example: '',
+        mastered: false,
+        createdAt: Date.now()
+      });
+      if (typeof saveVocabData === 'function') saveVocabData();
+      if (typeof renderVocabDeckBar === 'function') renderVocabDeckBar();
+      showNotice('📖 Đã lưu "' + item.word + '" vào bộ từ "' + deck.name + '"!', 'success');
+    }
+
+    function renderShadowingMisWords() {
+      const wrap = document.getElementById('shMisWordsWrap');
+      const cntEl = document.getElementById('shMisCount');
+      const drillBtn = document.getElementById('btnShDrillMis');
+      if (!wrap) return;
+
+      const lesson = getActiveShadowingLesson();
+      const list = (lesson && Array.isArray(lesson.misWords)) ? lesson.misWords : [];
+      if (cntEl) cntEl.textContent = String(list.length);
+      if (drillBtn) drillBtn.disabled = list.length === 0;
+
+      if (list.length === 0) {
+        wrap.innerHTML = '<div style="font-size:12px;color:#9e6b7f;font-style:italic;">Chưa có từ nói sai nào — hãy bấm trực tiếp vào từ bạn phát âm sai trên bài nói ở khung phía trên để lưu &amp; nghe phát âm ngay!</div>';
+        return;
+      }
+
+      let htmlOut = '';
+      list.forEach(function(item, idx) {
+        htmlOut +=
+          '<div class="sh-mis-chip" id="shMisChip_' + idx + '">' +
+            '<button type="button" class="sh-mis-word-btn" title="Bấm để nghe phát âm" onclick="speakShadowingMisWord(\'' + escapeJs(item.word) + '\', 1.0, this.parentNode)">' +
+              '<span>🔊 ' + escapeHtml(item.word) + '</span>' +
+              (item.ipa ? '<span class="sh-mis-ipa">' + escapeHtml(item.ipa) + '</span>' : '') +
+            '</button>' +
+            '<button type="button" class="sh-mis-mini-act" title="Nghe đọc chậm 0.7x" onclick="speakShadowingMisWord(\'' + escapeJs(item.word) + '\', 0.7, this.parentNode)">🐢</button>' +
+            '<button type="button" class="sh-mis-mini-act" title="Lưu vào mục Từ vựng" onclick="saveShadowingMisWordToVocab(' + idx + ')">📖</button>' +
+            '<button type="button" class="sh-mis-mini-act" title="Bỏ đánh dấu từ này" onclick="removeShadowingMisWord(' + idx + ')">✕</button>' +
+          '</div>';
+      });
+      wrap.innerHTML = htmlOut;
+    }
+
+    function drillAllShadowingMisWords() {
+      const lesson = getActiveShadowingLesson();
+      const list = (lesson && Array.isArray(lesson.misWords)) ? lesson.misWords : [];
+      if (list.length === 0) return;
+      stopShadowingSpeech(false);
+
+      shSpeechState.runToken += 1;
+      const myToken = shSpeechState.runToken;
+      shSpeechState.playing = true;
+      shSpeechState.paused = false;
+      shSpeechState.mode = 'drill';
+      updateShadowingPlayerUI();
+
+      let i = 0;
+      const nextWord = function() {
+        if (shSpeechState.runToken !== myToken) return;
+        if (i >= list.length) {
+          stopShadowingSpeech(false);
+          showNotice('✅ Đã đọc xong toàn bộ ' + list.length + ' từ cần sửa phát âm!', 'success');
+          return;
+        }
+        const w = list[i];
+        const chip = document.getElementById('shMisChip_' + i);
+        updateShadowingLiveStatus('🔊 Đang luyện từ sai (' + (i + 1) + '/' + list.length + '): ' + w.word, 'Đọc theo để sửa phát âm nhé!');
+        speakShadowingViaWebSpeech(w.word, Math.min(0.95, shadowingPrefs.rate || 1.0), chip, function() {
+          if (shSpeechState.runToken !== myToken) return;
+          i += 1;
+          shSpeechState.pauseTimeout = setTimeout(nextWord, 950);
+        });
+      };
+      nextWord();
+    }
+
+    // =========================================================================
+    // TRÌNH ĐỌC AI CẢ BÀI NÓI (SHADOWING VOICE ENGINE — KHÔNG GHI ÂM)
+    // =========================================================================
+    function populateShadowingVoiceSelect() {
+      const sel = document.getElementById('shVoiceSelect');
+      if (!sel) return;
+      const lang = String(shadowingPrefs.lang || 'en-GB').toLowerCase();
+      const langPrefix = lang.split('-')[0];
+      const voices = (cachedSpeechVoices && cachedSpeechVoices.length > 0)
+        ? cachedSpeechVoices
+        : (('speechSynthesis' in window) ? (window.speechSynthesis.getVoices() || []) : []);
+
+      const matching = voices.filter(function(v) {
+        return String(v.lang || '').toLowerCase().startsWith(langPrefix);
+      });
+
+      // Ưu tiên giọng khớp chính xác vùng (en-GB / en-US) và giọng Natural / Google lên đầu
+      matching.sort(function(a, b) {
+        const aExact = String(a.lang || '').toLowerCase().replace('_', '-').startsWith(lang) ? 1 : 0;
+        const bExact = String(b.lang || '').toLowerCase().replace('_', '-').startsWith(lang) ? 1 : 0;
+        if (aExact !== bExact) return bExact - aExact;
+        const aNat = /natural|neural|google|samantha|daniel|serena|martha|karen|libby|sonia|aria|ryan/i.test(a.name) ? 1 : 0;
+        const bNat = /natural|neural|google|samantha|daniel|serena|martha|karen|libby|sonia|aria|ryan/i.test(b.name) ? 1 : 0;
+        if (aNat !== bNat) return bNat - aNat;
+        return String(a.name || '').localeCompare(String(b.name || ''));
+      });
+
+      let opts = '<option value="">✨ Giọng AI tự nhiên tốt nhất (' + escapeHtml(shadowingPrefs.lang || 'en-GB') + ')</option>';
+      matching.forEach(function(v) {
+        const selected = (shadowingPrefs.voiceName && shadowingPrefs.voiceName === v.name) ? ' selected' : '';
+        opts += '<option value="' + escapeHtml(v.name) + '"' + selected + '>' + escapeHtml(v.name + ' (' + v.lang + ')') + '</option>';
+      });
+      sel.innerHTML = opts;
+    }
+
+    function pickShadowingVoice() {
+      const voices = (cachedSpeechVoices && cachedSpeechVoices.length > 0)
+        ? cachedSpeechVoices
+        : (('speechSynthesis' in window) ? (window.speechSynthesis.getVoices() || []) : []);
+      if (shadowingPrefs.voiceName) {
+        const exact = voices.find(function(v) { return v.name === shadowingPrefs.voiceName; });
+        if (exact) return exact;
+      }
+      if (typeof pickBestSpeechVoice === 'function') {
+        return pickBestSpeechVoice(shadowingPrefs.lang || 'en-GB');
+      }
+      return null;
+    }
+
+    function onShadowingAccentChange() {
+      const sel = document.getElementById('shAccentSelect');
+      if (!sel) return;
+      shadowingPrefs.lang = sel.value || 'en-GB';
+      shadowingPrefs.voiceName = '';
+      saveShadowingPrefs();
+      populateShadowingVoiceSelect();
+    }
+
+    function onShadowingVoicePickChange() {
+      const sel = document.getElementById('shVoiceSelect');
+      if (!sel) return;
+      shadowingPrefs.voiceName = sel.value || '';
+      saveShadowingPrefs();
+    }
+
+    function setShadowingRate(rateVal) {
+      shadowingPrefs.rate = Number(rateVal) || 1.0;
+      saveShadowingPrefs();
+      updateShadowingSpeedUI();
+    }
+
+    function updateShadowingSpeedUI() {
+      const cur = Number(shadowingPrefs.rate) || 1.0;
+      document.querySelectorAll('.sh-speed-chip').forEach(function(btn) {
+        const r = Number(btn.getAttribute('data-rate'));
+        btn.classList.toggle('active', Math.abs(r - cur) < 0.03);
+      });
+    }
+
+    function toggleShadowingPauseGapMode() {
+      shadowingPrefs.pauseBetweenSentences = !shadowingPrefs.pauseBetweenSentences;
+      saveShadowingPrefs();
+      updateShadowingTogglePillsUI();
+    }
+
+    function toggleShadowingLoopMode() {
+      shadowingPrefs.loopAll = !shadowingPrefs.loopAll;
+      saveShadowingPrefs();
+      updateShadowingTogglePillsUI();
+    }
+
+    function updateShadowingTogglePillsUI() {
+      const pBtn = document.getElementById('btnShPauseGap');
+      const lBtn = document.getElementById('btnShLoopAll');
+      if (pBtn) {
+        pBtn.classList.toggle('active', !!shadowingPrefs.pauseBetweenSentences);
+        pBtn.textContent = shadowingPrefs.pauseBetweenSentences ? '⏳ Dừng chờ nhại: Bật (2.5s)' : '⏳ Dừng chờ nhại: Tắt';
+      }
+      if (lBtn) {
+        lBtn.classList.toggle('active', !!shadowingPrefs.loopAll);
+        lBtn.textContent = shadowingPrefs.loopAll ? '🔁 Lặp bài: Bật' : '🔁 Lặp bài: Tắt';
+      }
+    }
+
+    function speakShadowingViaWebSpeech(text, rateVal, highlightEl, onDone) {
+      if (!('speechSynthesis' in window)) {
+        showNotice('Trình duyệt của bạn chưa hỗ trợ giọng đọc AI (Web Speech API).', 'warning');
+        if (onDone) onDone();
+        return;
+      }
+      try {
+        window.speechSynthesis.cancel();
+        const utt = new SpeechSynthesisUtterance(text);
+        utt.lang = shadowingPrefs.lang || 'en-GB';
+        utt.rate = Number(rateVal) || shadowingPrefs.rate || 1.0;
+        const v = pickShadowingVoice();
+        if (v) utt.voice = v;
+
+        if (highlightEl) highlightEl.classList.add('speaking');
+        let finished = false;
+        const finishOnce = function() {
+          if (finished) return;
+          finished = true;
+          if (highlightEl) highlightEl.classList.remove('speaking');
+          if (onDone) onDone();
+        };
+        utt.onend = finishOnce;
+        utt.onerror = finishOnce;
+        window.speechSynthesis.speak(utt);
+      } catch (e) {
+        if (highlightEl) highlightEl.classList.remove('speaking');
+        if (onDone) onDone();
+      }
+    }
+
+    function speakShadowingQuestion(btnEl) {
+      const qEd = document.getElementById('shQuestionEditor');
+      const text = htmlToPlainText(qEd ? qEd.innerHTML : '');
+      if (!text) {
+        showNotice('Hãy paste câu hỏi vào Ô 1 trước nhé!', 'warning');
+        return;
+      }
+      stopShadowingSpeech(false);
+      speakShadowingViaWebSpeech(text, shadowingPrefs.rate || 1.0, btnEl, null);
+    }
+
+    function speakSingleShadowingSentence(sentIndex) {
+      if (!shParsedSentences || !shParsedSentences[sentIndex]) return;
+      stopShadowingSpeech(false);
+      shSpeechState.runToken += 1;
+      const myToken = shSpeechState.runToken;
+      shSpeechState.playing = true;
+      shSpeechState.paused = false;
+      shSpeechState.mode = 'single';
+      shSpeechState.sentIdx = sentIndex;
+      highlightActiveShadowingSentence(sentIndex);
+      updateShadowingPlayerUI();
+      updateShadowingLiveStatus('🔊 Đang đọc câu ' + (sentIndex + 1) + ' / ' + shParsedSentences.length, 'Bắt chước ngữ điệu câu này nhé!');
+
+      speakShadowingViaWebSpeech(shParsedSentences[sentIndex].plainText, shadowingPrefs.rate || 1.0, null, function() {
+        if (shSpeechState.runToken !== myToken) return;
+        stopShadowingSpeech(false);
+      });
+    }
+
+    function toggleShadowingFullRead() {
+      // Nếu đang đọc cả bài -> Tạm dừng / Tiếp tục
+      if (shSpeechState.playing && shSpeechState.mode === 'full') {
+        if (!shSpeechState.paused) {
+          shSpeechState.paused = true;
+          clearTimeout(shSpeechState.pauseTimeout);
+          shSpeechState.pauseTimeout = null;
+          try { if ('speechSynthesis' in window) window.speechSynthesis.pause(); } catch (e) {}
+          updateShadowingPlayerUI();
+          updateShadowingLiveStatus('⏸ Đang tạm dừng ở câu ' + (shSpeechState.sentIdx + 1) + ' / ' + shParsedSentences.length, 'Bấm Tiếp tục để nghe đọc tiếp');
+        } else {
+          shSpeechState.paused = false;
+          try {
+            if ('speechSynthesis' in window && window.speechSynthesis.paused) {
+              window.speechSynthesis.resume();
+            } else {
+              playShadowingSentenceChain(Math.max(0, shSpeechState.sentIdx), shSpeechState.runToken);
+            }
+          } catch (e) {}
+          updateShadowingPlayerUI();
+          updateShadowingLiveStatus('🔊 Đang đọc câu ' + (shSpeechState.sentIdx + 1) + ' / ' + shParsedSentences.length, 'Nhại theo giọng đọc nhé!');
+        }
+        return;
+      }
+
+      // Bắt đầu đọc hết cả bài từ câu 1
+      syncCurrentEditorsToLessonObject(false);
+      renderShadowingInteractiveScript();
+      if (!shParsedSentences || shParsedSentences.length === 0) {
+        showNotice('Hãy paste bài nói / câu trả lời vào Ô 2 trước khi bấm đọc cả bài nhé!', 'warning');
+        return;
+      }
+
+      stopShadowingSpeech(false);
+      shSpeechState.runToken += 1;
+      shSpeechState.playing = true;
+      shSpeechState.paused = false;
+      shSpeechState.mode = 'full';
+      shSpeechState.sentIdx = 0;
+      updateShadowingPlayerUI();
+      playShadowingSentenceChain(0, shSpeechState.runToken);
+    }
+
+    function playShadowingSentenceChain(idx, myToken) {
+      if (shSpeechState.runToken !== myToken) return;
+      if (!shParsedSentences || idx >= shParsedSentences.length) {
+        // Hoàn thành 1 lượt đọc cả bài -> tự tăng bộ đếm số lần luyện!
+        const lesson = getActiveShadowingLesson();
+        if (lesson) {
+          lesson.practiceCount = (Number(lesson.practiceCount) || 0) + 1;
+          lesson.updatedAt = Date.now();
+          saveShadowingLessons();
+          const repPill = document.getElementById('shPracticeRepPill');
+          if (repPill) repPill.textContent = '🗣️ ' + lesson.practiceCount + ' lần';
+          renderShadowingSidebar();
+        }
+        if (shadowingPrefs.loopAll) {
+          updateShadowingLiveStatus('🔁 Đã xong 1 lượt • Đang lặp lại từ đầu...', 'Lần luyện tiếp theo!');
+          shSpeechState.pauseTimeout = setTimeout(function() {
+            playShadowingSentenceChain(0, myToken);
+          }, 1200);
+        } else {
+          stopShadowingSpeech(false);
+          showNotice('✅ Đã đọc xong cả bài Speaking! Bạn vừa hoàn thành thêm 1 lượt Shadowing.', 'success');
+        }
+        return;
+      }
+
+      shSpeechState.sentIdx = idx;
+      highlightActiveShadowingSentence(idx);
+      updateShadowingLiveStatus(
+        '🔊 Đang đọc câu ' + (idx + 1) + ' / ' + shParsedSentences.length + ' (' + (shadowingPrefs.rate || 1) + 'x)',
+        shadowingPrefs.pauseBetweenSentences ? 'Nghe xong sẽ dừng 2.5s để bạn nhại lại' : 'Đang đọc liền mạch cả bài...'
+      );
+
+      speakShadowingViaWebSpeech(shParsedSentences[idx].plainText, shadowingPrefs.rate || 1.0, null, function() {
+        if (shSpeechState.runToken !== myToken || shSpeechState.paused) return;
+        if (shadowingPrefs.pauseBetweenSentences && idx < shParsedSentences.length - 1) {
+          updateShadowingLiveStatus('🗣️ Đến lượt bạn nhại lại câu ' + (idx + 1) + '...', 'Tự chuyển câu tiếp sau 2.5 giây');
+          shSpeechState.pauseTimeout = setTimeout(function() {
+            playShadowingSentenceChain(idx + 1, myToken);
+          }, 2500);
+        } else {
+          shSpeechState.pauseTimeout = setTimeout(function() {
+            playShadowingSentenceChain(idx + 1, myToken);
+          }, 180);
+        }
+      });
+    }
+
+    function stopShadowingSpeech(showMsg) {
+      shSpeechState.runToken += 1;
+      shSpeechState.playing = false;
+      shSpeechState.paused = false;
+      shSpeechState.mode = 'idle';
+      shSpeechState.sentIdx = -1;
+      clearTimeout(shSpeechState.pauseTimeout);
+      shSpeechState.pauseTimeout = null;
+      try {
+        if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+      } catch (e) {}
+      document.querySelectorAll('.sh-sent-span.speaking-now').forEach(function(el) {
+        el.classList.remove('speaking-now');
+      });
+      updateShadowingPlayerUI();
+      const bar = document.getElementById('shLiveStatusBar');
+      if (bar) bar.classList.remove('show');
+      if (showMsg) showNotice('⏹ Đã dừng đọc Shadowing.', 'warning');
+    }
+
+    function highlightActiveShadowingSentence(idx) {
+      document.querySelectorAll('.sh-sent-span.speaking-now').forEach(function(el) {
+        el.classList.remove('speaking-now');
+      });
+      const el = document.getElementById('shSentSpan_' + idx);
+      if (el) {
+        el.classList.add('speaking-now');
+        try { el.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); } catch (e) {}
+      }
+    }
+
+    function updateShadowingLiveStatus(mainText, subText) {
+      const bar = document.getElementById('shLiveStatusBar');
+      const mEl = document.getElementById('shLiveStatusText');
+      const sEl = document.getElementById('shLiveStatusSub');
+      if (bar) bar.classList.add('show');
+      if (mEl) mEl.textContent = mainText || '';
+      if (sEl) sEl.textContent = subText || '';
+    }
+
+    function updateShadowingPlayerUI() {
+      const playBtn = document.getElementById('btnShPlayAll');
+      const stopBtn = document.getElementById('btnShStopAll');
+      if (playBtn) {
+        if (shSpeechState.playing && shSpeechState.mode === 'full') {
+          playBtn.textContent = shSpeechState.paused ? '▶ Tiếp tục đọc' : '⏸ Tạm dừng';
+          playBtn.classList.toggle('is-playing', !shSpeechState.paused);
+        } else {
+          playBtn.textContent = '▶ Đọc cả bài (Shadowing)';
+          playBtn.classList.remove('is-playing');
+        }
+      }
+      if (stopBtn) {
+        stopBtn.style.display = shSpeechState.playing ? 'inline-block' : 'none';
+      }
+    }
+
     function hideNotice() { document.getElementById('noticeBox').style.display = 'none'; }
   </script>
 </body>
