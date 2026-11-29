@@ -8687,27 +8687,171 @@
     }
 
     /* ============================================================
-       TAB DỊCH BÀI READING (TẬP DỊCH 2 Ô + TỪ/CỤM HAY + FULL ĐOẠN + FULL BÀI)
+       TAB DỊCH BÀI READING (THANH NGANG GỌN • 2 Ô CÂU GỐC & BÀI DỊCH TO NHẤT • CÔNG CỤ XẾP GỌN)
        ============================================================ */
-    .rd-desktop-grid {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 12px;
+    .rd-shell {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    /* Thanh ngang Dịch bài Reading gọn gàng trên cùng */
+    .rd-topbar-card {
+      padding: 9px 12px !important;
+      margin-bottom: 0 !important;
+    }
+    .rd-bar-row1 {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .rd-bar-brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      margin-right: 2px;
+      flex-shrink: 0;
+    }
+    .rd-bar-title {
+      font-size: 13.5px;
+      font-weight: 900;
+      color: #880e4f;
+      white-space: nowrap;
+    }
+    .rd-due-pill-btn {
+      border: 1px solid #a5d6a7;
+      background: #edf7ee;
+      color: #2e7d32;
+      font-size: 11px;
+      font-weight: 800;
+      padding: 4px 9px;
+      border-radius: 999px;
+      cursor: pointer;
+      white-space: nowrap;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      transition: all 0.14s;
+    }
+    .rd-due-pill-btn.has-due {
+      background: #ffebee;
+      border-color: #f48fb1;
+      color: #c62828;
+    }
+    .rd-due-pill-btn:hover { filter: brightness(0.96); }
+
+    .rd-bar-date-nav {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      flex-shrink: 0;
+    }
+    .rd-bar-date-nav .todo-nav-btn {
+      width: 26px;
+      height: 28px;
+      font-size: 13px;
+      border-radius: 8px;
+    }
+    .rd-bar-date-nav input[type="date"] {
+      width: auto;
+      padding: 4px 7px;
+      font-size: 11.5px;
+      font-weight: 700;
+      border-radius: 8px;
+    }
+    .rd-bar-filters {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      flex-wrap: wrap;
+    }
+    .rd-fchip {
+      border: 1px solid #f2bdd3;
+      background: #ffffff;
+      color: #880e4f;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 4px 8px;
+      border-radius: 999px;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.14s;
+    }
+    .rd-fchip:hover { background: #fff0f5; }
+    .rd-fchip.active {
+      background: #ec407a;
+      color: #ffffff;
+      border-color: #ec407a;
+    }
+    .rd-bar-search {
+      width: 145px !important;
+      padding: 4.5px 9px !important;
+      font-size: 12px !important;
+      border-radius: 999px !important;
+      margin-left: auto;
+    }
+    .rd-bar-collapse-btn {
+      border: 1px solid #f2bdd3;
+      background: #fff6f9;
+      color: #880e4f;
+      font-size: 11px;
+      font-weight: 800;
+      padding: 4px 9px;
+      border-radius: 8px;
+      cursor: pointer;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .rd-bar-collapse-btn:hover { background: #fce4ec; }
+
+    /* Dải nhắc 1 dòng khi có bài Reading đến hạn ôn */
+    .rd-due-inline-strip {
+      display: none;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-top: 7px;
+      padding: 6px 9px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #fff5f6 0%, #ffe8ee 100%);
+      border: 1px solid #f4a4b8;
+      font-size: 11.5px;
+      font-weight: 700;
+      color: #b71c1c;
+    }
+    .rd-due-inline-strip.show { display: flex; }
+
+    /* Hàng 2: Danh sách bài Reading cuộn ngang gọn gàng (có thể thu gọn) */
+    .rd-strip-row {
+      margin-top: 8px;
+      padding-top: 7px;
+      border-top: 1px dashed #f4d0e0;
+    }
+    .rd-strip-row.collapsed { display: none; }
+    .rd-strip-meta-line {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      flex-wrap: wrap;
+      margin-bottom: 6px;
     }
     .rd-articles-list {
       display: flex;
-      flex-direction: column;
-      gap: 7px;
-      max-height: 430px;
-      overflow-y: auto;
-      padding-right: 2px;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 3px;
+      scrollbar-width: thin;
     }
     .rd-article-item {
+      flex: 0 0 auto;
+      min-width: 195px;
+      max-width: 255px;
       background: #fffbfd;
       border: 1.5px solid #f4d6e3;
       border-left: 4px solid #f48fb1;
-      border-radius: 12px;
-      padding: 9px 10px;
+      border-radius: 11px;
+      padding: 7px 10px;
       cursor: pointer;
       transition: all 0.14s;
     }
@@ -8719,23 +8863,25 @@
       background: #fce4ec;
       border-color: #ec407a;
       border-left-color: #ad1457;
-      box-shadow: 0 3px 10px rgba(236, 64, 122, 0.15);
+      box-shadow: 0 3px 9px rgba(236, 64, 122, 0.14);
     }
     .rd-article-item.done-all { border-left-color: #43a047; }
     .rd-article-title {
-      font-size: 13px;
+      font-size: 12.5px;
       font-weight: 800;
       color: #2d1f26;
-      line-height: 1.35;
-      margin-bottom: 4px;
-      word-break: break-word;
+      line-height: 1.3;
+      margin-bottom: 3px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
     .rd-article-meta {
       display: flex;
       align-items: center;
       flex-wrap: wrap;
-      gap: 6px;
-      font-size: 10.5px;
+      gap: 5px;
+      font-size: 10px;
       font-weight: 700;
       color: #8d6374;
     }
@@ -8752,11 +8898,56 @@
       color: #2e7d32;
     }
 
-    .rd-meta-top-row {
-      display: grid;
-      grid-template-columns: 1fr;
+    /* Sân khấu chính chiếm 100% bề rộng: Thanh bài gọn 1 dòng + 2 Ô DỊCH CỰC TO */
+    .rd-main-card {
+      padding: 12px 14px !important;
+      margin-bottom: 0 !important;
+    }
+    .rd-top-strip {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      flex-wrap: wrap;
+      padding-bottom: 8px;
+      margin-bottom: 8px;
+      border-bottom: 1px dashed #f3cadc;
+    }
+    .rd-top-strip input[type="text"] {
+      flex: 1;
+      min-width: 150px;
+      padding: 5.5px 10px;
+      font-size: 13.5px;
+      font-weight: 800;
+    }
+    .rd-top-strip input[type="date"] {
+      width: auto;
+      padding: 5px 8px;
+      font-size: 12px;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+    .rd-paste-drawer {
+      margin-bottom: 10px;
+      padding: 10px 12px;
+      border-radius: 13px;
+      background: #fff8fb;
+      border: 1.5px solid #f4bdd4;
+    }
+    .rd-paste-drawer:not([open]) {
+      display: none;
+    }
+    .rd-paste-drawer > summary {
+      margin-bottom: 6px;
+      font-size: 12.5px;
+    }
+
+    .rd-stage-topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
       gap: 8px;
-      margin-bottom: 9px;
+      flex-wrap: wrap;
+      margin-bottom: 7px;
     }
     .rd-mode-bar {
       display: flex;
@@ -8764,24 +8955,30 @@
       justify-content: space-between;
       gap: 8px;
       flex-wrap: wrap;
-      margin-bottom: 10px;
+      margin-bottom: 8px;
     }
+    /* Thanh chọn đoạn văn xếp gọn 1 hàng cuộn ngang */
     .rd-para-pills {
       display: flex;
       align-items: center;
       gap: 5px;
-      flex-wrap: wrap;
-      margin-bottom: 10px;
+      flex-wrap: nowrap;
+      overflow-x: auto;
+      padding-bottom: 3px;
+      margin-bottom: 7px;
+      scrollbar-width: thin;
     }
     .rd-para-chip {
+      flex: 0 0 auto;
       border: 1.5px solid #f2bdd3;
       background: #ffffff;
       color: #880e4f;
-      font-size: 11.5px;
+      font-size: 11px;
       font-weight: 800;
-      padding: 5px 10px;
+      padding: 3.5px 9px;
       border-radius: 999px;
       cursor: pointer;
+      white-space: nowrap;
       transition: all 0.14s;
     }
     .rd-para-chip:hover { background: #fff0f5; border-color: #ec407a; }
@@ -8789,7 +8986,7 @@
       background: #ec407a;
       color: #ffffff;
       border-color: #ec407a;
-      box-shadow: 0 2px 7px rgba(236, 64, 122, 0.28);
+      box-shadow: 0 2px 6px rgba(236, 64, 122, 0.25);
     }
     .rd-para-chip.para-done {
       background: #e8f5e9;
@@ -8802,24 +8999,25 @@
       color: #ffffff;
     }
 
-    /* 2 Ô TẬP DỊCH TRÁI - PHẢI */
+    /* 2 Ô TẬP DỊCH TRÁI - PHẢI TO NHẤT TRANG */
     .rd-split-grid {
       display: grid;
       grid-template-columns: 1fr;
-      gap: 11px;
-      margin-bottom: 11px;
+      gap: 12px;
+      margin-bottom: 6px;
     }
     .rd-pane-box {
-      background: #fffbfd;
-      border: 1.5px solid #f2bdd3;
+      background: #ffffff;
+      border: 1.5px solid #f0adc8;
       border-radius: 15px;
-      padding: 13px 14px;
+      padding: 14px 16px;
       display: flex;
       flex-direction: column;
-      gap: 8px;
+      gap: 9px;
+      box-shadow: 0 3px 12px rgba(236, 64, 122, 0.06);
     }
     .rd-pane-box.en-box {
-      background: linear-gradient(155deg, #ffffff 0%, #fff6fa 100%);
+      background: linear-gradient(155deg, #ffffff 0%, #fff7fa 100%);
       border-color: #f4a4c0;
     }
     .rd-pane-head {
@@ -8830,22 +9028,23 @@
       flex-wrap: wrap;
     }
     .rd-pane-lbl {
-      font-size: 12px;
+      font-size: 12.5px;
       font-weight: 800;
       color: #880e4f;
     }
     .rd-en-sentence {
-      font-size: 16.5px;
+      font-size: 18px;
       font-weight: 700;
       color: #202124;
-      line-height: 1.65;
+      line-height: 1.7;
       word-break: break-word;
       flex: 1;
+      padding: 4px 2px;
     }
     .rd-hl-phrase {
       background: #fce4ec;
       color: #ad1457;
-      padding: 1px 4px;
+      padding: 1px 5px;
       border-radius: 5px;
       border-bottom: 2px solid #ec407a;
       cursor: pointer;
@@ -8857,17 +9056,18 @@
     }
     .rd-user-textarea {
       width: 100%;
-      min-height: 116px;
-      padding: 11px 12px;
+      min-height: 165px;
+      padding: 13px 14px;
       border: 1.5px solid #f2bdd3;
       border-radius: 12px;
       background: #ffffff;
       color: #202124;
-      font-size: 15px;
+      font-size: 16px;
       font-weight: 600;
-      line-height: 1.55;
+      line-height: 1.62;
       resize: vertical;
       outline: none;
+      flex: 1;
       transition: border-color 0.15s, box-shadow 0.15s;
     }
     .rd-user-textarea:focus {
@@ -8877,6 +9077,13 @@
     .rd-user-textarea.checked-ok {
       border-color: #43a047;
       background: #f6fcf7;
+    }
+    .rd-pane-actions {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
     }
 
     /* Hộp đáp án sau khi nhấn Enter: Bản dịch của web + Từ/Cụm từ hay */
@@ -8943,8 +9150,19 @@
       flex: 1;
       min-width: 0;
     }
+
+    /* Khu vực công cụ phụ (Lịch ôn SR + Bộ máy dịch AI + Prompt) xếp gọn bên dưới */
+    .rd-lower-card {
+      padding: 11px 13px !important;
+      margin-bottom: 0 !important;
+    }
+    .rd-tools-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 8px;
+    }
     .rd-engine-details {
-      margin-top: 9px;
+      margin-top: 0;
       padding: 8px 11px;
       border-radius: 12px;
       background: #fff7fa;
@@ -9289,27 +9507,27 @@
     }
 
     @media (min-width: 768px) {
-      .rd-desktop-grid {
-        grid-template-columns: 325px 1fr;
-        gap: 18px;
-        align-items: start;
-      }
-      .rd-col-left {
-        position: sticky;
-        top: 74px;
-      }
-      .rd-articles-list { max-height: calc(100vh - 300px); }
-      .rd-meta-top-row {
-        grid-template-columns: 1fr 165px;
-        gap: 10px;
-      }
+      .rd-bar-search { width: 180px !important; }
+      /* 2 Ô CÂU GỐC & BÀI DỊCH CHIẾM TRỌN 100% CHIỀU NGANG VÀ TO THOÁNG NHẤT TRANG */
       .rd-split-grid {
         grid-template-columns: 1fr 1fr;
-        gap: 14px;
+        gap: 16px;
         align-items: stretch;
       }
-      .rd-en-sentence { font-size: 18px; }
-      .rd-user-textarea { min-height: 140px; font-size: 16px; }
+      .rd-pane-box {
+        padding: 18px 20px;
+        min-height: 315px;
+      }
+      .rd-en-sentence {
+        font-size: 21.5px;
+        line-height: 1.72;
+      }
+      .rd-user-textarea {
+        min-height: 225px;
+        font-size: 17px;
+        padding: 15px 16px;
+        line-height: 1.65;
+      }
       .rd-phrases-grid {
         grid-template-columns: 1fr 1fr;
         gap: 9px;
@@ -9318,7 +9536,12 @@
         grid-template-columns: 1fr 1fr;
         gap: 16px;
       }
-      .rd-bilingual-pane { font-size: 15px; padding: 16px 18px; }
+      .rd-bilingual-pane { font-size: 15.5px; padding: 16px 18px; }
+      .rd-tools-grid {
+        grid-template-columns: 1fr 1fr;
+        gap: 10px;
+        align-items: start;
+      }
     }
 
     /* Màn hình laptop / màn hình rộng >= 1060px: tinh chỉnh thêm độ thoáng & nhiều cột */
@@ -9332,7 +9555,7 @@
       }
       .tab-btn .tab-ico { font-size: 14px; }
       .timer-display { font-size: 78px; }
-      .game-launcher-grid { grid-template-columns: repeat(4, 1fr); }
+      .game-launcher-grid { grid-template-columns: repeat(3, 1fr); }
       .srec-folders-grid { grid-template-columns: repeat(4, 1fr); }
     }
 
@@ -10279,6 +10502,514 @@
         grid-template-columns: 1fr 1fr;
         gap: 12px;
       }
+    }
+
+    /* Ẩn API key bằng CSS thay vì type="password" để chặn hoàn toàn popup "Lưu mật khẩu?" của Chrome */
+    .masked-secret-input {
+      -webkit-text-security: disc;
+      text-security: disc;
+    }
+
+    /* ============================================================
+       BONG BÓNG CHAT NHỎ NỔI BÊN GÓC TRÁI: GHI CHÚ GÁC LẠI LÚC HỌC
+       ============================================================ */
+    .parking-bubble-btn {
+      position: fixed;
+      left: 14px;
+      bottom: 14px;
+      z-index: 87;
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+      border: 2px solid #ffffff;
+      background: linear-gradient(135deg, #ec407a 0%, #c2185b 100%);
+      color: #ffffff;
+      font-size: 21px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 7px 20px rgba(216, 27, 96, 0.34), 0 2px 6px rgba(0, 0, 0, 0.12);
+      transition: transform 0.16s ease, box-shadow 0.16s ease, filter 0.15s ease;
+      user-select: none;
+    }
+    .parking-bubble-btn:hover {
+      transform: translateY(-2px) scale(1.05);
+      box-shadow: 0 10px 26px rgba(216, 27, 96, 0.42);
+    }
+    .parking-bubble-btn:active { transform: scale(0.93); }
+    .parking-bubble-btn.open {
+      background: linear-gradient(135deg, #880e4f 0%, #ad1457 100%);
+    }
+    .parking-bubble-badge {
+      display: none;
+      position: absolute;
+      top: -4px;
+      right: -4px;
+      min-width: 20px;
+      height: 20px;
+      padding: 0 5px;
+      border-radius: 999px;
+      background: #ff5252;
+      color: #ffffff;
+      border: 2px solid #ffffff;
+      font-size: 10.5px;
+      font-weight: 900;
+      align-items: center;
+      justify-content: center;
+      line-height: 1;
+      box-shadow: 0 2px 6px rgba(229, 57, 53, 0.4);
+    }
+    .parking-bubble-badge.show { display: inline-flex; }
+
+    .parking-bubble-panel {
+      display: none;
+      position: fixed;
+      left: 14px;
+      bottom: 74px;
+      z-index: 89;
+      width: min(360px, calc(100vw - 28px));
+      max-height: min(475px, calc(100vh - 108px));
+      background: rgba(255, 255, 255, 0.98);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1.5px solid #f49ab6;
+      border-radius: 20px;
+      box-shadow: 0 14px 38px rgba(136, 14, 79, 0.24), 0 3px 10px rgba(0, 0, 0, 0.08);
+      flex-direction: column;
+      overflow: hidden;
+    }
+    .parking-bubble-panel.open {
+      display: flex;
+      animation: popIn 0.16s ease-out;
+    }
+    .pb-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      padding: 10px 12px;
+      background: linear-gradient(135deg, #fce4ec 0%, #fff4f8 100%);
+      border-bottom: 1px solid #f5cde0;
+      flex-shrink: 0;
+    }
+    .pb-title {
+      font-size: 13px;
+      font-weight: 900;
+      color: #880e4f;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      white-space: nowrap;
+    }
+    .pb-date-nav {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+    .pb-date-btn {
+      width: 24px;
+      height: 24px;
+      border-radius: 7px;
+      border: 1px solid #f2bdd3;
+      background: #ffffff;
+      color: #ad1457;
+      font-size: 13px;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0;
+    }
+    .pb-date-btn:hover { background: #fce4ec; }
+    .pb-date-lbl {
+      font-size: 11px;
+      font-weight: 800;
+      color: #ad1457;
+      background: #ffffff;
+      border: 1px solid #f2bdd3;
+      border-radius: 999px;
+      padding: 2.5px 8px;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .pb-body {
+      flex: 1;
+      overflow-y: auto;
+      padding: 10px 11px;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      background: #fffbfd;
+      min-height: 120px;
+    }
+    .pb-note-bubble {
+      display: flex;
+      align-items: flex-start;
+      gap: 7px;
+      background: #ffffff;
+      border: 1px solid #f4d6e3;
+      border-left: 3.5px solid #ec407a;
+      border-radius: 12px;
+      padding: 8px 9px;
+      box-shadow: 0 1px 4px rgba(236, 64, 122, 0.06);
+    }
+    .pb-note-bubble.done {
+      opacity: 0.65;
+      background: #fafafa;
+      border-left-color: #66bb6a;
+    }
+    .pb-note-bubble.done .pb-note-txt {
+      text-decoration: line-through;
+      color: #8d8d8d;
+    }
+    .pb-note-txt {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: #202124;
+      line-height: 1.38;
+      word-break: break-word;
+    }
+    .pb-note-meta {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      flex-wrap: wrap;
+      margin-top: 3px;
+      font-size: 10px;
+      font-weight: 700;
+      color: #8d6374;
+    }
+    .pb-composer {
+      padding: 9px 10px 10px 10px;
+      background: #ffffff;
+      border-top: 1px solid #f5cde0;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      flex-shrink: 0;
+    }
+    .pb-tag-row {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+    .pb-tag-row::-webkit-scrollbar { display: none; }
+    .pb-tag-chip {
+      flex: 0 0 auto;
+      border: 1px solid #f2bdd3;
+      background: #fff6f9;
+      color: #880e4f;
+      font-size: 10.5px;
+      font-weight: 800;
+      padding: 3px 8px;
+      border-radius: 999px;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.13s;
+    }
+    .pb-tag-chip.active {
+      background: #ec407a;
+      color: #ffffff;
+      border-color: #ec407a;
+    }
+    .pb-input-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .pb-input-row input {
+      flex: 1;
+      padding: 8px 11px !important;
+      font-size: 13px !important;
+      border-radius: 999px !important;
+    }
+    .pb-send-btn {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      border: none;
+      background: linear-gradient(135deg, #ec407a 0%, #c2185b 100%);
+      color: #ffffff;
+      font-size: 15px;
+      font-weight: 900;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      box-shadow: 0 2px 8px rgba(216, 27, 96, 0.28);
+    }
+    .pb-send-btn:active { transform: scale(0.92); }
+
+    /* ============================================================
+       THANH CHỈNH TỐC ĐỘ MƯA SAO BĂNG + 2 TRÒ CHƠI TỪ VỰNG MỚI
+       ============================================================ */
+    .rain-speed-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      flex-wrap: wrap;
+      background: #fff6f9;
+      border: 1px solid #f4c8db;
+      border-radius: 12px;
+      padding: 6px 9px;
+      margin-bottom: 8px;
+      font-size: 11.5px;
+      font-weight: 800;
+      color: #880e4f;
+    }
+    .rain-speed-chips {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      flex-wrap: wrap;
+    }
+    .rain-spd-btn {
+      border: 1px solid #f2bdd3;
+      background: #ffffff;
+      color: #880e4f;
+      font-size: 11px;
+      font-weight: 800;
+      padding: 4px 9px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.13s;
+      white-space: nowrap;
+    }
+    .rain-spd-btn:hover { background: #fce4ec; }
+    .rain-spd-btn.active {
+      background: #ec407a;
+      color: #ffffff;
+      border-color: #ec407a;
+      box-shadow: 0 2px 6px rgba(236, 64, 122, 0.25);
+    }
+
+    /* Game 5: Nghe Viết Chuẩn (Listen & Spell) */
+    .ls-stage-card {
+      background: linear-gradient(155deg, #ffffff 0%, #fff4f8 100%);
+      border: 2px solid #f4c2d7;
+      border-radius: 19px;
+      padding: 20px 16px;
+      text-align: center;
+      margin-bottom: 10px;
+    }
+    .ls-audio-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+    .ls-big-speak-btn {
+      border: none;
+      background: linear-gradient(135deg, #ec407a 0%, #c2185b 100%);
+      color: #ffffff;
+      font-size: 15px;
+      font-weight: 900;
+      padding: 11px 22px;
+      border-radius: 999px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      box-shadow: 0 5px 15px rgba(216, 27, 96, 0.3);
+      transition: transform 0.12s;
+    }
+    .ls-big-speak-btn:active { transform: scale(0.95); }
+    .ls-letter-slots {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 5px;
+      margin-bottom: 14px;
+    }
+    .ls-slot {
+      min-width: 24px;
+      height: 32px;
+      padding: 0 4px;
+      border-bottom: 2.5px solid #ec407a;
+      font-family: 'SF Mono', 'Consolas', 'Courier New', monospace;
+      font-size: 18px;
+      font-weight: 900;
+      color: #880e4f;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .ls-slot.space-gap {
+      border-bottom-color: transparent;
+      min-width: 14px;
+    }
+    .ls-slot.revealed { color: #2e7d32; border-bottom-color: #43a047; }
+    .ls-hint-meaning {
+      display: inline-block;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: #fff0f5;
+      border: 1px dashed #f48fb1;
+      color: #ad1457;
+      font-size: 13px;
+      font-weight: 800;
+      margin-bottom: 12px;
+    }
+    .ls-feedback {
+      margin-top: 10px;
+      padding: 10px 12px;
+      border-radius: 12px;
+      font-size: 13.5px;
+      font-weight: 800;
+      line-height: 1.45;
+    }
+    .ls-feedback.ok { background: #e8f5e9; color: #1b5e20; border: 1px solid #a5d6a7; }
+    .ls-feedback.bad { background: #ffebee; color: #b71c1c; border: 1px solid #ef9a9a; }
+
+    /* Game 6: Lật Thẻ Trí Nhớ (Memory Flip) */
+    .mem-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    .mem-card-wrap {
+      perspective: 800px;
+      height: 88px;
+      cursor: pointer;
+      user-select: none;
+    }
+    .mem-card-inner {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      transform-style: preserve-3d;
+      transition: transform 0.36s cubic-bezier(0.22, 0.9, 0.3, 1);
+    }
+    .mem-card-wrap.flipped .mem-card-inner,
+    .mem-card-wrap.matched .mem-card-inner {
+      transform: rotateY(180deg);
+    }
+    .mem-face {
+      position: absolute;
+      inset: 0;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      border-radius: 13px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 6px;
+      font-weight: 800;
+      word-break: break-word;
+      line-height: 1.24;
+    }
+    .mem-back {
+      background: linear-gradient(135deg, #fce4ec 0%, #f8bbd0 100%);
+      border: 2px solid #f48fb1;
+      color: #c2185b;
+      font-size: 22px;
+      box-shadow: 0 3px 9px rgba(236, 64, 122, 0.14);
+    }
+    .mem-card-wrap:hover:not(.flipped):not(.matched) .mem-back {
+      filter: brightness(0.97);
+      border-color: #ec407a;
+    }
+    .mem-front {
+      background: #ffffff;
+      border: 2px solid #ec407a;
+      color: #202124;
+      font-size: 11.5px;
+      transform: rotateY(180deg);
+      box-shadow: 0 4px 12px rgba(236, 64, 122, 0.16);
+    }
+    .mem-front.term-side {
+      background: #fff6f9;
+      color: #880e4f;
+    }
+    .mem-card-wrap.matched .mem-front {
+      background: #e8f5e9;
+      border-color: #43a047;
+      color: #1b5e20;
+    }
+    .mem-card-wrap.wrong-flip .mem-front {
+      background: #ffebee;
+      border-color: #e53935;
+      color: #b71c1c;
+    }
+
+    /* ============================================================
+       SO SÁNH BÀI WRITING VỚI BÀI MẪU (BÔI ĐỎ CHỖ GÕ KHÔNG GIỐNG)
+       ============================================================ */
+    .wr-diff-summary-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 7px;
+      flex-wrap: wrap;
+      background: linear-gradient(135deg, #fff6f9 0%, #f4fbf5 100%);
+      border: 1.5px solid #f3c4d8;
+      border-radius: 12px;
+      padding: 7px 11px;
+      margin-bottom: 9px;
+      font-size: 11.5px;
+      font-weight: 800;
+    }
+    .wr-diff-stats {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      flex-wrap: wrap;
+    }
+    .wr-diff-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+    .wr-diff-pill.pct { background: #eef2ff; color: #3949ab; border: 1px solid #c5cae9; }
+    .wr-diff-pill.pct.perfect { background: #e8f5e9; color: #1b5e20; border-color: #a5d6a7; }
+    .wr-diff-pill.wrong { background: #ffebee; color: #c62828; border: 1px solid #ef9a9a; }
+    .wr-diff-pill.miss { background: #e8f5e9; color: #2e7d32; border: 1px solid #a5d6a7; }
+    .wr-diff-text {
+      font-size: 13.8px;
+      line-height: 1.72;
+      color: #202124;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+    .wr-diff-wrong {
+      background: #ffcdd2;
+      color: #b71c1c;
+      font-weight: 800;
+      padding: 1px 4px;
+      border-radius: 5px;
+      border-bottom: 2px solid #e53935;
+    }
+    .wr-diff-model-miss {
+      background: #c8e6c9;
+      color: #1b5e20;
+      font-weight: 800;
+      padding: 1px 4px;
+      border-radius: 5px;
+      border-bottom: 2px solid #43a047;
+    }
+
+    @media (min-width: 768px) {
+      .mem-grid { gap: 11px; }
+      .mem-card-wrap { height: 108px; }
+      .mem-front { font-size: 13.5px; padding: 10px; }
+      .mem-back { font-size: 28px; }
+      .ls-stage-card { max-width: 780px; margin: 0 auto 12px auto; padding: 26px 24px; }
+      .wr-diff-text { font-size: 14.5px; line-height: 1.78; }
     }
 
   </style>
@@ -11589,7 +12320,7 @@
             <div id="dictApiKeyBox" style="display:none; margin-bottom:8px;">
               <label id="dictApiKeyLabel" for="dictApiKeyInput">API Key (lưu an toàn trên trình duyệt của bạn)</label>
               <div class="ipa-input-wrap">
-                <input type="password" id="dictApiKeyInput" placeholder="Dán Groq key (gsk_...) hoặc OpenAI key (sk-...)..." oninput="saveDictApiKeyInput()" />
+                <input type="text" id="dictApiKeyInput" class="masked-secret-input" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" data-lpignore="true" data-1p-ignore="true" data-bwignore="true" data-form-type="other" placeholder="Dán Groq key (gsk_...) hoặc OpenAI key (sk-...)..." oninput="saveDictApiKeyInput()" /><button type="button" class="btn-ipa-fetch" style="padding:8px;" title="Hiện / Ẩn API key" onclick="toggleSecretMask('dictApiKeyInput', this)">👁️</button>
                 <select id="dictApiLangSelect" style="width:auto; min-width:110px;">
                   <option value="en">🇬🇧 Tiếng Anh</option>
                   <option value="fr">🇫🇷 Tiếng Pháp</option>
@@ -12215,109 +12946,288 @@
     </div>
 
     <!-- =========================================================
-         TAB 12: DỊCH BÀI READING (2 Ô TẬP DỊCH TỪNG CÂU + TỪ/CỤM HAY + FULL ĐOẠN + FULL BÀI)
+         TAB 12: DỊCH BÀI READING (THANH NGANG GỌN • 2 Ô CÂU GỐC & BÀI DỊCH TO NHẤT • CÔNG CỤ XẾP GỌN)
          ========================================================= -->
     <div id="panelReading" class="tab-panel">
-      <div class="rd-desktop-grid">
-        <!-- Cột trái: Lịch học & Danh sách bài Reading theo ngày -->
-        <div class="rd-col-left">
-          <div class="card">
-            <div class="srec-section-head" style="margin-bottom:8px;">
-              <span class="srec-section-title">📅 Lịch dịch bài Reading</span>
-              <button type="button" class="btn-mini btn-mini-primary" onclick="createNewReadingArticle()">＋ Bài mới</button>
+      <div class="rd-shell">
+        <!-- THANH NGANG LỊCH DỊCH BÀI GỌN GÀNG TRÊN CÙNG -->
+        <div class="card rd-topbar-card">
+          <div class="rd-bar-row1">
+            <div class="rd-bar-brand">
+              <span class="rd-bar-title">🌐 Dịch bài</span>
+              <button type="button" class="btn-mini btn-mini-primary" style="padding:4px 9px;font-size:11px;" onclick="createNewReadingArticle()">＋ Bài mới</button>
             </div>
 
-            <!-- Banner nhắc tự động: Các bài Reading đến hạn ôn Spaced Repetition hôm nay -->
-            <div id="rdSrDueBox" class="sh-sr-due-box all-clear">
-              <div class="sh-sr-due-head">
-                <span id="rdSrDueTitle" class="sh-sr-due-title">🔁 Cần ôn Dịch Reading hôm nay</span>
-                <span id="rdSrDueCountPill" class="sr-due-count-pill">0 bài</span>
-              </div>
-              <div id="rdSrDueList" class="sh-sr-due-list"></div>
+            <button type="button" id="rdDuePillBtn" class="rd-due-pill-btn" title="Xem các bài Reading đến hạn ôn lại hôm nay" onclick="setReadingListMode('due'); setReadingBarExpanded(true);">
+              <span id="rdSrDueTitle">✅ Ôn lại:</span>
+              <span id="rdSrDueCountPill">0</span>
+            </button>
+
+            <div class="rd-bar-date-nav">
+              <button type="button" class="todo-nav-btn" title="Ngày trước" onclick="shiftReadingDate(-1)">‹</button>
+              <input type="date" id="rdDatePicker" onchange="onReadingDateFilterChange()" />
+              <button type="button" class="todo-nav-btn" title="Ngày sau" onclick="shiftReadingDate(1)">›</button>
+              <button type="button" id="rdTodayBtn" class="todo-today-btn" style="padding:4px 7px;font-size:10.5px;" onclick="jumpReadingToToday()">Hôm nay</button>
             </div>
 
-            <div class="todo-date-bar" style="margin-bottom:8px;">
-              <div class="todo-date-nav">
-                <button type="button" class="todo-nav-btn" title="Ngày trước" onclick="shiftReadingDate(-1)">‹</button>
-                <input type="date" id="rdDatePicker" onchange="onReadingDateFilterChange()" />
-                <button type="button" class="todo-nav-btn" title="Ngày sau" onclick="shiftReadingDate(1)">›</button>
-                <button type="button" id="rdTodayBtn" class="todo-today-btn" onclick="jumpReadingToToday()">Hôm nay</button>
-              </div>
+            <div class="rd-bar-filters">
+              <button type="button" id="rdModeByDateBtn" class="rd-fchip active" onclick="setReadingListMode('date'); setReadingBarExpanded(true);">Ngày</button>
+              <button type="button" id="rdModeDueBtn" class="rd-fchip" onclick="setReadingListMode('due'); setReadingBarExpanded(true);">🔁 Đến hạn</button>
+              <button type="button" id="rdModeAllBtn" class="rd-fchip" onclick="setReadingListMode('all'); setReadingBarExpanded(true);">Tất cả</button>
             </div>
-
-            <div class="sh-date-filter-row">
-              <div class="todo-filter-chips" style="flex-wrap:wrap;">
-                <button type="button" id="rdModeByDateBtn" class="todo-filter-chip active" onclick="setReadingListMode('date')">Theo ngày</button>
-                <button type="button" id="rdModeDueBtn" class="todo-filter-chip" onclick="setReadingListMode('due')">🔁 Đến hạn</button>
-                <button type="button" id="rdModeAllBtn" class="todo-filter-chip" onclick="setReadingListMode('all')">Tất cả</button>
-              </div>
-              <span id="rdListCountPill" class="notebook-count-pill">0 bài</span>
-            </div>
-
-            <div id="rdRecentDatesBar" class="sh-recent-dates"></div>
 
             <input
               type="text"
               id="rdSearchInput"
-              placeholder="🔍 Tìm tên bài Reading hoặc từ vựng..."
-              oninput="renderReadingSidebar()"
-              style="margin-bottom:9px;"
+              class="rd-bar-search"
+              placeholder="🔍 Tìm bài..."
+              oninput="setReadingBarExpanded(true); renderReadingSidebar();"
             />
 
+            <button type="button" id="rdBarToggleBtn" class="rd-bar-collapse-btn" title="Mở / Thu gọn danh sách bài Reading" onclick="toggleReadingBarExpanded()">
+              📚 <span id="rdListCountPill">0</span> ▾
+            </button>
+          </div>
+
+          <!-- Dải nhắc 1 dòng gọn gàng (chỉ hiện khi có bài Reading đến hạn hôm nay) -->
+          <div id="rdSrDueBox" class="rd-due-inline-strip">
+            <div id="rdSrDueList" style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;"></div>
+          </div>
+
+          <!-- Hàng 2: Danh sách bài Reading cuộn ngang gọn gàng -->
+          <div id="rdStripRow" class="rd-strip-row collapsed">
+            <div id="rdRecentDatesBar" class="rd-strip-meta-line"></div>
             <div id="rdArticlesList" class="rd-articles-list"></div>
           </div>
         </div>
 
-        <!-- Cột phải: Thông tin bài & Paste Reading + Sân khấu Tập dịch 2 ô + Full Đoạn + Full Bài -->
-        <div class="rd-col-right">
-          <!-- Card 1: Tên bài Reading, Ngày học & Ô Paste bài Reading -->
-          <div class="card">
-            <div class="rd-meta-top-row">
-              <div>
-                <label for="rdTitleInput" style="font-size:12px;">📰 Tên bài Reading</label>
-                <input
-                  type="text"
-                  id="rdTitleInput"
-                  placeholder="VD: Cam 18 - Test 1 - Passage 1: Urban Farming..."
-                  oninput="onReadingMetaChanged()"
-                />
+        <!-- KHU VỰC CHÍNH CHIẾM 100% BỀ RỘNG: 2 Ô CÂU GỐC & BÀI DỊCH TO NHẤT -->
+        <div class="card rd-main-card">
+          <!-- Thanh thông tin bài gọn 1 dòng -->
+          <div class="rd-top-strip">
+            <input
+              type="text"
+              id="rdTitleInput"
+              placeholder="Tên bài Reading (VD: Cam 18 - Test 1 - Passage 1)..."
+              oninput="onReadingMetaChanged()"
+            />
+            <input type="date" id="rdItemDateInput" title="Ngày học bài này" onchange="onReadingMetaChanged()" />
+            <button type="button" id="rdPasteToggleBtn" class="btn-mini btn-mini-soft" style="padding:5px 10px;font-size:11.5px;white-space:nowrap;" onclick="toggleReadingPasteDrawer()">
+              📋 Dán / Sửa bài
+            </button>
+            <button type="button" class="btn-icon" style="padding:5px 8px;color:#c62828;" title="Xóa bài Reading đang mở" onclick="deleteCurrentReadingArticle()">🗑️</button>
+          </div>
+
+          <!-- Khung dán bài Reading (tự đóng gọn 0px khi đang tập dịch, tự mở khi tạo bài mới hoặc bấm nút Dán / Sửa bài) -->
+          <details id="rdPasteDetails" class="rd-paste-drawer">
+            <summary>
+              <span>📋 Paste bài Reading tiếng Anh (tự tách từng đoạn &amp; từng câu)</span>
+              <span id="rdPasteToggleLbl" style="font-size:11.5px;color:#c2185b;">Thu gọn ▾</span>
+            </summary>
+            <div class="ringtone-body">
+              <div style="font-size:11.5px;color:#8d6374;line-height:1.4;">
+                Dán 1 đoạn hoặc nguyên bài IELTS Reading vào đây (<b>mỗi đoạn cách nhau bằng Enter xuống dòng</b>). Web sẽ tự chia từng đoạn &amp; từng câu để bạn tập dịch và tự dịch sang tiếng Việt!
               </div>
-              <div>
-                <label for="rdItemDateInput" style="font-size:12px;">📅 Ngày học</label>
-                <input type="date" id="rdItemDateInput" onchange="onReadingMetaChanged()" />
+              <textarea
+                id="rdRawInput"
+                style="min-height:135px;font-size:13.5px;line-height:1.55;"
+                placeholder="Paste đoạn hoặc cả bài Reading tiếng Anh vào đây...&#10;&#10;Ví dụ:&#10;Urban farming has gained remarkable momentum in recent decades as cities seek sustainable ways to feed growing populations.&#10;&#10;By converting unused rooftops into productive green spaces, communities can cut down on food miles and lower carbon emissions."
+              ></textarea>
+              <div style="display:flex;align-items:center;gap:7px;flex-wrap:wrap;">
+                <button type="button" id="btnRdBuildPassage" class="btn-mini btn-mini-primary" style="padding:8px 14px;" onclick="buildReadingFromPaste()">
+                  ✨ Bắt đầu tập dịch &amp; Dịch sang Tiếng Việt
+                </button>
+                <button type="button" class="btn-mini btn-mini-soft" onclick="document.getElementById('rdRawInput').value='';">🧹 Xóa ô dán</button>
+              </div>
+            </div>
+          </details>
+
+          <!-- Sân khấu Dịch bài (Từng câu | Full đoạn | Full cả bài) -->
+          <div id="rdWorkspaceWrap" style="display:none;">
+            <!-- Thanh chuyển chế độ + Điều hướng đoạn/câu gom gọn 1 hàng -->
+            <div class="rd-stage-topbar">
+              <div class="dict-mode-tabs">
+                <button type="button" id="rdViewBtnPractice" class="dict-mode-btn active" style="padding:5px 10px;font-size:11.5px;" onclick="switchReadingView('practice')">✍️ Từng câu</button>
+                <button type="button" id="rdViewBtnParagraph" class="dict-mode-btn" style="padding:5px 10px;font-size:11.5px;" onclick="switchReadingView('paragraph')">📄 Full đoạn</button>
+                <button type="button" id="rdViewBtnFull" class="dict-mode-btn" style="padding:5px 10px;font-size:11.5px;" onclick="switchReadingView('full')">📚 Cả bài</button>
+              </div>
+
+              <div class="dict-nav-group">
+                <button type="button" id="rdBtnPrevSent" class="dict-nav-arrow" style="width:30px;height:30px;font-size:14px;" title="Câu trước" onclick="this.blur(); moveReadingSentence(-1)">←</button>
+                <span id="rdSentCounterPill" class="dict-counter-btn" style="cursor:default;padding:4px 10px;font-size:12.5px;">Đoạn 1 • Câu 1/1</span>
+                <button type="button" id="rdBtnNextSent" class="dict-nav-arrow" style="width:30px;height:30px;font-size:14px;" title="Câu tiếp theo" onclick="this.blur(); moveReadingSentence(1)">→</button>
+              </div>
+
+              <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
+                <span id="rdParaProgressBadge" class="sh-part-badge">Đoạn 1: 0/1</span>
+                <span id="rdOverallProgressPill" class="todo-stat-pill" style="padding:3.5px 9px;font-size:11px;">0/0 câu</span>
               </div>
             </div>
 
-            <details id="rdPasteDetails" open>
-              <summary>
-                <span>📋 Paste bài Reading tiếng Anh (tự tách từng đoạn &amp; từng câu)</span>
-                <span id="rdPasteToggleLbl" style="font-size:11.5px;color:#c2185b;">Thu gọn ▾</span>
-              </summary>
-              <div class="ringtone-body">
-                <div style="font-size:11.5px;color:#8d6374;line-height:1.4;">
-                  Dán 1 đoạn hoặc nguyên bài IELTS Reading vào đây (<b>mỗi đoạn cách nhau bằng Enter xuống dòng</b>). Web sẽ tự chia từng đoạn &amp; từng câu để bạn tập dịch và tự dịch sang tiếng Việt!
-                </div>
-                <textarea
-                  id="rdRawInput"
-                  style="min-height:140px;font-size:13.5px;line-height:1.55;"
-                  placeholder="Paste đoạn hoặc cả bài Reading tiếng Anh vào đây...&#10;&#10;Ví dụ:&#10;Urban farming has gained remarkable momentum in recent decades as cities seek sustainable ways to feed growing populations.&#10;&#10;By converting unused rooftops into productive green spaces, communities can cut down on food miles and lower carbon emissions."
-                ></textarea>
-                <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;">
-                  <div style="display:flex;gap:7px;flex-wrap:wrap;flex:1;">
-                    <button type="button" id="btnRdBuildPassage" class="btn-mini btn-mini-primary" style="padding:9px 14px;" onclick="buildReadingFromPaste()">
-                      ✨ Bắt đầu tập dịch &amp; Dịch sang Tiếng Việt
-                    </button>
-                    <button type="button" class="btn-mini btn-mini-soft" onclick="document.getElementById('rdRawInput').value='';">🧹 Xóa ô dán</button>
+            <!-- Thanh chọn đoạn cuộn ngang 1 dòng gọn + thanh tiến độ mảnh -->
+            <div id="rdParaPillsBar" class="rd-para-pills"></div>
+            <div class="todo-progress-track" style="height:5px;margin-bottom:10px;">
+              <div id="rdOverallProgFill" class="todo-progress-fill"></div>
+            </div>
+
+            <!-- CHẾ ĐỘ 1: TẬP DỊCH TỪNG CÂU — 2 Ô TO NHẤT -->
+            <div id="rdPracticeView">
+              <!-- 2 Ô TRÁI (CÂU GỐC TRONG BÀI READING) - PHẢI (BÀI DỊCH CỦA BẠN) -->
+              <div class="rd-split-grid">
+                <!-- Ô bên trái: 1 câu trong bài Reading -->
+                <div class="rd-pane-box en-box">
+                  <div class="rd-pane-head">
+                    <span class="rd-pane-lbl">🇬🇧 Câu gốc trong bài Reading <span style="font-weight:600;color:#9e6b7f;font-size:11px;">• Bôi đen từ để 🔍 Tra</span></span>
+                    <button type="button" class="btn-speak" style="height:28px;font-size:12px;padding:0 10px;" onclick="this.blur(); speakCurrentReadingSentence(this)">🔊 Nghe</button>
                   </div>
-                  <button type="button" class="btn-mini btn-mini-soft" style="color:#c62828;" title="Xóa bài Reading đang mở" onclick="deleteCurrentReadingArticle()">🗑️ Xóa bài</button>
+                  <div id="rdCurrentEnSentence" class="rd-en-sentence"></div>
+                </div>
+
+                <!-- Ô bên phải: Người dùng gõ bài dịch tiếng Việt -->
+                <div class="rd-pane-box">
+                  <div class="rd-pane-head">
+                    <span class="rd-pane-lbl">🇻🇳 Bài dịch của bạn</span>
+                    <span style="font-size:11px;font-weight:700;color:#9e6b7f;">Enter: Đáp án / Tiếp • Shift+Enter: Xuống dòng</span>
+                  </div>
+                  <textarea
+                    id="rdUserTransInput"
+                    class="rd-user-textarea"
+                    placeholder="Gõ bản dịch tiếng Việt của bạn vào đây rồi nhấn Enter..."
+                    oninput="onReadingUserDraftInput()"
+                    onkeydown="handleReadingInputKeydown(event)"
+                  ></textarea>
+                  <div class="rd-pane-actions">
+                    <button type="button" id="btnRdSubmitSent" class="dict-btn dict-btn-check" onclick="this.blur(); submitReadingSentence();">
+                      ✓ Xem bản dịch &amp; Từ hay<kbd class="fc-kbd">Enter</kbd>
+                    </button>
+                    <button type="button" id="btnRdNextAction" class="dict-btn dict-btn-next" style="display:none;" onclick="this.blur(); advanceAfterReadingReveal();">
+                      Câu tiếp →<kbd class="fc-kbd">Enter</kbd>
+                    </button>
+                  </div>
                 </div>
               </div>
-            </details>
 
-            <!-- Bộ máy dịch chuẩn IELTS Reading (3 tiêu chí: Sát nghĩa & logic • Học thuật khách quan • Từ vựng theo ngữ cảnh) -->
+              <!-- Khung hiện ra sau khi Enter: Bản dịch của web + Từ/Cụm từ tiếng Anh hay & Nghĩa -->
+              <div id="rdRevealBox" class="rd-reveal-box">
+                <div class="rd-ref-trans-card">
+                  <div class="rd-ref-trans-head">
+                    <span style="display:inline-flex;align-items:center;gap:6px;flex-wrap:wrap;">
+                      <span>🌐 Bản dịch học thuật chuẩn IELTS</span>
+                      <span id="rdTransSourceBadge" class="rd-source-badge auto-src">🌐 Tự động</span>
+                    </span>
+                    <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+                      <button type="button" class="btn-link-tag" style="color:#2e7d32;" onclick="this.blur(); editCurrentReadingRefTranslation();">✏️ Sửa bản dịch</button>
+                      <button type="button" class="btn-link-tag" style="color:#2e7d32;" onclick="this.blur(); retranslateCurrentReadingSentence();">🔄 Dịch lại</button>
+                    </div>
+                  </div>
+                  <div id="rdRefTransBody" class="rd-ref-trans-body">⏳ Đang dịch sang tiếng Việt...</div>
+                </div>
+
+                <div class="rd-phrases-card">
+                  <div class="srec-section-head" style="margin-bottom:4px;">
+                    <span class="srec-section-title" style="font-size:13px;">✨ Từ vựng / Cụm từ học thuật quan trọng (theo ngữ cảnh câu)</span>
+                    <div class="srec-head-actions">
+                      <button type="button" id="btnRdRescanPhrases" class="btn-mini btn-mini-soft" style="padding:4px 9px;font-size:11px;" title="Quét lại các cụm từ, thành ngữ, phrasal verbs & collocations hay trong câu này" onclick="this.blur(); rescanCurrentReadingSentencePhrases();">🔍 Quét cụm hay</button>
+                      <button type="button" id="btnRdAiExtract" class="btn-mini btn-mini-soft" style="padding:4px 9px;font-size:11px;" title="Dịch sát nghĩa, đúng logic + trích cụm/từ học thuật theo ngữ cảnh bằng AI (Gemini/Groq/OpenAI)" onclick="this.blur(); analyzeCurrentReadingSentenceWithAi();">🤖 Dịch chuẩn AI (câu này)</button>
+                      <button type="button" id="btnRdAiPara" class="btn-mini btn-mini-soft" style="padding:4px 9px;font-size:11px;" title="Dịch nguyên đoạn hiện tại theo đúng ngữ cảnh 3 tiêu chí IELTS Reading" onclick="this.blur(); translateCurrentReadingParagraphWithAi(true);">✨ Dịch AI cả đoạn</button>
+                    </div>
+                  </div>
+                  <div id="rdSentencePhrasesGrid" class="rd-phrases-grid"></div>
+
+                  <div class="todo-add-row" style="margin-top:4px;">
+                    <input
+                      type="text"
+                      id="rdAddPhraseEn"
+                      placeholder="+ Thêm từ/cụm hay (VD: gain momentum)"
+                      style="flex:1;"
+                      onkeydown="if(event.key==='Enter'){ event.preventDefault(); addCustomReadingPhrase(); }"
+                    />
+                    <input
+                      type="text"
+                      id="rdAddPhraseVi"
+                      placeholder="Nghĩa tiếng Việt (bỏ trống để tự dịch)"
+                      style="flex:1;"
+                      onkeydown="if(event.key==='Enter'){ event.preventDefault(); addCustomReadingPhrase(); }"
+                    />
+                    <button type="button" class="btn-mini btn-mini-primary" style="white-space:nowrap;" onclick="addCustomReadingPhrase()">＋ Thêm</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- CHẾ ĐỘ 2: FULL ĐOẠN VĂN VỪA DỊCH XONG (TIẾNG ANH + TIẾNG VIỆT) -->
+            <div id="rdParagraphView" style="display:none;">
+              <div id="rdParaCompleteBanner" class="rd-complete-banner">
+                <div>
+                  <div id="rdParaBannerTitle" class="dict-complete-title">🎉 Hoàn thành Đoạn 1!</div>
+                  <div id="rdParaBannerSub" class="dict-complete-sub">Đối chiếu toàn bộ đoạn tiếng Anh bên trái và bản dịch tiếng Việt bên phải nhé.</div>
+                </div>
+                <div style="display:flex;gap:7px;flex-wrap:wrap;">
+                  <button type="button" id="btnRdContinueNextPara" class="btn-mini btn-mini-primary" onclick="this.blur(); goToNextReadingParagraph();">▶ Dịch đoạn tiếp theo →<kbd class="fc-kbd">Enter</kbd></button>
+                  <button type="button" id="btnRdParaAiRetrans" class="btn-mini btn-mini-soft" onclick="this.blur(); translateCurrentReadingParagraphWithAi(true);">✨ Dịch lại đoạn bằng AI (3 tiêu chí)</button>
+                  <button type="button" class="btn-mini btn-mini-soft" onclick="switchReadingView('practice')">✍️ Quay lại tập dịch</button>
+                </div>
+              </div>
+
+              <div class="rd-mode-bar" style="margin-bottom:9px;">
+                <div class="dict-mode-tabs">
+                  <button type="button" id="rdParaSrcWebBtn" class="dict-mode-btn active" onclick="setReadingBilingualSource('web')">🌐 Bản dịch của web</button>
+                  <button type="button" id="rdParaSrcUserBtn" class="dict-mode-btn" onclick="setReadingBilingualSource('user')">✍️ Bản dịch của tôi</button>
+                </div>
+                <span style="font-size:11.5px;color:#8d6374;font-weight:600;">👆 Chạm vào câu bất kỳ để làm nổi bật cặp câu Anh – Việt</span>
+              </div>
+
+              <div id="rdParaBilingualWrap" class="rd-bilingual-grid"></div>
+
+              <div class="rd-phrases-card">
+                <div class="srec-section-head" style="margin-bottom:4px;">
+                  <span id="rdParaVocabTitle" class="srec-section-title" style="font-size:13px;">✨ Từ &amp; cụm từ hay trong đoạn này</span>
+                </div>
+                <div id="rdParaPhrasesGrid" class="rd-phrases-grid" style="margin-bottom:0;"></div>
+              </div>
+            </div>
+
+            <!-- CHẾ ĐỘ 3: FULL NGUYÊN BÀI READING (TIẾNG ANH + BẢN DỊCH TIẾNG VIỆT) -->
+            <div id="rdFullArticleView" style="display:none;">
+              <div id="rdFullCompleteBanner" class="rd-complete-banner">
+                <div>
+                  <div id="rdFullBannerTitle" class="dict-complete-title">🏆 Tuyệt vời! Bạn đã dịch xong toàn bộ bài Reading!</div>
+                  <div id="rdFullBannerSub" class="dict-complete-sub">Đọc lại trọn vẹn bản gốc tiếng Anh và bản dịch tiếng Việt song song bên dưới để thấm sâu cấu trúc &amp; từ vựng.</div>
+                </div>
+                <div style="display:flex;gap:7px;flex-wrap:wrap;">
+                  <button type="button" class="btn-mini btn-mini-primary" onclick="saveAllReadingPhrasesToVocab()">📖 Lưu toàn bộ cụm hay vào Từ vựng</button>
+                  <button type="button" class="btn-mini btn-mini-soft" onclick="restartReadingPracticeRound()">🔄 Ôn dịch lại từ đầu</button>
+                  <button type="button" class="btn-mini btn-mini-soft" onclick="switchReadingView('practice')">✍️ Xem từng câu</button>
+                </div>
+              </div>
+
+              <div class="rd-mode-bar" style="margin-bottom:9px;">
+                <div class="dict-mode-tabs">
+                  <button type="button" id="rdFullSrcWebBtn" class="dict-mode-btn active" onclick="setReadingBilingualSource('web')">🌐 Bản dịch của web</button>
+                  <button type="button" id="rdFullSrcUserBtn" class="dict-mode-btn" onclick="setReadingBilingualSource('user')">✍️ Bản dịch của tôi</button>
+                </div>
+                <span style="font-size:11.5px;color:#8d6374;font-weight:600;">👆 Chạm vào câu bất kỳ để đối chiếu cặp câu Anh – Việt</span>
+              </div>
+
+              <div id="rdFullBilingualWrap" class="rd-bilingual-grid"></div>
+
+              <div class="rd-phrases-card">
+                <div class="srec-section-head" style="margin-bottom:4px;">
+                  <span id="rdFullVocabTitle" class="srec-section-title" style="font-size:13px;">📚 Tổng hợp từ &amp; cụm từ hay của cả bài</span>
+                </div>
+                <div id="rdFullPhrasesGrid" class="rd-phrases-grid" style="margin-bottom:0;"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- KHU VỰC CÔNG CỤ PHỤ XẾP GỌN BÊN DƯỚI (LỊCH ÔN SR • BỘ MÁY DỊCH AI • PROMPT) -->
+        <div class="card rd-lower-card">
+          <div class="rd-tools-grid" style="margin-bottom:9px;">
+            <!-- Bộ máy dịch chuẩn IELTS Reading -->
             <details id="rdEngineDetails" class="rd-engine-details">
               <summary>
-                <span>🧠 Bộ máy dịch IELTS Reading (Chuẩn 3 tiêu chí)</span>
+                <span>🧠 Bộ máy dịch IELTS (3 tiêu chí)</span>
                 <span id="rdEngineStatusPill" class="rd-engine-status-pill">🌐 Miễn phí nâng cấp</span>
               </summary>
               <div class="ringtone-body">
@@ -12342,7 +13252,7 @@
                   <div id="rdAiKeyWrap">
                     <label id="rdAiKeyLabel" for="rdAiKeyInput" style="font-size:11.5px;">🔑 API Key (lưu an toàn trên máy bạn)</label>
                     <div class="ipa-input-wrap">
-                      <input type="password" id="rdAiKeyInput" placeholder="Dán Gemini (AIza... / AQ....), Groq (gsk_...) hoặc OpenAI key..." oninput="saveReadingAiPrefsFromForm(true)" />
+                      <input type="text" id="rdAiKeyInput" class="masked-secret-input" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" data-lpignore="true" data-1p-ignore="true" data-bwignore="true" data-form-type="other" placeholder="Dán Gemini (AIza... / AQ....), Groq (gsk_...) hoặc OpenAI key..." oninput="saveReadingAiPrefsFromForm(true)" /><button type="button" class="btn-ipa-fetch" style="padding:8px;" title="Hiện / Ẩn API key" onclick="toggleSecretMask('rdAiKeyInput', this)">👁️</button>
                       <button type="button" id="btnRdTestAiKey" class="btn-ipa-fetch" onclick="testReadingAiConnection()">🧪 Thử</button>
                     </div>
                   </div>
@@ -12350,7 +13260,7 @@
 
                 <div>
                   <label for="rdCriteriaInput" style="font-size:11.5px;">📜 Tùy chỉnh yêu cầu / tiêu chí dịch gửi AI</label>
-                  <textarea id="rdCriteriaInput" style="min-height:86px;font-size:12.5px;line-height:1.48;"></textarea>
+                  <textarea id="rdCriteriaInput" style="min-height:80px;font-size:12.5px;line-height:1.48;"></textarea>
                 </div>
 
                 <div style="display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap;">
@@ -12363,250 +13273,56 @@
               </div>
             </details>
 
-            <!-- Cầu nối 1-Click: Copy Prompt 3 tiêu chí gửi Gemini/ChatGPT & Dán kết quả vào bài (0 cần API Key) -->
+            <!-- Cầu nối 1-Click: Prompt 3 tiêu chí với Gemini / ChatGPT -->
             <details id="rdAiAssistDetails" class="rd-engine-details">
               <summary>
-                <span>📋 Dùng Prompt 3 tiêu chí với Gemini / ChatGPT (Không cần API Key)</span>
+                <span>📋 Prompt 3 tiêu chí Gemini / ChatGPT</span>
                 <span style="font-size:11px;color:#c2185b;">Mở ▾</span>
               </summary>
               <div class="ringtone-body">
                 <div style="font-size:11.5px;color:#6b5360;line-height:1.45;">
-                  Bấm <b>Copy Prompt 3 tiêu chí</b> rồi dán sang Gemini/ChatGPT, sau đó copy toàn bộ câu trả lời (cả bản dịch lẫn mục từ vựng học thuật) dán vào ô bên dưới — web sẽ tự khớp từng câu &amp; gắn từ vựng đúng theo ngữ cảnh từng câu!
+                  Bấm <b>Copy Prompt 3 tiêu chí</b> rồi dán sang Gemini/ChatGPT, sau đó copy câu trả lời dán vào ô dưới — web tự khớp từng câu &amp; từ vựng học thuật!
                 </div>
                 <div style="display:flex;gap:6px;flex-wrap:wrap;">
-                  <button type="button" class="btn-mini btn-mini-primary" onclick="copyReadingIeltsPrompt('all')">📋 Copy Prompt 3 tiêu chí + Cả bài</button>
-                  <button type="button" class="btn-mini btn-mini-soft" onclick="copyReadingIeltsPrompt('para')">📄 Copy Prompt + Đoạn hiện tại</button>
+                  <button type="button" class="btn-mini btn-mini-primary" onclick="copyReadingIeltsPrompt('all')">📋 Copy Prompt + Cả bài</button>
+                  <button type="button" class="btn-mini btn-mini-soft" onclick="copyReadingIeltsPrompt('para')">📄 Copy Prompt + Đoạn này</button>
+                  <button type="button" id="btnRdPretranslateAll" class="btn-mini btn-mini-soft" onclick="pretranslateAllReadingSentences(true)">✨ Tự dịch cả bài</button>
                 </div>
                 <textarea
                   id="rdAiPasteInput"
-                  style="min-height:118px;font-size:12.5px;line-height:1.48;font-family:'SF Mono','Consolas',monospace;"
-                  placeholder="Dán kết quả Gemini / ChatGPT trả về vào đây (hỗ trợ cả dạng JSON lẫn văn bản thường có đánh số câu 1. 2. 3... + danh sách từ vựng học thuật ở dưới)..."
+                  style="min-height:105px;font-size:12.5px;line-height:1.48;font-family:'SF Mono','Consolas',monospace;"
+                  placeholder="Dán kết quả Gemini / ChatGPT trả về vào đây..."
                 ></textarea>
                 <div style="display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap;">
-                  <select id="rdAiPasteScope" style="width:auto;min-width:170px;font-size:12px;font-weight:700;">
-                    <option value="auto">✨ Tự nhận diện (Cả bài hoặc Đoạn hiện tại)</option>
-                    <option value="all">📚 Áp dụng cho cả bài</option>
-                    <option value="para">📄 Chỉ áp dụng cho Đoạn hiện tại</option>
+                  <select id="rdAiPasteScope" style="width:auto;min-width:165px;font-size:12px;font-weight:700;">
+                    <option value="auto">✨ Tự nhận diện</option>
+                    <option value="all">📚 Áp dụng cả bài</option>
+                    <option value="para">📄 Chỉ Đoạn hiện tại</option>
                   </select>
                   <div style="display:flex;gap:6px;flex-wrap:wrap;">
-                    <button type="button" class="btn-mini btn-mini-primary" onclick="applyPastedAiReadingResult()">📥 Áp dụng bản dịch &amp; Từ vựng AI</button>
+                    <button type="button" class="btn-mini btn-mini-primary" onclick="applyPastedAiReadingResult()">📥 Áp dụng AI</button>
                     <button type="button" class="btn-mini btn-mini-soft" onclick="document.getElementById('rdAiPasteInput').value='';">🧹 Xóa</button>
                   </div>
                 </div>
               </div>
             </details>
-
-            <!-- Khung Spaced Repetition 5 mốc tích hợp trực tiếp cho bài Reading đang mở -->
-            <div id="rdActiveSrPanel" class="sh-sr-panel">
-              <div class="sh-sr-panel-head">
-                <span id="rdActiveSrTitle" class="sh-sr-panel-title">🔁 Lịch ôn Spaced Repetition (0/5)</span>
-                <div class="sh-sr-panel-actions">
-                  <button type="button" id="btnRdSrTickDue" class="btn-sr-quick-done" style="display:none;padding:4px 9px;font-size:10.5px;" onclick="this.blur(); tickCurrentReadingDueStep();">✓ Xong mốc đến hạn</button>
-                  <button type="button" class="btn-mini btn-mini-soft" style="padding:4px 8px;font-size:10.5px;" title="Reset ô gõ để ôn tập dịch lại từ đầu (giữ nguyên bản dịch web & cụm hay)" onclick="this.blur(); restartReadingPracticeRound();">🔄 Ôn dịch lại</button>
-                  <button type="button" class="btn-mini btn-mini-soft" style="padding:4px 8px;font-size:10.5px;" title="Tính lại 5 ngày ôn từ Ngày học & chu kỳ chuẩn" onclick="this.blur(); recalcCurrentReadingSrSchedule();">📅 Tính lại</button>
-                  <button type="button" class="btn-mini btn-mini-soft" style="padding:4px 8px;font-size:10.5px;" title="Đẩy sang tab Ôn tập tổng hợp" onclick="this.blur(); pushCurrentReadingToGlobalSr();">📤 Tab Ôn tập</button>
-                </div>
-              </div>
-              <div id="rdActiveSrStepsGrid" class="sr-steps-grid"></div>
-              <div class="sh-sr-footer-hint">
-                <span id="rdActiveSrHint">✨ Dịch xong cả bài sẽ tự động tick mốc đến hạn hôm nay!</span>
-                <span id="rdActiveSrCycleTag" style="color:#ad1457;font-weight:800;">+1, +4, +11, +25, +55 ngày</span>
-              </div>
-            </div>
           </div>
 
-          <!-- Thanh chuyển chế độ xem & Tiến độ bài Reading -->
-          <div id="rdWorkspaceWrap" style="display:none;">
-            <div class="rd-mode-bar">
-              <div class="dict-mode-tabs">
-                <button type="button" id="rdViewBtnPractice" class="dict-mode-btn active" onclick="switchReadingView('practice')">✍️ Tập dịch từng câu</button>
-                <button type="button" id="rdViewBtnParagraph" class="dict-mode-btn" onclick="switchReadingView('paragraph')">📄 Full đoạn hiện tại</button>
-                <button type="button" id="rdViewBtnFull" class="dict-mode-btn" onclick="switchReadingView('full')">📚 Full cả bài</button>
-              </div>
-              <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
-                <span id="rdOverallProgressPill" class="todo-stat-pill">0/0 câu</span>
-                <button type="button" id="btnRdPretranslateAll" class="btn-mini btn-mini-soft" onclick="pretranslateAllReadingSentences(true)" title="Dịch toàn bộ bài theo 3 tiêu chí IELTS Reading (ưu tiên AI theo ngữ cảnh từng đoạn nếu có Key)">✨ Dịch chuẩn IELTS cả bài</button>
+          <!-- Lịch ôn Spaced Repetition 5 mốc gọn gàng bên dưới -->
+          <div id="rdActiveSrPanel" class="sh-sr-panel" style="margin-top:0;">
+            <div class="sh-sr-panel-head">
+              <span id="rdActiveSrTitle" class="sh-sr-panel-title">🔁 Lịch ôn Spaced Repetition (0/5)</span>
+              <div class="sh-sr-panel-actions">
+                <button type="button" id="btnRdSrTickDue" class="btn-sr-quick-done" style="display:none;padding:4px 9px;font-size:10.5px;" onclick="this.blur(); tickCurrentReadingDueStep();">✓ Xong mốc đến hạn</button>
+                <button type="button" class="btn-mini btn-mini-soft" style="padding:4px 8px;font-size:10.5px;" title="Reset ô gõ để ôn tập dịch lại từ đầu" onclick="this.blur(); restartReadingPracticeRound();">🔄 Ôn dịch lại</button>
+                <button type="button" class="btn-mini btn-mini-soft" style="padding:4px 8px;font-size:10.5px;" title="Tính lại 5 ngày ôn từ Ngày học" onclick="this.blur(); recalcCurrentReadingSrSchedule();">📅 Tính lại</button>
+                <button type="button" class="btn-mini btn-mini-soft" style="padding:4px 8px;font-size:10.5px;" title="Đẩy sang tab Ôn tập tổng hợp" onclick="this.blur(); pushCurrentReadingToGlobalSr();">📤 Tab Ôn tập</button>
               </div>
             </div>
-
-            <!-- Thanh chọn từng Đoạn văn trong bài Reading -->
-            <div id="rdParaPillsBar" class="rd-para-pills"></div>
-
-            <!-- CHẾ ĐỘ 1: TẬP DỊCH TỪNG CÂU (2 Ô TRÁI - PHẢI) -->
-            <div id="rdPracticeView">
-              <div class="card">
-                <div class="dict-nav-header" style="margin-bottom:10px;">
-                  <div class="dict-nav-group">
-                    <button type="button" id="rdBtnPrevSent" class="dict-nav-arrow" title="Câu trước" onclick="this.blur(); moveReadingSentence(-1)">←</button>
-                    <span id="rdSentCounterPill" class="dict-counter-btn" style="cursor:default;">Đoạn 1 • Câu 1/1</span>
-                    <button type="button" id="rdBtnNextSent" class="dict-nav-arrow" title="Câu tiếp theo" onclick="this.blur(); moveReadingSentence(1)">→</button>
-                  </div>
-                  <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
-                    <span id="rdParaProgressBadge" class="sh-part-badge">Đoạn 1: 0/1 câu</span>
-                  </div>
-                </div>
-
-                <div class="todo-progress-track" style="margin-bottom:12px;">
-                  <div id="rdOverallProgFill" class="todo-progress-fill"></div>
-                </div>
-
-                <!-- 2 Ô TRÁI (1 CÂU TIẾNG ANH) - PHẢI (BẠN GÕ BÀI DỊCH) -->
-                <div class="rd-split-grid">
-                  <!-- Ô bên trái: 1 câu trong bài Reading -->
-                  <div class="rd-pane-box en-box">
-                    <div class="rd-pane-head">
-                      <span class="rd-pane-lbl">🇬🇧 Câu gốc trong bài Reading <span style="font-weight:600;color:#9e6b7f;font-size:11px;">• Bôi đen từ để 🔍 Tra</span></span>
-                      <button type="button" class="btn-speak" style="height:28px;font-size:12px;padding:0 10px;" onclick="this.blur(); speakCurrentReadingSentence(this)">🔊 Nghe</button>
-                    </div>
-                    <div id="rdCurrentEnSentence" class="rd-en-sentence"></div>
-                  </div>
-
-                  <!-- Ô bên phải: Người dùng gõ bài dịch tiếng Việt -->
-                  <div class="rd-pane-box">
-                    <div class="rd-pane-head">
-                      <span class="rd-pane-lbl">🇻🇳 Bài dịch của bạn</span>
-                      <span style="font-size:11px;font-weight:700;color:#9e6b7f;">Enter: Xem đáp án / Câu &amp; đoạn tiếp • Shift+Enter: Xuống dòng</span>
-                    </div>
-                    <textarea
-                      id="rdUserTransInput"
-                      class="rd-user-textarea"
-                      placeholder="Gõ bản dịch tiếng Việt của bạn vào đây rồi nhấn Enter..."
-                      oninput="onReadingUserDraftInput()"
-                      onkeydown="handleReadingInputKeydown(event)"
-                    ></textarea>
-                    <div style="display:flex;align-items:center;justify-content:space-between;gap:7px;flex-wrap:wrap;">
-                      <button type="button" id="btnRdSubmitSent" class="dict-btn dict-btn-check" onclick="this.blur(); submitReadingSentence();">
-                        ✓ Xem bản dịch &amp; Từ hay<kbd class="fc-kbd">Enter</kbd>
-                      </button>
-                      <button type="button" id="btnRdNextAction" class="dict-btn dict-btn-next" style="display:none;" onclick="this.blur(); advanceAfterReadingReveal();">
-                        Câu tiếp →<kbd class="fc-kbd">Enter</kbd>
-                      </button>
-                    </div>
-                  </div>
-                </div>
-
-                <!-- Khung hiện ra sau khi Enter: Bản dịch của web + Từ/Cụm từ tiếng Anh hay & Nghĩa -->
-                <div id="rdRevealBox" class="rd-reveal-box">
-                  <div class="rd-ref-trans-card">
-                    <div class="rd-ref-trans-head">
-                      <span style="display:inline-flex;align-items:center;gap:6px;flex-wrap:wrap;">
-                        <span>🌐 Bản dịch học thuật chuẩn IELTS</span>
-                        <span id="rdTransSourceBadge" class="rd-source-badge auto-src">🌐 Tự động</span>
-                      </span>
-                      <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
-                        <button type="button" class="btn-link-tag" style="color:#2e7d32;" onclick="this.blur(); editCurrentReadingRefTranslation();">✏️ Sửa bản dịch</button>
-                        <button type="button" class="btn-link-tag" style="color:#2e7d32;" onclick="this.blur(); retranslateCurrentReadingSentence();">🔄 Dịch lại</button>
-                      </div>
-                    </div>
-                    <div id="rdRefTransBody" class="rd-ref-trans-body">⏳ Đang dịch sang tiếng Việt...</div>
-                  </div>
-
-                  <div class="rd-phrases-card">
-                    <div class="srec-section-head" style="margin-bottom:4px;">
-                      <span class="srec-section-title" style="font-size:13px;">✨ Từ vựng / Cụm từ học thuật quan trọng (theo ngữ cảnh câu)</span>
-                      <div class="srec-head-actions">
-                        <button type="button" id="btnRdRescanPhrases" class="btn-mini btn-mini-soft" style="padding:4px 9px;font-size:11px;" title="Quét lại các cụm từ, thành ngữ, phrasal verbs & collocations hay trong câu này" onclick="this.blur(); rescanCurrentReadingSentencePhrases();">🔍 Quét cụm hay</button>
-                        <button type="button" id="btnRdAiExtract" class="btn-mini btn-mini-soft" style="padding:4px 9px;font-size:11px;" title="Dịch sát nghĩa, đúng logic + trích cụm/từ học thuật theo ngữ cảnh bằng AI (Gemini/Groq/OpenAI)" onclick="this.blur(); analyzeCurrentReadingSentenceWithAi();">🤖 Dịch chuẩn AI (câu này)</button>
-                        <button type="button" id="btnRdAiPara" class="btn-mini btn-mini-soft" style="padding:4px 9px;font-size:11px;" title="Dịch nguyên đoạn hiện tại theo đúng ngữ cảnh 3 tiêu chí IELTS Reading" onclick="this.blur(); translateCurrentReadingParagraphWithAi(true);">✨ Dịch AI cả đoạn</button>
-                      </div>
-                    </div>
-                    <div id="rdSentencePhrasesGrid" class="rd-phrases-grid"></div>
-
-                    <div class="todo-add-row" style="margin-top:4px;">
-                      <input
-                        type="text"
-                        id="rdAddPhraseEn"
-                        placeholder="+ Thêm từ/cụm hay (VD: gain momentum)"
-                        style="flex:1;"
-                        onkeydown="if(event.key==='Enter'){ event.preventDefault(); addCustomReadingPhrase(); }"
-                      />
-                      <input
-                        type="text"
-                        id="rdAddPhraseVi"
-                        placeholder="Nghĩa tiếng Việt (bỏ trống để tự dịch)"
-                        style="flex:1;"
-                        onkeydown="if(event.key==='Enter'){ event.preventDefault(); addCustomReadingPhrase(); }"
-                      />
-                      <button type="button" class="btn-mini btn-mini-primary" style="white-space:nowrap;" onclick="addCustomReadingPhrase()">＋ Thêm</button>
-                    </div>
-                  </div>
-                </div>
-
-                <div class="fc-shortcut-legend" style="margin-top:11px;">
-                  ⌨️ Phím tắt Dịch bài:
-                  <kbd>Enter</kbd> Xem bản dịch &amp; Từ hay / Dịch tiếp câu &amp; đoạn tiếp theo •
-                  <kbd>Shift</kbd>+<kbd>Enter</kbd> Xuống dòng •
-                  <kbd>Alt</kbd>+<kbd>←</kbd>/<kbd>→</kbd> Chuyển câu
-                </div>
-              </div>
-            </div>
-
-            <!-- CHẾ ĐỘ 2: FULL ĐOẠN VĂN VỪA DỊCH XONG (TIẾNG ANH + TIẾNG VIỆT) -->
-            <div id="rdParagraphView" style="display:none;">
-              <div class="card">
-                <div id="rdParaCompleteBanner" class="rd-complete-banner">
-                  <div>
-                    <div id="rdParaBannerTitle" class="dict-complete-title">🎉 Hoàn thành Đoạn 1!</div>
-                    <div id="rdParaBannerSub" class="dict-complete-sub">Đối chiếu toàn bộ đoạn tiếng Anh bên trái và bản dịch tiếng Việt bên phải nhé.</div>
-                  </div>
-                  <div style="display:flex;gap:7px;flex-wrap:wrap;">
-                    <button type="button" id="btnRdContinueNextPara" class="btn-mini btn-mini-primary" onclick="this.blur(); goToNextReadingParagraph();">▶ Dịch đoạn tiếp theo →<kbd class="fc-kbd">Enter</kbd></button>
-                    <button type="button" id="btnRdParaAiRetrans" class="btn-mini btn-mini-soft" onclick="this.blur(); translateCurrentReadingParagraphWithAi(true);">✨ Dịch lại đoạn bằng AI (3 tiêu chí)</button>
-                    <button type="button" class="btn-mini btn-mini-soft" onclick="switchReadingView('practice')">✍️ Quay lại tập dịch</button>
-                  </div>
-                </div>
-
-                <div class="rd-mode-bar" style="margin-bottom:9px;">
-                  <div class="dict-mode-tabs">
-                    <button type="button" id="rdParaSrcWebBtn" class="dict-mode-btn active" onclick="setReadingBilingualSource('web')">🌐 Bản dịch của web</button>
-                    <button type="button" id="rdParaSrcUserBtn" class="dict-mode-btn" onclick="setReadingBilingualSource('user')">✍️ Bản dịch của tôi</button>
-                  </div>
-                  <span style="font-size:11.5px;color:#8d6374;font-weight:600;">👆 Chạm vào câu bất kỳ để làm nổi bật cặp câu Anh – Việt</span>
-                </div>
-
-                <div id="rdParaBilingualWrap" class="rd-bilingual-grid"></div>
-
-                <div class="rd-phrases-card">
-                  <div class="srec-section-head" style="margin-bottom:4px;">
-                    <span id="rdParaVocabTitle" class="srec-section-title" style="font-size:13px;">✨ Từ &amp; cụm từ hay trong đoạn này</span>
-                  </div>
-                  <div id="rdParaPhrasesGrid" class="rd-phrases-grid" style="margin-bottom:0;"></div>
-                </div>
-              </div>
-            </div>
-
-            <!-- CHẾ ĐỘ 3: FULL NGUYÊN BÀI READING (TIẾNG ANH + BẢN DỊCH TIẾNG VIỆT) -->
-            <div id="rdFullArticleView" style="display:none;">
-              <div class="card">
-                <div id="rdFullCompleteBanner" class="rd-complete-banner">
-                  <div>
-                    <div id="rdFullBannerTitle" class="dict-complete-title">🏆 Tuyệt vời! Bạn đã dịch xong toàn bộ bài Reading!</div>
-                    <div id="rdFullBannerSub" class="dict-complete-sub">Đọc lại trọn vẹn bản gốc tiếng Anh và bản dịch tiếng Việt song song bên dưới để thấm sâu cấu trúc &amp; từ vựng.</div>
-                  </div>
-                  <div style="display:flex;gap:7px;flex-wrap:wrap;">
-                    <button type="button" class="btn-mini btn-mini-primary" onclick="saveAllReadingPhrasesToVocab()">📖 Lưu toàn bộ cụm hay vào Từ vựng</button>
-                    <button type="button" class="btn-mini btn-mini-soft" onclick="restartReadingPracticeRound()">🔄 Ôn dịch lại từ đầu</button>
-                    <button type="button" class="btn-mini btn-mini-soft" onclick="switchReadingView('practice')">✍️ Xem từng câu</button>
-                  </div>
-                </div>
-
-                <div class="rd-mode-bar" style="margin-bottom:9px;">
-                  <div class="dict-mode-tabs">
-                    <button type="button" id="rdFullSrcWebBtn" class="dict-mode-btn active" onclick="setReadingBilingualSource('web')">🌐 Bản dịch của web</button>
-                    <button type="button" id="rdFullSrcUserBtn" class="dict-mode-btn" onclick="setReadingBilingualSource('user')">✍️ Bản dịch của tôi</button>
-                  </div>
-                  <span style="font-size:11.5px;color:#8d6374;font-weight:600;">👆 Chạm vào câu bất kỳ để đối chiếu cặp câu Anh – Việt</span>
-                </div>
-
-                <div id="rdFullBilingualWrap" class="rd-bilingual-grid"></div>
-
-                <div class="rd-phrases-card">
-                  <div class="srec-section-head" style="margin-bottom:4px;">
-                    <span id="rdFullVocabTitle" class="srec-section-title" style="font-size:13px;">📚 Tổng hợp từ &amp; cụm từ hay của cả bài</span>
-                  </div>
-                  <div id="rdFullPhrasesGrid" class="rd-phrases-grid" style="margin-bottom:0;"></div>
-                </div>
-              </div>
+            <div id="rdActiveSrStepsGrid" class="sr-steps-grid"></div>
+            <div class="sh-sr-footer-hint">
+              <span id="rdActiveSrHint">✨ Dịch xong cả bài sẽ tự động tick mốc đến hạn hôm nay!</span>
+              <span id="rdActiveSrCycleTag" style="color:#ad1457;font-weight:800;">+1, +4, +11, +25, +55 ngày</span>
             </div>
           </div>
         </div>
@@ -13031,6 +13747,54 @@
 
   <div id="rdLookupPopover" class="rd-lookup-popover" role="dialog" aria-label="Tra từ vựng theo ngữ cảnh"></div>
 
+  <!-- Bong bóng chat nổi bên góc trái: Ghi chú gác lại lúc học mọi lúc mọi nơi -->
+  <button
+    type="button"
+    id="parkingBubbleBtn"
+    class="parking-bubble-btn"
+    title="Ghi chú gác lại lúc học (bấm để ghi nhanh)"
+    aria-label="Mở Ghi chú gác lại lúc học"
+    onclick="toggleParkingBubble()"
+  >
+    <span>💬</span>
+    <span id="parkingBubbleBadge" class="parking-bubble-badge">0</span>
+  </button>
+
+  <div id="parkingBubblePanel" class="parking-bubble-panel" role="dialog" aria-label="Ghi chú gác lại lúc học">
+    <div class="pb-head">
+      <span class="pb-title">📝 Ghi chú gác lại</span>
+      <div class="pb-date-nav">
+        <button type="button" class="pb-date-btn" title="Ngày trước" onclick="shiftParkingBubbleDate(-1)">‹</button>
+        <span id="pbDateLabel" class="pb-date-lbl" title="Về hôm nay" onclick="jumpParkingBubbleToToday()">Hôm nay</span>
+        <button type="button" class="pb-date-btn" title="Ngày sau" onclick="shiftParkingBubbleDate(1)">›</button>
+        <button type="button" class="rd-lk-close" title="Đóng (Esc)" onclick="closeParkingBubble()">✕</button>
+      </div>
+    </div>
+
+    <div id="parkingBubbleBody" class="pb-body"></div>
+
+    <div class="pb-composer">
+      <div id="pbTagRow" class="pb-tag-row">
+        <button type="button" class="pb-tag-chip active" data-tag="💡 Ý tưởng" onclick="selectParkingBubbleTag(this)">💡 Ý tưởng</button>
+        <button type="button" class="pb-tag-chip" data-tag="📌 Việc cần làm" onclick="selectParkingBubbleTag(this)">📌 Việc</button>
+        <button type="button" class="pb-tag-chip" data-tag="💭 Chợt nhớ" onclick="selectParkingBubbleTag(this)">💭 Chợt nhớ</button>
+        <button type="button" class="pb-tag-chip" data-tag="🔍 Tra cứu sau" onclick="selectParkingBubbleTag(this)">🔍 Tra sau</button>
+      </div>
+      <div class="pb-input-row">
+        <input
+          type="text"
+          id="parkingBubbleInput"
+          autocomplete="off"
+          data-lpignore="true"
+          data-form-type="other"
+          placeholder="Ghi nhanh ý chợt nhớ rồi Enter..."
+          onkeydown="if(event.key==='Enter'){ event.preventDefault(); addParkingNoteFromBubble(); } else if(event.key==='Escape'){ closeParkingBubble(); }"
+        />
+        <button type="button" class="pb-send-btn" title="Gửi ghi chú (Enter)" onclick="addParkingNoteFromBubble()">➤</button>
+      </div>
+    </div>
+  </div>
+
   <!-- Đồng hồ Pomodoro nhỏ nổi bên góc khi đang học ở các tab khác -->
   <div id="pomoCornerWidget" class="pomo-corner-widget" role="status" aria-live="polite">
     <div class="pomo-corner-head">
@@ -13204,7 +13968,7 @@
         '</div>' +
         '<div style="margin-bottom:10px;">' +
           '<label>2. Mã bảo mật (mặc định: snow2026)</label>' +
-          '<input type="text" id="cfgKeyInput" value="' + escapeHtml(apiKey) + '" placeholder="snow2026" />' +
+          '<input type="text" id="cfgKeyInput" autocomplete="off" data-lpignore="true" data-form-type="other" value="' + escapeHtml(apiKey) + '" placeholder="snow2026" />' +
         '</div>' +
         '<button class="btn btn-start" onclick="saveConnectionConfig()">💾 Lưu & Kết nối ngay</button>' +
         (magicLink
@@ -16731,17 +17495,28 @@
     let mcqCurrentOptions = [];
 
     // Games shared state & timers
-    let activeVocabGame = null; // null | 'match' | 'rain' | 'scramble' | 'tf'
+    let activeVocabGame = null; // null | 'match' | 'rain' | 'scramble' | 'tf' | 'listen' | 'memory'
     let matchState = null;
     let matchTimerInt = null;
 
     let rainState = null;
     let rainRafId = null;
+    const RAIN_SPEED_STORAGE_KEY = 'vocab_rain_speed_v1';
+    const RAIN_SPEED_PRESETS = {
+      very_slow: { label: '🐢 Rất chậm', mult: 0.35 },
+      slow:      { label: '🚶 Chậm',     mult: 0.58 },
+      normal:    { label: '⚡ Vừa',      mult: 0.95 },
+      fast:      { label: '🚀 Nhanh',    mult: 1.45 }
+    };
 
     let scrambleState = null;
 
     let tfState = null;
     let tfTimerInt = null;
+
+    let listenState = null;
+    let memoryState = null;
+    let memoryTimerInt = null;
 
     // Web Speech API voice cache
     let cachedSpeechVoices = [];
@@ -18844,8 +19619,10 @@
       if (matchTimerInt) { clearInterval(matchTimerInt); matchTimerInt = null; }
       if (rainRafId) { cancelAnimationFrame(rainRafId); rainRafId = null; }
       if (tfTimerInt) { clearInterval(tfTimerInt); tfTimerInt = null; }
+      if (memoryTimerInt) { clearInterval(memoryTimerInt); memoryTimerInt = null; }
       if (rainState) rainState.running = false;
       if (tfState) tfState.running = false;
+      if (memoryState) memoryState.running = false;
       activeVocabGame = null;
     }
 
@@ -18861,6 +19638,8 @@
       const bestRain = recs['rain_' + dk] ? (recs['rain_' + dk] + ' điểm') : 'Chưa có';
       const bestScramble = recs['scramble_' + dk] ? (recs['scramble_' + dk] + ' điểm') : 'Chưa có';
       const bestTf = recs['tf_' + dk] ? (recs['tf_' + dk] + ' điểm') : 'Chưa có';
+      const bestListen = recs['listen_' + dk] ? (recs['listen_' + dk] + ' điểm') : 'Chưa có';
+      const bestMemory = recs['memory_' + dk] ? (recs['memory_' + dk] + ' điểm') : 'Chưa có';
 
       if (deck.cards.length < 2) {
         area.innerHTML = '<div class="todo-empty-card">🎮 Cần ít nhất <b>2 từ vựng</b> trong bộ để chơi các mini-game. Hãy vào <b>📥 Nhập nhanh</b> thêm từ trước nhé!</div>';
@@ -18875,10 +19654,10 @@
             '<div class="game-launch-desc">Nối nhanh Từ & Nghĩa phá kỷ lục thời gian + nghe phát âm</div>' +
             '<span class="game-launch-best">🏆 ' + bestMatch + '</span>' +
           '</div>' +
-          '<div class="game-launch-card" onclick="startRainGame(\'tap\')">' +
+          '<div class="game-launch-card" onclick="startRainGame(\'type\')">' +
             '<div class="game-launch-ico">☄️</div>' +
             '<div class="game-launch-title">Mưa Sao Băng</div>' +
-            '<div class="game-launch-desc">Bắn hạ sao băng nghĩa trước khi chạm đất (Gõ từ / Bấm nhanh)</div>' +
+            '<div class="game-launch-desc">Chỉnh tốc độ Rất chậm → Nhanh, sao rơi tự xóa ô gõ (Gõ từ / Bấm nhanh)</div>' +
             '<span class="game-launch-best">🏆 ' + bestRain + '</span>' +
           '</div>' +
           '<div class="game-launch-card" onclick="startScrambleGame()">' +
@@ -18892,6 +19671,18 @@
             '<div class="game-launch-title">Đúng Hay Sai 45s</div>' +
             '<div class="game-launch-desc">Phản xạ siêu tốc ghép cặp đúng/sai — giữ combo ăn thưởng!</div>' +
             '<span class="game-launch-best">🏆 ' + bestTf + '</span>' +
+          '</div>' +
+          '<div class="game-launch-card" onclick="startListenSpellGame()">' +
+            '<div class="game-launch-ico">🎧</div>' +
+            '<div class="game-launch-title">Nghe Viết Chuẩn</div>' +
+            '<div class="game-launch-desc">Nghe phát âm rồi gõ chuẩn chính tả — luyện IELTS Listening cực đã!</div>' +
+            '<span class="game-launch-best">🏆 ' + bestListen + '</span>' +
+          '</div>' +
+          '<div class="game-launch-card" onclick="startMemoryFlipGame(6)">' +
+            '<div class="game-launch-ico">🧠</div>' +
+            '<div class="game-launch-title">Lật Thẻ Trí Nhớ</div>' +
+            '<div class="game-launch-desc">Lật úp các thẻ tìm cặp Từ ↔ Nghĩa trong ít lượt nhất</div>' +
+            '<span class="game-launch-best">🏆 ' + bestMemory + '</span>' +
           '</div>' +
         '</div>' +
         '<div style="text-align:center;font-size:11.5px;color:#8d6374;">✨ Chơi xong mỗi trò chơi đều được cộng thêm XP nuôi cây ở tab 🌱 Cây!</div>';
@@ -19043,6 +19834,43 @@
     }
 
     // ---------- GAME 2: MƯA SAO BĂNG TỪ VỰNG (METEOR WORD RAIN) ----------
+    function loadRainSpeedKey(inputMode) {
+      const defKey = (inputMode === 'type') ? 'slow' : 'normal';
+      try {
+        const raw = localStorage.getItem(RAIN_SPEED_STORAGE_KEY);
+        if (raw) {
+          const obj = JSON.parse(raw);
+          const k = obj && obj[inputMode];
+          if (k && RAIN_SPEED_PRESETS[k]) return k;
+        }
+      } catch (e) {}
+      return defKey;
+    }
+
+    function saveRainSpeedKey(inputMode, speedKey) {
+      try {
+        const raw = localStorage.getItem(RAIN_SPEED_STORAGE_KEY);
+        const obj = raw ? JSON.parse(raw) : {};
+        obj[inputMode] = speedKey;
+        localStorage.setItem(RAIN_SPEED_STORAGE_KEY, JSON.stringify(obj));
+      } catch (e) {}
+    }
+
+    function setRainSpeed(speedKey) {
+      if (!RAIN_SPEED_PRESETS[speedKey]) return;
+      if (!rainState) return;
+      rainState.speedKey = speedKey;
+      rainState.speedMult = RAIN_SPEED_PRESETS[speedKey].mult;
+      saveRainSpeedKey(rainState.inputMode, speedKey);
+      document.querySelectorAll('#rainSpeedChips .rain-spd-btn').forEach(function(b) {
+        b.classList.toggle('active', b.getAttribute('data-spd') === speedKey);
+      });
+      if (rainState.inputMode === 'type') {
+        const inp = document.getElementById('rainTypeInput');
+        if (inp) inp.focus();
+      }
+    }
+
     function startRainGame(inputMode) {
       stopAllVocabGames();
       activeVocabGame = 'rain';
@@ -19052,9 +19880,13 @@
         return;
       }
 
+      const modeUse = inputMode || 'tap';
+      const speedKey = loadRainSpeedKey(modeUse);
       rainState = {
         running: true,
-        inputMode: inputMode || 'tap', // 'tap' (4 nút bấm siêu mượt trên mobile) | 'type' (gõ chữ luyện chính tả)
+        inputMode: modeUse,
+        speedKey: speedKey,
+        speedMult: RAIN_SPEED_PRESETS[speedKey].mult,
         score: 0,
         combo: 0,
         hearts: 3,
@@ -19062,7 +19894,7 @@
         meteors: [],
         nextMeteorId: 1,
         lastFrameMs: performance.now(),
-        spawnCooldownMs: 400,
+        spawnCooldownMs: 600,
         missedWords: [],
         hintLevel: 0
       };
@@ -19084,7 +19916,7 @@
 
       const controlsHtml = rainState.inputMode === 'type'
         ? '<div class="todo-add-row" style="margin-top:0;">' +
-            '<input type="text" id="rainTypeInput" placeholder="Gõ từ tiếng Anh để bắn sao băng..." autocomplete="off" oninput="onRainTypeInput()" onkeydown="if(event.key===\'Enter\'){ event.preventDefault(); submitRainTypeInput(); }" />' +
+            '<input type="text" id="rainTypeInput" placeholder="Gõ từ tiếng Anh để bắn sao băng (sao rơi tự xóa ô gõ)..." autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" data-lpignore="true" data-form-type="other" oninput="onRainTypeInput()" onkeydown="if(event.key===\'Enter\'){ event.preventDefault(); submitRainTypeInput(); }" />' +
             '<button id="btnRainHint" class="btn-mini btn-mini-soft" style="white-space:nowrap;" onclick="this.blur(); giveRainHint()" title="Gợi ý chữ cái (Phím Shift)">💡 Gợi ý<kbd class="fc-kbd">Shift</kbd></button>' +
           '</div>' +
           '<div id="rainHintLine" style="font-size:12px;font-weight:700;color:#c2185b;margin-top:6px;min-height:17px;text-align:center;"></div>'
@@ -19094,6 +19926,12 @@
             '<span id="rainHintLine" class="rain-hint-text"></span>' +
           '</div>';
 
+      let spdHtml = '';
+      ['very_slow', 'slow', 'normal', 'fast'].forEach(function(k) {
+        const pr = RAIN_SPEED_PRESETS[k];
+        spdHtml += '<button type="button" class="rain-spd-btn' + (rainState.speedKey === k ? ' active' : '') + '" data-spd="' + k + '" onclick="this.blur(); setRainSpeed(\'' + k + '\')">' + pr.label + '</button>';
+      });
+
       area.innerHTML =
         '<div class="game-stage-header">' +
           '<button class="btn-mini btn-mini-soft" onclick="renderGamesLauncher()">‹ Chọn game</button>' +
@@ -19101,6 +19939,10 @@
             '<button class="todo-filter-chip' + (rainState.inputMode === 'tap' ? ' active' : '') + '" onclick="switchRainControlMode(\'tap\')">📱 Bấm nhanh</button>' +
             '<button class="todo-filter-chip' + (rainState.inputMode === 'type' ? ' active' : '') + '" onclick="switchRainControlMode(\'type\')">⌨️ Gõ từ</button>' +
           '</div>' +
+        '</div>' +
+        '<div class="rain-speed-bar">' +
+          '<span>🎚️ Tốc độ rơi:</span>' +
+          '<div id="rainSpeedChips" class="rain-speed-chips">' + spdHtml + '</div>' +
         '</div>' +
         '<div class="game-stage-header" style="margin-bottom:7px;">' +
           '<span id="rainHeartsHud" class="game-hud-pill">❤️❤️❤️</span>' +
@@ -19112,7 +19954,7 @@
         '<div class="fc-shortcut-legend">' +
           '⌨️ Phím tắt Mưa Sao Băng: ' +
           '<kbd>Shift</kbd> Bấm nút Gợi ý 💡 (hiện chữ & phát âm)' +
-          (rainState.inputMode === 'type' ? ' • <kbd>Enter</kbd> Kiểm tra từ' : '') +
+          (rainState.inputMode === 'type' ? ' • <kbd>Enter</kbd> Kiểm tra từ (sao rơi tự xóa ô gõ)' : '') +
         '</div>';
 
       if (rainState.inputMode === 'type') {
@@ -19131,14 +19973,37 @@
       if (pool.length === 0) pool = deck.cards;
       const card = pool[Math.floor(Math.random() * pool.length)];
 
-      const xPct = 20 + Math.random() * 60;
-      const speedPxPerSec = 22 + (rainState.wave - 1) * 5.5 + Math.random() * 7;
+      // Chọn làn ngang thông minh tránh các sao băng rơi chồng đè lên nhau
+      const lanes = [20, 38, 56, 74, 82, 28, 65];
+      let bestX = 20 + Math.random() * 60;
+      let bestMinDist = -1;
+      for (let i = 0; i < lanes.length; i++) {
+        const cand = Math.max(16, Math.min(84, lanes[i] + (Math.random() * 8 - 4)));
+        let minDist = 999;
+        rainState.meteors.forEach(function(em) {
+          if (em.y < 140) {
+            const d = Math.abs(em.xPct - cand);
+            if (d < minDist) minDist = d;
+          }
+        });
+        if (minDist > bestMinDist) {
+          bestMinDist = minDist;
+          bestX = cand;
+        }
+      }
+
+      // Từ/cụm dài khi gõ tự rơi chậm thêm nhẹ để kịp gõ
+      const termLen = String(card.term || '').trim().length;
+      const lenFactor = (rainState.inputMode === 'type' && termLen > 10)
+        ? Math.max(0.68, 1 - (termLen - 10) * 0.025)
+        : 1;
+      const baseSpeed = (18 + Math.min(18, (rainState.wave - 1) * 3.2) + Math.random() * 4) * lenFactor;
       const mObj = {
         id: rainState.nextMeteorId++,
         card: card,
-        xPct: xPct,
-        y: -16,
-        speed: speedPxPerSec
+        xPct: bestX,
+        y: -18,
+        baseSpeed: baseSpeed
       };
       rainState.meteors.push(mObj);
 
@@ -19147,7 +20012,7 @@
         const el = document.createElement('div');
         el.id = 'rm_' + mObj.id;
         el.className = 'rain-meteor';
-        el.style.left = xPct + '%';
+        el.style.left = bestX + '%';
         el.style.top = mObj.y + 'px';
         el.textContent = '☄️ ' + card.meaning;
         sky.appendChild(el);
@@ -19173,21 +20038,20 @@
         return;
       }
 
-      // Highlight lowest meteor as active target
       rainState.meteors.forEach(function(m) {
         const el = document.getElementById('rm_' + m.id);
         if (el) el.classList.toggle('target-glow', m.id === target.id);
       });
 
       const opts = buildMcqOptionsFor(target.card);
-      let html = '';
+      let htmlOut = '';
       opts.forEach(function(opt) {
-        html +=
+        htmlOut +=
           '<button class="rain-tap-btn" onclick="tapRainAnswer(\'' + escapeJs(opt.id) + '\')">' +
             escapeHtml(opt.term) +
           '</button>';
       });
-      grid.innerHTML = html;
+      grid.innerHTML = htmlOut;
     }
 
     function blastRainMeteor(mObj) {
@@ -19233,7 +20097,7 @@
       } else {
         rainState.combo = 0;
         rainState.score = Math.max(0, rainState.score - 5);
-        target.y += 18; // Đẩy sao băng xuống gần mặt đất hơn khi bấm nhầm
+        target.y += 18;
         updateRainHud();
       }
     }
@@ -19242,13 +20106,14 @@
       if (!rainState || !rainState.running) return;
       const inp = document.getElementById('rainTypeInput');
       if (!inp) return;
-      const val = inp.value.trim().toLowerCase();
+      const val = inp.value.trim().toLowerCase().replace(/\s+/g, ' ');
       if (!val) return;
       const hit = rainState.meteors.find(function(m) {
-        return m.card.term.trim().toLowerCase() === val;
+        return m.card.term.trim().toLowerCase().replace(/\s+/g, ' ') === val;
       });
       if (hit) {
         inp.value = '';
+        inp.style.borderColor = '';
         blastRainMeteor(hit);
       }
     }
@@ -19258,7 +20123,9 @@
       const inp = document.getElementById('rainTypeInput');
       if (inp && inp.value.trim()) {
         inp.style.borderColor = '#e53935';
-        setTimeout(function() { if (inp) inp.style.borderColor = ''; }, 300);
+        // Bôi đen chữ gõ sai để gõ lại từ khác ngay lập tức không cần xóa tay
+        try { inp.select(); } catch (e) {}
+        setTimeout(function() { if (inp) inp.style.borderColor = ''; }, 320);
       }
     }
 
@@ -19299,12 +20166,15 @@
       const dt = Math.min(0.1, (nowMs - rainState.lastFrameMs) / 1000);
       rainState.lastFrameMs = nowMs;
 
-      // Spawn new meteor if room
+      const mult = rainState.speedMult || 1;
       rainState.spawnCooldownMs -= dt * 1000;
-      const maxSimultaneous = rainState.inputMode === 'tap' ? 2 : Math.min(4, 2 + Math.floor(rainState.wave / 2));
+      const maxSimultaneous = (rainState.speedKey === 'very_slow')
+        ? 2
+        : (rainState.inputMode === 'tap' ? 2 : Math.min(3, 2 + Math.floor(rainState.wave / 3)));
       if (rainState.spawnCooldownMs <= 0 && rainState.meteors.length < maxSimultaneous) {
         spawnRainMeteor();
-        rainState.spawnCooldownMs = Math.max(1500, 3400 - rainState.wave * 240);
+        const baseCd = Math.max(1800, 3600 - rainState.wave * 200);
+        rainState.spawnCooldownMs = Math.round(baseCd / Math.max(0.45, mult));
         if (rainState.meteors.length === 1) refreshRainTapChoices();
       }
 
@@ -19313,13 +20183,15 @@
       const floorY = Math.max(240, skyH - 34);
       const dangerY = Math.round(floorY * 0.74);
       let hitGround = false;
+      const fallenCards = [];
       const surviving = [];
 
       rainState.meteors.forEach(function(m) {
-        m.y += m.speed * dt;
+        m.y += (m.baseSpeed * mult) * dt;
         const el = document.getElementById('rm_' + m.id);
         if (m.y >= floorY) {
           hitGround = true;
+          fallenCards.push(m.card);
           if (el && el.parentNode) el.parentNode.removeChild(el);
           rainState.hearts -= 1;
           rainState.combo = 0;
@@ -19337,6 +20209,21 @@
 
       rainState.meteors = surviving;
       if (hitGround) {
+        rainState.hintLevel = 0;
+        // Sao băng đã rơi chạm đất → tự xóa sạch ô gõ để gõ ngay từ tiếp theo không bị kẹt!
+        if (rainState.inputMode === 'type') {
+          const inp = document.getElementById('rainTypeInput');
+          if (inp) {
+            inp.value = '';
+            inp.style.borderColor = '';
+            inp.focus();
+          }
+        }
+        const hintEl = document.getElementById('rainHintLine');
+        if (hintEl && fallenCards.length > 0) {
+          const lastFallen = fallenCards[fallenCards.length - 1];
+          hintEl.textContent = '💔 Rơi mất: ' + lastFallen.term + ' — ' + lastFallen.meaning;
+        }
         updateRainHud();
         if (rainState.hearts <= 0) {
           finishRainGame();
@@ -19768,6 +20655,435 @@
           wrongHtml +
           '<div class="btn-row" style="margin-top:10px;">' +
             '<button class="btn btn-start" onclick="startTrueFalseGame()">🔁 Chơi lại 45s</button>' +
+            '<button class="btn btn-pause" onclick="renderGamesLauncher()">🎮 Trò chơi khác</button>' +
+          '</div>' +
+        '</div>';
+    }
+
+    // ---------- GAME 5: NGHE VIẾT CHUẨN (LISTEN & SPELL — LUYỆN IELTS LISTENING) ----------
+    function startListenSpellGame() {
+      stopAllVocabGames();
+      activeVocabGame = 'listen';
+      const deck = getActiveVocabDeck();
+      if (deck.cards.length < 2) {
+        renderGamesLauncher();
+        return;
+      }
+
+      const queue = shuffleArrayCopy(deck.cards).slice(0, Math.min(10, deck.cards.length));
+      listenState = {
+        queue: queue,
+        idx: 0,
+        score: 0,
+        combo: 0,
+        bestCombo: 0,
+        correctCount: 0,
+        wrongList: [],
+        showMeaning: false,
+        revealedChars: 0,
+        checked: false,
+        lastCorrect: false
+      };
+
+      renderListenSpellUI(true);
+    }
+
+    function speakListenSpellCurrent(slow) {
+      if (!listenState || listenState.idx >= listenState.queue.length) return;
+      const card = listenState.queue[listenState.idx];
+      const prevRate = vocabPrefs.rate;
+      if (slow) vocabPrefs.rate = 0.68;
+      speakVocabWord(card.term, document.getElementById('btnLsSpeakMain'));
+      if (slow) {
+        setTimeout(function() { vocabPrefs.rate = prevRate; }, 200);
+      }
+    }
+
+    function renderListenSpellUI(autoSpeakNow) {
+      const area = document.getElementById('vocabGamesArea');
+      if (!area || !listenState) return;
+      if (listenState.idx >= listenState.queue.length) {
+        finishListenSpellGame();
+        return;
+      }
+
+      const card = listenState.queue[listenState.idx];
+      const pct = Math.round((listenState.idx / listenState.queue.length) * 100);
+      const termClean = String(card.term || '').trim();
+
+      let slotsHtml = '';
+      for (let i = 0; i < termClean.length; i++) {
+        const ch = termClean[i];
+        if (ch === ' ') {
+          slotsHtml += '<span class="ls-slot space-gap"></span>';
+        } else if (!/[a-zA-Z0-9\u00C0-\u024F]/.test(ch)) {
+          slotsHtml += '<span class="ls-slot">' + escapeHtml(ch) + '</span>';
+        } else if (listenState.checked) {
+          slotsHtml += '<span class="ls-slot revealed">' + escapeHtml(ch) + '</span>';
+        } else if (i < listenState.revealedChars) {
+          slotsHtml += '<span class="ls-slot revealed">' + escapeHtml(ch) + '</span>';
+        } else {
+          slotsHtml += '<span class="ls-slot" data-ls-slot="' + i + '">&nbsp;</span>';
+        }
+      }
+
+      let fbHtml = '';
+      if (listenState.checked) {
+        fbHtml = listenState.lastCorrect
+          ? '<div class="ls-feedback ok">✅ Chuẩn xác! <b>' + escapeHtml(card.term) + '</b>' + (card.ipa ? (' ' + escapeHtml(card.ipa)) : '') + ' — ' + escapeHtml(card.meaning) + '</div>'
+          : '<div class="ls-feedback bad">❌ Đáp án đúng: <b>' + escapeHtml(card.term) + '</b>' + (card.ipa ? (' ' + escapeHtml(card.ipa)) : '') + ' — ' + escapeHtml(card.meaning) + '</div>';
+      }
+
+      area.innerHTML =
+        '<div class="game-stage-header">' +
+          '<button class="btn-mini btn-mini-soft" onclick="renderGamesLauncher()">‹ Chọn game</button>' +
+          '<span class="game-hud-pill gold">🎧 Câu ' + (listenState.idx + 1) + '/' + listenState.queue.length + '</span>' +
+          '<span class="game-hud-pill green">Điểm: ' + listenState.score + (listenState.combo >= 2 ? ' 🔥x' + listenState.combo : '') + '</span>' +
+        '</div>' +
+        '<div class="todo-progress-track" style="margin-bottom:10px;"><div class="todo-progress-fill" style="width:' + pct + '%;"></div></div>' +
+        '<div class="ls-stage-card">' +
+          '<div class="ls-audio-row">' +
+            '<button type="button" id="btnLsSpeakMain" class="ls-big-speak-btn" onclick="speakListenSpellCurrent(false)">🔊 Nghe phát âm</button>' +
+            '<button type="button" class="btn-mini btn-mini-soft" onclick="speakListenSpellCurrent(true)">🐢 Đọc chậm</button>' +
+          '</div>' +
+          (listenState.showMeaning
+            ? '<div class="ls-hint-meaning">💡 Nghĩa: ' + escapeHtml(card.meaning) + '</div>'
+            : '<div style="margin-bottom:10px;"><button type="button" class="btn-link-tag" onclick="revealListenSpellMeaning()">💡 Hiện gợi ý nghĩa tiếng Việt</button></div>') +
+          '<div id="lsSlotsWrap" class="ls-letter-slots">' + slotsHtml + '</div>' +
+          '<div class="todo-add-row" style="max-width:460px;margin:0 auto;">' +
+            '<input type="text" id="lsAnswerInput" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" data-lpignore="true" data-form-type="other" ' +
+              'placeholder="Gõ từ bạn vừa nghe rồi nhấn Enter..." ' +
+              (listenState.checked ? 'readonly ' : '') +
+              'oninput="onListenSpellLiveType()" ' +
+              'onkeydown="handleListenSpellKeydown(event)" />' +
+            (!listenState.checked
+              ? '<button type="button" class="btn-mini btn-mini-primary" style="white-space:nowrap;" onclick="submitListenSpellAnswer()">✓ Kiểm tra</button>'
+              : '<button type="button" class="btn-mini btn-mini-primary" style="white-space:nowrap;background:#2e7d32;" onclick="nextListenSpellRound()">Tiếp →</button>') +
+          '</div>' +
+          (!listenState.checked
+            ? '<div style="margin-top:9px;display:flex;justify-content:center;gap:8px;flex-wrap:wrap;">' +
+                '<button type="button" class="btn-mini btn-mini-soft" onclick="revealOneListenSpellChar()">🔤 Mở 1 chữ (-3đ)</button>' +
+                '<button type="button" class="btn-mini btn-mini-soft" onclick="skipListenSpellRound()">⏭ Bỏ qua</button>' +
+              '</div>'
+            : '') +
+          fbHtml +
+        '</div>' +
+        '<div class="fc-shortcut-legend">' +
+          '⌨️ Phím tắt Nghe Viết Chuẩn: <kbd>Enter</kbd> Kiểm tra / Câu tiếp • <kbd>Ctrl</kbd> Nghe lại phát âm' +
+        '</div>';
+
+      setTimeout(function() {
+        const inp = document.getElementById('lsAnswerInput');
+        if (inp) inp.focus();
+      }, 45);
+      if (autoSpeakNow) {
+        setTimeout(function() { speakListenSpellCurrent(false); }, 120);
+      }
+    }
+
+    function onListenSpellLiveType() {
+      if (!listenState || listenState.checked) return;
+      const inp = document.getElementById('lsAnswerInput');
+      const card = listenState.queue[listenState.idx];
+      if (!inp || !card) return;
+      const typed = inp.value;
+      const termClean = String(card.term || '').trim();
+      const slots = document.querySelectorAll('#lsSlotsWrap .ls-slot[data-ls-slot]');
+      slots.forEach(function(el) {
+        const i = Number(el.getAttribute('data-ls-slot'));
+        if (i < typed.length) {
+          el.textContent = typed[i];
+        } else if (i < listenState.revealedChars) {
+          el.textContent = termClean[i];
+        } else {
+          el.innerHTML = '&nbsp;';
+        }
+      });
+    }
+
+    function handleListenSpellKeydown(e) {
+      if (e.key === 'Control' && !e.repeat) {
+        e.preventDefault();
+        speakListenSpellCurrent(false);
+        return;
+      }
+      if (e.key === 'Enter') {
+        e.preventDefault();
+        if (listenState && listenState.checked) nextListenSpellRound();
+        else submitListenSpellAnswer();
+      }
+    }
+
+    function revealListenSpellMeaning() {
+      if (!listenState || listenState.checked) return;
+      listenState.showMeaning = true;
+      renderListenSpellUI(false);
+    }
+
+    function revealOneListenSpellChar() {
+      if (!listenState || listenState.checked) return;
+      const card = listenState.queue[listenState.idx];
+      const termClean = String(card.term || '').trim();
+      listenState.revealedChars = Math.min(termClean.length, listenState.revealedChars + 1);
+      listenState.score = Math.max(0, listenState.score - 3);
+      renderListenSpellUI(false);
+    }
+
+    function submitListenSpellAnswer() {
+      if (!listenState || listenState.checked) return;
+      const inp = document.getElementById('lsAnswerInput');
+      const val = (inp && inp.value || '').trim();
+      if (!val) {
+        speakListenSpellCurrent(false);
+        if (inp) inp.focus();
+        return;
+      }
+      const card = listenState.queue[listenState.idx];
+      const norm = function(s) {
+        return String(s || '').trim().toLowerCase().replace(/[’']/g, "'").replace(/\s+/g, ' ');
+      };
+      const isOk = norm(val) === norm(card.term);
+      listenState.checked = true;
+      listenState.lastCorrect = isOk;
+      if (isOk) {
+        listenState.combo += 1;
+        listenState.correctCount += 1;
+        if (listenState.combo > listenState.bestCombo) listenState.bestCombo = listenState.combo;
+        const bonus = (listenState.showMeaning || listenState.revealedChars > 0) ? 0 : 5;
+        listenState.score += 15 + bonus + Math.min(20, listenState.combo * 2);
+      } else {
+        listenState.combo = 0;
+        listenState.wrongList.push(card);
+      }
+      renderListenSpellUI(false);
+      speakVocabWord(card.term);
+    }
+
+    function skipListenSpellRound() {
+      if (!listenState || listenState.checked) return;
+      const card = listenState.queue[listenState.idx];
+      listenState.checked = true;
+      listenState.lastCorrect = false;
+      listenState.combo = 0;
+      listenState.wrongList.push(card);
+      renderListenSpellUI(false);
+      speakVocabWord(card.term);
+    }
+
+    function nextListenSpellRound() {
+      if (!listenState) return;
+      listenState.idx += 1;
+      listenState.showMeaning = false;
+      listenState.revealedChars = 0;
+      listenState.checked = false;
+      listenState.lastCorrect = false;
+      renderListenSpellUI(true);
+    }
+
+    function finishListenSpellGame() {
+      if (!listenState) return;
+      const total = listenState.queue.length;
+      const finalScore = listenState.score;
+      const acc = total > 0 ? Math.round((listenState.correctCount / total) * 100) : 0;
+      const deck = getActiveVocabDeck();
+      const recs = loadVocabRecords();
+      const key = 'listen_' + deck.id;
+      const isNewBest = !recs[key] || finalScore > recs[key];
+      if (isNewBest && finalScore > 0) {
+        recs[key] = finalScore;
+        saveVocabRecords(recs);
+      }
+
+      const xp = Math.min(3.0, Math.max(0.5, Math.round((finalScore / 55) * 10) / 10));
+      if (finalScore > 0) awardVocabXP(xp, 'Nghe Viết Chuẩn');
+
+      let wrongHtml = '';
+      if (listenState.wrongList.length > 0) {
+        wrongHtml = '<div style="text-align:left;background:#fff6f9;border-radius:10px;padding:9px 10px;margin:10px 0;font-size:12px;">' +
+          '<div style="font-weight:800;color:#c2185b;margin-bottom:4px;">📌 Từ cần luyện nghe chính tả lại (bấm để nghe):</div>';
+        listenState.wrongList.forEach(function(c) {
+          wrongHtml += '<div style="padding:3px 0;cursor:pointer;" onclick="speakVocabWord(\'' + escapeJs(c.term) + '\')">🔊 <b>' + escapeHtml(c.term) + '</b> — ' + escapeHtml(c.meaning) + '</div>';
+        });
+        wrongHtml += '</div>';
+      }
+
+      const area = document.getElementById('vocabGamesArea');
+      area.innerHTML =
+        '<div class="card" style="text-align:center;padding:20px 14px;">' +
+          '<div style="font-size:38px;margin-bottom:4px;">🎧</div>' +
+          '<div style="font-size:18px;font-weight:800;color:#880e4f;">Hoàn thành! ' + finalScore + ' điểm</div>' +
+          '<div style="font-size:12px;color:#5f6368;margin-top:4px;">Chuẩn chính tả ' + listenState.correctCount + '/' + total + ' từ (' + acc + '%) • Combo 🔥x' + listenState.bestCombo + '</div>' +
+          '<div style="font-size:12px;color:#2e7d32;font-weight:700;margin-top:4px;">' +
+            (isNewBest && finalScore > 0 ? '🏆 KỶ LỤC MỚI! ' : 'Kỷ lục: ' + (recs[key] || 0) + ' điểm • ') +
+            (finalScore > 0 ? ('+' + xp + ' XP') : '') +
+          '</div>' +
+          wrongHtml +
+          '<div class="btn-row" style="margin-top:10px;">' +
+            '<button class="btn btn-start" onclick="startListenSpellGame()">🔁 Luyện tiếp</button>' +
+            '<button class="btn btn-pause" onclick="renderGamesLauncher()">🎮 Trò chơi khác</button>' +
+          '</div>' +
+        '</div>';
+    }
+
+    // ---------- GAME 6: LẬT THẺ TRÍ NHỚ (MEMORY FLIP) ----------
+    function startMemoryFlipGame(reqPairs) {
+      stopAllVocabGames();
+      activeVocabGame = 'memory';
+      const deck = getActiveVocabDeck();
+      if (deck.cards.length < 2) {
+        renderGamesLauncher();
+        return;
+      }
+
+      const pairCount = Math.min(reqPairs || 6, deck.cards.length);
+      const chosen = shuffleArrayCopy(deck.cards).slice(0, pairCount);
+      const tiles = [];
+      chosen.forEach(function(c) {
+        tiles.push({ uid: 'mt_' + c.id, cardId: c.id, kind: 'term', text: c.term, flipped: false, matched: false, wrong: false });
+        tiles.push({ uid: 'mm_' + c.id, cardId: c.id, kind: 'meaning', text: c.meaning, flipped: false, matched: false, wrong: false });
+      });
+
+      memoryState = {
+        running: true,
+        reqPairs: reqPairs || 6,
+        totalPairs: pairCount,
+        tiles: shuffleArrayCopy(tiles),
+        openUids: [],
+        matchedPairs: 0,
+        moves: 0,
+        combo: 0,
+        score: 0,
+        locked: false,
+        startMs: Date.now()
+      };
+
+      renderMemoryFlipBoard();
+      memoryTimerInt = setInterval(function() {
+        const el = document.getElementById('memTimeHud');
+        if (el && memoryState && memoryState.running) {
+          const s = Math.floor((Date.now() - memoryState.startMs) / 1000);
+          el.textContent = '⏱️ ' + s + 's';
+        }
+      }, 250);
+    }
+
+    function renderMemoryFlipBoard() {
+      const area = document.getElementById('vocabGamesArea');
+      if (!area || !memoryState) return;
+      const deckLen = getActiveVocabDeck().cards.length;
+      const secs = Math.floor((Date.now() - memoryState.startMs) / 1000);
+
+      let diffBtns = '';
+      [4, 6, 8].forEach(function(n) {
+        if (deckLen >= n || (n === 4 && deckLen >= 2)) {
+          const lbl = n === 4 ? 'Dễ (4 cặp)' : (n === 6 ? 'Vừa (6 cặp)' : 'Khó (8 cặp)');
+          diffBtns += '<button class="todo-filter-chip' + (memoryState.reqPairs === n ? ' active' : '') + '" onclick="startMemoryFlipGame(' + n + ')">' + lbl + '</button>';
+        }
+      });
+
+      let gridHtml = '';
+      memoryState.tiles.forEach(function(t) {
+        const cls = 'mem-card-wrap' + (t.flipped ? ' flipped' : '') + (t.matched ? ' matched' : '') + (t.wrong ? ' wrong-flip' : '');
+        gridHtml +=
+          '<div class="' + cls + '" onclick="flipMemoryTile(\'' + escapeJs(t.uid) + '\')">' +
+            '<div class="mem-card-inner">' +
+              '<div class="mem-face mem-back">🌸</div>' +
+              '<div class="mem-face mem-front' + (t.kind === 'term' ? ' term-side' : '') + '">' + escapeHtml(t.text) + '</div>' +
+            '</div>' +
+          '</div>';
+      });
+
+      area.innerHTML =
+        '<div class="game-stage-header">' +
+          '<button class="btn-mini btn-mini-soft" onclick="renderGamesLauncher()">‹ Chọn game</button>' +
+          '<div class="todo-filter-chips">' + diffBtns + '</div>' +
+        '</div>' +
+        '<div class="game-stage-header" style="margin-bottom:8px;">' +
+          '<span id="memTimeHud" class="game-hud-pill gold">⏱️ ' + secs + 's</span>' +
+          '<span class="game-hud-pill">🔄 ' + memoryState.moves + ' lượt • ' + memoryState.matchedPairs + '/' + memoryState.totalPairs + ' cặp</span>' +
+          '<span class="game-hud-pill green">Điểm: ' + memoryState.score + (memoryState.combo >= 2 ? ' 🔥x' + memoryState.combo : '') + '</span>' +
+        '</div>' +
+        '<div class="mem-grid">' + gridHtml + '</div>' +
+        '<div style="text-align:center;font-size:11.5px;color:#8d6374;font-weight:600;">🌸 Lật 2 thẻ để ghép đúng Từ tiếng Anh ↔ Nghĩa tiếng Việt!</div>';
+    }
+
+    function flipMemoryTile(uid) {
+      if (!memoryState || !memoryState.running || memoryState.locked) return;
+      const tile = memoryState.tiles.find(function(t) { return t.uid === uid; });
+      if (!tile || tile.flipped || tile.matched) return;
+
+      tile.flipped = true;
+      memoryState.openUids.push(uid);
+      if (tile.kind === 'term') speakVocabWord(tile.text);
+      renderMemoryFlipBoard();
+
+      if (memoryState.openUids.length < 2) return;
+
+      memoryState.moves += 1;
+      memoryState.locked = true;
+      const t1 = memoryState.tiles.find(function(t) { return t.uid === memoryState.openUids[0]; });
+      const t2 = memoryState.tiles.find(function(t) { return t.uid === memoryState.openUids[1]; });
+
+      if (t1 && t2 && t1.cardId === t2.cardId && t1.kind !== t2.kind) {
+        t1.matched = true;
+        t2.matched = true;
+        memoryState.matchedPairs += 1;
+        memoryState.combo += 1;
+        memoryState.score += 20 + Math.min(30, memoryState.combo * 5);
+        memoryState.openUids = [];
+        memoryState.locked = false;
+        renderMemoryFlipBoard();
+
+        if (memoryState.matchedPairs >= memoryState.totalPairs) {
+          setTimeout(finishMemoryFlipGame, 420);
+        }
+      } else {
+        memoryState.combo = 0;
+        if (t1) t1.wrong = true;
+        if (t2) t2.wrong = true;
+        renderMemoryFlipBoard();
+        setTimeout(function() {
+          if (!memoryState) return;
+          if (t1) { t1.flipped = false; t1.wrong = false; }
+          if (t2) { t2.flipped = false; t2.wrong = false; }
+          memoryState.openUids = [];
+          memoryState.locked = false;
+          renderMemoryFlipBoard();
+        }, 720);
+      }
+    }
+
+    function finishMemoryFlipGame() {
+      if (!memoryState) return;
+      memoryState.running = false;
+      if (memoryTimerInt) { clearInterval(memoryTimerInt); memoryTimerInt = null; }
+
+      const secs = Math.max(1, Math.round((Date.now() - memoryState.startMs) / 1000));
+      const efficiencyBonus = Math.max(0, (memoryState.totalPairs * 3 - memoryState.moves) * 6);
+      const finalScore = memoryState.score + efficiencyBonus;
+      const deck = getActiveVocabDeck();
+      const recs = loadVocabRecords();
+      const key = 'memory_' + deck.id;
+      const isNewBest = !recs[key] || finalScore > recs[key];
+      if (isNewBest) {
+        recs[key] = finalScore;
+        saveVocabRecords(recs);
+      }
+
+      const xp = Math.min(3.0, Math.max(0.8, Math.round((finalScore / 85) * 10) / 10));
+      awardVocabXP(xp, 'Lật Thẻ Trí Nhớ');
+
+      const area = document.getElementById('vocabGamesArea');
+      area.innerHTML =
+        '<div class="card" style="text-align:center;padding:20px 14px;">' +
+          '<div style="font-size:38px;margin-bottom:4px;">🧠</div>' +
+          '<div style="font-size:18px;font-weight:800;color:#880e4f;">Siêu trí nhớ! ' + finalScore + ' điểm</div>' +
+          '<div style="font-size:12px;color:#5f6368;margin-top:4px;">Mở hết ' + memoryState.totalPairs + ' cặp trong ' + memoryState.moves + ' lượt • ' + secs + ' giây</div>' +
+          '<div style="font-size:12px;color:#2e7d32;font-weight:700;margin-top:4px;">' +
+            (isNewBest ? '🏆 KỶ LỤC MỚI! ' : 'Kỷ lục: ' + recs[key] + ' điểm • ') + '+' + xp + ' XP' +
+          '</div>' +
+          '<div class="btn-row" style="margin-top:12px;">' +
+            '<button class="btn btn-start" onclick="startMemoryFlipGame(' + memoryState.reqPairs + ')">🔁 Chơi lại</button>' +
             '<button class="btn btn-pause" onclick="renderGamesLauncher()">🎮 Trò chơi khác</button>' +
           '</div>' +
         '</div>';
@@ -30666,6 +31982,157 @@
       return pending;
     }
 
+    // Hiện/Ẩn ô API Key mà không cần type="password" (chặn 100% popup Lưu mật khẩu của Chrome)
+    function toggleSecretMask(inputId, btnEl) {
+      const inp = document.getElementById(inputId);
+      if (!inp) return;
+      const nowVisible = !inp.classList.toggle('masked-secret-input');
+      if (btnEl) btnEl.textContent = nowVisible ? '🙈' : '👁️';
+    }
+
+    // =========================================================================
+    // BONG BÓNG CHAT GHI CHÚ GÁC LẠI LÚC HỌC (NỔI MỌI TAB, ĐỒNG BỘ 100%)
+    // =========================================================================
+    let parkingBubbleOpen = false;
+    let parkingBubbleDateIso = '';
+    let parkingBubbleActiveTag = '💡 Ý tưởng';
+
+    function getParkingBubbleDateIso() {
+      if (!parkingBubbleDateIso) parkingBubbleDateIso = getLocalTodayIso();
+      return parkingBubbleDateIso;
+    }
+
+    function toggleParkingBubble(forceState) {
+      const next = (typeof forceState === 'boolean') ? forceState : !parkingBubbleOpen;
+      parkingBubbleOpen = next;
+      const btn = document.getElementById('parkingBubbleBtn');
+      const panel = document.getElementById('parkingBubblePanel');
+      if (btn) btn.classList.toggle('open', parkingBubbleOpen);
+      if (panel) panel.classList.toggle('open', parkingBubbleOpen);
+      if (parkingBubbleOpen) {
+        if (!parkingBubbleDateIso) parkingBubbleDateIso = getLocalTodayIso();
+        renderParkingBubble();
+        setTimeout(function() {
+          const inp = document.getElementById('parkingBubbleInput');
+          if (inp) inp.focus();
+        }, 45);
+      }
+    }
+
+    function closeParkingBubble() {
+      if (!parkingBubbleOpen) return;
+      toggleParkingBubble(false);
+    }
+
+    function shiftParkingBubbleDate(delta) {
+      parkingBubbleDateIso = offsetIsoDate(getParkingBubbleDateIso(), delta);
+      renderParkingBubble();
+    }
+
+    function jumpParkingBubbleToToday() {
+      parkingBubbleDateIso = getLocalTodayIso();
+      renderParkingBubble();
+    }
+
+    function selectParkingBubbleTag(btnEl) {
+      if (!btnEl) return;
+      parkingBubbleActiveTag = btnEl.getAttribute('data-tag') || '💡 Ý tưởng';
+      document.querySelectorAll('#pbTagRow .pb-tag-chip').forEach(function(b) {
+        b.classList.toggle('active', b === btnEl);
+      });
+      const inp = document.getElementById('parkingBubbleInput');
+      if (inp) inp.focus();
+    }
+
+    function addParkingNoteFromBubble() {
+      const inp = document.getElementById('parkingBubbleInput');
+      const text = (inp && inp.value || '').trim();
+      if (!text) {
+        if (inp) inp.focus();
+        return;
+      }
+      const dateIso = getParkingBubbleDateIso();
+      const map = loadPomoParkingMap();
+      if (!Array.isArray(map[dateIso])) map[dateIso] = [];
+      const subj = (document.getElementById('subjectSelect') && document.getElementById('subjectSelect').value) || '';
+      map[dateIso].unshift({
+        id: 'pn_' + Date.now() + '_' + Math.floor(Math.random() * 1000),
+        tag: parkingBubbleActiveTag || '💡 Ý tưởng',
+        text: text,
+        timeStr: formatClockTime(new Date()),
+        subject: subj,
+        done: false,
+        createdAt: Date.now()
+      });
+      savePomoParkingMap(map);
+      inp.value = '';
+      renderPomoNotesList();
+      renderParkingBubble();
+      inp.focus();
+    }
+
+    function renderParkingBubble() {
+      const badge = document.getElementById('parkingBubbleBadge');
+      const pendingToday = getPendingTodayParkingNotesCount();
+      if (badge) {
+        badge.textContent = pendingToday > 99 ? '99+' : String(pendingToday);
+        badge.classList.toggle('show', pendingToday > 0);
+      }
+
+      const body = document.getElementById('parkingBubbleBody');
+      const dateLbl = document.getElementById('pbDateLabel');
+      if (!body) return;
+
+      const todayIso = getLocalTodayIso();
+      const yestIso = offsetIsoDate(todayIso, -1);
+      const selIso = getParkingBubbleDateIso();
+      if (dateLbl) {
+        dateLbl.textContent = selIso === todayIso ? 'Hôm nay' : (selIso === yestIso ? 'Hôm qua' : formatShortDDMM(selIso));
+      }
+
+      const map = loadPomoParkingMap();
+      const items = Array.isArray(map[selIso]) ? map[selIso] : [];
+      if (items.length === 0) {
+        body.innerHTML =
+          '<div style="text-align:center;color:#9e6b7f;font-size:12px;padding:24px 10px;line-height:1.5;">' +
+            '💬 Đang học mà chợt nghĩ ra ý tưởng hay việc cần làm?<br/>Gõ nhanh bên dưới rồi gác lại học tiếp nhé!' +
+          '</div>';
+        return;
+      }
+
+      const sorted = items.slice().sort(function(a, b) {
+        if (!!a.done !== !!b.done) return a.done ? 1 : -1;
+        return (b.createdAt || 0) - (a.createdAt || 0);
+      });
+
+      let htmlOut = '';
+      sorted.forEach(function(n) {
+        htmlOut +=
+          '<div class="pb-note-bubble' + (n.done ? ' done' : '') + '">' +
+            '<button type="button" class="todo-checkbox" style="width:18px;height:18px;font-size:11px;' + (n.done ? 'background:#43a047;border-color:#43a047;' : 'border-color:#f48fb1;') + '" onclick="togglePomoParkingNote(\'' + escapeJs(selIso) + '\', \'' + escapeJs(n.id) + '\')">' + (n.done ? '✓' : '') + '</button>' +
+            '<div style="flex:1;min-width:0;cursor:pointer;" onclick="togglePomoParkingNote(\'' + escapeJs(selIso) + '\', \'' + escapeJs(n.id) + '\')">' +
+              '<div class="pb-note-txt">' + escapeHtml(n.text) + '</div>' +
+              '<div class="pb-note-meta">' +
+                '<span class="parking-tag-pill">' + escapeHtml(n.tag || '💡 Ý tưởng') + '</span>' +
+                (n.timeStr ? '<span>🕒 ' + escapeHtml(n.timeStr) + '</span>' : '') +
+              '</div>' +
+            '</div>' +
+            '<div style="display:flex;gap:2px;flex-shrink:0;">' +
+              (!n.done ? '<button type="button" class="todo-act-btn focus-btn" style="width:23px;height:23px;font-size:11px;" title="Chuyển sang To-Do hôm nay" onclick="movePomoNoteToTodo(\'' + escapeJs(selIso) + '\', \'' + escapeJs(n.id) + '\')">✅</button>' : '') +
+              '<button type="button" class="todo-act-btn del-btn" style="width:23px;height:23px;font-size:11px;" title="Xóa" onclick="deletePomoParkingNote(\'' + escapeJs(selIso) + '\', \'' + escapeJs(n.id) + '\')">✕</button>' +
+            '</div>' +
+          '</div>';
+      });
+      body.innerHTML = htmlOut;
+    }
+
+    document.addEventListener('keydown', function(e) {
+      if (e.key === 'Escape' && parkingBubbleOpen) {
+        closeParkingBubble();
+      }
+    });
+
+
     let editingPomoNoteId = null;
     const POMO_PARKING_TAGS = ['💡 Ý tưởng', '📌 Việc cần làm', '💭 Chợt nhớ', '🔍 Tra cứu sau'];
 
@@ -30762,6 +32229,7 @@
           '<div style="text-align:center;color:#9e6b7f;font-size:12px;padding:10px 6px;border:1px dashed #f2c8da;border-radius:11px;">' +
             '✨ Chưa có ghi chú gác lại nào cho <b>' + escapeHtml(dayText) + '</b>.' +
           '</div>';
+        if (typeof renderParkingBubble === 'function') renderParkingBubble();
         return;
       }
 
@@ -30817,6 +32285,7 @@
           '</div>';
       });
       listEl.innerHTML = html;
+      if (typeof renderParkingBubble === 'function') renderParkingBubble();
     }
 
     function updateClock() {
@@ -31852,7 +33321,8 @@
         return (b.updatedAt || 0) - (a.updatedAt || 0);
       });
 
-      if (countEl) countEl.textContent = filtered.length + ' bài';
+      if (countEl) countEl.textContent = String(filtered.length);
+      syncReadingBarCollapseUI();
 
       if (filtered.length === 0) {
         const emptyText = qSearch
@@ -31860,7 +33330,7 @@
           : (shadowingListMode === 'due'
               ? '🎉 Tuyệt vời! Hôm nay bạn không còn câu Shadowing nào đến hạn ôn Spaced Repetition.'
               : ('Chưa có câu Speaking nào trong ngày <b>' + escapeHtml(formatFullDDMMYYYY(selDate)) + '</b>.<br/>Bấm <b>＋ Câu mới</b> để thêm bài luyện cho ngày này nhé!'));
-        listEl.innerHTML = '<div class="todo-empty-card" style="padding:14px 10px;">' + emptyText + '</div>';
+        listEl.innerHTML = '<div class="todo-empty-card" style="width:100%;padding:10px 10px;">' + emptyText + '</div>';
         return;
       }
 
@@ -34136,8 +35606,44 @@
       return dueTotal;
     }
 
+    let readingBarExpanded = false;
+
+    function toggleReadingBarExpanded() {
+      readingBarExpanded = !readingBarExpanded;
+      syncReadingBarCollapseUI();
+    }
+
+    function setReadingBarExpanded(expanded) {
+      readingBarExpanded = !!expanded;
+      syncReadingBarCollapseUI();
+    }
+
+    function syncReadingBarCollapseUI() {
+      const row = document.getElementById('rdStripRow');
+      const btn = document.getElementById('rdBarToggleBtn');
+      const cnt = document.getElementById('rdListCountPill');
+      const cntTxt = cnt ? cnt.textContent : String(readingArticles.length);
+      if (row) row.classList.toggle('collapsed', !readingBarExpanded);
+      if (btn) {
+        btn.innerHTML = '📚 <span id="rdListCountPill">' + escapeHtml(cntTxt) + '</span> ' + (readingBarExpanded ? '▴' : '▾');
+      }
+    }
+
+    function toggleReadingPasteDrawer(forceState) {
+      const det = document.getElementById('rdPasteDetails');
+      if (!det) return;
+      det.open = (typeof forceState === 'boolean') ? forceState : !det.open;
+      if (det.open) {
+        setTimeout(function() {
+          const ta = document.getElementById('rdRawInput');
+          if (ta) ta.focus();
+        }, 40);
+      }
+    }
+
     function renderReadingSrDueBanner() {
       const box = document.getElementById('rdSrDueBox');
+      const dueBtn = document.getElementById('rdDuePillBtn');
       const titleEl = document.getElementById('rdSrDueTitle');
       const pillEl = document.getElementById('rdSrDueCountPill');
       const listEl = document.getElementById('rdSrDueList');
@@ -34158,36 +35664,29 @@
 
       updateReadingSrBadge();
 
+      if (dueBtn) dueBtn.classList.toggle('has-due', dueEntries.length > 0);
       if (dueEntries.length === 0) {
-        box.classList.add('all-clear');
-        if (titleEl) titleEl.textContent = '🎉 Không có bài Reading nào đến hạn ôn hôm nay!';
-        if (pillEl) pillEl.textContent = '0 bài';
+        box.classList.remove('show');
+        if (titleEl) titleEl.textContent = '✅ Ôn lại:';
+        if (pillEl) pillEl.textContent = '0';
         listEl.innerHTML = '';
         return;
       }
 
-      box.classList.remove('all-clear');
-      if (titleEl) titleEl.textContent = '🔔 Cần ôn Dịch Reading hôm nay (SR)';
+      box.classList.add('show');
+      if (titleEl) titleEl.textContent = '🔔 Cần ôn:';
       if (pillEl) pillEl.textContent = dueEntries.length + ' bài';
 
-      let htmlOut = '';
+      let htmlOut = '<span>🔔 Hôm nay cần ôn:</span>';
       dueEntries.forEach(function(entry) {
         const it = entry.item;
         const st = entry.st;
-        const isTodayOnly = st.overdueDays === 0;
-        const titleTxt = (it.title || '').trim() || '(Bài Reading chưa đặt tên)';
-        const dueLabel = isTodayOnly
-          ? ('Lần ' + (st.nextDueIdx + 1) + ' • Hôm nay (' + formatShortDDMM(st.nextDueDate) + ')')
-          : ('Lần ' + (st.nextDueIdx + 1) + ' • Quá hạn ' + st.overdueDays + ' ngày (' + formatShortDDMM(st.nextDueDate) + ')');
-
+        const titleTxt = (it.title || '').trim() || '(Bài Reading)';
         htmlOut +=
-          '<div class="sh-sr-due-row' + (isTodayOnly ? ' due-today' : '') + '" onclick="openReadingDueArticle(\'' + escapeJs(it.id) + '\')">' +
-            '<div class="sh-sr-due-row-info">' +
-              '<span class="sh-sr-due-row-q">' + escapeHtml(titleTxt) + '</span>' +
-              '<span class="sh-sr-due-row-sub">' + escapeHtml(dueLabel) + '</span>' +
-            '</div>' +
-            '<button type="button" class="btn-sr-quick-done" style="padding:4px 8px;font-size:10.5px;" onclick="event.stopPropagation(); toggleReadingSrStep(\'' + escapeJs(it.id) + '\', ' + st.nextDueIdx + ')">✓ Xong</button>' +
-          '</div>';
+          '<button type="button" class="wr-due-chip" onclick="openReadingDueArticle(\'' + escapeJs(it.id) + '\')">' +
+            '<span>' + escapeHtml(titleTxt.slice(0, 32)) + ' (L' + (st.nextDueIdx + 1) + ')</span>' +
+            '<span style="color:#ec407a;">🌐</span>' +
+          '</button>';
       });
       listEl.innerHTML = htmlOut;
     }
@@ -34846,15 +36345,7 @@
       }
 
       let htmlOut = '';
-      let lastDateHdr = '';
       filtered.forEach(function(art) {
-        if ((readingListMode === 'all' || q) && art.dateIso !== lastDateHdr) {
-          lastDateHdr = art.dateIso;
-          const lbl = (art.dateIso === todayIso)
-            ? ('📅 Hôm nay (' + formatFullDDMMYYYY(art.dateIso) + ')')
-            : ('📅 ' + formatVietnameseDateHeader(art.dateIso) + ' (' + formatFullDDMMYYYY(art.dateIso) + ')');
-          htmlOut += '<div class="sh-date-group-lbl">' + escapeHtml(lbl) + '</div>';
-        }
 
         const prog = getReadingArticleProgress(art);
         const srSt = getReadingArticleSrStatus(art, todayIso);
@@ -35274,7 +36765,7 @@
           const isAct = pIdx === art.curParaIdx;
           pHtml +=
             '<button type="button" class="rd-para-chip' + (isDone ? ' para-done' : '') + (isAct ? ' active' : '') + '" onclick="jumpToReadingParagraph(' + pIdx + ')">' +
-              (isDone ? '✓ ' : '') + 'Đoạn ' + (pIdx + 1) + ' (' + pDone + '/' + pTotal + ')' +
+              (isDone ? '✓ ' : '') + 'Đ' + (pIdx + 1) + ' (' + pDone + '/' + pTotal + ')' +
             '</button>';
         });
         pillsBar.innerHTML = pHtml;
@@ -37260,6 +38751,8 @@
     let writingLowerTab = 'model'; // 'model' | 'history' | 'review'
     let writingModelEditing = false;
     let writingCompareMode = false;
+    let writingCompareAttemptId = null;
+    let writingDiffIgnorePunct = false;
     let writingModelHidden = true; // Mặc định ẩn dưới khung phụ cho gọn, bấm Shift bật xem nhanh ngay
     let writingModelPeekOpen = false;
     let writingBarExpanded = true;
@@ -37943,6 +39436,7 @@
       }
 
       const hasModel = !!String(item.modelEssay || '').trim();
+      writingCompareAttemptId = attempt.id;
       if (hasModel) {
         writingModelHidden = false;
         writingCompareMode = true;
@@ -37955,6 +39449,14 @@
       saveWritingItems();
       renderWritingSidebar();
       renderActiveWritingWorkspace();
+      if (hasModel) {
+        setTimeout(function() {
+          const cmpEl = document.getElementById('wrModelReadWrap');
+          if (cmpEl && cmpEl.scrollIntoView) {
+            try { cmpEl.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); } catch (e) {}
+          }
+        }, 60);
+      }
 
       showNotice(
         '✅ Đã nộp Lần #' + nextNum + ' (' + words + ' từ' + (durSec >= 10 ? (' • ' + formatWritingDurationShort(durSec)) : '') + ')!' + tickedSrMsg,
@@ -38176,22 +39678,35 @@
         : '';
 
       if (writingCompareMode && hasAttempts) {
-        const latest = item.attempts[0];
+        const targetAttempt = (writingCompareAttemptId && item.attempts.find(function(a) { return a.id === writingCompareAttemptId; })) || item.attempts[0];
+        const diffRes = buildWritingComparisonHtml(targetAttempt.text, item.modelEssay, writingDiffIgnorePunct);
+        const pctClass = diffRes.matchPct >= 99 && diffRes.wrongCount === 0 && diffRes.missingCount === 0 ? ' perfect' : '';
+
         readWrap.innerHTML =
+          '<div class="wr-diff-summary-bar">' +
+            '<div class="wr-diff-stats">' +
+              '<span class="wr-diff-pill pct' + pctClass + '">🎯 Khớp ' + diffRes.matchPct + '%</span>' +
+              '<span class="wr-diff-pill wrong">🔴 ' + diffRes.wrongCount + ' chỗ không giống</span>' +
+              '<span class="wr-diff-pill miss">🟢 ' + diffRes.missingCount + ' từ khác / thiếu ở bài mẫu</span>' +
+            '</div>' +
+            '<button type="button" class="dict-toggle-pill' + (writingDiffIgnorePunct ? ' active' : '') + '" style="padding:3px 9px;font-size:10.5px;" onclick="toggleWritingDiffIgnorePunct()">' +
+              (writingDiffIgnorePunct ? '✓ Bỏ qua dấu câu' : 'So sánh cả dấu câu') +
+            '</button>' +
+          '</div>' +
           '<div class="wr-compare-grid">' +
             '<div class="wr-compare-pane">' +
               '<div class="wr-compare-head">' +
-                '<span>✍️ Bài bạn vừa nộp (Lần #' + latest.num + ')</span>' +
-                '<span>' + latest.wordCount + ' từ • ' + escapeHtml(formatWritingTimestamp(latest.submittedAt)) + '</span>' +
+                '<span>✍️ Bài bạn nộp (Lần #' + targetAttempt.num + ') • <b style="color:#c62828;">Bôi đỏ = không giống mẫu</b></span>' +
+                '<span>' + targetAttempt.wordCount + ' từ • ' + escapeHtml(formatWritingTimestamp(targetAttempt.submittedAt)) + '</span>' +
               '</div>' +
-              escapeHtml(latest.text) +
+              '<div class="wr-diff-text">' + diffRes.userHtml + '</div>' +
             '</div>' +
             '<div class="wr-compare-pane model-pane">' +
               '<div class="wr-compare-head">' +
-                '<span>⭐ Bài Writing chuẩn</span>' +
+                '<span>⭐ Bài Writing chuẩn • <b style="color:#1b5e20;">Bôi xanh = chỗ bài mẫu khác</b></span>' +
                 '<span>' + modelWords + ' từ</span>' +
               '</div>' +
-              escapeHtml(item.modelEssay) +
+              '<div class="wr-diff-text">' + diffRes.modelHtml + '</div>' +
             '</div>' +
           '</div>' + noteHtml;
       } else {
@@ -38247,6 +39762,207 @@
       renderWritingModelSection();
     }
 
+    function toggleWritingDiffIgnorePunct() {
+      writingDiffIgnorePunct = !writingDiffIgnorePunct;
+      renderWritingModelSection();
+    }
+
+    function compareWritingAttemptWithModel(attId) {
+      const item = getActiveWritingItem();
+      if (!item) return;
+      if (!String(item.modelEssay || '').trim()) {
+        showNotice('Bạn hãy lưu Bài Writing chuẩn trước để so sánh nhé!', 'warning');
+        return;
+      }
+      writingCompareAttemptId = attId;
+      writingModelHidden = false;
+      writingCompareMode = true;
+      writingLowerTab = 'model';
+      renderWritingLowerArea();
+    }
+
+    // Tách token giữ nguyên khoảng trắng & xuống dòng để so sánh từng từ / dấu câu chính xác
+    function tokenizeWritingForDiff(text, ignorePunct) {
+      const src = String(text || '');
+      const re = /([A-Za-z0-9\u00C0-\u024F\u1E00-\u1EFF]+(?:['’\-][A-Za-z0-9\u00C0-\u024F\u1E00-\u1EFF]+)*|[^\sA-Za-z0-9\u00C0-\u024F\u1E00-\u1EFF])/g;
+      const parts = [];
+      let lastIdx = 0;
+      let m;
+      while ((m = re.exec(src)) !== null) {
+        if (m.index > lastIdx) {
+          parts.push({ type: 'ws', raw: src.slice(lastIdx, m.index) });
+        }
+        const raw = m[0];
+        const isPunct = !/[A-Za-z0-9\u00C0-\u024F\u1E00-\u1EFF]/.test(raw);
+        const norm = raw.replace(/[’‘]/g, "'").replace(/[“”]/g, '"').replace(/[–—]/g, '-').toLowerCase();
+        if (ignorePunct && isPunct) {
+          parts.push({ type: 'ws', raw: raw });
+        } else {
+          parts.push({ type: 'tok', raw: raw, norm: norm, isPunct: isPunct });
+        }
+        lastIdx = re.lastIndex;
+      }
+      if (lastIdx < src.length) {
+        parts.push({ type: 'ws', raw: src.slice(lastIdx) });
+      }
+      return parts;
+    }
+
+    // Thuật toán LCS so khớp bài viết với bài mẫu -> bôi đỏ chỗ người dùng gõ không giống
+    function buildWritingComparisonHtml(userText, modelText, ignorePunct) {
+      const uParts = tokenizeWritingForDiff(userText, ignorePunct);
+      const mParts = tokenizeWritingForDiff(modelText, ignorePunct);
+
+      const uToks = [];
+      const mToks = [];
+      uParts.forEach(function(p, idx) { if (p.type === 'tok') uToks.push({ norm: p.norm, partIdx: idx }); });
+      mParts.forEach(function(p, idx) { if (p.type === 'tok') mToks.push({ norm: p.norm, partIdx: idx }); });
+
+      const n = uToks.length;
+      const m = mToks.length;
+      const uMatched = new Uint8Array(n);
+      const mMatched = new Uint8Array(m);
+
+      let pre = 0;
+      while (pre < n && pre < m && uToks[pre].norm === mToks[pre].norm) {
+        uMatched[pre] = 1;
+        mMatched[pre] = 1;
+        pre++;
+      }
+      let suf = 0;
+      while (suf < (n - pre) && suf < (m - pre) && uToks[n - 1 - suf].norm === mToks[m - 1 - suf].norm) {
+        uMatched[n - 1 - suf] = 1;
+        mMatched[m - 1 - suf] = 1;
+        suf++;
+      }
+
+      const nMid = n - pre - suf;
+      const mMid = m - pre - suf;
+
+      if (nMid > 0 && mMid > 0) {
+        if (nMid * mMid <= 2000000) {
+          const cols = mMid + 1;
+          const dp = new Int32Array((nMid + 1) * cols);
+          for (let i = 1; i <= nMid; i++) {
+            const uVal = uToks[pre + i - 1].norm;
+            const rowOff = i * cols;
+            const prevRowOff = (i - 1) * cols;
+            for (let j = 1; j <= mMid; j++) {
+              if (uVal === mToks[pre + j - 1].norm) {
+                dp[rowOff + j] = dp[prevRowOff + j - 1] + 1;
+              } else {
+                const up = dp[prevRowOff + j];
+                const left = dp[rowOff + j - 1];
+                dp[rowOff + j] = up >= left ? up : left;
+              }
+            }
+          }
+          let i = nMid;
+          let j = mMid;
+          while (i > 0 && j > 0) {
+            if (uToks[pre + i - 1].norm === mToks[pre + j - 1].norm) {
+              uMatched[pre + i - 1] = 1;
+              mMatched[pre + j - 1] = 1;
+              i--; j--;
+            } else if (dp[(i - 1) * cols + j] >= dp[i * cols + j - 1]) {
+              i--;
+            } else {
+              j--;
+            }
+          }
+        } else {
+          let mj = 0;
+          for (let ui = 0; ui < nMid; ui++) {
+            const uVal = uToks[pre + ui].norm;
+            const lim = Math.min(mMid, mj + 25);
+            for (let k = mj; k < lim; k++) {
+              if (mToks[pre + k].norm === uVal) {
+                uMatched[pre + ui] = 1;
+                mMatched[pre + k] = 1;
+                mj = k + 1;
+                break;
+              }
+            }
+          }
+        }
+      }
+
+      let matchedCount = 0;
+      let wrongCount = 0;
+      let missingCount = 0;
+
+      const uPartState = new Int8Array(uParts.length);
+      for (let i = 0; i < n; i++) {
+        if (uMatched[i]) {
+          uPartState[uToks[i].partIdx] = 1;
+          matchedCount++;
+        } else {
+          uPartState[uToks[i].partIdx] = 2;
+          wrongCount++;
+        }
+      }
+
+      const mPartState = new Int8Array(mParts.length);
+      for (let j = 0; j < m; j++) {
+        if (mMatched[j]) {
+          mPartState[mToks[j].partIdx] = 1;
+        } else {
+          mPartState[mToks[j].partIdx] = 2;
+          missingCount++;
+        }
+      }
+
+      const renderHighlighted = function(parts, states, badCls) {
+        let out = '';
+        let inBad = false;
+        let pendingWs = '';
+        for (let k = 0; k < parts.length; k++) {
+          const st = states[k];
+          const rawEsc = escapeHtml(parts[k].raw);
+          if (st === 2) {
+            if (inBad) {
+              out += pendingWs + rawEsc;
+            } else {
+              out += pendingWs + '<span class="' + badCls + '">' + rawEsc;
+              inBad = true;
+            }
+            pendingWs = '';
+          } else if (st === 1) {
+            if (inBad) {
+              out += '</span>';
+              inBad = false;
+            }
+            out += pendingWs + rawEsc;
+            pendingWs = '';
+          } else {
+            if (inBad && parts[k].raw.indexOf('\n') !== -1) {
+              out += '</span>';
+              inBad = false;
+              out += pendingWs + rawEsc;
+              pendingWs = '';
+            } else {
+              pendingWs += rawEsc;
+            }
+          }
+        }
+        if (inBad) out += '</span>';
+        out += pendingWs;
+        return out;
+      };
+
+      const denom = Math.max(1, m);
+      const matchPct = Math.round((matchedCount / denom) * 100);
+
+      return {
+        userHtml: renderHighlighted(uParts, uPartState, 'wr-diff-wrong'),
+        modelHtml: renderHighlighted(mParts, mPartState, 'wr-diff-model-miss'),
+        matchedCount: matchedCount,
+        wrongCount: wrongCount,
+        missingCount: missingCount,
+        matchPct: Math.min(100, matchPct)
+      };
+    }
+
     function renderWritingAttemptsList() {
       const item = getActiveWritingItem();
       const wrap = document.getElementById('wrAttemptsList');
@@ -38274,6 +39990,7 @@
                 '<span class="wr-word-badge' + (att.wordCount >= target ? ' met' : '') + '" style="font-size:10.5px;padding:2px 7px;">' + att.wordCount + ' từ' + escapeHtml(durBadge) + '</span>' +
               '</div>' +
               '<div style="display:flex;align-items:center;gap:6px;">' +
+                '<button type="button" class="btn-link-tag" style="font-size:11px;color:#2e7d32;" title="So sánh lần viết này với bài chuẩn (bôi đỏ chỗ khác)" onclick="event.stopPropagation(); compareWritingAttemptWithModel(\'' + escapeJs(att.id) + '\')">🔀 So sánh</button>' +
                 '<button type="button" class="btn-link-tag" style="font-size:11px;" title="Đưa bài này lên ô viết để sửa tiếp" onclick="event.stopPropagation(); loadWritingAttemptToEditor(\'' + escapeJs(att.id) + '\')">📝 Mở sửa</button>' +
                 '<button type="button" class="btn-link-tag" style="font-size:11px;color:#c62828;" title="Xóa lần nộp này" onclick="event.stopPropagation(); deleteWritingAttempt(\'' + escapeJs(att.id) + '\')">🗑️</button>' +
                 '<span style="font-size:11px;color:#8d6374;">' + (isOpen ? '▴' : '▾') + '</span>' +
