@@ -2632,6 +2632,31 @@
       color: #c2185b;
       padding: 6px 8px;
     }
+    .todo-tbtn-close {
+      width: 28px;
+      height: 28px;
+      padding: 0;
+      border-radius: 50%;
+      background: rgba(136, 14, 79, 0.09);
+      border-color: rgba(136, 14, 79, 0.16);
+      color: #880e4f;
+      justify-content: center;
+      font-size: 12px;
+      font-weight: 900;
+    }
+    .todo-tbtn-close:hover {
+      background: #ffebee;
+      border-color: #ef9a9a;
+      color: #c62828;
+    }
+    .todo-timer-clock-box {
+      cursor: pointer;
+      transition: border-color 0.14s, background 0.14s;
+    }
+    .todo-timer-clock-box:hover {
+      border-color: #ec407a;
+      background: #ffffff;
+    }
     .todo-timer-bar-track {
       position: absolute;
       left: 0;
@@ -8057,28 +8082,28 @@
 </head>
 <body>
   <div class="app-shell">
-    <!-- Thanh 10 Tab chính + nút Cài đặt kết nối -->
+    <!-- Thanh 12 Tab chính + nút Cài đặt kết nối -->
     <div class="top-bar">
       <div class="tabs">
         <button id="tabBtnProfile" class="tab-btn active" onclick="switchTab('profile')"><span class="tab-ico">👤</span><span>Cá nhân</span></button>
-        <button id="tabBtnStats" class="tab-btn" onclick="switchTab('stats')"><span class="tab-ico">📊</span><span>Thống kê</span></button>
         <button id="tabBtnPomo" class="tab-btn" onclick="switchTab('pomo')"><span class="tab-ico">⏱️</span><span>Pomo</span></button>
-        <button id="tabBtnRecord" class="tab-btn" onclick="switchTab('record')"><span class="tab-ico">📂</span><span>Bộ đề</span></button>
-        <button id="tabBtnDictation" class="tab-btn" onclick="switchTab('dictation')"><span class="tab-ico">🎧</span><span>Nghe chép</span></button>
+        <button id="tabBtnTodo" class="tab-btn" onclick="switchTab('todo')"><span class="tab-ico">✅</span><span>To-Do</span></button>
+        <button id="tabBtnTimeline" class="tab-btn" onclick="switchTab('timeline')"><span class="tab-ico">📅</span><span>Timeline</span></button>
         <button id="tabBtnVocab" class="tab-btn" onclick="switchTab('vocab')">
           <span class="tab-ico">📖</span><span>Từ vựng</span>
           <span id="vocabDueBadge" class="tab-due-badge">0</span>
         </button>
-        <button id="tabBtnGarden" class="tab-btn" onclick="switchTab('garden')">
-          <span class="tab-ico">🌱</span><span>Cây</span>
-          <span id="gardenTabDot" class="tab-water-dot"></span>
-        </button>
-        <button id="tabBtnTodo" class="tab-btn" onclick="switchTab('todo')"><span class="tab-ico">✅</span><span>To-Do</span></button>
         <button id="tabBtnSpaced" class="tab-btn" onclick="switchTab('spaced')">
           <span class="tab-ico">🔁</span><span>Ôn tập</span>
           <span id="srTabBadge" class="tab-due-badge">0</span>
         </button>
-        <button id="tabBtnTimeline" class="tab-btn" onclick="switchTab('timeline')"><span class="tab-ico">📅</span><span>Timeline</span></button>
+        <button id="tabBtnDictation" class="tab-btn" onclick="switchTab('dictation')"><span class="tab-ico">🎧</span><span>Nghe chép</span></button>
+        <button id="tabBtnRecord" class="tab-btn" onclick="switchTab('record')"><span class="tab-ico">📂</span><span>Bộ đề</span></button>
+        <button id="tabBtnStats" class="tab-btn" onclick="switchTab('stats')"><span class="tab-ico">📊</span><span>Thống kê</span></button>
+        <button id="tabBtnGarden" class="tab-btn" onclick="switchTab('garden')">
+          <span class="tab-ico">🌱</span><span>Cây</span>
+          <span id="gardenTabDot" class="tab-water-dot"></span>
+        </button>
         <button id="tabBtnNotebook" class="tab-btn" onclick="switchTab('notebook')"><span class="tab-ico">📒</span><span>Sổ tay</span></button>
         <button id="tabBtnDiary" class="tab-btn" onclick="switchTab('diary')"><span class="tab-ico">✍️</span><span>Nhật ký</span></button>
       </div>
@@ -8102,7 +8127,7 @@
           </div>
         </div>
 
-        <div class="todo-timer-clock-box" title="Tổng thời gian bạn đã dành cho đầu việc này">
+        <div class="todo-timer-clock-box" title="Tổng thời gian bạn đã dành — Bấm để chỉnh sửa hoặc ghi vào Timeline" onclick="if(activeTodoTimer) openTodoTaskTimeSheet(activeTodoTimer.dateIso, activeTodoTimer.taskId)">
           <div id="todoTimerMainClock" class="todo-timer-clock-main">00:00:00</div>
           <div id="todoTimerSessionSub" class="todo-timer-clock-sub">Phiên này: 00:00</div>
         </div>
@@ -8111,7 +8136,8 @@
           <button type="button" id="btnTodoTimerPause" class="todo-tbtn todo-tbtn-pause" onclick="toggleActiveTodoTimerPause()">⏸ Tạm dừng</button>
           <button type="button" class="todo-tbtn todo-tbtn-done" title="Dừng đồng hồ, lưu thời gian và đánh dấu đã xong" onclick="completeAndStopActiveTodoTimer()">✅ Xong</button>
           <button type="button" class="todo-tbtn todo-tbtn-stop" title="Dừng đồng hồ và cộng dồn thời gian vào đầu việc này" onclick="stopAndSaveActiveTodoTimer(false)">⏹ Dừng & Lưu</button>
-          <button type="button" class="todo-tbtn todo-tbtn-pomo" title="Mở môn này bên tab Pomodoro" onclick="openPomodoroFromActiveTodoTimer()">⏱️</button>
+          <button type="button" class="todo-tbtn todo-tbtn-pomo" title="Mở tab Pomodoro (đồng hồ chính đang chạy đồng bộ)" onclick="openPomodoroFromActiveTodoTimer()">⏱️</button>
+          <button type="button" class="todo-tbtn todo-tbtn-close" title="Đóng thanh này (đồng hồ vẫn tiếp tục chạy)" aria-label="Đóng thanh đồng hồ" onclick="hideTodoTimerBarOnly()">✕</button>
         </div>
       </div>
       <div class="todo-timer-bar-track">
@@ -11801,6 +11827,10 @@
 
     // Hàm dùng chung khi hết giờ (00:00) hoặc bấm "Dừng & Lưu": lưu phiên học -> bật Cổng Nhớ Lại Chủ Động
     function completeStudySessionAndOpenRecallGate(elapsedSec, reachedGoalByTimer) {
+      if (activeTodoTimer) {
+        commitActiveTodoTimerToTask(false);
+        renderTodoList();
+      }
       const subject = document.getElementById('subjectSelect').value || 'Tự học / Đọc sách';
       const endMs = Date.now();
       const startMsSnapshot = sessionStartMs;
@@ -12273,6 +12303,71 @@
     const TODO_ACTIVE_TIMER_KEY = 'POMO_TODO_ACTIVE_TIMER_V1';
     let activeTodoTimer = null;
     let todoTimerTickHandle = null;
+    let todoTimerBarVisible = false;
+    let todoTimerBarAutoHideTimer = null;
+
+    function showTodoTimerBar(autoHideMs) {
+      clearTimeout(todoTimerBarAutoHideTimer);
+      todoTimerBarAutoHideTimer = null;
+      if (!activeTodoTimer) return;
+      todoTimerBarVisible = true;
+      updateTodoTimerBarLiveUI();
+      if (autoHideMs && autoHideMs > 0) {
+        todoTimerBarAutoHideTimer = setTimeout(function() {
+          hideTodoTimerBarOnly();
+        }, autoHideMs);
+      }
+    }
+
+    function hideTodoTimerBarOnly() {
+      clearTimeout(todoTimerBarAutoHideTimer);
+      todoTimerBarAutoHideTimer = null;
+      todoTimerBarVisible = false;
+      const bar = document.getElementById('todoActiveTimerBar');
+      if (bar) bar.classList.remove('active');
+    }
+
+    function onTodoTimeChipClick(dateIso, taskId) {
+      // Nếu là đầu việc đang đo thời gian -> bấm vào đồng hồ nhỏ để hiện lại thanh ngang (giữ mở đến khi bấm ✕)
+      if (activeTodoTimer && activeTodoTimer.dateIso === dateIso && activeTodoTimer.taskId === taskId) {
+        showTodoTimerBar(0);
+        const bar = document.getElementById('todoActiveTimerBar');
+        if (bar && bar.scrollIntoView) {
+          try { bar.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); } catch (e) {}
+        }
+        return;
+      }
+      openTodoTaskTimeSheet(dateIso, taskId);
+    }
+
+    function syncMainPomodoroStartForTodo(subjectName, taskText) {
+      const mainSel = document.getElementById('subjectSelect');
+      if (mainSel && subjectName && subjectName !== GENERAL_TODO_SUBJECT) {
+        const exists = Array.prototype.some.call(mainSel.options, function(o) { return o.value === subjectName; });
+        if (exists) {
+          mainSel.value = subjectName;
+          onSubjectChange();
+        }
+      }
+
+      if (!isRunning) {
+        executeStartStudy();
+      } else if (mode === 'break') {
+        clearInterval(timerInterval);
+        stopRingtone();
+        resetUI();
+        executeStartStudy();
+      } else if (mode === 'study' && isPaused) {
+        togglePause(true);
+      }
+
+      const subEl = document.getElementById('subStatus');
+      if (subEl && isRunning && mode === 'study') {
+        const startStr = formatClockTime(new Date(sessionStartMs || Date.now()));
+        const curSubj = (mainSel && mainSel.value) || subjectName || 'Tự học / Đọc sách';
+        subEl.textContent = 'Bắt đầu lúc ' + startStr + ' • ' + curSubj + (taskText ? (' — ' + taskText) : '');
+      }
+    }
 
     function formatTodoDurationCompact(totalSec) {
       const s = Math.max(0, Math.floor(Number(totalSec) || 0));
@@ -12346,6 +12441,9 @@
       const bar = document.getElementById('todoActiveTimerBar');
       if (!bar) return;
       if (!activeTodoTimer) {
+        todoTimerBarVisible = false;
+        clearTimeout(todoTimerBarAutoHideTimer);
+        todoTimerBarAutoHideTimer = null;
         bar.classList.remove('active', 'paused');
         return;
       }
@@ -12354,7 +12452,7 @@
       const totalSec = getActiveTodoTotalSeconds();
       const isPausedNow = !!activeTodoTimer.paused;
 
-      bar.classList.add('active');
+      bar.classList.toggle('active', !!todoTimerBarVisible);
       bar.classList.toggle('paused', isPausedNow);
 
       const subjPill = document.getElementById('todoTimerSubjPill');
@@ -12399,10 +12497,32 @@
         fillEl.style.width = (sessSec > 0 ? Math.max(3, pct) : 0).toFixed(1) + '%';
       }
 
-      // Cập nhật live chip thời gian ngay trên dòng đầu việc & tổng ngày mà không cần vẽ lại toàn bộ DOM
+      // Cập nhật live chip thời gian ngay trên dòng đầu việc, nhóm môn & tổng ngày mà không cần vẽ lại toàn bộ DOM
       const rowChip = document.querySelector('[data-todo-time-id="' + activeTodoTimer.taskId + '"]');
       if (rowChip) {
         rowChip.textContent = '⏱️ ' + formatHHMMSS(totalSec);
+      }
+      const activeSubj = activeTodoTimer.subject || GENERAL_TODO_SUBJECT;
+      if (getSelectedTodoDateIso() === activeTodoTimer.dateIso) {
+        const grpPills = document.querySelectorAll('[data-todo-group-time]');
+        let grpPill = null;
+        for (let gi = 0; gi < grpPills.length; gi++) {
+          if (grpPills[gi].getAttribute('data-todo-group-time') === activeSubj) {
+            grpPill = grpPills[gi];
+            break;
+          }
+        }
+        if (grpPill) {
+          const mapCur = loadAllTodosMap();
+          const dayArr = Array.isArray(mapCur[activeTodoTimer.dateIso]) ? mapCur[activeTodoTimer.dateIso] : [];
+          let grpSec = 0;
+          dayArr.forEach(function(item) {
+            if ((item.subject || GENERAL_TODO_SUBJECT) === activeSubj) {
+              grpSec += getLiveSpentSecondsForTask(activeTodoTimer.dateIso, item);
+            }
+          });
+          grpPill.textContent = '⏱️ ' + formatTodoDurationCompact(grpSec);
+        }
       }
       updateTodoDayTotalTimePill();
     }
@@ -12457,9 +12577,11 @@
     }
 
     function toggleTodoTaskTimer(dateIso, taskId) {
-      // Nếu đang đo chính đầu việc này -> Tạm dừng / Tiếp tục ngay
+      // Nếu đang đo chính đầu việc này -> Tạm dừng / Tiếp tục cả đồng hồ To-Do lẫn đồng hồ chính
       if (activeTodoTimer && activeTodoTimer.dateIso === dateIso && activeTodoTimer.taskId === taskId) {
-        toggleActiveTodoTimerPause();
+        const wasPaused = !!activeTodoTimer.paused;
+        toggleActiveTodoTimerPause(false);
+        if (wasPaused) showTodoTimerBar(4000);
         return;
       }
 
@@ -12488,20 +12610,23 @@
       };
       saveActiveTodoTimerToStorage(activeTodoTimer);
       startTodoTimerTicker();
-      updateTodoTimerBarLiveUI();
+
+      // Đồng bộ chạy luôn đồng hồ chính (Pomodoro)
+      syncMainPomodoroStartForTodo(activeTodoTimer.subject, activeTodoTimer.text);
+
+      // Hiện thanh ngang khoảng 4 giây rồi tự ẩn đi (đồng hồ vẫn chạy nền; bấm đồng hồ nhỏ để mở lại)
+      showTodoTimerBar(4000);
       renderTodoList();
 
       if (prevSaved && prevSaved.addedSec > 0) {
         showNotice(
-          '💾 Đã lưu ' + formatTodoDurationCompact(prevSaved.totalSec) + ' cho "' + prevSaved.text + '" • ▶ Bắt đầu đo "' + task.text + '"!',
+          '💾 Đã lưu ' + formatTodoDurationCompact(prevSaved.totalSec) + ' cho "' + prevSaved.text + '" • ▶ Đang chạy đồng bộ với đồng hồ chính cho "' + task.text + '"!',
           'success'
         );
-      } else {
-        showNotice('⏱️ Đang đo thời gian cho "' + task.text + '" — thanh đồng hồ sẽ luôn hiện ở trên kể cả khi bạn chuyển tab!', 'goal');
       }
     }
 
-    function toggleActiveTodoTimerPause() {
+    function toggleActiveTodoTimerPause(skipPomoSync) {
       if (!activeTodoTimer) return;
       if (!activeTodoTimer.paused) {
         activeTodoTimer.sessionAccumMs = (Number(activeTodoTimer.sessionAccumMs) || 0) + Math.max(0, Date.now() - (activeTodoTimer.segmentStartMs || Date.now()));
@@ -12516,12 +12641,38 @@
       saveActiveTodoTimerToStorage(activeTodoTimer);
       updateTodoTimerBarLiveUI();
       renderTodoList();
+
+      // Đồng bộ tạm dừng / tiếp tục với đồng hồ chính
+      if (!skipPomoSync && isRunning && mode === 'study') {
+        if (activeTodoTimer.paused && !isPaused) {
+          togglePause(true);
+        } else if (!activeTodoTimer.paused && isPaused) {
+          togglePause(true);
+        }
+      }
     }
 
-    function stopAndSaveActiveTodoTimer(markAsDone) {
+    function stopAndSaveActiveTodoTimer(markAsDone, skipPomoStop) {
       if (!activeTodoTimer) return;
       const res = commitActiveTodoTimerToTask(!!markAsDone);
       renderTodoList();
+
+      // Nếu đồng hồ chính đang chạy đồng bộ -> Dừng & lưu luôn đồng hồ chính
+      if (!skipPomoStop && isRunning && mode === 'study') {
+        const pomoElapsed = getElapsedSeconds();
+        if (pomoElapsed >= 5) {
+          stopAndSave(true);
+          return;
+        } else {
+          clearInterval(timerInterval);
+          stopRingtone();
+          releaseScreenWakeLock();
+          resetUI();
+          callApi('clearActiveCheckpoint').catch(function() {});
+          callApi('updateDashboardStatus', { subject: null, statusText: 'Đang chờ', startTimeText: '--:--' }).catch(function() {});
+        }
+      }
+
       if (res) {
         showNotice(
           (markAsDone ? '✅ Đã hoàn thành "' : '⏹ Đã dừng & lưu "') + res.text + '" — Tổng thời gian đã dành: ' + formatTodoDurationCompact(res.totalSec) + '!',
@@ -12531,12 +12682,12 @@
     }
 
     function completeAndStopActiveTodoTimer() {
-      stopAndSaveActiveTodoTimer(true);
+      stopAndSaveActiveTodoTimer(true, false);
     }
 
     function openPomodoroFromActiveTodoTimer() {
       if (!activeTodoTimer) return;
-      startPomodoroForTodoSubject(activeTodoTimer.subject);
+      switchTab('pomo');
     }
 
     function initActiveTodoTimerOnLoad() {
@@ -12553,8 +12704,11 @@
       activeTodoTimer = saved;
       if (!activeTodoTimer.paused) {
         startTodoTimerTicker();
+        showTodoTimerBar(4000);
+      } else {
+        todoTimerBarVisible = false;
+        updateTodoTimerBarLiveUI();
       }
-      updateTodoTimerBarLiveUI();
       renderTodoList();
     }
 
@@ -12914,7 +13068,7 @@
                 '<span class="todo-group-name" style="color:' + st.text + ';">' + escapeHtml(subj) + '</span>' +
               '</div>' +
               '<div class="todo-group-right">' +
-                (subjTotalSec > 0 ? '<span class="todo-group-time-pill" style="color:' + st.text + ';">⏱️ ' + escapeHtml(formatTodoDurationCompact(subjTotalSec)) + '</span>' : '') +
+                ((subjTotalSec > 0 || (activeTodoTimer && activeTodoTimer.dateIso === dateIso && (activeTodoTimer.subject || GENERAL_TODO_SUBJECT) === subj)) ? '<span class="todo-group-time-pill" data-todo-group-time="' + escapeHtml(subj) + '" style="color:' + st.text + ';">⏱️ ' + escapeHtml(formatTodoDurationCompact(subjTotalSec)) + '</span>' : '') +
                 '<span class="todo-group-count" style="color:' + st.text + ';">' + doneInSubj + '/' + allInSubj.length + '</span>' +
                 '<button class="todo-group-quick-add" style="color:' + st.text + ';" title="Thêm việc cho môn ' + escapeHtml(subj) + '" onclick="quickAddForSubject(\'' + escapeJs(subj) + '\')">+</button>' +
               '</div>' +
@@ -12937,8 +13091,8 @@
           const timeChipHtml = (liveSec > 0 || isThisActive)
             ? ('<button type="button" class="todo-time-chip' + (isThisRunning ? ' live' : (isThisPaused ? ' paused' : '')) + '" ' +
                 'data-todo-time-id="' + escapeHtml(t.id) + '" ' +
-                'title="Tổng thời gian đã dành cho việc này — Bấm để xem / chỉnh sửa / ghi vào Timeline" ' +
-                'onclick="event.stopPropagation(); openTodoTaskTimeSheet(\'' + escapeJs(dateIso) + '\', \'' + escapeJs(t.id) + '\')">' +
+                'title="' + (isThisActive ? 'Bấm để hiện lại thanh ngang đồng hồ điều khiển' : 'Tổng thời gian đã dành cho việc này — Bấm để xem / chỉnh sửa / ghi vào Timeline') + '" ' +
+                'onclick="event.stopPropagation(); onTodoTimeChipClick(\'' + escapeJs(dateIso) + '\', \'' + escapeJs(t.id) + '\')">' +
                   '⏱️ ' + (isThisActive ? formatHHMMSS(liveSec) : formatTodoDurationCompact(liveSec)) +
                '</button>')
             : '';
@@ -27531,7 +27685,7 @@
       updateProfileLiveStats();
     }
 
-    function togglePause() {
+    function togglePause(skipTodoSync) {
       if (!isRunning) return;
       const btnPause = document.getElementById('btnPause');
       const badge = document.getElementById('modeBadge');
@@ -27563,9 +27717,18 @@
       }
       updatePomoElapsedStrip(getElapsedSeconds());
       updateProfileLiveStats();
+
+      // Đồng bộ trạng thái tạm dừng / tiếp tục với đồng hồ đầu việc To-Do (nếu đang chạy)
+      if (!skipTodoSync && mode === 'study' && activeTodoTimer) {
+        if (isPaused && !activeTodoTimer.paused) {
+          toggleActiveTodoTimerPause(true);
+        } else if (!isPaused && activeTodoTimer.paused) {
+          toggleActiveTodoTimerPause(true);
+        }
+      }
     }
 
-    function stopAndSave() {
+    function stopAndSave(skipTodoCommit) {
       if (!isRunning) return;
       clearInterval(timerInterval);
       stopRingtone();
@@ -27579,6 +27742,10 @@
       }
 
       const elapsedSec = getElapsedSeconds();
+      if (!skipTodoCommit && activeTodoTimer) {
+        commitActiveTodoTimerToTask(false);
+        renderTodoList();
+      }
       if (elapsedSec < 5) {
         resetUI();
         callApi('clearActiveCheckpoint').catch(function() {});
