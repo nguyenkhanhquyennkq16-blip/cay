@@ -9081,7 +9081,10 @@
           <span class="tab-ico">🗣️</span><span>Shadowing</span>
           <span id="shTabBadge" class="tab-due-badge">0</span>
         </button>
-        <button id="tabBtnReading" class="tab-btn" onclick="switchTab('reading')"><span class="tab-ico">🌐</span><span>Dịch bài</span></button>
+        <button id="tabBtnReading" class="tab-btn" onclick="switchTab('reading')">
+          <span class="tab-ico">🌐</span><span>Dịch bài</span>
+          <span id="rdTabBadge" class="tab-due-badge">0</span>
+        </button>
         <button id="tabBtnRecord" class="tab-btn" onclick="switchTab('record')"><span class="tab-ico">📂</span><span>Bộ đề</span></button>
         <button id="tabBtnStats" class="tab-btn" onclick="switchTab('stats')"><span class="tab-ico">📊</span><span>Thống kê</span></button>
         <button id="tabBtnGarden" class="tab-btn" onclick="switchTab('garden')">
@@ -10996,6 +10999,15 @@
               <button type="button" class="btn-mini btn-mini-primary" onclick="createNewReadingArticle()">＋ Bài mới</button>
             </div>
 
+            <!-- Banner nhắc tự động: Các bài Reading đến hạn ôn Spaced Repetition hôm nay -->
+            <div id="rdSrDueBox" class="sh-sr-due-box all-clear">
+              <div class="sh-sr-due-head">
+                <span id="rdSrDueTitle" class="sh-sr-due-title">🔁 Cần ôn Dịch Reading hôm nay</span>
+                <span id="rdSrDueCountPill" class="sr-due-count-pill">0 bài</span>
+              </div>
+              <div id="rdSrDueList" class="sh-sr-due-list"></div>
+            </div>
+
             <div class="todo-date-bar" style="margin-bottom:8px;">
               <div class="todo-date-nav">
                 <button type="button" class="todo-nav-btn" title="Ngày trước" onclick="shiftReadingDate(-1)">‹</button>
@@ -11006,8 +11018,9 @@
             </div>
 
             <div class="sh-date-filter-row">
-              <div class="todo-filter-chips">
+              <div class="todo-filter-chips" style="flex-wrap:wrap;">
                 <button type="button" id="rdModeByDateBtn" class="todo-filter-chip active" onclick="setReadingListMode('date')">Theo ngày</button>
+                <button type="button" id="rdModeDueBtn" class="todo-filter-chip" onclick="setReadingListMode('due')">🔁 Đến hạn</button>
                 <button type="button" id="rdModeAllBtn" class="todo-filter-chip" onclick="setReadingListMode('all')">Tất cả</button>
               </div>
               <span id="rdListCountPill" class="notebook-count-pill">0 bài</span>
@@ -11072,6 +11085,24 @@
                 </div>
               </div>
             </details>
+
+            <!-- Khung Spaced Repetition 5 mốc tích hợp trực tiếp cho bài Reading đang mở -->
+            <div id="rdActiveSrPanel" class="sh-sr-panel">
+              <div class="sh-sr-panel-head">
+                <span id="rdActiveSrTitle" class="sh-sr-panel-title">🔁 Lịch ôn Spaced Repetition (0/5)</span>
+                <div class="sh-sr-panel-actions">
+                  <button type="button" id="btnRdSrTickDue" class="btn-sr-quick-done" style="display:none;padding:4px 9px;font-size:10.5px;" onclick="this.blur(); tickCurrentReadingDueStep();">✓ Xong mốc đến hạn</button>
+                  <button type="button" class="btn-mini btn-mini-soft" style="padding:4px 8px;font-size:10.5px;" title="Reset ô gõ để ôn tập dịch lại từ đầu (giữ nguyên bản dịch web & cụm hay)" onclick="this.blur(); restartReadingPracticeRound();">🔄 Ôn dịch lại</button>
+                  <button type="button" class="btn-mini btn-mini-soft" style="padding:4px 8px;font-size:10.5px;" title="Tính lại 5 ngày ôn từ Ngày học & chu kỳ chuẩn" onclick="this.blur(); recalcCurrentReadingSrSchedule();">📅 Tính lại</button>
+                  <button type="button" class="btn-mini btn-mini-soft" style="padding:4px 8px;font-size:10.5px;" title="Đẩy sang tab Ôn tập tổng hợp" onclick="this.blur(); pushCurrentReadingToGlobalSr();">📤 Tab Ôn tập</button>
+                </div>
+              </div>
+              <div id="rdActiveSrStepsGrid" class="sr-steps-grid"></div>
+              <div class="sh-sr-footer-hint">
+                <span id="rdActiveSrHint">✨ Dịch xong cả bài sẽ tự động tick mốc đến hạn hôm nay!</span>
+                <span id="rdActiveSrCycleTag" style="color:#ad1457;font-weight:800;">+1, +4, +11, +25, +55 ngày</span>
+              </div>
+            </div>
           </div>
 
           <!-- Thanh chuyển chế độ xem & Tiến độ bài Reading -->
@@ -11096,9 +11127,9 @@
               <div class="card">
                 <div class="dict-nav-header" style="margin-bottom:10px;">
                   <div class="dict-nav-group">
-                    <button type="button" id="rdBtnPrevSent" class="dict-nav-arrow" title="Câu trước" onclick="moveReadingSentence(-1)">←</button>
+                    <button type="button" id="rdBtnPrevSent" class="dict-nav-arrow" title="Câu trước" onclick="this.blur(); moveReadingSentence(-1)">←</button>
                     <span id="rdSentCounterPill" class="dict-counter-btn" style="cursor:default;">Đoạn 1 • Câu 1/1</span>
-                    <button type="button" id="rdBtnNextSent" class="dict-nav-arrow" title="Câu tiếp theo" onclick="moveReadingSentence(1)">→</button>
+                    <button type="button" id="rdBtnNextSent" class="dict-nav-arrow" title="Câu tiếp theo" onclick="this.blur(); moveReadingSentence(1)">→</button>
                   </div>
                   <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
                     <span id="rdParaProgressBadge" class="sh-part-badge">Đoạn 1: 0/1 câu</span>
@@ -11115,7 +11146,7 @@
                   <div class="rd-pane-box en-box">
                     <div class="rd-pane-head">
                       <span class="rd-pane-lbl">🇬🇧 Câu gốc trong bài Reading</span>
-                      <button type="button" class="btn-speak" style="height:28px;font-size:12px;padding:0 10px;" onclick="speakCurrentReadingSentence(this)">🔊 Nghe</button>
+                      <button type="button" class="btn-speak" style="height:28px;font-size:12px;padding:0 10px;" onclick="this.blur(); speakCurrentReadingSentence(this)">🔊 Nghe</button>
                     </div>
                     <div id="rdCurrentEnSentence" class="rd-en-sentence"></div>
                   </div>
@@ -11124,7 +11155,7 @@
                   <div class="rd-pane-box">
                     <div class="rd-pane-head">
                       <span class="rd-pane-lbl">🇻🇳 Bài dịch của bạn</span>
-                      <span style="font-size:11px;font-weight:700;color:#9e6b7f;">Enter: Xem đáp án • Shift+Enter: Xuống dòng</span>
+                      <span style="font-size:11px;font-weight:700;color:#9e6b7f;">Enter: Xem đáp án / Câu &amp; đoạn tiếp • Shift+Enter: Xuống dòng</span>
                     </div>
                     <textarea
                       id="rdUserTransInput"
@@ -11134,10 +11165,10 @@
                       onkeydown="handleReadingInputKeydown(event)"
                     ></textarea>
                     <div style="display:flex;align-items:center;justify-content:space-between;gap:7px;flex-wrap:wrap;">
-                      <button type="button" id="btnRdSubmitSent" class="dict-btn dict-btn-check" onclick="submitReadingSentence()">
+                      <button type="button" id="btnRdSubmitSent" class="dict-btn dict-btn-check" onclick="this.blur(); submitReadingSentence();">
                         ✓ Xem bản dịch &amp; Từ hay<kbd class="fc-kbd">Enter</kbd>
                       </button>
-                      <button type="button" id="btnRdNextAction" class="dict-btn dict-btn-next" style="display:none;" onclick="advanceAfterReadingReveal()">
+                      <button type="button" id="btnRdNextAction" class="dict-btn dict-btn-next" style="display:none;" onclick="this.blur(); advanceAfterReadingReveal();">
                         Câu tiếp →<kbd class="fc-kbd">Enter</kbd>
                       </button>
                     </div>
@@ -11185,6 +11216,13 @@
                     </div>
                   </div>
                 </div>
+
+                <div class="fc-shortcut-legend" style="margin-top:11px;">
+                  ⌨️ Phím tắt Dịch bài:
+                  <kbd>Enter</kbd> Xem bản dịch &amp; Từ hay / Dịch tiếp câu &amp; đoạn tiếp theo •
+                  <kbd>Shift</kbd>+<kbd>Enter</kbd> Xuống dòng •
+                  <kbd>Alt</kbd>+<kbd>←</kbd>/<kbd>→</kbd> Chuyển câu
+                </div>
               </div>
             </div>
 
@@ -11197,7 +11235,7 @@
                     <div id="rdParaBannerSub" class="dict-complete-sub">Đối chiếu toàn bộ đoạn tiếng Anh bên trái và bản dịch tiếng Việt bên phải nhé.</div>
                   </div>
                   <div style="display:flex;gap:7px;flex-wrap:wrap;">
-                    <button type="button" id="btnRdContinueNextPara" class="btn-mini btn-mini-primary" onclick="goToNextReadingParagraph()">▶ Dịch đoạn tiếp theo →</button>
+                    <button type="button" id="btnRdContinueNextPara" class="btn-mini btn-mini-primary" onclick="this.blur(); goToNextReadingParagraph();">▶ Dịch đoạn tiếp theo →<kbd class="fc-kbd">Enter</kbd></button>
                     <button type="button" class="btn-mini btn-mini-soft" onclick="switchReadingView('practice')">✍️ Quay lại tập dịch</button>
                   </div>
                 </div>
@@ -11231,7 +11269,8 @@
                   </div>
                   <div style="display:flex;gap:7px;flex-wrap:wrap;">
                     <button type="button" class="btn-mini btn-mini-primary" onclick="saveAllReadingPhrasesToVocab()">📖 Lưu toàn bộ cụm hay vào Từ vựng</button>
-                    <button type="button" class="btn-mini btn-mini-soft" onclick="switchReadingView('practice')">✍️ Tập dịch lại</button>
+                    <button type="button" class="btn-mini btn-mini-soft" onclick="restartReadingPracticeRound()">🔄 Ôn dịch lại từ đầu</button>
+                    <button type="button" class="btn-mini btn-mini-soft" onclick="switchReadingView('practice')">✍️ Xem từng câu</button>
                   </div>
                 </div>
 
@@ -11774,6 +11813,7 @@
       const rdP = document.getElementById('rdDatePicker');
       if (rdP) rdP.value = todayIso;
       if (typeof renderReadingSidebar === 'function') renderReadingSidebar();
+      if (typeof renderActiveReadingSrPanel === 'function') renderActiveReadingSrPanel();
 
       const badge = document.getElementById('yptDayStartBadge');
       if (badge) badge.textContent = '🌅 ' + formatDayStartShort(h);
@@ -14678,6 +14718,8 @@
       localStorage.setItem(SR_INTERVALS_KEY, JSON.stringify(vals));
       syncSpacedIntervalInputs();
       updateSpacedPreview();
+      if (typeof renderActiveShadowingSrPanel === 'function') renderActiveShadowingSrPanel();
+      if (typeof renderActiveReadingSrPanel === 'function') renderActiveReadingSrPanel();
       showNotice('✅ Đã lưu chu kỳ ôn tập mới: +' + vals.join(', +') + ' ngày (áp dụng cho bài thêm mới).', 'success');
     }
 
@@ -14685,6 +14727,8 @@
       localStorage.setItem(SR_INTERVALS_KEY, JSON.stringify(DEFAULT_SR_INTERVALS));
       syncSpacedIntervalInputs();
       updateSpacedPreview();
+      if (typeof renderActiveShadowingSrPanel === 'function') renderActiveShadowingSrPanel();
+      if (typeof renderActiveReadingSrPanel === 'function') renderActiveReadingSrPanel();
       showNotice('↩ Đã đặt lại chu kỳ chuẩn +1, +4, +11, +25, +55 ngày.', 'success');
     }
 
@@ -25847,7 +25891,7 @@
     };
 
     document.addEventListener('visibilitychange', function() {
-      if (!document.hidden) { renderGamifyUI(); renderSpacedRepetition(); updateVocabSrsBadges(); if (typeof updateShadowingSrBadge === 'function') { updateShadowingSrBadge(); renderShadowingSrDueBanner(); renderActiveShadowingSrPanel(); } }
+      if (!document.hidden) { renderGamifyUI(); renderSpacedRepetition(); updateVocabSrsBadges(); if (typeof updateShadowingSrBadge === 'function') { updateShadowingSrBadge(); renderShadowingSrDueBanner(); renderActiveShadowingSrPanel(); } if (typeof updateReadingSrBadge === 'function') { updateReadingSrBadge(); renderReadingSrDueBanner(); renderActiveReadingSrPanel(); } }
       if (!document.hidden && (isGasEmbedded || apiUrl)) {
         if (isRunning) requestScreenWakeLock();
         loadInitial();
@@ -26953,7 +26997,14 @@
         renderShadowingMisWords();
       } else if (tabName === 'reading') {
         renderReadingSidebar();
+        renderActiveReadingSrPanel();
         renderReadingActiveView();
+        if (readingViewMode === 'practice') {
+          setTimeout(function() {
+            const ta = document.getElementById('rdUserTransInput');
+            if (ta) ta.focus();
+          }, 70);
+        }
       }
     }
 
@@ -31185,6 +31236,337 @@
       return paragraphs;
     }
 
+
+    // =========================================================================
+    // SPACED REPETITION TÍCH HỢP CHO MỤC DỊCH BÀI READING
+    // =========================================================================
+    function buildReadingSrObject(baseDateIso) {
+      const base = baseDateIso || getLocalTodayIso();
+      const ivs = (typeof loadSpacedIntervals === 'function') ? loadSpacedIntervals() : [1, 4, 11, 25, 55];
+      return {
+        reviewDates: ivs.map(function(days) { return offsetIsoDate(base, days); }),
+        completed: [false, false, false, false, false]
+      };
+    }
+
+    function ensureReadingArticleSr(art) {
+      if (!art) return null;
+      const base = art.dateIso || getLocalTodayIso();
+      if (!art.sr || !Array.isArray(art.sr.reviewDates) || art.sr.reviewDates.length !== 5) {
+        art.sr = buildReadingSrObject(base);
+      }
+      if (!Array.isArray(art.sr.completed) || art.sr.completed.length !== 5) {
+        const prev = Array.isArray(art.sr.completed) ? art.sr.completed : [];
+        art.sr.completed = [0, 1, 2, 3, 4].map(function(i) { return !!prev[i]; });
+      }
+      return art.sr;
+    }
+
+    function getReadingArticleSrStatus(art, todayIso) {
+      const today = todayIso || getLocalTodayIso();
+      const sr = ensureReadingArticleSr(art);
+      let doneCount = 0;
+      let nextDueIdx = -1;
+      let nextDueDate = '';
+      let maxOverdueDays = 0;
+      let nextFutureIdx = -1;
+      let nextFutureDate = '';
+
+      for (let i = 0; i < 5; i++) {
+        if (sr.completed[i]) {
+          doneCount++;
+        } else {
+          const revDate = sr.reviewDates[i];
+          if (revDate <= today) {
+            if (nextDueIdx === -1) {
+              nextDueIdx = i;
+              nextDueDate = revDate;
+            }
+            const ov = diffIsoDays(revDate, today);
+            if (ov > maxOverdueDays) maxOverdueDays = ov;
+          } else if (nextFutureIdx === -1) {
+            nextFutureIdx = i;
+            nextFutureDate = revDate;
+          }
+        }
+      }
+
+      return {
+        doneCount: doneCount,
+        isAllDone: doneCount === 5,
+        hasDue: nextDueIdx !== -1,
+        nextDueIdx: nextDueIdx,
+        nextDueDate: nextDueDate,
+        overdueDays: nextDueIdx !== -1 ? diffIsoDays(nextDueDate, today) : 0,
+        maxOverdueDays: maxOverdueDays,
+        nextFutureIdx: nextFutureIdx,
+        nextFutureDate: nextFutureDate
+      };
+    }
+
+    function updateReadingSrBadge() {
+      const todayIso = getLocalTodayIso();
+      let dueTotal = 0;
+      readingArticles.forEach(function(art) {
+        if (getReadingArticleProgress(art).total <= 0) return;
+        const st = getReadingArticleSrStatus(art, todayIso);
+        if (st.hasDue) dueTotal++;
+      });
+
+      const tabBadge = document.getElementById('rdTabBadge');
+      if (tabBadge) {
+        tabBadge.textContent = dueTotal > 99 ? '99+' : String(dueTotal);
+        tabBadge.classList.toggle('show', dueTotal > 0);
+      }
+      const dueBtn = document.getElementById('rdModeDueBtn');
+      if (dueBtn) {
+        dueBtn.textContent = dueTotal > 0 ? ('🔁 Đến hạn (' + dueTotal + ')') : '🔁 Đến hạn';
+      }
+      return dueTotal;
+    }
+
+    function renderReadingSrDueBanner() {
+      const box = document.getElementById('rdSrDueBox');
+      const titleEl = document.getElementById('rdSrDueTitle');
+      const pillEl = document.getElementById('rdSrDueCountPill');
+      const listEl = document.getElementById('rdSrDueList');
+      if (!box || !listEl) return;
+
+      const todayIso = getLocalTodayIso();
+      const dueEntries = [];
+      readingArticles.forEach(function(art) {
+        if (getReadingArticleProgress(art).total <= 0) return;
+        const st = getReadingArticleSrStatus(art, todayIso);
+        if (st.hasDue) dueEntries.push({ item: art, st: st });
+      });
+
+      dueEntries.sort(function(a, b) {
+        if (b.st.overdueDays !== a.st.overdueDays) return b.st.overdueDays - a.st.overdueDays;
+        return String(a.item.dateIso || '').localeCompare(String(b.item.dateIso || ''));
+      });
+
+      updateReadingSrBadge();
+
+      if (dueEntries.length === 0) {
+        box.classList.add('all-clear');
+        if (titleEl) titleEl.textContent = '🎉 Không có bài Reading nào đến hạn ôn hôm nay!';
+        if (pillEl) pillEl.textContent = '0 bài';
+        listEl.innerHTML = '';
+        return;
+      }
+
+      box.classList.remove('all-clear');
+      if (titleEl) titleEl.textContent = '🔔 Cần ôn Dịch Reading hôm nay (SR)';
+      if (pillEl) pillEl.textContent = dueEntries.length + ' bài';
+
+      let htmlOut = '';
+      dueEntries.forEach(function(entry) {
+        const it = entry.item;
+        const st = entry.st;
+        const isTodayOnly = st.overdueDays === 0;
+        const titleTxt = (it.title || '').trim() || '(Bài Reading chưa đặt tên)';
+        const dueLabel = isTodayOnly
+          ? ('Lần ' + (st.nextDueIdx + 1) + ' • Hôm nay (' + formatShortDDMM(st.nextDueDate) + ')')
+          : ('Lần ' + (st.nextDueIdx + 1) + ' • Quá hạn ' + st.overdueDays + ' ngày (' + formatShortDDMM(st.nextDueDate) + ')');
+
+        htmlOut +=
+          '<div class="sh-sr-due-row' + (isTodayOnly ? ' due-today' : '') + '" onclick="openReadingDueArticle(\'' + escapeJs(it.id) + '\')">' +
+            '<div class="sh-sr-due-row-info">' +
+              '<span class="sh-sr-due-row-q">' + escapeHtml(titleTxt) + '</span>' +
+              '<span class="sh-sr-due-row-sub">' + escapeHtml(dueLabel) + '</span>' +
+            '</div>' +
+            '<button type="button" class="btn-sr-quick-done" style="padding:4px 8px;font-size:10.5px;" onclick="event.stopPropagation(); toggleReadingSrStep(\'' + escapeJs(it.id) + '\', ' + st.nextDueIdx + ')">✓ Xong</button>' +
+          '</div>';
+      });
+      listEl.innerHTML = htmlOut;
+    }
+
+    function openReadingDueArticle(artId) {
+      selectReadingArticle(artId, false);
+      const panel = document.getElementById('rdActiveSrPanel');
+      if (panel && panel.scrollIntoView) {
+        try { panel.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); } catch (e) {}
+      }
+    }
+
+    function renderActiveReadingSrPanel() {
+      const panel = document.getElementById('rdActiveSrPanel');
+      const titleEl = document.getElementById('rdActiveSrTitle');
+      const gridEl = document.getElementById('rdActiveSrStepsGrid');
+      const tickBtn = document.getElementById('btnRdSrTickDue');
+      const hintEl = document.getElementById('rdActiveSrHint');
+      const cycleEl = document.getElementById('rdActiveSrCycleTag');
+      if (!panel || !gridEl) return;
+
+      const art = getActiveReadingArticle();
+      if (!art || getReadingArticleProgress(art).total <= 0) {
+        panel.style.display = 'none';
+        return;
+      }
+      panel.style.display = 'block';
+
+      const todayIso = getLocalTodayIso();
+      const sr = ensureReadingArticleSr(art);
+      const st = getReadingArticleSrStatus(art, todayIso);
+      const ivs = (typeof loadSpacedIntervals === 'function') ? loadSpacedIntervals() : [1, 4, 11, 25, 55];
+
+      panel.classList.toggle('has-due', st.hasDue);
+      panel.classList.toggle('completed-all', st.isAllDone);
+
+      if (titleEl) {
+        if (st.isAllDone) {
+          titleEl.textContent = '🎉 Spaced Repetition: Đã hoàn thành sâu 5/5 mốc!';
+        } else if (st.hasDue) {
+          titleEl.textContent = '🔔 Spaced Repetition (' + st.doneCount + '/5) • Cần ôn Lần ' + (st.nextDueIdx + 1) + '!';
+        } else {
+          titleEl.textContent = '🔁 Lịch ôn Spaced Repetition (' + st.doneCount + '/5)';
+        }
+      }
+
+      if (tickBtn) {
+        if (st.hasDue) {
+          tickBtn.style.display = 'inline-block';
+          tickBtn.textContent = '✓ Xong Lần ' + (st.nextDueIdx + 1);
+        } else {
+          tickBtn.style.display = 'none';
+        }
+      }
+
+      if (cycleEl) {
+        cycleEl.textContent = ivs.map(function(d) { return '+' + d; }).join(', ') + ' ngày';
+      }
+
+      if (hintEl) {
+        if (st.isAllDone) {
+          hintEl.textContent = '🏆 Tuyệt vời! Bài Reading này đã hoàn thành đủ cả 5 mốc Spaced Repetition.';
+        } else if (st.hasDue) {
+          hintEl.textContent = '✨ Bấm "🔄 Ôn dịch lại" rồi dịch xong cả bài sẽ tự tick Lần ' + (st.nextDueIdx + 1) + ' cho bạn!';
+        } else if (st.nextFutureDate) {
+          const daysLeft = diffIsoDays(todayIso, st.nextFutureDate);
+          hintEl.textContent = '📅 Mốc ôn kế tiếp: Lần ' + (st.nextFutureIdx + 1) + ' vào ' + formatFullDDMMYYYY(st.nextFutureDate) + ' (còn ' + daysLeft + ' ngày)';
+        }
+      }
+
+      let stepsHtml = '';
+      for (let i = 0; i < 5; i++) {
+        const revDate = sr.reviewDates[i];
+        const isDone = !!sr.completed[i];
+        const isDue = !isDone && revDate <= todayIso;
+        const cls = 'sr-step-btn' + (isDone ? ' done' : (isDue ? ' due' : ''));
+        stepsHtml +=
+          '<button type="button" class="' + cls + '" title="Lần ' + (i + 1) + ' (' + formatFullDDMMYYYY(revDate) + ') — Bấm để đánh dấu đã ôn" onclick="this.blur(); toggleReadingSrStep(\'' + escapeJs(art.id) + '\', ' + i + ');">' +
+            '<span class="sr-step-lbl">Lần ' + (i + 1) + '</span>' +
+            '<span class="sr-step-date">' + formatShortDDMM(revDate) + '</span>' +
+            '<span class="sr-step-box">' + (isDone ? '☑' : '☐') + '</span>' +
+          '</button>';
+      }
+      gridEl.innerHTML = stepsHtml;
+    }
+
+    function toggleReadingSrStep(artId, stepIdx) {
+      const art = readingArticles.find(function(x) { return x.id === artId; });
+      if (!art) return;
+      const sr = ensureReadingArticleSr(art);
+      sr.completed[stepIdx] = !sr.completed[stepIdx];
+      if (sr.completed[stepIdx]) {
+        art.reviewCount = (Number(art.reviewCount) || 0) + 1;
+      }
+      art.updatedAt = Date.now();
+      saveReadingArticles();
+
+      if (activeReadingId === artId) {
+        renderActiveReadingSrPanel();
+      }
+      renderReadingSidebar();
+
+      if (sr.completed[stepIdx]) {
+        const doneCnt = sr.completed.filter(Boolean).length;
+        showNotice(
+          doneCnt === 5
+            ? '🏆 Xuất sắc! Bạn đã hoàn thành đủ 5/5 mốc Spaced Repetition cho bài Reading này!'
+            : ('✅ Đã hoàn thành mốc ôn Reading Lần ' + (stepIdx + 1) + '/5 (' + formatShortDDMM(sr.reviewDates[stepIdx]) + ')!'),
+          'success'
+        );
+      }
+    }
+
+    function tickCurrentReadingDueStep() {
+      const art = getActiveReadingArticle();
+      if (!art) return;
+      const st = getReadingArticleSrStatus(art, getLocalTodayIso());
+      if (!st.hasDue) return;
+      toggleReadingSrStep(art.id, st.nextDueIdx);
+    }
+
+    function recalcCurrentReadingSrSchedule(silent) {
+      const art = getActiveReadingArticle();
+      if (!art) return;
+      const sr = ensureReadingArticleSr(art);
+      const base = art.dateIso || getLocalTodayIso();
+      const ivs = (typeof loadSpacedIntervals === 'function') ? loadSpacedIntervals() : [1, 4, 11, 25, 55];
+      sr.reviewDates = ivs.map(function(days) { return offsetIsoDate(base, days); });
+      art.updatedAt = Date.now();
+      saveReadingArticles();
+      renderActiveReadingSrPanel();
+      renderReadingSidebar();
+      if (!silent) {
+        showNotice('📅 Đã tính lại 5 mốc Spaced Repetition theo ngày học ' + formatFullDDMMYYYY(base) + '!', 'success');
+      }
+    }
+
+    function pushCurrentReadingToGlobalSr() {
+      const art = getActiveReadingArticle();
+      if (!art) return;
+      const cleanTitle = (art.title || '').trim() || ('Bài Reading ngày ' + formatShortDDMM(art.dateIso));
+      const srTitle = 'Dịch Reading: ' + (cleanTitle.length > 70 ? cleanTitle.slice(0, 70) + '…' : cleanTitle);
+      const sr = ensureReadingArticleSr(art);
+
+      const globalItems = loadSpacedItems();
+      const exists = globalItems.some(function(x) { return String(x.title || '').toLowerCase() === srTitle.toLowerCase(); });
+      if (exists && !confirm('Bài "' + srTitle + '" đã có trong tab Ôn tập tổng. Bạn vẫn muốn thêm một bản nữa?')) {
+        return;
+      }
+
+      globalItems.unshift({
+        id: 'sr_' + Date.now() + '_' + Math.floor(Math.random() * 1000),
+        title: srTitle,
+        studyDate: art.dateIso || getLocalTodayIso(),
+        reviewDates: sr.reviewDates.slice(),
+        completed: sr.completed.slice(),
+        createdAt: Date.now()
+      });
+      saveSpacedItems(globalItems);
+      renderSpacedRepetition();
+      showNotice('📤 Đã đồng bộ "' + srTitle + '" sang tab Ôn tập tổng (giữ nguyên tiến độ 5 mốc)!', 'success');
+    }
+
+    function restartReadingPracticeRound() {
+      const art = getActiveReadingArticle();
+      if (!art || !Array.isArray(art.paragraphs) || art.paragraphs.length === 0) return;
+      art.paragraphs.forEach(function(p) {
+        (p.sentences || []).forEach(function(s) {
+          s.checked = false;
+          s.userVi = '';
+          s.lastSubmittedVi = '';
+          s.draftDirty = false;
+        });
+      });
+      art.curParaIdx = 0;
+      art.curSentIdx = 0;
+      art.updatedAt = Date.now();
+      saveReadingArticles();
+
+      readingViewMode = 'practice';
+      renderReadingSidebar();
+      renderActiveReadingSrPanel();
+      renderReadingActiveView();
+      showNotice('🔄 Đã làm mới bài tập dịch từ Câu 1 — giữ nguyên bản dịch web & kho cụm từ hay. Nhấn Enter để dịch tiếp từng câu nhé!', 'goal');
+      setTimeout(function() {
+        const ta = document.getElementById('rdUserTransInput');
+        if (ta) ta.focus();
+      }, 60);
+    }
+
     function createSampleReadingArticle(dateIso) {
       const sampleRaw =
         'Urban farming has gained remarkable momentum in recent decades as cities seek sustainable ways to feed growing populations. ' +
@@ -31264,6 +31646,8 @@
         ],
         curParaIdx: 0,
         curSentIdx: 0,
+        reviewCount: 0,
+        sr: buildReadingSrObject(dateIso),
         createdAt: Date.now(),
         updatedAt: Date.now()
       };
@@ -31277,6 +31661,14 @@
         saveReadingArticles();
       } else {
         readingArticles = loaded;
+        let patchedSr = false;
+        readingArticles.forEach(function(a) {
+          if (!a.sr || !Array.isArray(a.sr.reviewDates) || a.sr.reviewDates.length !== 5) {
+            ensureReadingArticleSr(a);
+            patchedSr = true;
+          }
+        });
+        if (patchedSr) saveReadingArticles();
       }
 
       const dp = document.getElementById('rdDatePicker');
@@ -31344,6 +31736,8 @@
         paragraphs: [],
         curParaIdx: 0,
         curSentIdx: 0,
+        reviewCount: 0,
+        sr: buildReadingSrObject(dateIso),
         createdAt: Date.now(),
         updatedAt: Date.now()
       };
@@ -31380,7 +31774,9 @@
       const hasSents = getReadingArticleProgress(art).total > 0;
       if (det) det.open = !hasSents;
 
+      ensureReadingArticleSr(art);
       readingViewMode = 'practice';
+      renderActiveReadingSrPanel();
       renderReadingActiveView();
       if (!skipSidebar) renderReadingSidebar();
     }
@@ -31391,13 +31787,20 @@
       const tInp = document.getElementById('rdTitleInput');
       const dInp = document.getElementById('rdItemDateInput');
       if (tInp) art.title = tInp.value;
+      const prevDate = art.dateIso;
       if (dInp && dInp.value) {
         art.dateIso = dInp.value;
         const filterDp = document.getElementById('rdDatePicker');
         if (filterDp && readingListMode === 'date') filterDp.value = art.dateIso;
       }
+      const sr = ensureReadingArticleSr(art);
+      if (prevDate !== art.dateIso && sr && sr.completed.every(function(c) { return !c; })) {
+        const ivs = (typeof loadSpacedIntervals === 'function') ? loadSpacedIntervals() : [1, 4, 11, 25, 55];
+        sr.reviewDates = ivs.map(function(days) { return offsetIsoDate(art.dateIso || getLocalTodayIso(), days); });
+      }
       art.updatedAt = Date.now();
       saveReadingArticles();
+      renderActiveReadingSrPanel();
       renderReadingSidebar();
     }
 
@@ -31479,6 +31882,7 @@
       art.paragraphs = paras;
       art.curParaIdx = 0;
       art.curSentIdx = 0;
+      ensureReadingArticleSr(art);
       art.updatedAt = Date.now();
       saveReadingArticles();
 
@@ -31486,6 +31890,7 @@
       if (det) det.open = false;
 
       readingViewMode = 'practice';
+      renderActiveReadingSrPanel();
       renderReadingSidebar();
       renderReadingActiveView();
 
@@ -31528,15 +31933,17 @@
     }
 
     function setReadingListMode(modeStr) {
-      readingListMode = (modeStr === 'all') ? 'all' : 'date';
+      readingListMode = (modeStr === 'all' || modeStr === 'due') ? modeStr : 'date';
       updateReadingListModeButtons();
       renderReadingSidebar();
     }
 
     function updateReadingListModeButtons() {
       const bDate = document.getElementById('rdModeByDateBtn');
+      const bDue = document.getElementById('rdModeDueBtn');
       const bAll = document.getElementById('rdModeAllBtn');
       if (bDate) bDate.classList.toggle('active', readingListMode === 'date');
+      if (bDue) bDue.classList.toggle('active', readingListMode === 'due');
       if (bAll) bAll.classList.toggle('active', readingListMode === 'all');
     }
 
@@ -31582,8 +31989,14 @@
         chipsEl.innerHTML = cHtml;
       }
 
+      renderReadingSrDueBanner();
+
       const q = (document.getElementById('rdSearchInput') && document.getElementById('rdSearchInput').value || '').trim().toLowerCase();
       let filtered = readingArticles.filter(function(a) {
+        if (readingListMode === 'due' && !q) {
+          if (getReadingArticleProgress(a).total <= 0) return false;
+          return getReadingArticleSrStatus(a, todayIso).hasDue;
+        }
         if (readingListMode === 'date' && !q && a.dateIso !== selDate) return false;
         if (!q) return true;
         return String(a.title || '').toLowerCase().indexOf(q) !== -1 ||
@@ -31591,11 +32004,20 @@
           String(a.dateIso || '').indexOf(q) !== -1;
       });
 
-      filtered.sort(function(a, b) {
-        const cmp = String(b.dateIso || '').localeCompare(String(a.dateIso || ''));
-        if (cmp !== 0) return cmp;
-        return (b.updatedAt || 0) - (a.updatedAt || 0);
-      });
+      if (readingListMode === 'due' && !q) {
+        filtered.sort(function(a, b) {
+          const sa = getReadingArticleSrStatus(a, todayIso);
+          const sb = getReadingArticleSrStatus(b, todayIso);
+          if (sb.overdueDays !== sa.overdueDays) return sb.overdueDays - sa.overdueDays;
+          return String(a.dateIso || '').localeCompare(String(b.dateIso || ''));
+        });
+      } else {
+        filtered.sort(function(a, b) {
+          const cmp = String(b.dateIso || '').localeCompare(String(a.dateIso || ''));
+          if (cmp !== 0) return cmp;
+          return (b.updatedAt || 0) - (a.updatedAt || 0);
+        });
+      }
 
       if (countEl) countEl.textContent = filtered.length + ' bài';
 
@@ -31604,7 +32026,9 @@
           '<div class="todo-empty-card" style="padding:14px 10px;">' +
             (q
               ? 'Không tìm thấy bài Reading nào khớp từ khóa.'
-              : ('Chưa có bài Reading nào trong ngày <b>' + escapeHtml(formatFullDDMMYYYY(selDate)) + '</b>.<br/>Bấm <b>＋ Bài mới</b> để thêm bài tập dịch nhé!')) +
+              : (readingListMode === 'due'
+                  ? '🎉 Không có bài Reading nào đến hạn ôn Spaced Repetition hôm nay!'
+                  : ('Chưa có bài Reading nào trong ngày <b>' + escapeHtml(formatFullDDMMYYYY(selDate)) + '</b>.<br/>Bấm <b>＋ Bài mới</b> để thêm bài tập dịch nhé!'))) +
           '</div>';
         return;
       }
@@ -31621,8 +32045,22 @@
         }
 
         const prog = getReadingArticleProgress(art);
+        const srSt = getReadingArticleSrStatus(art, todayIso);
         const isAct = art.id === activeReadingId;
         const titleTxt = (art.title || '').trim() || '(Bài Reading chưa đặt tên)';
+
+        let srBadgeHtml = '';
+        if (prog.total > 0) {
+          if (srSt.isAllDone) {
+            srBadgeHtml = '<span class="sh-sr-mini-badge done">✅ SR 5/5</span>';
+          } else if (srSt.hasDue) {
+            srBadgeHtml = srSt.overdueDays > 0
+              ? ('<span class="sh-sr-mini-badge overdue">🔁 Quá hạn ' + srSt.overdueDays + 'ng</span>')
+              : '<span class="sh-sr-mini-badge today">🔔 Ôn hôm nay</span>';
+          } else if (srSt.nextFutureDate) {
+            srBadgeHtml = '<span class="sh-sr-mini-badge">🔁 SR ' + srSt.doneCount + '/5 • ' + formatShortDDMM(srSt.nextFutureDate) + '</span>';
+          }
+        }
 
         htmlOut +=
           '<div class="rd-article-item' + (isAct ? ' active' : '') + (prog.isAllDone ? ' done-all' : '') + '" onclick="selectReadingArticle(\'' + escapeJs(art.id) + '\')">' +
@@ -31634,7 +32072,7 @@
             '<div class="rd-article-meta">' +
               '<span>📅 ' + escapeHtml(formatFullDDMMYYYY(art.dateIso)) + '</span>' +
               '<span>📄 ' + prog.paraCount + ' đoạn</span>' +
-              (prog.total > 0 ? '<span>' + prog.pct + '%</span>' : '') +
+              srBadgeHtml +
             '</div>' +
           '</div>';
       });
@@ -32040,8 +32478,8 @@
               '<div class="rd-phrase-vi">' + escapeHtml(ph.vi || '(đang tra nghĩa...)') + '</div>' +
             '</div>' +
             '<div class="rd-phrase-acts">' +
-              '<button type="button" class="btn-speak" style="min-width:28px;height:28px;font-size:12px;padding:0;" title="Nghe phát âm" onclick="speakVocabWord(\'' + escapeJs(ph.en) + '\', this)">🔊</button>' +
-              '<button type="button" class="todo-act-btn focus-btn" title="Lưu vào mục Từ vựng" onclick="saveReadingPhraseToVocab(\'' + escapeJs(ph.en) + '\', \'' + escapeJs(ph.vi || '') + '\')">📖</button>' +
+              '<button type="button" class="btn-speak" style="min-width:28px;height:28px;font-size:12px;padding:0;" title="Nghe phát âm" onclick="this.blur(); speakVocabWord(\'' + escapeJs(ph.en) + '\', this)">🔊</button>' +
+              '<button type="button" class="todo-act-btn focus-btn" title="Lưu vào mục Từ vựng" onclick="this.blur(); saveReadingPhraseToVocab(\'' + escapeJs(ph.en) + '\', \'' + escapeJs(ph.vi || '') + '\')">📖</button>' +
               (allowDelete ? '<button type="button" class="todo-act-btn del-btn" title="Xóa cụm này" onclick="deleteReadingPhrase(' + pIdx + ', ' + sIdx + ', ' + idx + ')">✕</button>' : '') +
             '</div>' +
           '</div>';
@@ -32056,25 +32494,81 @@
       const sent = art.paragraphs[art.curParaIdx] && art.paragraphs[art.curParaIdx].sentences[art.curSentIdx];
       if (!sent || !ta) return;
       sent.userVi = ta.value;
+      if (sent.checked) {
+        const prevSub = (sent.lastSubmittedVi !== undefined) ? sent.lastSubmittedVi : '';
+        sent.draftDirty = (ta.value.trim() !== String(prevSub || '').trim());
+      } else {
+        sent.draftDirty = false;
+      }
       saveReadingArticles();
     }
 
     function handleReadingInputKeydown(e) {
-      if (e.key === 'Enter' && !e.shiftKey) {
+      if (e.altKey && (e.key === 'ArrowLeft' || e.key === 'ArrowRight')) {
         e.preventDefault();
+        moveReadingSentence(e.key === 'ArrowRight' ? 1 : -1);
+        return;
+      }
+      if (e.key === 'Enter' && !e.shiftKey && !e.ctrlKey && !e.altKey && !e.metaKey) {
+        e.preventDefault();
+        e.stopPropagation();
         const art = getActiveReadingArticle();
         if (!art) return;
         const sent = art.paragraphs[art.curParaIdx].sentences[art.curSentIdx];
-        const ta = document.getElementById('rdUserTransInput');
-        const typedNow = (ta && ta.value || '').trim();
-        // Nếu đã mở đáp án rồi và người dùng không sửa chữ nữa -> bấm Enter lần 2 để chuyển câu / hiện full đoạn / full bài!
-        if (sent.checked && typedNow === String(sent.lastSubmittedVi || '').trim()) {
+        // Nếu đã hiện bản dịch & từ hay rồi và không vừa sửa lại chữ -> bấm Enter là sang ngay câu / đoạn tiếp theo!
+        if (sent.checked && !sent.draftDirty) {
           advanceAfterReadingReveal();
         } else {
           submitReadingSentence();
         }
       }
     }
+
+    // Bấm Enter ở bất kỳ đâu trong tab Dịch bài để dịch tiếp câu / đoạn tiếp theo (kể cả khi đã bấm ra ngoài ô gõ hoặc đang xem Full đoạn)
+    document.addEventListener('keydown', function(e) {
+      const rdPanel = document.getElementById('panelReading');
+      if (!rdPanel || !rdPanel.classList.contains('active')) return;
+      const bs = document.getElementById('bottomSheet');
+      const bm = document.getElementById('breakModalBackdrop');
+      const rg = document.getElementById('recallGateBackdrop');
+      if ((bs && bs.classList.contains('open')) ||
+          (bm && bm.classList.contains('open')) ||
+          (rg && rg.classList.contains('open'))) {
+        return;
+      }
+
+      const t = e.target;
+      const tag = t && t.tagName ? t.tagName.toUpperCase() : '';
+      const isEditable = (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT' || (t && t.isContentEditable));
+
+      if (e.altKey && (e.key === 'ArrowLeft' || e.key === 'ArrowRight') && readingViewMode === 'practice') {
+        e.preventDefault();
+        moveReadingSentence(e.key === 'ArrowRight' ? 1 : -1);
+        return;
+      }
+
+      if (isEditable) return;
+      if (e.key !== 'Enter' || e.shiftKey || e.ctrlKey || e.altKey || e.metaKey) return;
+
+      const art = getActiveReadingArticle();
+      if (!art || getReadingArticleProgress(art).total <= 0) return;
+
+      if (readingViewMode === 'practice') {
+        e.preventDefault();
+        if (document.activeElement && document.activeElement.blur) document.activeElement.blur();
+        const sent = art.paragraphs[art.curParaIdx] && art.paragraphs[art.curParaIdx].sentences[art.curSentIdx];
+        if (!sent) return;
+        if (sent.checked && !sent.draftDirty) {
+          advanceAfterReadingReveal();
+        } else {
+          submitReadingSentence();
+        }
+      } else if (readingViewMode === 'paragraph') {
+        e.preventDefault();
+        if (document.activeElement && document.activeElement.blur) document.activeElement.blur();
+        goToNextReadingParagraph();
+      }
+    });
 
     async function submitReadingSentence() {
       const art = getActiveReadingArticle();
@@ -32087,6 +32581,7 @@
 
       sent.userVi = ta ? ta.value.trim() : (sent.userVi || '');
       sent.lastSubmittedVi = sent.userVi;
+      sent.draftDirty = false;
       sent.checked = true;
       art.updatedAt = Date.now();
       saveReadingArticles();
@@ -32111,19 +32606,32 @@
       const isLastPara = (pIdx === art.paragraphs.length - 1);
 
       if (isLastSentOfPara && isLastPara) {
-        // Dịch xong nguyên bài -> hiện full cả bài đọc tiếng Anh lẫn bản dịch tiếng Việt!
+        // Dịch xong nguyên bài -> hiện full cả bài đọc tiếng Anh lẫn bản dịch tiếng Việt & tự tick mốc SR nếu đang đến hạn!
+        let srAutoMsg = '';
+        const sr = ensureReadingArticleSr(art);
+        const st = getReadingArticleSrStatus(art, getLocalTodayIso());
+        if (st.hasDue && sr) {
+          sr.completed[st.nextDueIdx] = true;
+          art.reviewCount = (Number(art.reviewCount) || 0) + 1;
+          art.updatedAt = Date.now();
+          saveReadingArticles();
+          srAutoMsg = ' • ✅ Tự động hoàn thành mốc ôn SR Lần ' + (st.nextDueIdx + 1) + '/5!';
+        }
+
         readingViewMode = 'full';
+        renderActiveReadingSrPanel();
+        renderReadingSidebar();
         renderReadingActiveView();
-        showNotice('🏆 Tuyệt vời! Bạn đã hoàn thành dịch toàn bộ bài Reading "' + (art.title || '') + '"!', 'success');
+        showNotice('🏆 Tuyệt vời! Bạn đã hoàn thành dịch toàn bộ bài Reading "' + (art.title || '') + '"' + srAutoMsg, 'success');
         pretranslateAllReadingSentences(false);
         return;
       }
 
       if (isLastSentOfPara) {
-        // Dịch xong 1 đoạn -> hiện full bài đọc đoạn đó + bản dịch tiếng Việt của đoạn đó!
+        // Dịch xong 1 đoạn -> hiện full bài đọc đoạn đó + bản dịch tiếng Việt của đoạn đó (nhấn Enter lần nữa sẽ dịch tiếp đoạn sau)!
         readingViewMode = 'paragraph';
         renderReadingActiveView();
-        showNotice('🎉 Đã dịch xong Đoạn ' + (pIdx + 1) + '! Xem lại toàn bộ đoạn song ngữ bên dưới rồi tiếp tục Đoạn ' + (pIdx + 2) + ' nhé.', 'success');
+        showNotice('🎉 Đã dịch xong Đoạn ' + (pIdx + 1) + '! Xem lại đoạn song ngữ bên dưới rồi nhấn Enter để dịch tiếp Đoạn ' + (pIdx + 2) + ' nhé.', 'success');
         return;
       }
 
@@ -32401,10 +32909,14 @@
           : ('📄 Xem song ngữ Đoạn ' + (pIdx + 1) + ' (' + pDone + '/' + para.sentences.length + ' câu đã dịch)');
       }
       if (sEl) {
-        sEl.textContent = 'Đọc lại toàn bộ đoạn tiếng Anh bên trái và bản dịch tiếng Việt bên phải để nắm chắc mạch ý.';
+        sEl.textContent = isLastPara
+          ? 'Nhấn Enter để xem Full cả bài đọc song ngữ Anh – Việt.'
+          : ('Đọc lại toàn bộ đoạn song ngữ bên dưới rồi nhấn Enter để dịch tiếp Đoạn ' + (pIdx + 2) + ' ngay!');
       }
       if (nextBtn) {
-        nextBtn.textContent = isLastPara ? '🏆 Xem Full cả bài →' : ('▶ Dịch tiếp Đoạn ' + (pIdx + 2) + ' →');
+        nextBtn.innerHTML = isLastPara
+          ? '🏆 Xem Full cả bài →<kbd class="fc-kbd">Enter</kbd>'
+          : ('▶ Dịch tiếp Đoạn ' + (pIdx + 2) + ' →<kbd class="fc-kbd">Enter</kbd>');
       }
 
       document.getElementById('rdParaSrcWebBtn').classList.toggle('active', readingBilingualSource === 'web');
