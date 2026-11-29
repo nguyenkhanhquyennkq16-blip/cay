@@ -9317,6 +9317,607 @@
       }
     }
 
+
+    /* ============================================================
+       CHIẾC ĐỒNG HỒ POMODORO NHỎ NỔI BÊN GÓC KHI ĐANG HỌC Ở MỤC KHÁC
+       ============================================================ */
+    .pomo-corner-widget {
+      display: none;
+      position: fixed;
+      right: 14px;
+      bottom: 14px;
+      z-index: 88;
+      align-items: center;
+      gap: 8px;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border: 1.5px solid #ec407a;
+      border-radius: 16px;
+      padding: 7px 9px 10px 11px;
+      box-shadow: 0 8px 24px rgba(216, 27, 96, 0.24), 0 2px 6px rgba(0, 0, 0, 0.08);
+      max-width: 240px;
+      overflow: hidden;
+      user-select: none;
+      transition: transform 0.16s ease, box-shadow 0.16s ease, border-color 0.18s ease;
+    }
+    .pomo-corner-widget.show {
+      display: inline-flex;
+      animation: popIn 0.18s ease-out;
+    }
+    .pomo-corner-widget:hover {
+      box-shadow: 0 10px 28px rgba(216, 27, 96, 0.3), 0 2px 8px rgba(0, 0, 0, 0.1);
+    }
+    .pomo-corner-widget.breaking {
+      border-color: #43a047;
+      box-shadow: 0 8px 24px rgba(46, 125, 50, 0.22);
+    }
+    .pomo-corner-widget.paused {
+      border-color: #fb8c00;
+      box-shadow: 0 8px 22px rgba(239, 108, 0, 0.22);
+    }
+    .pomo-corner-widget.overtime {
+      border-color: #ad1457;
+      background: #fff4f8;
+    }
+    .pomo-corner-main {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
+      cursor: pointer;
+    }
+    .pomo-corner-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: #ec407a;
+      flex-shrink: 0;
+      box-shadow: 0 0 0 0 rgba(236, 64, 122, 0.55);
+      animation: todoTimerPulse 1.5s infinite;
+    }
+    .pomo-corner-widget.breaking .pomo-corner-dot {
+      background: #43a047;
+      animation: none;
+      box-shadow: 0 0 0 3px rgba(67, 160, 71, 0.22);
+    }
+    .pomo-corner-widget.paused .pomo-corner-dot {
+      background: #fb8c00;
+      animation: none;
+      box-shadow: 0 0 0 3px rgba(251, 140, 0, 0.22);
+    }
+    .pomo-corner-widget.overtime .pomo-corner-dot {
+      background: #ad1457;
+    }
+    .pomo-corner-info {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+      line-height: 1.15;
+    }
+    .pomo-corner-time {
+      font-family: 'SF Mono', 'Consolas', 'Courier New', monospace;
+      font-size: 16.5px;
+      font-weight: 900;
+      color: #880e4f;
+      letter-spacing: 0.4px;
+    }
+    .pomo-corner-widget.breaking .pomo-corner-time { color: #2e7d32; }
+    .pomo-corner-widget.paused .pomo-corner-time { color: #e65100; }
+    .pomo-corner-sub {
+      font-size: 10px;
+      font-weight: 700;
+      color: #8d6374;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-width: 118px;
+      margin-top: 2px;
+    }
+    .pomo-corner-acts {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      flex-shrink: 0;
+    }
+    .pomo-corner-btn {
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      border: 1px solid #f2bdd3;
+      background: #fff5f9;
+      color: #ad1457;
+      font-size: 11px;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0;
+      transition: background 0.14s, transform 0.1s;
+    }
+    .pomo-corner-btn:hover { background: #fce4ec; }
+    .pomo-corner-btn:active { transform: scale(0.92); }
+    .pomo-corner-btn.mini-toggle {
+      width: 22px;
+      height: 22px;
+      border-color: transparent;
+      background: rgba(136, 14, 79, 0.07);
+      color: #8d6374;
+      font-size: 10px;
+    }
+    .pomo-corner-btn.mini-toggle:hover {
+      background: rgba(136, 14, 79, 0.15);
+      color: #880e4f;
+    }
+    .pomo-corner-prog {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 3.5px;
+      background: rgba(236, 64, 122, 0.13);
+    }
+    .pomo-corner-prog-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #f48fb1, #ec407a);
+      transition: width 0.35s linear;
+    }
+    .pomo-corner-widget.breaking .pomo-corner-prog-fill {
+      background: linear-gradient(90deg, #66bb6a, #43a047);
+    }
+    .pomo-corner-widget.paused .pomo-corner-prog-fill {
+      background: linear-gradient(90deg, #ffb74d, #fb8c00);
+    }
+    /* Chế độ siêu gọn (chỉ còn 1 viên đồng hồ nhỏ xíu) */
+    .pomo-corner-widget.collapsed {
+      padding: 6px 10px 8px 10px;
+      border-radius: 999px;
+      gap: 6px;
+    }
+    .pomo-corner-widget.collapsed .pomo-corner-sub,
+    .pomo-corner-widget.collapsed .pomo-corner-pause-btn {
+      display: none;
+    }
+    .pomo-corner-widget.collapsed .pomo-corner-time {
+      font-size: 14px;
+    }
+
+    /* ============================================================
+       TAB IELTS WRITING (TASK 1 + TASK 2 • GỌN GÀNG • 2 Ô • BÀI CHUẨN • VIẾT LẠI • ÔN TẬP)
+       ============================================================ */
+    .wr-desktop-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+    .wr-list-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      max-height: 410px;
+      overflow-y: auto;
+      padding-right: 2px;
+    }
+    .wr-list-item {
+      background: #fffbfd;
+      border: 1.5px solid #f4d6e3;
+      border-left: 4px solid #f48fb1;
+      border-radius: 11px;
+      padding: 8px 10px;
+      cursor: pointer;
+      transition: all 0.14s;
+    }
+    .wr-list-item:hover { background: #fff3f8; border-color: #ec407a; }
+    .wr-list-item.active {
+      background: #fce4ec;
+      border-color: #ec407a;
+      border-left-color: #ad1457;
+      box-shadow: 0 3px 9px rgba(236, 64, 122, 0.14);
+    }
+    .wr-list-item.is-t2 { border-left-color: #5c6bc0; }
+    .wr-list-item.is-t2.active { border-left-color: #283593; }
+    .wr-list-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 5px;
+      margin-bottom: 3px;
+    }
+    .wr-task-tag {
+      font-size: 10px;
+      font-weight: 800;
+      padding: 1.5px 7px;
+      border-radius: 999px;
+      background: #fce4ec;
+      color: #ad1457;
+      border: 1px solid #f8bbd0;
+      white-space: nowrap;
+    }
+    .wr-task-tag.t2 {
+      background: #eef2ff;
+      color: #3949ab;
+      border-color: #c5cae9;
+    }
+    .wr-list-title {
+      font-size: 12.5px;
+      font-weight: 800;
+      color: #2d1f26;
+      line-height: 1.32;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+      word-break: break-word;
+    }
+    .wr-list-meta {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 5px;
+      margin-top: 4px;
+      font-size: 10.5px;
+      font-weight: 700;
+      color: #8d6374;
+    }
+
+    /* Thanh trên cùng gọn nhẹ của khung Writing */
+    .wr-top-strip {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+      padding-bottom: 9px;
+      border-bottom: 1px dashed #f3cadc;
+    }
+    .wr-task-switch {
+      display: inline-flex;
+      background: #fce4ec;
+      padding: 3px;
+      border-radius: 10px;
+      gap: 3px;
+      flex-shrink: 0;
+    }
+    .wr-task-sw-btn {
+      border: none;
+      background: transparent;
+      color: #880e4f;
+      font-size: 11.5px;
+      font-weight: 800;
+      padding: 5px 10px;
+      border-radius: 8px;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.14s;
+    }
+    .wr-task-sw-btn.active {
+      background: #ffffff;
+      color: #d81b60;
+      box-shadow: 0 1px 5px rgba(216, 27, 96, 0.16);
+    }
+    .wr-top-strip input[type="date"] {
+      width: auto;
+      padding: 6px 8px;
+      font-size: 12px;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+    .wr-top-strip input[type="text"] {
+      flex: 1;
+      min-width: 150px;
+      padding: 6px 10px;
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    /* 2 Ô CHÍNH: ĐỀ BÀI (TRÁI) | VIẾT BÀI (PHẢI) */
+    .wr-split-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 11px;
+    }
+    .wr-box {
+      background: #fffbfd;
+      border: 1.5px solid #f2bdd3;
+      border-radius: 14px;
+      padding: 11px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .wr-box.prompt-box {
+      background: linear-gradient(155deg, #ffffff 0%, #fff7fa 100%);
+      border-color: #f4acc6;
+    }
+    .wr-box-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .wr-box-lbl {
+      font-size: 12px;
+      font-weight: 800;
+      color: #880e4f;
+    }
+    .wr-prompt-textarea {
+      width: 100%;
+      min-height: 118px;
+      padding: 9px 10px;
+      border: 1.5px solid #f3cde0;
+      border-radius: 11px;
+      background: #ffffff;
+      color: #202124;
+      font-size: 13.5px;
+      font-weight: 600;
+      line-height: 1.55;
+      resize: vertical;
+      outline: none;
+    }
+    .wr-prompt-textarea:focus {
+      border-color: #ec407a;
+      box-shadow: 0 0 0 2.5px rgba(236, 64, 122, 0.12);
+    }
+
+    /* Khu vực đính ảnh đề Task 1 (chọn file / kéo thả / Ctrl+V) */
+    .wr-img-section {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .wr-img-drop {
+      border: 1.5px dashed #f49ab6;
+      border-radius: 11px;
+      background: #fff5f9;
+      padding: 11px 10px;
+      text-align: center;
+      cursor: pointer;
+      font-size: 12px;
+      font-weight: 700;
+      color: #ad1457;
+      transition: all 0.15s;
+    }
+    .wr-img-drop:hover,
+    .wr-img-drop.dragover {
+      background: #fce4ec;
+      border-color: #ec407a;
+    }
+    .wr-img-preview-wrap {
+      display: none;
+      position: relative;
+      border: 1.5px solid #f4c2d7;
+      border-radius: 11px;
+      background: #ffffff;
+      padding: 6px;
+      text-align: center;
+    }
+    .wr-img-preview-wrap.show { display: block; }
+    .wr-img-preview {
+      width: 100%;
+      max-height: 235px;
+      object-fit: contain;
+      border-radius: 8px;
+      cursor: zoom-in;
+      display: block;
+      margin: 0 auto;
+    }
+    .wr-img-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      margin-top: 6px;
+      font-size: 11px;
+      font-weight: 700;
+      color: #8d6374;
+    }
+
+    /* Ô viết bài Writing */
+    .wr-word-badge {
+      font-family: 'SF Mono', 'Consolas', 'Courier New', monospace;
+      font-size: 11.5px;
+      font-weight: 800;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: #fce4ec;
+      color: #ad1457;
+      white-space: nowrap;
+    }
+    .wr-word-badge.met {
+      background: #e8f5e9;
+      color: #2e7d32;
+    }
+    .wr-essay-textarea {
+      width: 100%;
+      min-height: 230px;
+      padding: 11px 12px;
+      border: 1.5px solid #f2bdd3;
+      border-radius: 12px;
+      background: #ffffff;
+      color: #202124;
+      font-size: 14.5px;
+      line-height: 1.65;
+      resize: vertical;
+      outline: none;
+      flex: 1;
+      transition: border-color 0.15s, box-shadow 0.15s;
+    }
+    .wr-essay-textarea:focus {
+      border-color: #ec407a;
+      box-shadow: 0 0 0 3px rgba(236, 64, 122, 0.13);
+    }
+    .wr-editor-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 7px;
+      flex-wrap: wrap;
+    }
+
+    /* Khu vực bên dưới gọn với 3 tab con: Bài chuẩn | Lịch sử viết lại | Lịch ôn SR */
+    .wr-lower-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+    }
+    .wr-model-view {
+      background: #f7fcf8;
+      border: 1.5px solid #c8e6c9;
+      border-left: 4px solid #43a047;
+      border-radius: 12px;
+      padding: 11px 13px;
+      font-size: 13.5px;
+      line-height: 1.65;
+      color: #1f2d23;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+    .wr-model-hidden-box {
+      background: #fff8fb;
+      border: 1.5px dashed #f4acc6;
+      border-radius: 12px;
+      padding: 14px 12px;
+      text-align: center;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: #8d6374;
+    }
+    .wr-compare-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+      margin-top: 8px;
+    }
+    .wr-compare-pane {
+      background: #fffbfd;
+      border: 1.5px solid #f4d0e0;
+      border-radius: 12px;
+      padding: 10px 12px;
+      font-size: 13px;
+      line-height: 1.62;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+    .wr-compare-pane.model-pane {
+      background: #f7fcf8;
+      border-color: #c8e6c9;
+    }
+    .wr-compare-head {
+      font-size: 11.5px;
+      font-weight: 800;
+      color: #ad1457;
+      margin-bottom: 6px;
+      padding-bottom: 5px;
+      border-bottom: 1px dashed #f2c8da;
+      display: flex;
+      justify-content: space-between;
+      gap: 6px;
+    }
+    .wr-compare-pane.model-pane .wr-compare-head {
+      color: #2e7d32;
+      border-bottom-color: #c8e6c9;
+    }
+
+    /* Danh sách các lần viết lại */
+    .wr-attempts-list {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+    .wr-attempt-card {
+      background: #fffbfd;
+      border: 1.5px solid #f4d6e3;
+      border-left: 4px solid #ec407a;
+      border-radius: 12px;
+      padding: 9px 11px;
+    }
+    .wr-attempt-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      flex-wrap: wrap;
+      cursor: pointer;
+    }
+    .wr-attempt-body {
+      display: none;
+      margin-top: 8px;
+      padding-top: 8px;
+      border-top: 1px dashed #f3cadc;
+      font-size: 13px;
+      line-height: 1.62;
+      color: #202124;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+    .wr-attempt-card.open .wr-attempt-body { display: block; }
+
+    /* Lightbox phóng to ảnh Task 1 */
+    .wr-lightbox-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 155;
+      background: rgba(18, 12, 16, 0.84);
+      backdrop-filter: blur(4px);
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+      cursor: zoom-out;
+    }
+    .wr-lightbox-backdrop.open { display: flex; }
+    .wr-lightbox-img {
+      max-width: 96vw;
+      max-height: 90vh;
+      border-radius: 12px;
+      background: #ffffff;
+      box-shadow: 0 18px 48px rgba(0, 0, 0, 0.5);
+      object-fit: contain;
+    }
+    .wr-lightbox-close {
+      position: fixed;
+      top: 16px;
+      right: 18px;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      border: 1.5px solid rgba(255,255,255,0.6);
+      background: rgba(32, 20, 28, 0.78);
+      color: #ffffff;
+      font-size: 16px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    @media (min-width: 768px) {
+      .wr-desktop-grid {
+        grid-template-columns: 305px 1fr;
+        gap: 16px;
+        align-items: start;
+      }
+      .wr-col-left {
+        position: sticky;
+        top: 74px;
+      }
+      .wr-list-wrap { max-height: calc(100vh - 305px); }
+      .wr-split-grid {
+        grid-template-columns: 1fr 1.18fr;
+        gap: 13px;
+        align-items: stretch;
+      }
+      .wr-essay-textarea { min-height: 295px; font-size: 15px; }
+      .wr-compare-grid {
+        grid-template-columns: 1fr 1fr;
+        gap: 12px;
+      }
+    }
+
   </style>
 </head>
 <body>
@@ -9344,6 +9945,10 @@
         <button id="tabBtnReading" class="tab-btn" onclick="switchTab('reading')">
           <span class="tab-ico">🌐</span><span>Dịch bài</span>
           <span id="rdTabBadge" class="tab-due-badge">0</span>
+        </button>
+        <button id="tabBtnWriting" class="tab-btn" onclick="switchTab('writing')">
+          <span class="tab-ico">🖋️</span><span>Writing</span>
+          <span id="wrTabBadge" class="tab-due-badge">0</span>
         </button>
         <button id="tabBtnRecord" class="tab-btn" onclick="switchTab('record')"><span class="tab-ico">📂</span><span>Bộ đề</span></button>
         <button id="tabBtnStats" class="tab-btn" onclick="switchTab('stats')"><span class="tab-ico">📊</span><span>Thống kê</span></button>
@@ -11645,6 +12250,227 @@
       </div>
     </div>
 
+    <!-- =========================================================
+         TAB 13: ÔN TẬP IELTS WRITING (TASK 1 CÓ ẢNH + TASK 2 • 2 Ô • BÀI CHUẨN • VIẾT LẠI • LỊCH ÔN)
+         ========================================================= -->
+    <div id="panelWriting" class="tab-panel">
+      <div class="wr-desktop-grid">
+        <!-- Cột trái gọn gàng: Mục ôn lại hôm nay + Lọc ngày / Task 1 / Task 2 + Danh sách đề -->
+        <div class="wr-col-left">
+          <div class="card">
+            <div class="srec-section-head" style="margin-bottom:8px;">
+              <span class="srec-section-title">🖋️ IELTS Writing</span>
+              <div style="display:flex;gap:5px;">
+                <button type="button" class="btn-mini btn-mini-primary" style="padding:5px 9px;font-size:11.5px;" onclick="createNewWritingItem('task1')">＋ T1</button>
+                <button type="button" class="btn-mini btn-mini-soft" style="padding:5px 9px;font-size:11.5px;" onclick="createNewWritingItem('task2')">＋ T2</button>
+              </div>
+            </div>
+
+            <!-- Mục ôn lại Writing đến hạn hôm nay -->
+            <div id="wrSrDueBox" class="sh-sr-due-box all-clear">
+              <div class="sh-sr-due-head">
+                <span id="wrSrDueTitle" class="sh-sr-due-title">🔁 Mục ôn lại Writing</span>
+                <span id="wrSrDueCountPill" class="sr-due-count-pill">0 bài</span>
+              </div>
+              <div id="wrSrDueList" class="sh-sr-due-list"></div>
+            </div>
+
+            <!-- Chọn ngày đầy đủ -->
+            <div class="todo-date-bar" style="margin-bottom:7px;">
+              <div class="todo-date-nav">
+                <button type="button" class="todo-nav-btn" title="Ngày trước" onclick="shiftWritingDate(-1)">‹</button>
+                <input type="date" id="wrDatePicker" onchange="onWritingDateFilterChange()" />
+                <button type="button" class="todo-nav-btn" title="Ngày sau" onclick="shiftWritingDate(1)">›</button>
+                <button type="button" id="wrTodayBtn" class="todo-today-btn" onclick="jumpWritingToToday()">Hôm nay</button>
+              </div>
+            </div>
+
+            <div class="sh-date-filter-row" style="margin-bottom:7px;">
+              <div class="todo-filter-chips" style="flex-wrap:wrap;gap:4px;">
+                <button type="button" id="wrFilterAllBtn" class="todo-filter-chip active" style="padding:4px 8px;font-size:11px;" onclick="setWritingListFilter('all')">Tất cả</button>
+                <button type="button" id="wrFilterT1Btn" class="todo-filter-chip" style="padding:4px 8px;font-size:11px;" onclick="setWritingListFilter('task1')">Task 1</button>
+                <button type="button" id="wrFilterT2Btn" class="todo-filter-chip" style="padding:4px 8px;font-size:11px;" onclick="setWritingListFilter('task2')">Task 2</button>
+                <button type="button" id="wrFilterDueBtn" class="todo-filter-chip" style="padding:4px 8px;font-size:11px;" onclick="setWritingListFilter('due')">🔁 Ôn lại</button>
+                <button type="button" id="wrFilterDateBtn" class="todo-filter-chip" style="padding:4px 8px;font-size:11px;" onclick="setWritingListFilter('date')">Ngày</button>
+              </div>
+              <span id="wrListCountPill" class="notebook-count-pill">0 bài</span>
+            </div>
+
+            <div id="wrRecentDatesBar" class="sh-recent-dates"></div>
+
+            <input
+              type="text"
+              id="wrSearchInput"
+              placeholder="🔍 Tìm đề bài, chủ đề..."
+              oninput="renderWritingSidebar()"
+              style="margin-bottom:8px;padding:7px 9px;font-size:12.5px;"
+            />
+
+            <div id="wrItemsList" class="wr-list-wrap"></div>
+          </div>
+        </div>
+
+        <!-- Cột phải: 2 ô Đề bài & Viết bài + Khung Bài chuẩn / Lịch sử viết lại / Lịch ôn -->
+        <div class="wr-col-right">
+          <div class="card">
+            <!-- Thanh thông tin gọn 1 dòng: Task 1/2 + Ngày + Tiêu đề + Xóa -->
+            <div class="wr-top-strip">
+              <div class="wr-task-switch">
+                <button type="button" id="wrTaskBtn1" class="wr-task-sw-btn active" onclick="setActiveWritingTaskType('task1')">📊 Task 1</button>
+                <button type="button" id="wrTaskBtn2" class="wr-task-sw-btn" onclick="setActiveWritingTaskType('task2')">📝 Task 2</button>
+              </div>
+              <input type="date" id="wrItemDateInput" title="Ngày học đề này" onchange="onWritingMetaChanged()" />
+              <input
+                type="text"
+                id="wrItemTitleInput"
+                placeholder="Tên đề ngắn gọn (VD: Map Brindell, Opinion AI...)"
+                oninput="onWritingMetaChanged()"
+              />
+              <button type="button" class="btn-icon" style="padding:6px 9px;color:#c62828;" title="Xóa đề Writing này" onclick="deleteActiveWritingItem()">🗑️</button>
+            </div>
+
+            <!-- 2 Ô CHÍNH: Ô 1 ĐỀ BÀI | Ô 2 VIẾT BÀI WRITING -->
+            <div class="wr-split-grid">
+              <!-- Ô 1: ĐỀ BÀI (+ ĐÍNH ẢNH CHO TASK 1) -->
+              <div class="wr-box prompt-box">
+                <div class="wr-box-head">
+                  <span class="wr-box-lbl">📋 Ô 1: Đề bài (<span id="wrPromptTaskLbl">Task 1</span>)</span>
+                  <span id="wrAttemptSummaryBadge" class="sh-part-badge">✍️ 0 lần nộp</span>
+                </div>
+
+                <textarea
+                  id="wrPromptInput"
+                  class="wr-prompt-textarea"
+                  placeholder="Dán đề bài IELTS Writing vào đây..."
+                  oninput="onWritingPromptChanged()"
+                ></textarea>
+
+                <!-- Khu vực đính ảnh dành cho Task 1 -->
+                <div id="wrTask1ImgSection" class="wr-img-section">
+                  <div
+                    id="wrImgDropZone"
+                    class="wr-img-drop"
+                    onclick="document.getElementById('wrImgFileInput').click()"
+                    ondragover="event.preventDefault(); this.classList.add('dragover');"
+                    ondragleave="this.classList.remove('dragover');"
+                    ondrop="handleWritingImageDrop(event)"
+                  >
+                    🖼️ Đính ảnh biểu đồ / bản đồ Task 1 (Chọn ảnh, kéo thả hoặc <b>Ctrl+V</b> dán ảnh)
+                  </div>
+                  <input type="file" id="wrImgFileInput" accept="image/*" onchange="handleWritingImagePicked(event)" />
+
+                  <div id="wrImgPreviewWrap" class="wr-img-preview-wrap">
+                    <img id="wrImgPreview" class="wr-img-preview" src="" alt="Hình đề Task 1" title="Bấm để phóng to ảnh" onclick="openWritingImageLightbox()" />
+                    <div class="wr-img-bar">
+                      <span>🔍 Bấm vào ảnh để phóng to</span>
+                      <div style="display:flex;gap:6px;">
+                        <button type="button" class="btn-link-tag" style="padding:0;font-size:11px;" onclick="document.getElementById('wrImgFileInput').click()">🔄 Đổi ảnh</button>
+                        <button type="button" class="btn-link-tag" style="padding:0;font-size:11px;color:#c62828;" onclick="removeActiveWritingImage()">✕ Xóa</button>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Ô 2: VIẾT BÀI WRITING (BẤM ENTER LÀ NỘP) -->
+              <div class="wr-box">
+                <div class="wr-box-head">
+                  <span id="wrEditorHeading" class="wr-box-lbl">✍️ Ô 2: Bài viết của bạn (Lần #1)</span>
+                  <div style="display:flex;align-items:center;gap:5px;flex-wrap:wrap;">
+                    <span id="wrWordCountBadge" class="wr-word-badge">0 / 150 từ</span>
+                    <button type="button" id="wrEnterModeBtn" class="dict-toggle-pill active" style="padding:3px 8px;font-size:10.5px;" title="Đổi hành vi phím Enter: Nộp bài (Shift+Enter xuống dòng) hoặc Xuống dòng (Ctrl+Enter nộp)" onclick="toggleWritingEnterSubmitMode()">⏎ Enter: Nộp</button>
+                  </div>
+                </div>
+
+                <textarea
+                  id="wrEssayInput"
+                  class="wr-essay-textarea"
+                  placeholder="Viết bài IELTS Writing của bạn vào đây...&#10;(Nhấn Enter để nộp bài • Shift+Enter để xuống dòng tạo đoạn mới)"
+                  oninput="onWritingDraftInput()"
+                  onkeydown="handleWritingEssayKeydown(event)"
+                ></textarea>
+
+                <div class="wr-editor-foot">
+                  <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
+                    <button type="button" id="btnWrSubmit" class="dict-btn dict-btn-check" style="padding:8px 14px;" onclick="this.blur(); submitWritingAttempt();">
+                      ✓ Nộp bài<kbd class="fc-kbd">Enter</kbd>
+                    </button>
+                    <button type="button" class="dict-btn dict-btn-ghost" style="padding:8px 11px;" title="Bắt đầu viết lại đề này lần mới (các lần trước vẫn lưu đủ)" onclick="this.blur(); startNewWritingAttempt();">
+                      🔄 Viết lại lần mới
+                    </button>
+                  </div>
+                  <span id="wrEnterHintText" style="font-size:11px;font-weight:700;color:#8d6374;">Shift+Enter: Xuống dòng</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Khung dưới gọn gàng với 3 tab con: Bài chuẩn | Lịch sử các lần viết | Lịch ôn lại -->
+          <div class="card">
+            <div class="wr-lower-bar">
+              <div class="dict-mode-tabs">
+                <button type="button" id="wrSubBtnModel" class="dict-mode-btn active" onclick="switchWritingLowerTab('model')">⭐ Bài Writing chuẩn</button>
+                <button type="button" id="wrSubBtnHistory" class="dict-mode-btn" onclick="switchWritingLowerTab('history')">📜 Các lần viết (<span id="wrHistTabCount">0</span>)</button>
+                <button type="button" id="wrSubBtnReview" class="dict-mode-btn" onclick="switchWritingLowerTab('review')">🔁 Lịch ôn lại (<span id="wrSrTabProg">0/5</span>)</button>
+              </div>
+              <div id="wrModelQuickTools" style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
+                <button type="button" id="btnWrToggleMaskModel" class="btn-mini btn-mini-soft" style="padding:5px 9px;font-size:11px;" onclick="toggleWritingModelVisibility()">🙈 Ẩn khi đang viết</button>
+                <button type="button" id="btnWrToggleCompare" class="btn-mini btn-mini-soft" style="padding:5px 9px;font-size:11px;display:none;" onclick="toggleWritingCompareMode()">🔀 So sánh bài vừa nộp</button>
+                <button type="button" id="btnWrEditModel" class="btn-mini btn-mini-primary" style="padding:5px 9px;font-size:11px;" onclick="toggleWritingModelEdit()">✏️ Lưu / Sửa bài chuẩn</button>
+              </div>
+            </div>
+
+            <!-- Tab con 1: Bài Writing chuẩn (Bài mẫu) -->
+            <div id="wrLowerModelView">
+              <div id="wrModelReadWrap"></div>
+              <div id="wrModelEditWrap" style="display:none;">
+                <label style="font-size:12px;">⭐ Dán bài Writing chuẩn (bài mẫu Band 7.5–9.0) để đối chiếu &amp; ôn lại:</label>
+                <textarea
+                  id="wrModelTextarea"
+                  style="min-height:175px;font-size:13.5px;line-height:1.6;margin-bottom:7px;"
+                  placeholder="Dán bài Writing mẫu chuẩn vào đây..."
+                ></textarea>
+                <input
+                  type="text"
+                  id="wrModelNoteInput"
+                  placeholder="Ghi chú ngắn dàn ý / collocations ăn điểm (tùy chọn)..."
+                  style="margin-bottom:8px;"
+                />
+                <div style="display:flex;gap:7px;">
+                  <button type="button" class="btn-mini btn-mini-primary" onclick="saveWritingModelEssay()">💾 Lưu bài chuẩn</button>
+                  <button type="button" class="btn-mini btn-mini-soft" onclick="toggleWritingModelEdit(false)">Hủy</button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Tab con 2: Lịch sử các lần viết lại -->
+            <div id="wrLowerHistoryView" style="display:none;">
+              <div id="wrAttemptsList" class="wr-attempts-list"></div>
+            </div>
+
+            <!-- Tab con 3: Lịch ôn tập Spaced Repetition 5 mốc -->
+            <div id="wrLowerReviewView" style="display:none;">
+              <div id="wrActiveSrPanel" class="sh-sr-panel" style="margin-top:0;">
+                <div class="sh-sr-panel-head">
+                  <span id="wrActiveSrTitle" class="sh-sr-panel-title">🔁 Lịch ôn Spaced Repetition (0/5)</span>
+                  <div class="sh-sr-panel-actions">
+                    <button type="button" id="btnWrSrTickDue" class="btn-sr-quick-done" style="display:none;padding:4px 9px;font-size:10.5px;" onclick="tickCurrentWritingDueStep()">✓ Xong mốc đến hạn</button>
+                    <button type="button" class="btn-mini btn-mini-soft" style="padding:4px 8px;font-size:10.5px;" onclick="recalcCurrentWritingSrSchedule()">🔄 Tính lại</button>
+                    <button type="button" class="btn-mini btn-mini-soft" style="padding:4px 8px;font-size:10.5px;" onclick="pushCurrentWritingToGlobalSr()">📤 Tab Ôn tập</button>
+                  </div>
+                </div>
+                <div id="wrActiveSrStepsGrid" class="sr-steps-grid"></div>
+                <div class="sh-sr-footer-hint">
+                  <span id="wrActiveSrHint">✨ Mỗi lần nộp bài viết lại sẽ tự động tick mốc ôn đến hạn hôm nay!</span>
+                  <span id="wrActiveSrCycleTag" style="color:#ad1457;font-weight:800;">+1, +4, +11, +25, +55 ngày</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
 
   </div>
 
@@ -11837,6 +12663,30 @@
   >🔍 Tra</button>
 
   <div id="rdLookupPopover" class="rd-lookup-popover" role="dialog" aria-label="Tra từ vựng theo ngữ cảnh"></div>
+
+  <!-- Đồng hồ Pomodoro nhỏ nổi bên góc khi đang học ở các tab khác -->
+  <div id="pomoCornerWidget" class="pomo-corner-widget" role="status" aria-live="polite">
+    <div class="pomo-corner-main" title="Bấm để quay lại tab Pomodoro" onclick="jumpToPomoFromCorner()">
+      <span class="pomo-corner-dot"></span>
+      <div class="pomo-corner-info">
+        <span id="pomoCornerTime" class="pomo-corner-time">50:00</span>
+        <span id="pomoCornerSub" class="pomo-corner-sub">📚 Đang học</span>
+      </div>
+    </div>
+    <div class="pomo-corner-acts">
+      <button type="button" id="pomoCornerPauseBtn" class="pomo-corner-btn pomo-corner-pause-btn" title="Tạm dừng / Tiếp tục" onclick="togglePauseFromCorner(event)">⏸</button>
+      <button type="button" id="pomoCornerCollapseBtn" class="pomo-corner-btn mini-toggle" title="Thu gọn / Mở rộng" onclick="togglePomoCornerCollapse(event)">↘</button>
+    </div>
+    <div class="pomo-corner-prog">
+      <div id="pomoCornerProgFill" class="pomo-corner-prog-fill"></div>
+    </div>
+  </div>
+
+  <!-- Lightbox phóng to ảnh đề IELTS Writing Task 1 -->
+  <div id="wrImgLightbox" class="wr-lightbox-backdrop" onclick="closeWritingImageLightbox()">
+    <button type="button" class="wr-lightbox-close" title="Đóng" onclick="closeWritingImageLightbox()">✕</button>
+    <img id="wrImgLightboxSrc" class="wr-lightbox-img" src="" alt="Phóng to hình đề Task 1" onclick="event.stopPropagation()" />
+  </div>
 
   <audio id="customAudioPlayer" preload="auto"></audio>
 
@@ -26222,6 +27072,7 @@
       initDictationModule();
       initShadowingModule();
       initReadingModule();
+      initWritingModule();
       document.getElementById('pomoNotesDatePicker').value = getLocalTodayIso();
       renderPomoNotesList();
       updatePomoElapsedStrip(0);
@@ -27252,7 +28103,10 @@
       setMoodComposerValue('quick', '✨ Rất tập trung', true);
     }
 
+    let currentActiveTabName = 'profile';
+
     function switchTab(tabName) {
+      currentActiveTabName = tabName;
       closeBottomSheet();
       if (typeof closeReadingLookupUI === 'function') closeReadingLookupUI();
       if (tabName !== 'vocab') stopAllVocabGames();
@@ -27266,6 +28120,7 @@
         dictation: 'tabBtnDictation',
         shadowing: 'tabBtnShadowing',
         reading: 'tabBtnReading',
+        writing: 'tabBtnWriting',
         vocab: 'tabBtnVocab',
         garden: 'tabBtnGarden',
         todo: 'tabBtnTodo',
@@ -27282,6 +28137,7 @@
         dictation: 'panelDictation',
         shadowing: 'panelShadowing',
         reading: 'panelReading',
+        writing: 'panelWriting',
         vocab: 'panelVocab',
         garden: 'panelGarden',
         todo: 'panelTodo',
@@ -27366,7 +28222,11 @@
             if (ta) ta.focus();
           }, 70);
         }
+      } else if (tabName === 'writing') {
+        renderWritingSidebar();
+        renderActiveWritingWorkspace();
       }
+      if (typeof updatePomoCornerWidget === 'function') updatePomoCornerWidget();
     }
 
     function loadInitial() {
@@ -29605,6 +30465,7 @@
         }
       }
       updateProfileLiveStats();
+      if (typeof updatePomoCornerWidget === 'function') updatePomoCornerWidget();
     }
 
     function togglePause(skipTodoSync) {
@@ -29639,6 +30500,7 @@
       }
       updatePomoElapsedStrip(getElapsedSeconds());
       updateProfileLiveStats();
+      if (typeof updatePomoCornerWidget === 'function') updatePomoCornerWidget();
 
       // Đồng bộ trạng thái tạm dừng / tiếp tục với đồng hồ đầu việc To-Do (nếu đang chạy)
       if (!skipTodoSync && mode === 'study' && activeTodoTimer) {
@@ -29694,6 +30556,7 @@
       updatePomoElapsedStrip(0);
       refreshIdleTimerLabels();
       updateProfileLiveStats();
+      if (typeof updatePomoCornerWidget === 'function') updatePomoCornerWidget();
     }
 
     function setControlState(running) {
@@ -35830,6 +36693,1168 @@
         checkAndShowReadingSelectionBtn();
       }
     }, { passive: true });
+
+    // =========================================================================
+    // CHIẾC ĐỒNG HỒ POMODORO NHỎ BÊN GÓC KHI ĐANG HỌC Ở MỤC KHÁC
+    // =========================================================================
+    let pomoCornerCollapsed = false;
+
+    function updatePomoCornerWidget() {
+      const box = document.getElementById('pomoCornerWidget');
+      if (!box) return;
+
+      // Chỉ hiện khi đồng hồ Pomodoro đang chạy/tạm dừng VÀ đang ở mục khác (không phải tab Pomo)
+      const shouldShow = !!isRunning && currentActiveTabName !== 'pomo';
+      if (!shouldShow) {
+        box.classList.remove('show');
+        return;
+      }
+
+      const elapsedSec = getElapsedSeconds();
+      const targetSec = studyTargetMinutes * 60;
+      const breakSec = breakTargetMinutes * 60;
+
+      let timeText = '00:00';
+      let pct = 0;
+      let subText = '';
+
+      if (mode === 'study') {
+        const subjSel = document.getElementById('subjectSelect');
+        const subjName = (subjSel && subjSel.value) ? subjSel.value : 'Đang học';
+        if (elapsedSec < targetSec) {
+          timeText = formatMMSS(targetSec - elapsedSec);
+          pct = Math.min(100, (elapsedSec / Math.max(1, targetSec)) * 100);
+          subText = isPaused ? ('⏸ Tạm dừng • ' + subjName) : ('📚 ' + subjName);
+        } else {
+          timeText = '00:00';
+          pct = 100;
+          subText = '📌 Hoàn thành ' + studyTargetMinutes + 'p';
+        }
+      } else if (mode === 'break') {
+        const rem = Math.max(0, breakSec - elapsedSec);
+        timeText = formatMMSS(rem);
+        pct = Math.min(100, (elapsedSec / Math.max(1, breakSec)) * 100);
+        subText = isPaused ? '⏸ Tạm dừng nghỉ' : '☕ Đang nghỉ giải lao';
+      }
+
+      const timeEl = document.getElementById('pomoCornerTime');
+      const subEl = document.getElementById('pomoCornerSub');
+      const fillEl = document.getElementById('pomoCornerProgFill');
+      const pauseBtn = document.getElementById('pomoCornerPauseBtn');
+      const colBtn = document.getElementById('pomoCornerCollapseBtn');
+
+      if (timeEl) timeEl.textContent = timeText;
+      if (subEl) subEl.textContent = subText;
+      if (fillEl) fillEl.style.width = pct.toFixed(1) + '%';
+      if (pauseBtn) {
+        pauseBtn.textContent = isPaused ? '▶' : '⏸';
+        pauseBtn.title = isPaused ? 'Tiếp tục đếm' : 'Tạm dừng';
+      }
+      if (colBtn) {
+        colBtn.textContent = pomoCornerCollapsed ? '↖' : '↘';
+        colBtn.title = pomoCornerCollapsed ? 'Mở rộng đồng hồ nhỏ' : 'Thu gọn thành viên nhỏ';
+      }
+
+      box.classList.toggle('breaking', mode === 'break' && !isPaused);
+      box.classList.toggle('paused', !!isPaused);
+      box.classList.toggle('overtime', mode === 'study' && hasReachedTarget && !isPaused);
+      box.classList.toggle('collapsed', !!pomoCornerCollapsed);
+      box.classList.add('show');
+    }
+
+    function togglePomoCornerCollapse(e) {
+      if (e && e.stopPropagation) e.stopPropagation();
+      pomoCornerCollapsed = !pomoCornerCollapsed;
+      updatePomoCornerWidget();
+    }
+
+    function togglePauseFromCorner(e) {
+      if (e && e.stopPropagation) e.stopPropagation();
+      if (isRunning) togglePause(false);
+    }
+
+    function jumpToPomoFromCorner() {
+      switchTab('pomo');
+    }
+
+    // =========================================================================
+    // TAB ÔN TẬP IELTS WRITING (TASK 1 + ẢNH • TASK 2 • 2 Ô • BÀI CHUẨN • VIẾT LẠI • ÔN TẬP)
+    // =========================================================================
+    const WRITING_ITEMS_STORAGE_KEY = 'ielts_writing_items_v1';
+    const WRITING_PREFS_STORAGE_KEY = 'ielts_writing_prefs_v1';
+
+    let writingItems = [];
+    let activeWritingId = null;
+    let writingListFilter = 'all'; // 'all' | 'task1' | 'task2' | 'due' | 'date'
+    let writingLowerTab = 'model'; // 'model' | 'history' | 'review'
+    let writingModelEditing = false;
+    let writingCompareMode = false;
+    let writingModelHidden = false;
+    let writingOpenAttemptIds = new Set();
+    let writingPrefs = {
+      enterToSubmit: true,
+      hideModelWhileWriting: false
+    };
+
+    function loadWritingPrefs() {
+      try {
+        const raw = localStorage.getItem(WRITING_PREFS_STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (parsed && typeof parsed === 'object') {
+            writingPrefs = Object.assign({ enterToSubmit: true, hideModelWhileWriting: false }, parsed);
+          }
+        }
+      } catch (e) {}
+      writingModelHidden = !!writingPrefs.hideModelWhileWriting;
+    }
+
+    function saveWritingPrefs() {
+      try {
+        localStorage.setItem(WRITING_PREFS_STORAGE_KEY, JSON.stringify(writingPrefs));
+      } catch (e) {}
+    }
+
+    function loadWritingItems() {
+      try {
+        const raw = localStorage.getItem(WRITING_ITEMS_STORAGE_KEY);
+        if (!raw) return [];
+        const arr = JSON.parse(raw);
+        return Array.isArray(arr) ? arr : [];
+      } catch (e) {
+        return [];
+      }
+    }
+
+    function saveWritingItems() {
+      try {
+        localStorage.setItem(WRITING_ITEMS_STORAGE_KEY, JSON.stringify(writingItems));
+        return true;
+      } catch (e) {
+        showNotice('⚠️ Bộ nhớ trình duyệt sắp đầy do ảnh quá lớn. Hãy xóa bớt ảnh cũ không dùng nhé!', 'warning');
+        return false;
+      }
+    }
+
+    function buildWritingSrObject(baseDateIso) {
+      const base = baseDateIso || getLocalTodayIso();
+      const ivs = (typeof loadSpacedIntervals === 'function') ? loadSpacedIntervals() : [1, 4, 11, 25, 55];
+      return {
+        reviewDates: ivs.map(function(days) { return offsetIsoDate(base, days); }),
+        completed: [false, false, false, false, false]
+      };
+    }
+
+    function ensureWritingItemSr(item) {
+      if (!item) return null;
+      const base = item.dateIso || getLocalTodayIso();
+      if (!item.sr || !Array.isArray(item.sr.reviewDates) || item.sr.reviewDates.length !== 5) {
+        item.sr = buildWritingSrObject(base);
+      }
+      if (!Array.isArray(item.sr.completed) || item.sr.completed.length !== 5) {
+        const prev = Array.isArray(item.sr.completed) ? item.sr.completed : [];
+        item.sr.completed = [0, 1, 2, 3, 4].map(function(i) { return !!prev[i]; });
+      }
+      return item.sr;
+    }
+
+    function getWritingDueInfo(item) {
+      const sr = ensureWritingItemSr(item);
+      const todayIso = getLocalTodayIso();
+      let doneCount = 0;
+      let firstDueIdx = -1;
+      let isOverdue = false;
+      for (let i = 0; i < 5; i++) {
+        if (sr.completed[i]) {
+          doneCount++;
+        } else if (firstDueIdx === -1 && sr.reviewDates[i] <= todayIso) {
+          firstDueIdx = i;
+          isOverdue = sr.reviewDates[i] < todayIso;
+        }
+      }
+      return {
+        doneCount: doneCount,
+        allDone: doneCount === 5,
+        dueIdx: firstDueIdx,
+        isDue: firstDueIdx !== -1,
+        isOverdue: isOverdue,
+        dueDate: firstDueIdx !== -1 ? sr.reviewDates[firstDueIdx] : ''
+      };
+    }
+
+    function getActiveWritingItem() {
+      if (!activeWritingId) return null;
+      return writingItems.find(function(x) { return x.id === activeWritingId; }) || null;
+    }
+
+    function countWritingWords(text) {
+      const clean = String(text || '').trim();
+      if (!clean) return 0;
+      return clean.split(/\s+/).filter(Boolean).length;
+    }
+
+    function getWritingTargetWords(taskType) {
+      return taskType === 'task2' ? 250 : 150;
+    }
+
+    function formatWritingTimestamp(ts) {
+      const d = new Date(ts || Date.now());
+      return pad(d.getDate()) + '/' + pad(d.getMonth() + 1) + '/' + d.getFullYear() + ' ' + pad(d.getHours()) + ':' + pad(d.getMinutes());
+    }
+
+    function formatWritingDurationShort(sec) {
+      const s = Math.max(0, Math.round(Number(sec) || 0));
+      if (s < 60) return s + 's';
+      const m = Math.floor(s / 60);
+      const r = s % 60;
+      return r > 0 ? (m + 'p' + pad(r) + 's') : (m + ' phút');
+    }
+
+    function initWritingModule() {
+      loadWritingPrefs();
+      writingItems = loadWritingItems();
+      const dp = document.getElementById('wrDatePicker');
+      if (dp && !dp.value) dp.value = getLocalTodayIso();
+
+      if (writingItems.length === 0) {
+        const first = makeBlankWritingItem('task1', getLocalTodayIso());
+        writingItems.push(first);
+        activeWritingId = first.id;
+        saveWritingItems();
+      } else {
+        writingItems.forEach(function(it) {
+          ensureWritingItemSr(it);
+          if (!Array.isArray(it.attempts)) it.attempts = [];
+        });
+        writingItems.sort(function(a, b) { return (b.updatedAt || 0) - (a.updatedAt || 0); });
+        activeWritingId = writingItems[0].id;
+      }
+
+      syncWritingEnterButtonUI();
+      renderWritingSidebar();
+      renderActiveWritingWorkspace();
+    }
+
+    function makeBlankWritingItem(taskType, dateIso) {
+      const d = dateIso || getLocalTodayIso();
+      const t = taskType === 'task2' ? 'task2' : 'task1';
+      return {
+        id: 'wr_' + Date.now() + '_' + Math.floor(Math.random() * 10000),
+        taskType: t,
+        title: '',
+        dateIso: d,
+        promptText: '',
+        promptImage: '',
+        modelEssay: '',
+        modelNote: '',
+        draftText: '',
+        draftStartedAt: 0,
+        attempts: [],
+        sr: buildWritingSrObject(d),
+        createdAt: Date.now(),
+        updatedAt: Date.now()
+      };
+    }
+
+    function createNewWritingItem(taskType) {
+      const dp = document.getElementById('wrDatePicker');
+      const useDate = (writingListFilter === 'date' && dp && dp.value) ? dp.value : getLocalTodayIso();
+      const item = makeBlankWritingItem(taskType || 'task1', useDate);
+      writingItems.unshift(item);
+      activeWritingId = item.id;
+      writingModelEditing = false;
+      writingCompareMode = false;
+      writingModelHidden = !!writingPrefs.hideModelWhileWriting;
+      saveWritingItems();
+      renderWritingSidebar();
+      renderActiveWritingWorkspace();
+      setTimeout(function() {
+        const pEl = document.getElementById('wrPromptInput');
+        if (pEl) pEl.focus();
+      }, 40);
+      showNotice('✨ Đã tạo đề IELTS Writing ' + (item.taskType === 'task2' ? 'Task 2' : 'Task 1') + ' mới!', 'success');
+    }
+
+    function selectWritingItem(id) {
+      const found = writingItems.find(function(x) { return x.id === id; });
+      if (!found) return;
+      activeWritingId = found.id;
+      writingModelEditing = false;
+      writingCompareMode = false;
+      writingModelHidden = !!writingPrefs.hideModelWhileWriting;
+      renderWritingSidebar();
+      renderActiveWritingWorkspace();
+    }
+
+    function deleteActiveWritingItem() {
+      const item = getActiveWritingItem();
+      if (!item) return;
+      const label = (item.title || '').trim() || (item.taskType === 'task2' ? 'Task 2' : 'Task 1');
+      if (!confirm('Xóa đề Writing "' + label + '" cùng toàn bộ lịch sử viết lại?')) return;
+      writingItems = writingItems.filter(function(x) { return x.id !== item.id; });
+      if (writingItems.length === 0) {
+        const blank = makeBlankWritingItem('task1', getLocalTodayIso());
+        writingItems.push(blank);
+      }
+      activeWritingId = writingItems[0].id;
+      saveWritingItems();
+      renderWritingSidebar();
+      renderActiveWritingWorkspace();
+      showNotice('🗑️ Đã xóa đề Writing.', 'warning');
+    }
+
+    function setWritingListFilter(modeName) {
+      writingListFilter = modeName;
+      ['all', 'task1', 'task2', 'due', 'date'].forEach(function(k) {
+        const idMap = {
+          all: 'wrFilterAllBtn',
+          task1: 'wrFilterT1Btn',
+          task2: 'wrFilterT2Btn',
+          due: 'wrFilterDueBtn',
+          date: 'wrFilterDateBtn'
+        };
+        const btn = document.getElementById(idMap[k]);
+        if (btn) btn.classList.toggle('active', k === modeName);
+      });
+      renderWritingSidebar();
+    }
+
+    function onWritingDateFilterChange() {
+      writingListFilter = 'date';
+      setWritingListFilter('date');
+    }
+
+    function shiftWritingDate(delta) {
+      const dp = document.getElementById('wrDatePicker');
+      const cur = (dp && dp.value) ? dp.value : getLocalTodayIso();
+      const next = offsetIsoDate(cur, delta);
+      if (dp) dp.value = next;
+      setWritingListFilter('date');
+    }
+
+    function jumpWritingToToday() {
+      const dp = document.getElementById('wrDatePicker');
+      if (dp) dp.value = getLocalTodayIso();
+      setWritingListFilter('date');
+    }
+
+    function pickWritingRecentDate(iso) {
+      const dp = document.getElementById('wrDatePicker');
+      if (dp) dp.value = iso;
+      setWritingListFilter('date');
+    }
+
+    function updateWritingTabBadge() {
+      const dueCount = writingItems.filter(function(it) { return getWritingDueInfo(it).isDue; }).length;
+      const badge = document.getElementById('wrTabBadge');
+      if (badge) {
+        badge.textContent = dueCount > 99 ? '99+' : String(dueCount);
+        badge.classList.toggle('show', dueCount > 0);
+      }
+    }
+
+    function renderWritingSidebar() {
+      updateWritingTabBadge();
+      const todayIso = getLocalTodayIso();
+      const dp = document.getElementById('wrDatePicker');
+      const selectedIso = (dp && dp.value) ? dp.value : todayIso;
+      const todayBtn = document.getElementById('wrTodayBtn');
+      if (todayBtn) todayBtn.style.display = (selectedIso !== todayIso) ? 'inline-block' : 'none';
+
+      // 1. Mục ôn lại Writing hôm nay
+      const dueBox = document.getElementById('wrSrDueBox');
+      const dueTitle = document.getElementById('wrSrDueTitle');
+      const duePill = document.getElementById('wrSrDueCountPill');
+      const dueList = document.getElementById('wrSrDueList');
+      const dueItems = writingItems.map(function(it) {
+        return { item: it, info: getWritingDueInfo(it) };
+      }).filter(function(x) { return x.info.isDue; });
+
+      if (dueBox && dueTitle && duePill && dueList) {
+        duePill.textContent = dueItems.length + ' bài';
+        dueBox.classList.toggle('all-clear', dueItems.length === 0);
+        if (dueItems.length === 0) {
+          dueTitle.textContent = '✅ Mục ôn lại Writing: Hôm nay xong sạch!';
+          dueList.innerHTML = '';
+        } else {
+          dueTitle.textContent = '🔁 Cần ôn lại Writing hôm nay';
+          let dHtml = '';
+          dueItems.forEach(function(pair) {
+            const it = pair.item;
+            const inf = pair.info;
+            const title = (it.title || '').trim() || (it.promptText || '').trim().slice(0, 48) || (it.taskType === 'task2' ? 'Đề Task 2' : 'Đề Task 1');
+            const statusTxt = inf.isOverdue
+              ? ('Quá hạn Lần ' + (inf.dueIdx + 1) + ' (' + formatShortDDMM(inf.dueDate) + ')')
+              : ('Đến hạn hôm nay • Lần ' + (inf.dueIdx + 1));
+            dHtml +=
+              '<div class="sh-sr-due-row' + (!inf.isOverdue ? ' due-today' : '') + '" onclick="selectWritingItem(\'' + escapeJs(it.id) + '\')">' +
+                '<div class="sh-sr-due-row-info">' +
+                  '<div class="sh-sr-due-row-q">' + (it.taskType === 'task2' ? '[T2] ' : '[T1] ') + escapeHtml(title) + '</div>' +
+                  '<div class="sh-sr-due-row-sub">' + escapeHtml(statusTxt) + ' • Đã viết ' + (it.attempts || []).length + ' lần</div>' +
+                '</div>' +
+                '<button type="button" class="btn-sr-quick-done" style="padding:4px 8px;font-size:10px;" onclick="event.stopPropagation(); selectWritingItem(\'' + escapeJs(it.id) + '\'); startNewWritingAttempt();">✍️ Viết lại</button>' +
+              '</div>';
+          });
+          dueList.innerHTML = dHtml;
+        }
+      }
+
+      // 2. Recent date chips
+      const recentBar = document.getElementById('wrRecentDatesBar');
+      if (recentBar) {
+        const dateCounts = {};
+        writingItems.forEach(function(it) {
+          const d = it.dateIso || todayIso;
+          dateCounts[d] = (dateCounts[d] || 0) + 1;
+        });
+        const uniqueDates = Object.keys(dateCounts).sort(function(a, b) { return b.localeCompare(a); }).slice(0, 5);
+        let chipsHtml = '';
+        uniqueDates.forEach(function(d) {
+          const isAct = (writingListFilter === 'date' && d === selectedIso);
+          const lbl = (d === todayIso ? 'Hôm nay' : formatShortDDMM(d)) + ' (' + dateCounts[d] + ')';
+          chipsHtml += '<button type="button" class="sh-date-chip' + (isAct ? ' active' : '') + '" onclick="pickWritingRecentDate(\'' + escapeJs(d) + '\')">' + escapeHtml(lbl) + '</button>';
+        });
+        recentBar.innerHTML = chipsHtml;
+      }
+
+      // 3. Lọc danh sách
+      const q = String((document.getElementById('wrSearchInput') && document.getElementById('wrSearchInput').value) || '').trim().toLowerCase();
+      const filtered = writingItems.filter(function(it) {
+        if (writingListFilter === 'task1' && it.taskType !== 'task1') return false;
+        if (writingListFilter === 'task2' && it.taskType !== 'task2') return false;
+        if (writingListFilter === 'due' && !getWritingDueInfo(it).isDue) return false;
+        if (writingListFilter === 'date' && (it.dateIso || todayIso) !== selectedIso) return false;
+        if (q) {
+          const hay = [it.title, it.promptText, it.modelEssay, it.modelNote, formatFullDDMMYYYY(it.dateIso)].join(' ').toLowerCase();
+          if (hay.indexOf(q) === -1) return false;
+        }
+        return true;
+      });
+
+      const cntPill = document.getElementById('wrListCountPill');
+      if (cntPill) cntPill.textContent = filtered.length + ' bài';
+
+      const listEl = document.getElementById('wrItemsList');
+      if (!listEl) return;
+      if (filtered.length === 0) {
+        listEl.innerHTML =
+          '<div style="text-align:center;color:#9e6b7f;font-size:12px;padding:14px 8px;border:1px dashed #f2c8da;border-radius:11px;">' +
+            'Chưa có đề Writing nào khớp bộ lọc.<br/>Bấm <b>＋ T1</b> hoặc <b>＋ T2</b> để thêm đề mới!' +
+          '</div>';
+        return;
+      }
+
+      let htmlOut = '';
+      filtered.forEach(function(it) {
+        const isAct = it.id === activeWritingId;
+        const isT2 = it.taskType === 'task2';
+        const dueInf = getWritingDueInfo(it);
+        const title = (it.title || '').trim() || (it.promptText || '').trim().slice(0, 58) || (isT2 ? '(Đề Task 2 chưa đặt tên)' : '(Đề Task 1 chưa đặt tên)');
+        const attLen = Array.isArray(it.attempts) ? it.attempts.length : 0;
+        const hasModel = !!String(it.modelEssay || '').trim();
+        const srBadge = dueInf.allDone
+          ? '<span class="sh-sr-mini-badge done">✓ 5/5</span>'
+          : (dueInf.isDue
+              ? '<span class="sh-sr-mini-badge ' + (dueInf.isOverdue ? 'overdue' : 'today') + '">' + (dueInf.isOverdue ? 'Quá hạn' : 'Ôn hôm nay') + '</span>'
+              : '<span class="sh-sr-mini-badge">SR ' + dueInf.doneCount + '/5</span>');
+
+        htmlOut +=
+          '<div class="wr-list-item' + (isT2 ? ' is-t2' : '') + (isAct ? ' active' : '') + '" onclick="selectWritingItem(\'' + escapeJs(it.id) + '\')">' +
+            '<div class="wr-list-head">' +
+              '<span class="wr-task-tag' + (isT2 ? ' t2' : '') + '">' + (isT2 ? 'Task 2' : 'Task 1') + (it.promptImage ? ' 🖼️' : '') + '</span>' +
+              srBadge +
+            '</div>' +
+            '<div class="wr-list-title">' + escapeHtml(title) + '</div>' +
+            '<div class="wr-list-meta">' +
+              '<span>📅 ' + escapeHtml(formatShortDDMM(it.dateIso || todayIso)) + '</span>' +
+              '<span>✍️ ' + attLen + ' lần</span>' +
+              (hasModel ? '<span style="color:#2e7d32;">⭐ Có bài chuẩn</span>' : '') +
+            '</div>' +
+          '</div>';
+      });
+      listEl.innerHTML = htmlOut;
+    }
+
+    function renderActiveWritingWorkspace() {
+      const item = getActiveWritingItem();
+      if (!item) return;
+
+      const isT2 = item.taskType === 'task2';
+      const t1Btn = document.getElementById('wrTaskBtn1');
+      const t2Btn = document.getElementById('wrTaskBtn2');
+      if (t1Btn) t1Btn.classList.toggle('active', !isT2);
+      if (t2Btn) t2Btn.classList.toggle('active', isT2);
+
+      const dateInp = document.getElementById('wrItemDateInput');
+      const titleInp = document.getElementById('wrItemTitleInput');
+      const promptInp = document.getElementById('wrPromptInput');
+      const essayInp = document.getElementById('wrEssayInput');
+      const promptLbl = document.getElementById('wrPromptTaskLbl');
+      const attBadge = document.getElementById('wrAttemptSummaryBadge');
+      const edHeading = document.getElementById('wrEditorHeading');
+
+      if (dateInp) dateInp.value = item.dateIso || getLocalTodayIso();
+      if (titleInp && document.activeElement !== titleInp) titleInp.value = item.title || '';
+      if (promptInp && document.activeElement !== promptInp) promptInp.value = item.promptText || '';
+      if (essayInp && document.activeElement !== essayInp) essayInp.value = item.draftText || '';
+      if (promptLbl) promptLbl.textContent = isT2 ? 'Task 2' : 'Task 1';
+
+      const attCount = Array.isArray(item.attempts) ? item.attempts.length : 0;
+      if (attBadge) attBadge.textContent = '✍️ ' + attCount + ' lần nộp';
+      if (edHeading) {
+        edHeading.textContent = attCount > 0
+          ? ('✍️ Ô 2: Viết lại bài (Lần #' + (attCount + 1) + ')')
+          : '✍️ Ô 2: Bài viết của bạn (Lần #1)';
+      }
+
+      // Ảnh đính kèm chỉ hiện ở Task 1
+      const imgSec = document.getElementById('wrTask1ImgSection');
+      const imgDrop = document.getElementById('wrImgDropZone');
+      const imgWrap = document.getElementById('wrImgPreviewWrap');
+      const imgPrev = document.getElementById('wrImgPreview');
+      if (imgSec) imgSec.style.display = isT2 ? 'none' : 'flex';
+      if (!isT2 && imgDrop && imgWrap && imgPrev) {
+        const hasImg = !!item.promptImage;
+        imgDrop.style.display = hasImg ? 'none' : 'block';
+        imgWrap.classList.toggle('show', hasImg);
+        if (hasImg) imgPrev.src = item.promptImage;
+      }
+
+      updateWritingWordCountUI();
+      syncWritingEnterButtonUI();
+      renderWritingLowerArea();
+    }
+
+    function setActiveWritingTaskType(taskType) {
+      const item = getActiveWritingItem();
+      if (!item) return;
+      item.taskType = (taskType === 'task2') ? 'task2' : 'task1';
+      item.updatedAt = Date.now();
+      saveWritingItems();
+      renderWritingSidebar();
+      renderActiveWritingWorkspace();
+    }
+
+    function onWritingMetaChanged() {
+      const item = getActiveWritingItem();
+      if (!item) return;
+      const dateInp = document.getElementById('wrItemDateInput');
+      const titleInp = document.getElementById('wrItemTitleInput');
+      const oldDate = item.dateIso;
+      if (dateInp && dateInp.value) item.dateIso = dateInp.value;
+      if (titleInp) item.title = titleInp.value;
+      if (oldDate !== item.dateIso) {
+        const sr = ensureWritingItemSr(item);
+        const anyDone = sr.completed.some(Boolean);
+        if (!anyDone) item.sr = buildWritingSrObject(item.dateIso);
+      }
+      item.updatedAt = Date.now();
+      saveWritingItems();
+      renderWritingSidebar();
+      renderWritingSrPanel();
+    }
+
+    function onWritingPromptChanged() {
+      const item = getActiveWritingItem();
+      if (!item) return;
+      const pInp = document.getElementById('wrPromptInput');
+      item.promptText = pInp ? pInp.value : '';
+      item.updatedAt = Date.now();
+      saveWritingItems();
+      renderWritingSidebar();
+    }
+
+    function onWritingDraftInput() {
+      const item = getActiveWritingItem();
+      if (!item) return;
+      const eInp = document.getElementById('wrEssayInput');
+      const val = eInp ? eInp.value : '';
+      if (val.trim() && !item.draftStartedAt) {
+        item.draftStartedAt = Date.now();
+      }
+      item.draftText = val;
+      item.updatedAt = Date.now();
+      saveWritingItems();
+      updateWritingWordCountUI();
+    }
+
+    function updateWritingWordCountUI() {
+      const item = getActiveWritingItem();
+      const badge = document.getElementById('wrWordCountBadge');
+      const eInp = document.getElementById('wrEssayInput');
+      if (!item || !badge) return;
+      const words = countWritingWords(eInp ? eInp.value : item.draftText);
+      const target = getWritingTargetWords(item.taskType);
+      badge.textContent = words + ' / ' + target + ' từ';
+      badge.classList.toggle('met', words >= target);
+    }
+
+    function toggleWritingEnterSubmitMode() {
+      writingPrefs.enterToSubmit = !writingPrefs.enterToSubmit;
+      saveWritingPrefs();
+      syncWritingEnterButtonUI();
+    }
+
+    function syncWritingEnterButtonUI() {
+      const btn = document.getElementById('wrEnterModeBtn');
+      const hint = document.getElementById('wrEnterHintText');
+      if (btn) {
+        btn.classList.toggle('active', !!writingPrefs.enterToSubmit);
+        btn.textContent = writingPrefs.enterToSubmit ? '⏎ Enter: Nộp' : '⏎ Enter: Xuống dòng';
+      }
+      if (hint) {
+        hint.textContent = writingPrefs.enterToSubmit
+          ? 'Enter: Nộp bài • Shift+Enter: Xuống dòng'
+          : 'Ctrl+Enter: Nộp bài • Enter: Xuống dòng';
+      }
+    }
+
+    function handleWritingEssayKeydown(e) {
+      if (e.key !== 'Enter') return;
+      if (writingPrefs.enterToSubmit) {
+        // Mặc định theo yêu cầu: Bấm Enter là nộp bài, Shift+Enter để xuống dòng tạo đoạn mới
+        if (!e.shiftKey) {
+          e.preventDefault();
+          submitWritingAttempt();
+        }
+      } else {
+        if (e.ctrlKey || e.metaKey) {
+          e.preventDefault();
+          submitWritingAttempt();
+        }
+      }
+    }
+
+    function submitWritingAttempt() {
+      const item = getActiveWritingItem();
+      if (!item) return;
+      const eInp = document.getElementById('wrEssayInput');
+      const text = String(eInp ? eInp.value : item.draftText || '').trim();
+      if (!text) {
+        showNotice('Bạn chưa viết nội dung vào Ô 2 để nộp!', 'warning');
+        if (eInp) eInp.focus();
+        return;
+      }
+
+      if (!Array.isArray(item.attempts)) item.attempts = [];
+      const nextNum = item.attempts.length + 1;
+      const words = countWritingWords(text);
+      const nowMs = Date.now();
+      const durSec = item.draftStartedAt ? Math.max(1, Math.round((nowMs - item.draftStartedAt) / 1000)) : 0;
+
+      const attempt = {
+        id: 'att_' + nowMs + '_' + Math.floor(Math.random() * 1000),
+        num: nextNum,
+        dateIso: getLocalTodayIso(),
+        submittedAt: nowMs,
+        text: text,
+        wordCount: words,
+        durationSec: durSec
+      };
+      item.attempts.unshift(attempt);
+      item.draftStartedAt = 0;
+      item.updatedAt = nowMs;
+      writingOpenAttemptIds.add(attempt.id);
+
+      // Tự động tick mốc ôn tập Spaced Repetition nếu bài này đang đến hạn hôm nay
+      const dueInf = getWritingDueInfo(item);
+      let tickedSrMsg = '';
+      if (dueInf.isDue) {
+        const sr = ensureWritingItemSr(item);
+        sr.completed[dueInf.dueIdx] = true;
+        tickedSrMsg = ' • ✅ Tự tick ôn Lần ' + (dueInf.dueIdx + 1) + '!';
+      }
+
+      // Hiện bài mẫu sau khi nộp nếu có bài mẫu
+      const hasModel = !!String(item.modelEssay || '').trim();
+      if (hasModel) {
+        writingModelHidden = false;
+        writingCompareMode = true;
+        writingLowerTab = 'model';
+      } else {
+        writingLowerTab = 'history';
+      }
+
+      saveWritingItems();
+      renderWritingSidebar();
+      renderActiveWritingWorkspace();
+
+      showNotice(
+        '✅ Đã nộp Lần #' + nextNum + ' (' + words + ' từ' + (durSec >= 10 ? (' • ' + formatWritingDurationShort(durSec)) : '') + ')!' + tickedSrMsg,
+        'success'
+      );
+    }
+
+    function startNewWritingAttempt() {
+      const item = getActiveWritingItem();
+      if (!item) return;
+      const eInp = document.getElementById('wrEssayInput');
+      item.draftText = '';
+      item.draftStartedAt = 0;
+      if (eInp) eInp.value = '';
+      if (writingPrefs.hideModelWhileWriting) {
+        writingModelHidden = true;
+      }
+      writingCompareMode = false;
+      saveWritingItems();
+      renderActiveWritingWorkspace();
+      if (eInp) eInp.focus();
+      showNotice('✍️ Đã mở trang trắng cho lần viết mới — các lần trước vẫn được lưu đầy đủ!', 'success');
+    }
+
+    // Xử lý đính ảnh Task 1 (chọn file / kéo thả / dán Ctrl+V từ clipboard)
+    function compressAndSaveWritingImage(file) {
+      if (!file || !file.type || file.type.indexOf('image/') !== 0) {
+        showNotice('Vui lòng chọn tệp hình ảnh (.png, .jpg, .webp...).', 'warning');
+        return;
+      }
+      const reader = new FileReader();
+      reader.onload = function(ev) {
+        const img = new Image();
+        img.onload = function() {
+          const maxW = 980;
+          const maxH = 980;
+          let w = img.width;
+          let h = img.height;
+          const ratio = Math.min(1, maxW / w, maxH / h);
+          w = Math.max(1, Math.round(w * ratio));
+          h = Math.max(1, Math.round(h * ratio));
+          const canvas = document.createElement('canvas');
+          canvas.width = w;
+          canvas.height = h;
+          const ctx = canvas.getContext('2d');
+          ctx.fillStyle = '#ffffff';
+          ctx.fillRect(0, 0, w, h);
+          ctx.drawImage(img, 0, 0, w, h);
+          const dataUrl = canvas.toDataURL('image/jpeg', 0.78);
+
+          const item = getActiveWritingItem();
+          if (!item) return;
+          item.taskType = 'task1';
+          item.promptImage = dataUrl;
+          item.updatedAt = Date.now();
+          if (saveWritingItems()) {
+            renderWritingSidebar();
+            renderActiveWritingWorkspace();
+            showNotice('🖼️ Đã đính ảnh vào đề Task 1! Bấm vào ảnh để phóng to xem rõ số liệu.', 'success');
+          }
+        };
+        img.src = ev.target.result;
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function handleWritingImagePicked(event) {
+      const f = event && event.target && event.target.files && event.target.files[0];
+      if (f) compressAndSaveWritingImage(f);
+      if (event && event.target) event.target.value = '';
+    }
+
+    function handleWritingImageDrop(event) {
+      event.preventDefault();
+      const dz = document.getElementById('wrImgDropZone');
+      if (dz) dz.classList.remove('dragover');
+      const f = event && event.dataTransfer && event.dataTransfer.files && event.dataTransfer.files[0];
+      if (f) compressAndSaveWritingImage(f);
+    }
+
+    function removeActiveWritingImage() {
+      const item = getActiveWritingItem();
+      if (!item) return;
+      item.promptImage = '';
+      item.updatedAt = Date.now();
+      saveWritingItems();
+      renderWritingSidebar();
+      renderActiveWritingWorkspace();
+    }
+
+    function openWritingImageLightbox() {
+      const item = getActiveWritingItem();
+      if (!item || !item.promptImage) return;
+      const lb = document.getElementById('wrImgLightbox');
+      const img = document.getElementById('wrImgLightboxSrc');
+      if (img) img.src = item.promptImage;
+      if (lb) lb.classList.add('open');
+    }
+
+    function closeWritingImageLightbox() {
+      const lb = document.getElementById('wrImgLightbox');
+      if (lb) lb.classList.remove('open');
+    }
+
+    // Dán ảnh trực tiếp bằng Ctrl+V khi đang mở tab Writing (tiện chụp màn hình biểu đồ Task 1)
+    document.addEventListener('paste', function(e) {
+      const panel = document.getElementById('panelWriting');
+      if (!panel || !panel.classList.contains('active')) return;
+      const item = getActiveWritingItem();
+      if (!item || item.taskType !== 'task1') return;
+      const cd = e.clipboardData;
+      if (!cd || !cd.items) return;
+      for (let i = 0; i < cd.items.length; i++) {
+        if (cd.items[i].type && cd.items[i].type.indexOf('image/') === 0) {
+          const blob = cd.items[i].getAsFile();
+          if (blob) {
+            e.preventDefault();
+            compressAndSaveWritingImage(blob);
+            return;
+          }
+        }
+      }
+    });
+
+    // Khu vực dưới: 3 tab con (Bài chuẩn | Các lần viết | Lịch ôn lại)
+    function switchWritingLowerTab(tabName) {
+      writingLowerTab = tabName;
+      renderWritingLowerArea();
+    }
+
+    function renderWritingLowerArea() {
+      const item = getActiveWritingItem();
+      if (!item) return;
+
+      const attCount = Array.isArray(item.attempts) ? item.attempts.length : 0;
+      const dueInf = getWritingDueInfo(item);
+      const hc = document.getElementById('wrHistTabCount');
+      const sp = document.getElementById('wrSrTabProg');
+      if (hc) hc.textContent = String(attCount);
+      if (sp) sp.textContent = dueInf.doneCount + '/5';
+
+      const bModel = document.getElementById('wrSubBtnModel');
+      const bHist = document.getElementById('wrSubBtnHistory');
+      const bRev = document.getElementById('wrSubBtnReview');
+      if (bModel) bModel.classList.toggle('active', writingLowerTab === 'model');
+      if (bHist) bHist.classList.toggle('active', writingLowerTab === 'history');
+      if (bRev) bRev.classList.toggle('active', writingLowerTab === 'review');
+
+      const vModel = document.getElementById('wrLowerModelView');
+      const vHist = document.getElementById('wrLowerHistoryView');
+      const vRev = document.getElementById('wrLowerReviewView');
+      const tools = document.getElementById('wrModelQuickTools');
+      if (vModel) vModel.style.display = (writingLowerTab === 'model') ? 'block' : 'none';
+      if (vHist) vHist.style.display = (writingLowerTab === 'history') ? 'block' : 'none';
+      if (vRev) vRev.style.display = (writingLowerTab === 'review') ? 'block' : 'none';
+      if (tools) tools.style.display = (writingLowerTab === 'model') ? 'flex' : 'none';
+
+      renderWritingModelSection();
+      renderWritingAttemptsList();
+      renderWritingSrPanel();
+    }
+
+    function renderWritingModelSection() {
+      const item = getActiveWritingItem();
+      if (!item) return;
+      const readWrap = document.getElementById('wrModelReadWrap');
+      const editWrap = document.getElementById('wrModelEditWrap');
+      const maskBtn = document.getElementById('btnWrToggleMaskModel');
+      const cmpBtn = document.getElementById('btnWrToggleCompare');
+      const editBtn = document.getElementById('btnWrEditModel');
+      if (!readWrap || !editWrap) return;
+
+      const hasModel = !!String(item.modelEssay || '').trim();
+      const hasAttempts = Array.isArray(item.attempts) && item.attempts.length > 0;
+
+      if (maskBtn) {
+        maskBtn.style.display = (hasModel && !writingModelEditing) ? 'inline-block' : 'none';
+        maskBtn.textContent = writingModelHidden ? '👁️ Hiện bài chuẩn' : '🙈 Ẩn khi đang viết';
+      }
+      if (cmpBtn) {
+        cmpBtn.style.display = (hasModel && hasAttempts && !writingModelEditing && !writingModelHidden) ? 'inline-block' : 'none';
+        cmpBtn.textContent = writingCompareMode ? '📄 Chỉ xem bài chuẩn' : '🔀 So sánh bài vừa nộp';
+      }
+      if (editBtn) {
+        editBtn.textContent = writingModelEditing ? '✕ Đóng sửa' : (hasModel ? '✏️ Sửa bài chuẩn' : '＋ Lưu bài chuẩn');
+      }
+
+      if (writingModelEditing) {
+        readWrap.style.display = 'none';
+        editWrap.style.display = 'block';
+        const mTa = document.getElementById('wrModelTextarea');
+        const mNote = document.getElementById('wrModelNoteInput');
+        if (mTa && document.activeElement !== mTa) mTa.value = item.modelEssay || '';
+        if (mNote && document.activeElement !== mNote) mNote.value = item.modelNote || '';
+        return;
+      }
+
+      editWrap.style.display = 'none';
+      readWrap.style.display = 'block';
+
+      if (!hasModel) {
+        readWrap.innerHTML =
+          '<div class="wr-model-hidden-box">' +
+            '⭐ Chưa lưu bài Writing chuẩn cho đề này. Bấm <b>＋ Lưu bài chuẩn</b> để dán bài mẫu và dùng để đối chiếu &amp; ôn lại!' +
+          '</div>';
+        return;
+      }
+
+      if (writingModelHidden) {
+        readWrap.innerHTML =
+          '<div class="wr-model-hidden-box">' +
+            '🙈 Đang ẩn bài Writing chuẩn để bạn tự luyện viết trước.<br/>' +
+            '<button type="button" class="btn-mini btn-mini-soft" style="margin-top:7px;" onclick="toggleWritingModelVisibility()">👁️ Mở xem bài chuẩn</button>' +
+          '</div>';
+        return;
+      }
+
+      const modelWords = countWritingWords(item.modelEssay);
+      const noteHtml = String(item.modelNote || '').trim()
+        ? ('<div style="margin-top:8px;padding:7px 10px;border-radius:9px;background:#fff6f9;border:1px dashed #f4a4c0;font-size:12px;color:#7b3f57;"><b>💡 Ghi chú:</b> ' + escapeHtml(item.modelNote) + '</div>')
+        : '';
+
+      if (writingCompareMode && hasAttempts) {
+        const latest = item.attempts[0];
+        readWrap.innerHTML =
+          '<div class="wr-compare-grid">' +
+            '<div class="wr-compare-pane">' +
+              '<div class="wr-compare-head">' +
+                '<span>✍️ Bài bạn vừa nộp (Lần #' + latest.num + ')</span>' +
+                '<span>' + latest.wordCount + ' từ • ' + escapeHtml(formatWritingTimestamp(latest.submittedAt)) + '</span>' +
+              '</div>' +
+              escapeHtml(latest.text) +
+            '</div>' +
+            '<div class="wr-compare-pane model-pane">' +
+              '<div class="wr-compare-head">' +
+                '<span>⭐ Bài Writing chuẩn</span>' +
+                '<span>' + modelWords + ' từ</span>' +
+              '</div>' +
+              escapeHtml(item.modelEssay) +
+            '</div>' +
+          '</div>' + noteHtml;
+      } else {
+        readWrap.innerHTML =
+          '<div class="wr-model-view">' +
+            '<div style="display:flex;justify-content:space-between;align-items:center;font-size:11px;font-weight:800;color:#2e7d32;margin-bottom:6px;">' +
+              '<span>⭐ Bài Writing chuẩn đã lưu</span>' +
+              '<span>' + modelWords + ' từ</span>' +
+            '</div>' +
+            escapeHtml(item.modelEssay) +
+          '</div>' + noteHtml;
+      }
+    }
+
+    function toggleWritingModelEdit(forceState) {
+      writingModelEditing = (typeof forceState === 'boolean') ? forceState : !writingModelEditing;
+      if (writingModelEditing) writingLowerTab = 'model';
+      renderWritingModelSection();
+      if (writingModelEditing) {
+        setTimeout(function() {
+          const ta = document.getElementById('wrModelTextarea');
+          if (ta) ta.focus();
+        }, 40);
+      }
+    }
+
+    function saveWritingModelEssay() {
+      const item = getActiveWritingItem();
+      if (!item) return;
+      const mTa = document.getElementById('wrModelTextarea');
+      const mNote = document.getElementById('wrModelNoteInput');
+      item.modelEssay = mTa ? mTa.value.trim() : '';
+      item.modelNote = mNote ? mNote.value.trim() : '';
+      item.updatedAt = Date.now();
+      writingModelEditing = false;
+      writingModelHidden = false;
+      saveWritingItems();
+      renderWritingSidebar();
+      renderWritingModelSection();
+      showNotice('⭐ Đã lưu bài Writing chuẩn cho đề này!', 'success');
+    }
+
+    function toggleWritingModelVisibility() {
+      writingModelHidden = !writingModelHidden;
+      writingPrefs.hideModelWhileWriting = writingModelHidden;
+      saveWritingPrefs();
+      renderWritingModelSection();
+    }
+
+    function toggleWritingCompareMode() {
+      writingCompareMode = !writingCompareMode;
+      renderWritingModelSection();
+    }
+
+    function renderWritingAttemptsList() {
+      const item = getActiveWritingItem();
+      const wrap = document.getElementById('wrAttemptsList');
+      if (!item || !wrap) return;
+      const list = Array.isArray(item.attempts) ? item.attempts : [];
+      if (list.length === 0) {
+        wrap.innerHTML =
+          '<div class="wr-model-hidden-box">' +
+            'Chưa có lần nộp bài nào cho đề này. Viết vào Ô 2 rồi nhấn <b>Enter</b> để lưu lại lần viết đầu tiên!' +
+          '</div>';
+        return;
+      }
+
+      const target = getWritingTargetWords(item.taskType);
+      let htmlOut = '';
+      list.forEach(function(att) {
+        const isOpen = writingOpenAttemptIds.has(att.id);
+        const durBadge = att.durationSec >= 10 ? (' • ⏱️ ' + formatWritingDurationShort(att.durationSec)) : '';
+        htmlOut +=
+          '<div class="wr-attempt-card' + (isOpen ? ' open' : '') + '">' +
+            '<div class="wr-attempt-head" onclick="toggleWritingAttemptOpen(\'' + escapeJs(att.id) + '\')">' +
+              '<div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">' +
+                '<span class="wr-task-tag">Lần #' + att.num + '</span>' +
+                '<span style="font-size:12px;font-weight:800;color:#2d1f26;">📅 ' + escapeHtml(formatWritingTimestamp(att.submittedAt)) + '</span>' +
+                '<span class="wr-word-badge' + (att.wordCount >= target ? ' met' : '') + '" style="font-size:10.5px;padding:2px 7px;">' + att.wordCount + ' từ' + escapeHtml(durBadge) + '</span>' +
+              '</div>' +
+              '<div style="display:flex;align-items:center;gap:6px;">' +
+                '<button type="button" class="btn-link-tag" style="font-size:11px;" title="Đưa bài này lên Ô 2 để sửa tiếp" onclick="event.stopPropagation(); loadWritingAttemptToEditor(\'' + escapeJs(att.id) + '\')">📝 Mở sửa</button>' +
+                '<button type="button" class="btn-link-tag" style="font-size:11px;color:#c62828;" title="Xóa lần nộp này" onclick="event.stopPropagation(); deleteWritingAttempt(\'' + escapeJs(att.id) + '\')">🗑️</button>' +
+                '<span style="font-size:11px;color:#8d6374;">' + (isOpen ? '▴' : '▾') + '</span>' +
+              '</div>' +
+            '</div>' +
+            '<div class="wr-attempt-body">' + escapeHtml(att.text) + '</div>' +
+          '</div>';
+      });
+      wrap.innerHTML = htmlOut;
+    }
+
+    function toggleWritingAttemptOpen(attId) {
+      if (writingOpenAttemptIds.has(attId)) writingOpenAttemptIds.delete(attId);
+      else writingOpenAttemptIds.add(attId);
+      renderWritingAttemptsList();
+    }
+
+    function loadWritingAttemptToEditor(attId) {
+      const item = getActiveWritingItem();
+      if (!item || !Array.isArray(item.attempts)) return;
+      const att = item.attempts.find(function(a) { return a.id === attId; });
+      if (!att) return;
+      item.draftText = att.text;
+      item.draftStartedAt = Date.now();
+      const eInp = document.getElementById('wrEssayInput');
+      if (eInp) {
+        eInp.value = att.text;
+        eInp.focus();
+      }
+      saveWritingItems();
+      updateWritingWordCountUI();
+      showNotice('📝 Đã đưa bài Lần #' + att.num + ' lên Ô 2 — sửa xong bấm Enter để nộp thành lần mới!', 'success');
+    }
+
+    function deleteWritingAttempt(attId) {
+      const item = getActiveWritingItem();
+      if (!item || !Array.isArray(item.attempts)) return;
+      if (!confirm('Xóa lần nộp bài này?')) return;
+      item.attempts = item.attempts.filter(function(a) { return a.id !== attId; });
+      // Đánh lại số thứ tự lần nộp gọn gàng (từ cũ -> mới)
+      const total = item.attempts.length;
+      item.attempts.forEach(function(a, idx) { a.num = total - idx; });
+      item.updatedAt = Date.now();
+      saveWritingItems();
+      renderWritingSidebar();
+      renderActiveWritingWorkspace();
+    }
+
+    // Spaced Repetition 5 mốc cho Writing
+    function renderWritingSrPanel() {
+      const item = getActiveWritingItem();
+      const panel = document.getElementById('wrActiveSrPanel');
+      const titleEl = document.getElementById('wrActiveSrTitle');
+      const gridEl = document.getElementById('wrActiveSrStepsGrid');
+      const tickBtn = document.getElementById('btnWrSrTickDue');
+      const cycleTag = document.getElementById('wrActiveSrCycleTag');
+      if (!item || !panel || !gridEl) return;
+
+      const sr = ensureWritingItemSr(item);
+      const dueInf = getWritingDueInfo(item);
+      const todayIso = getLocalTodayIso();
+      const ivs = (typeof loadSpacedIntervals === 'function') ? loadSpacedIntervals() : [1, 4, 11, 25, 55];
+
+      panel.classList.toggle('has-due', dueInf.isDue);
+      panel.classList.toggle('completed-all', dueInf.allDone);
+      if (titleEl) {
+        titleEl.textContent = dueInf.allDone
+          ? '🏆 Đã hoàn thành cả 5 mốc ôn Writing!'
+          : (dueInf.isDue
+              ? ('🔔 Đang đến hạn ôn Lần ' + (dueInf.dueIdx + 1) + ' (' + dueInf.doneCount + '/5)')
+              : ('🔁 Lịch ôn Spaced Repetition (' + dueInf.doneCount + '/5)'));
+      }
+      if (tickBtn) tickBtn.style.display = dueInf.isDue ? 'inline-block' : 'none';
+      if (cycleTag) cycleTag.textContent = '+' + ivs.join(', +') + ' ngày';
+
+      let gHtml = '';
+      for (let i = 0; i < 5; i++) {
+        const done = !!sr.completed[i];
+        const dt = sr.reviewDates[i];
+        const isDue = !done && dt <= todayIso;
+        const cls = done ? 'done' : (isDue ? 'due' : '');
+        gHtml +=
+          '<button type="button" class="sr-step-btn ' + cls + '" onclick="toggleWritingSrStep(' + i + ')">' +
+            '<span class="sr-step-lbl">Lần ' + (i + 1) + '</span>' +
+            '<span class="sr-step-date">' + escapeHtml(formatShortDDMM(dt)) + '</span>' +
+            '<span class="sr-step-box">' + (done ? '☑' : (isDue ? '🔔' : '☐')) + '</span>' +
+          '</button>';
+      }
+      gridEl.innerHTML = gHtml;
+    }
+
+    function toggleWritingSrStep(stepIdx) {
+      const item = getActiveWritingItem();
+      if (!item) return;
+      const sr = ensureWritingItemSr(item);
+      sr.completed[stepIdx] = !sr.completed[stepIdx];
+      item.updatedAt = Date.now();
+      saveWritingItems();
+      renderWritingSidebar();
+      renderWritingLowerArea();
+    }
+
+    function tickCurrentWritingDueStep() {
+      const item = getActiveWritingItem();
+      if (!item) return;
+      const dueInf = getWritingDueInfo(item);
+      if (!dueInf.isDue) return;
+      toggleWritingSrStep(dueInf.dueIdx);
+      showNotice('✅ Đã đánh dấu hoàn thành mốc ôn Lần ' + (dueInf.dueIdx + 1) + '!', 'success');
+    }
+
+    function recalcCurrentWritingSrSchedule() {
+      const item = getActiveWritingItem();
+      if (!item) return;
+      const sr = ensureWritingItemSr(item);
+      const fresh = buildWritingSrObject(item.dateIso || getLocalTodayIso());
+      sr.reviewDates = fresh.reviewDates;
+      item.updatedAt = Date.now();
+      saveWritingItems();
+      renderWritingSidebar();
+      renderWritingLowerArea();
+      showNotice('📅 Đã tính lại 5 mốc ôn Writing từ ngày ' + formatFullDDMMYYYY(item.dateIso) + '!', 'success');
+    }
+
+    function pushCurrentWritingToGlobalSr() {
+      const item = getActiveWritingItem();
+      if (!item) return;
+      const prefix = item.taskType === 'task2' ? 'Writing Task 2: ' : 'Writing Task 1: ';
+      const baseTitle = (item.title || '').trim() || (item.promptText || '').trim().slice(0, 60) || ('Đề ngày ' + formatShortDDMM(item.dateIso));
+      const srTitle = prefix + baseTitle;
+      const sr = ensureWritingItemSr(item);
+      const globalItems = loadSpacedItems();
+      const exists = globalItems.some(function(x) { return String(x.title || '').toLowerCase() === srTitle.toLowerCase(); });
+      if (exists && !confirm('Bài "' + srTitle + '" đã có trong tab Ôn tập tổng. Vẫn thêm bản nữa?')) return;
+
+      globalItems.unshift({
+        id: 'sr_' + Date.now() + '_' + Math.floor(Math.random() * 1000),
+        title: srTitle,
+        studyDate: item.dateIso || getLocalTodayIso(),
+        reviewDates: sr.reviewDates.slice(),
+        completed: sr.completed.slice(),
+        createdAt: Date.now()
+      });
+      saveSpacedItems(globalItems);
+      renderSpacedRepetition();
+      showNotice('📤 Đã đẩy "' + srTitle + '" sang tab Ôn tập tổng!', 'success');
+    }
+
+    // Đóng Lightbox ảnh Task 1 bằng phím Esc
+    document.addEventListener('keydown', function(e) {
+      if (e.key === 'Escape') {
+        const lb = document.getElementById('wrImgLightbox');
+        if (lb && lb.classList.contains('open')) {
+          closeWritingImageLightbox();
+        }
+      }
+    });
 
     function hideNotice() { document.getElementById('noticeBox').style.display = 'none'; }
   </script>
