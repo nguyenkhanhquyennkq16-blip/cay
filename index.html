@@ -1,3 +1,5 @@
+Biểu tượng HTML
+index
 <!DOCTYPE html>
 <html lang="vi">
 <head>
@@ -8500,6 +8502,146 @@
       color: #ffffff;
     }
 
+    /* Spaced Repetition tích hợp trong Shadowing */
+    .sh-sr-due-box {
+      background: linear-gradient(135deg, #fff5f5 0%, #ffe8ee 100%);
+      border: 1.5px solid #f4a4b8;
+      border-radius: 13px;
+      padding: 9px 10px;
+      margin-bottom: 10px;
+    }
+    .sh-sr-due-box.all-clear {
+      background: linear-gradient(135deg, #f1faf2 0%, #e8f5e9 100%);
+      border-color: #a5d6a7;
+    }
+    .sh-sr-due-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      margin-bottom: 6px;
+    }
+    .sh-sr-due-title {
+      font-size: 12px;
+      font-weight: 800;
+      color: #b71c1c;
+    }
+    .sh-sr-due-box.all-clear .sh-sr-due-title { color: #2e7d32; }
+    .sh-sr-due-list {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      max-height: 165px;
+      overflow-y: auto;
+    }
+    .sh-sr-due-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      background: #ffffff;
+      border: 1px solid #f7c5d2;
+      border-left: 3.5px solid #e53935;
+      border-radius: 9px;
+      padding: 6px 8px;
+      cursor: pointer;
+      transition: background 0.13s;
+    }
+    .sh-sr-due-row:hover { background: #fff4f8; }
+    .sh-sr-due-row.due-today { border-left-color: #ec407a; }
+    .sh-sr-due-row-info {
+      min-width: 0;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 1px;
+    }
+    .sh-sr-due-row-q {
+      font-size: 11.5px;
+      font-weight: 800;
+      color: #202124;
+      overflow: hidden;
+      white-space: nowrap;
+      text-overflow: ellipsis;
+    }
+    .sh-sr-due-row-sub {
+      font-size: 10px;
+      font-weight: 700;
+      color: #c62828;
+    }
+    .sh-sr-due-row.due-today .sh-sr-due-row-sub { color: #c2185b; }
+
+    .sh-sr-panel {
+      margin-top: 11px;
+      padding: 10px 11px;
+      border-radius: 13px;
+      background: linear-gradient(135deg, #fff9fc 0%, #f7f8ff 100%);
+      border: 1.5px solid #e7cde0;
+    }
+    .sh-sr-panel.has-due {
+      background: linear-gradient(135deg, #fff5f6 0%, #ffedf2 100%);
+      border-color: #f49ab6;
+    }
+    .sh-sr-panel.completed-all {
+      background: linear-gradient(135deg, #f3fbf4 0%, #e8f5e9 100%);
+      border-color: #a5d6a7;
+    }
+    .sh-sr-panel-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-bottom: 8px;
+    }
+    .sh-sr-panel-title {
+      font-size: 12px;
+      font-weight: 800;
+      color: #880e4f;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+    .sh-sr-panel.has-due .sh-sr-panel-title { color: #b71c1c; }
+    .sh-sr-panel.completed-all .sh-sr-panel-title { color: #2e7d32; }
+    .sh-sr-panel-actions {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      flex-wrap: wrap;
+    }
+    .sh-sr-mini-badge {
+      padding: 1.5px 6px;
+      border-radius: 999px;
+      font-size: 10px;
+      font-weight: 800;
+      background: #eef1fb;
+      color: #3949ab;
+    }
+    .sh-sr-mini-badge.overdue {
+      background: #ffebee;
+      color: #c62828;
+    }
+    .sh-sr-mini-badge.today {
+      background: #fce4ec;
+      color: #c2185b;
+    }
+    .sh-sr-mini-badge.done {
+      background: #e8f5e9;
+      color: #2e7d32;
+    }
+    .sh-sr-footer-hint {
+      margin-top: 7px;
+      font-size: 11px;
+      font-weight: 600;
+      color: #7b5d6b;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
     @media (min-width: 768px) {
       .sh-desktop-grid {
         grid-template-columns: 335px 1fr;
@@ -8562,7 +8704,10 @@
           <span id="srTabBadge" class="tab-due-badge">0</span>
         </button>
         <button id="tabBtnDictation" class="tab-btn" onclick="switchTab('dictation')"><span class="tab-ico">🎧</span><span>Nghe chép</span></button>
-        <button id="tabBtnShadowing" class="tab-btn" onclick="switchTab('shadowing')"><span class="tab-ico">🗣️</span><span>Shadowing</span></button>
+        <button id="tabBtnShadowing" class="tab-btn" onclick="switchTab('shadowing')">
+          <span class="tab-ico">🗣️</span><span>Shadowing</span>
+          <span id="shTabBadge" class="tab-due-badge">0</span>
+        </button>
         <button id="tabBtnRecord" class="tab-btn" onclick="switchTab('record')"><span class="tab-ico">📂</span><span>Bộ đề</span></button>
         <button id="tabBtnStats" class="tab-btn" onclick="switchTab('stats')"><span class="tab-ico">📊</span><span>Thống kê</span></button>
         <button id="tabBtnGarden" class="tab-btn" onclick="switchTab('garden')">
@@ -10241,6 +10386,15 @@
               <button type="button" class="btn-mini btn-mini-primary" onclick="createNewShadowingLesson()">＋ Câu mới</button>
             </div>
 
+            <!-- Banner nhắc tự động: Các câu Shadowing đến hạn ôn Spaced Repetition hôm nay -->
+            <div id="shSrDueBox" class="sh-sr-due-box all-clear">
+              <div class="sh-sr-due-head">
+                <span id="shSrDueTitle" class="sh-sr-due-title">🔁 Cần ôn Shadowing hôm nay</span>
+                <span id="shSrDueCountPill" class="sr-due-count-pill">0 bài</span>
+              </div>
+              <div id="shSrDueList" class="sh-sr-due-list"></div>
+            </div>
+
             <div class="todo-date-bar" style="margin-bottom:8px;">
               <div class="todo-date-nav">
                 <button type="button" class="todo-nav-btn" title="Ngày trước" onclick="shiftShadowingDate(-1)">‹</button>
@@ -10251,9 +10405,10 @@
             </div>
 
             <div class="sh-date-filter-row">
-              <div class="todo-filter-chips">
-                <button type="button" id="shModeByDateBtn" class="todo-filter-chip active" onclick="setShadowingListMode('date')">Theo ngày chọn</button>
-                <button type="button" id="shModeAllBtn" class="todo-filter-chip" onclick="setShadowingListMode('all')">Tất cả ngày</button>
+              <div class="todo-filter-chips" style="flex-wrap:wrap;">
+                <button type="button" id="shModeByDateBtn" class="todo-filter-chip active" onclick="setShadowingListMode('date')">Theo ngày</button>
+                <button type="button" id="shModeDueBtn" class="todo-filter-chip" onclick="setShadowingListMode('due')">🔁 Đến hạn</button>
+                <button type="button" id="shModeAllBtn" class="todo-filter-chip" onclick="setShadowingListMode('all')">Tất cả</button>
               </div>
               <span id="shListCountPill" class="notebook-count-pill">0 bài</span>
             </div>
@@ -10344,6 +10499,23 @@
                 onpaste="handleShadowingCleanPaste(event)"
                 onkeydown="handleShadowingEditorKeydown(event)"
               ></div>
+            </div>
+
+            <!-- Khung Spaced Repetition 5 mốc tích hợp trực tiếp cho bài Shadowing đang mở -->
+            <div id="shActiveSrPanel" class="sh-sr-panel">
+              <div class="sh-sr-panel-head">
+                <span id="shActiveSrTitle" class="sh-sr-panel-title">🔁 Lịch ôn Spaced Repetition (0/5)</span>
+                <div class="sh-sr-panel-actions">
+                  <button type="button" id="btnShSrTickDue" class="btn-sr-quick-done" style="display:none;padding:4px 9px;font-size:10.5px;" onclick="tickCurrentShadowingDueStep()">✓ Xong mốc đến hạn</button>
+                  <button type="button" class="btn-mini btn-mini-soft" style="padding:4px 8px;font-size:10.5px;" title="Tính lại 5 ngày ôn từ Ngày học & chu kỳ chuẩn" onclick="recalcCurrentShadowingSrSchedule()">🔄 Tính lại</button>
+                  <button type="button" class="btn-mini btn-mini-soft" style="padding:4px 8px;font-size:10.5px;" title="Đẩy sang tab Ôn tập tổng hợp" onclick="pushCurrentShadowingToGlobalSr()">📤 Tab Ôn tập</button>
+                </div>
+              </div>
+              <div id="shActiveSrStepsGrid" class="sr-steps-grid"></div>
+              <div class="sh-sr-footer-hint">
+                <span id="shActiveSrHint">✨ Đọc hết 1 lượt Shadowing sẽ tự động tick mốc đến hạn hôm nay!</span>
+                <span id="shActiveSrCycleTag" style="color:#ad1457;font-weight:800;">+1, +4, +11, +25, +55 ngày</span>
+              </div>
             </div>
           </div>
 
@@ -10949,6 +11121,7 @@
       const shP = document.getElementById('shDatePicker');
       if (shP) shP.value = todayIso;
       if (typeof renderShadowingSidebar === 'function') renderShadowingSidebar();
+      if (typeof renderActiveShadowingSrPanel === 'function') renderActiveShadowingSrPanel();
 
       const badge = document.getElementById('yptDayStartBadge');
       if (badge) badge.textContent = '🌅 ' + formatDayStartShort(h);
@@ -25032,7 +25205,7 @@
     };
 
     document.addEventListener('visibilitychange', function() {
-      if (!document.hidden) { renderGamifyUI(); renderSpacedRepetition(); updateVocabSrsBadges(); }
+      if (!document.hidden) { renderGamifyUI(); renderSpacedRepetition(); updateVocabSrsBadges(); if (typeof updateShadowingSrBadge === 'function') { updateShadowingSrBadge(); renderShadowingSrDueBanner(); renderActiveShadowingSrPanel(); } }
       if (!document.hidden && (isGasEmbedded || apiUrl)) {
         if (isRunning) requestScreenWakeLock();
         loadInitial();
@@ -26131,6 +26304,7 @@
       } else if (tabName === 'shadowing') {
         populateShadowingVoiceSelect();
         renderShadowingSidebar();
+        renderActiveShadowingSrPanel();
         renderShadowingInteractiveScript();
         renderShadowingMisWords();
       }
@@ -28556,6 +28730,310 @@
       } catch (e) {}
     }
 
+    function buildShadowingSrObject(baseDateIso) {
+      const base = baseDateIso || getLocalTodayIso();
+      const ivs = (typeof loadSpacedIntervals === 'function') ? loadSpacedIntervals() : [1, 4, 11, 25, 55];
+      return {
+        reviewDates: ivs.map(function(days) { return offsetIsoDate(base, days); }),
+        completed: [false, false, false, false, false]
+      };
+    }
+
+    function ensureShadowingLessonSr(lesson) {
+      if (!lesson) return null;
+      const base = lesson.dateIso || getLocalTodayIso();
+      if (!lesson.sr || !Array.isArray(lesson.sr.reviewDates) || lesson.sr.reviewDates.length !== 5) {
+        lesson.sr = buildShadowingSrObject(base);
+      }
+      if (!Array.isArray(lesson.sr.completed) || lesson.sr.completed.length !== 5) {
+        const prev = Array.isArray(lesson.sr.completed) ? lesson.sr.completed : [];
+        lesson.sr.completed = [0, 1, 2, 3, 4].map(function(i) { return !!prev[i]; });
+      }
+      return lesson.sr;
+    }
+
+    function getShadowingLessonSrStatus(lesson, todayIso) {
+      const today = todayIso || getLocalTodayIso();
+      const sr = ensureShadowingLessonSr(lesson);
+      let doneCount = 0;
+      let nextDueIdx = -1;
+      let nextDueDate = '';
+      let maxOverdueDays = 0;
+      let nextFutureIdx = -1;
+      let nextFutureDate = '';
+
+      for (let i = 0; i < 5; i++) {
+        if (sr.completed[i]) {
+          doneCount++;
+        } else {
+          const revDate = sr.reviewDates[i];
+          if (revDate <= today) {
+            if (nextDueIdx === -1) {
+              nextDueIdx = i;
+              nextDueDate = revDate;
+            }
+            const ov = diffIsoDays(revDate, today);
+            if (ov > maxOverdueDays) maxOverdueDays = ov;
+          } else if (nextFutureIdx === -1) {
+            nextFutureIdx = i;
+            nextFutureDate = revDate;
+          }
+        }
+      }
+
+      return {
+        doneCount: doneCount,
+        isAllDone: doneCount === 5,
+        hasDue: nextDueIdx !== -1,
+        nextDueIdx: nextDueIdx,
+        nextDueDate: nextDueDate,
+        overdueDays: nextDueIdx !== -1 ? diffIsoDays(nextDueDate, today) : 0,
+        maxOverdueDays: maxOverdueDays,
+        nextFutureIdx: nextFutureIdx,
+        nextFutureDate: nextFutureDate
+      };
+    }
+
+    function updateShadowingSrBadge() {
+      const todayIso = getLocalTodayIso();
+      let dueTotal = 0;
+      shadowingLessons.forEach(function(item) {
+        const st = getShadowingLessonSrStatus(item, todayIso);
+        if (st.hasDue) dueTotal++;
+      });
+
+      const tabBadge = document.getElementById('shTabBadge');
+      if (tabBadge) {
+        tabBadge.textContent = dueTotal > 99 ? '99+' : String(dueTotal);
+        tabBadge.classList.toggle('show', dueTotal > 0);
+      }
+      const dueBtn = document.getElementById('shModeDueBtn');
+      if (dueBtn) {
+        dueBtn.textContent = dueTotal > 0 ? ('🔁 Đến hạn (' + dueTotal + ')') : '🔁 Đến hạn';
+      }
+      return dueTotal;
+    }
+
+    function renderShadowingSrDueBanner() {
+      const box = document.getElementById('shSrDueBox');
+      const titleEl = document.getElementById('shSrDueTitle');
+      const pillEl = document.getElementById('shSrDueCountPill');
+      const listEl = document.getElementById('shSrDueList');
+      if (!box || !listEl) return;
+
+      const todayIso = getLocalTodayIso();
+      const dueEntries = [];
+      shadowingLessons.forEach(function(item) {
+        const st = getShadowingLessonSrStatus(item, todayIso);
+        if (st.hasDue) {
+          dueEntries.push({ item: item, st: st });
+        }
+      });
+
+      // Ưu tiên bài quá hạn lâu nhất lên đầu, sau đó tới bài đến hạn hôm nay
+      dueEntries.sort(function(a, b) {
+        if (b.st.overdueDays !== a.st.overdueDays) return b.st.overdueDays - a.st.overdueDays;
+        return String(a.item.dateIso || '').localeCompare(String(b.item.dateIso || ''));
+      });
+
+      updateShadowingSrBadge();
+
+      if (dueEntries.length === 0) {
+        box.classList.add('all-clear');
+        if (titleEl) titleEl.textContent = '🎉 Không có câu Shadowing nào đến hạn hôm nay!';
+        if (pillEl) pillEl.textContent = '0 bài';
+        listEl.innerHTML = '';
+        return;
+      }
+
+      box.classList.remove('all-clear');
+      if (titleEl) titleEl.textContent = '🔔 Cần ôn Shadowing hôm nay (SR)';
+      if (pillEl) pillEl.textContent = dueEntries.length + ' bài';
+
+      let htmlOut = '';
+      dueEntries.forEach(function(entry) {
+        const it = entry.item;
+        const st = entry.st;
+        const isTodayOnly = st.overdueDays === 0;
+        const qText = htmlToPlainText(it.questionHtml) || '(Bài Speaking chưa có câu hỏi)';
+        const dueLabel = isTodayOnly
+          ? ('Lần ' + (st.nextDueIdx + 1) + ' • Hôm nay (' + formatShortDDMM(st.nextDueDate) + ')')
+          : ('Lần ' + (st.nextDueIdx + 1) + ' • Quá hạn ' + st.overdueDays + ' ngày (' + formatShortDDMM(st.nextDueDate) + ')');
+
+        htmlOut +=
+          '<div class="sh-sr-due-row' + (isTodayOnly ? ' due-today' : '') + '" onclick="openShadowingDueLesson(\'' + escapeJs(it.id) + '\')">' +
+            '<div class="sh-sr-due-row-info">' +
+              '<span class="sh-sr-due-row-q">' + escapeHtml((it.part ? '[' + it.part + '] ' : '') + qText) + '</span>' +
+              '<span class="sh-sr-due-row-sub">' + escapeHtml(dueLabel) + '</span>' +
+            '</div>' +
+            '<button type="button" class="btn-sr-quick-done" style="padding:4px 8px;font-size:10.5px;" onclick="event.stopPropagation(); toggleShadowingSrStep(\'' + escapeJs(it.id) + '\', ' + st.nextDueIdx + ')">✓ Xong</button>' +
+          '</div>';
+      });
+      listEl.innerHTML = htmlOut;
+    }
+
+    function openShadowingDueLesson(lessonId) {
+      selectShadowingLesson(lessonId, false);
+      const panel = document.getElementById('shActiveSrPanel');
+      if (panel && panel.scrollIntoView) {
+        try { panel.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); } catch (e) {}
+      }
+    }
+
+    function renderActiveShadowingSrPanel() {
+      const panel = document.getElementById('shActiveSrPanel');
+      const titleEl = document.getElementById('shActiveSrTitle');
+      const gridEl = document.getElementById('shActiveSrStepsGrid');
+      const tickBtn = document.getElementById('btnShSrTickDue');
+      const hintEl = document.getElementById('shActiveSrHint');
+      const cycleEl = document.getElementById('shActiveSrCycleTag');
+      if (!panel || !gridEl) return;
+
+      const lesson = getActiveShadowingLesson();
+      if (!lesson) {
+        panel.style.display = 'none';
+        return;
+      }
+      panel.style.display = 'block';
+
+      const todayIso = getLocalTodayIso();
+      const sr = ensureShadowingLessonSr(lesson);
+      const st = getShadowingLessonSrStatus(lesson, todayIso);
+      const ivs = (typeof loadSpacedIntervals === 'function') ? loadSpacedIntervals() : [1, 4, 11, 25, 55];
+
+      panel.classList.toggle('has-due', st.hasDue);
+      panel.classList.toggle('completed-all', st.isAllDone);
+
+      if (titleEl) {
+        if (st.isAllDone) {
+          titleEl.textContent = '🎉 Spaced Repetition: Đã thuộc sâu 5/5 mốc!';
+        } else if (st.hasDue) {
+          titleEl.textContent = '🔔 Spaced Repetition (' + st.doneCount + '/5) • Cần ôn Lần ' + (st.nextDueIdx + 1) + '!';
+        } else {
+          titleEl.textContent = '🔁 Lịch ôn Spaced Repetition (' + st.doneCount + '/5)';
+        }
+      }
+
+      if (tickBtn) {
+        if (st.hasDue) {
+          tickBtn.style.display = 'inline-block';
+          tickBtn.textContent = '✓ Xong Lần ' + (st.nextDueIdx + 1);
+        } else {
+          tickBtn.style.display = 'none';
+        }
+      }
+
+      if (cycleEl) {
+        cycleEl.textContent = ivs.map(function(d) { return '+' + d; }).join(', ') + ' ngày';
+      }
+
+      if (hintEl) {
+        if (st.isAllDone) {
+          hintEl.textContent = '🏆 Tuyệt vời! Bài nói này đã hoàn thành đủ cả 5 mốc Spaced Repetition.';
+        } else if (st.hasDue) {
+          hintEl.textContent = '✨ Đọc xong 1 lượt Shadowing bên dưới sẽ tự tick Lần ' + (st.nextDueIdx + 1) + ' cho bạn!';
+        } else if (st.nextFutureDate) {
+          const daysLeft = diffIsoDays(todayIso, st.nextFutureDate);
+          hintEl.textContent = '📅 Mốc ôn kế tiếp: Lần ' + (st.nextFutureIdx + 1) + ' vào ' + formatFullDDMMYYYY(st.nextFutureDate) + ' (còn ' + daysLeft + ' ngày)';
+        }
+      }
+
+      let stepsHtml = '';
+      for (let i = 0; i < 5; i++) {
+        const revDate = sr.reviewDates[i];
+        const isDone = !!sr.completed[i];
+        const isDue = !isDone && revDate <= todayIso;
+        const cls = 'sr-step-btn' + (isDone ? ' done' : (isDue ? ' due' : ''));
+        stepsHtml +=
+          '<button type="button" class="' + cls + '" title="Lần ' + (i + 1) + ' (' + formatFullDDMMYYYY(revDate) + ') — Bấm để đánh dấu đã ôn" onclick="toggleShadowingSrStep(\'' + escapeJs(lesson.id) + '\', ' + i + ')">' +
+            '<span class="sr-step-lbl">Lần ' + (i + 1) + '</span>' +
+            '<span class="sr-step-date">' + formatShortDDMM(revDate) + '</span>' +
+            '<span class="sr-step-box">' + (isDone ? '☑' : '☐') + '</span>' +
+          '</button>';
+      }
+      gridEl.innerHTML = stepsHtml;
+    }
+
+    function toggleShadowingSrStep(lessonId, stepIdx) {
+      const lesson = shadowingLessons.find(function(x) { return x.id === lessonId; });
+      if (!lesson) return;
+      const sr = ensureShadowingLessonSr(lesson);
+      sr.completed[stepIdx] = !sr.completed[stepIdx];
+      if (sr.completed[stepIdx]) {
+        lesson.practiceCount = (Number(lesson.practiceCount) || 0) + 1;
+      }
+      lesson.updatedAt = Date.now();
+      saveShadowingLessons();
+
+      if (activeShadowingId === lessonId) {
+        const repPill = document.getElementById('shPracticeRepPill');
+        if (repPill) repPill.textContent = '🗣️ ' + (lesson.practiceCount || 0) + ' lần';
+        renderActiveShadowingSrPanel();
+      }
+      renderShadowingSidebar();
+
+      if (sr.completed[stepIdx]) {
+        const doneCnt = sr.completed.filter(Boolean).length;
+        showNotice(
+          doneCnt === 5
+            ? '🏆 Xuất sắc! Bạn đã hoàn thành đủ 5/5 mốc Spaced Repetition cho bài Shadowing này!'
+            : ('✅ Đã hoàn thành mốc ôn Lần ' + (stepIdx + 1) + '/5 (' + formatShortDDMM(sr.reviewDates[stepIdx]) + ')!'),
+          'success'
+        );
+      }
+    }
+
+    function tickCurrentShadowingDueStep() {
+      const lesson = getActiveShadowingLesson();
+      if (!lesson) return;
+      const st = getShadowingLessonSrStatus(lesson, getLocalTodayIso());
+      if (!st.hasDue) return;
+      toggleShadowingSrStep(lesson.id, st.nextDueIdx);
+    }
+
+    function recalcCurrentShadowingSrSchedule(silent) {
+      const lesson = getActiveShadowingLesson();
+      if (!lesson) return;
+      const sr = ensureShadowingLessonSr(lesson);
+      const base = lesson.dateIso || getLocalTodayIso();
+      const ivs = (typeof loadSpacedIntervals === 'function') ? loadSpacedIntervals() : [1, 4, 11, 25, 55];
+      sr.reviewDates = ivs.map(function(days) { return offsetIsoDate(base, days); });
+      lesson.updatedAt = Date.now();
+      saveShadowingLessons();
+      renderActiveShadowingSrPanel();
+      renderShadowingSidebar();
+      if (!silent) {
+        showNotice('🔄 Đã tính lại 5 mốc Spaced Repetition theo ngày học ' + formatFullDDMMYYYY(base) + '!', 'success');
+      }
+    }
+
+    function pushCurrentShadowingToGlobalSr() {
+      const lesson = getActiveShadowingLesson();
+      if (!lesson) return;
+      const qPlain = htmlToPlainText(lesson.questionHtml).trim();
+      const shortQ = qPlain ? (qPlain.length > 70 ? qPlain.slice(0, 70) + '…' : qPlain) : ('Bài ngày ' + formatShortDDMM(lesson.dateIso));
+      const srTitle = 'Shadowing [' + (lesson.part || 'Speaking') + ']: ' + shortQ;
+      const sr = ensureShadowingLessonSr(lesson);
+
+      const globalItems = loadSpacedItems();
+      const exists = globalItems.some(function(x) { return String(x.title || '').toLowerCase() === srTitle.toLowerCase(); });
+      if (exists && !confirm('Bài "' + srTitle + '" đã có trong tab Ôn tập tổng. Bạn vẫn muốn thêm một bản nữa?')) {
+        return;
+      }
+
+      globalItems.unshift({
+        id: 'sr_' + Date.now() + '_' + Math.floor(Math.random() * 1000),
+        title: srTitle,
+        studyDate: lesson.dateIso || getLocalTodayIso(),
+        reviewDates: sr.reviewDates.slice(),
+        completed: sr.completed.slice(),
+        createdAt: Date.now()
+      });
+      saveSpacedItems(globalItems);
+      renderSpacedRepetition();
+      showNotice('📤 Đã đồng bộ "' + srTitle + '" sang tab Ôn tập tổng (giữ nguyên tiến độ 5 mốc)!', 'success');
+    }
+
     function createSampleShadowingLesson(dateIso) {
       return {
         id: 'sh_' + Date.now() + '_sample',
@@ -28571,6 +29049,7 @@
           { word: 'tranquillity', ipa: '/træŋˈkwɪl.ə.ti/' },
           { word: 'remarkably', ipa: '/rɪˈmɑː.kə.bli/' }
         ],
+        sr: buildShadowingSrObject(dateIso),
         practiceCount: 0,
         createdAt: Date.now(),
         updatedAt: Date.now()
@@ -28586,6 +29065,15 @@
         saveShadowingLessons();
       } else {
         shadowingLessons = loaded;
+        // Di trú tự động dữ liệu Spaced Repetition cho các bài Shadowing đã tạo trước đó
+        let migrated = false;
+        shadowingLessons.forEach(function(item) {
+          if (!item.sr || !Array.isArray(item.sr.reviewDates) || item.sr.reviewDates.length !== 5) {
+            ensureShadowingLessonSr(item);
+            migrated = true;
+          }
+        });
+        if (migrated) saveShadowingLessons();
       }
 
       const dp = document.getElementById('shDatePicker');
@@ -28598,7 +29086,7 @@
       updateShadowingSpeedUI();
       updateShadowingTogglePillsUI();
 
-      // Mở bài gần nhất của hôm nay (hoặc bài mới nhất bất kỳ)
+      // Mở bài gần nhất của hôm nay (hoặc bài đến hạn ôn / mới nhất)
       const todayItems = shadowingLessons.filter(function(x) { return x.dateIso === todayIso; });
       if (todayItems.length > 0) {
         selectShadowingLesson(todayItems[0].id, true);
@@ -28760,14 +29248,21 @@
       if (!lesson) return;
       const dInp = document.getElementById('shItemDateInput');
       const pSel = document.getElementById('shItemPartSelect');
+      const prevDate = lesson.dateIso;
       if (dInp && dInp.value) {
         lesson.dateIso = dInp.value;
         const filterDp = document.getElementById('shDatePicker');
         if (filterDp && shadowingListMode === 'date') filterDp.value = lesson.dateIso;
+        if (prevDate !== lesson.dateIso) {
+          const sr = ensureShadowingLessonSr(lesson);
+          const ivs = (typeof loadSpacedIntervals === 'function') ? loadSpacedIntervals() : [1, 4, 11, 25, 55];
+          sr.reviewDates = ivs.map(function(days) { return offsetIsoDate(lesson.dateIso, days); });
+        }
       }
       if (pSel) lesson.part = pSel.value || 'Speaking';
       lesson.updatedAt = Date.now();
       saveShadowingLessons();
+      renderActiveShadowingSrPanel();
       renderShadowingSidebar();
     }
 
@@ -28783,6 +29278,7 @@
           questionHtml: '',
           answerHtml: '',
           misWords: [],
+          sr: buildShadowingSrObject(dateIso),
           practiceCount: 0,
           createdAt: Date.now(),
           updatedAt: Date.now()
@@ -28830,6 +29326,7 @@
         questionHtml: '',
         answerHtml: '',
         misWords: [],
+        sr: buildShadowingSrObject(dateIso),
         practiceCount: 0,
         createdAt: Date.now(),
         updatedAt: Date.now()
@@ -28866,6 +29363,7 @@
       if (repPill) repPill.textContent = '🗣️ ' + (lesson.practiceCount || 0) + ' lần';
 
       updateShadowingAnswerStats();
+      renderActiveShadowingSrPanel();
       renderShadowingInteractiveScript();
       renderShadowingMisWords();
       if (!skipSidebarRender) renderShadowingSidebar();
@@ -28934,15 +29432,17 @@
     }
 
     function setShadowingListMode(modeStr) {
-      shadowingListMode = (modeStr === 'all') ? 'all' : 'date';
+      shadowingListMode = (modeStr === 'all' || modeStr === 'due') ? modeStr : 'date';
       updateShadowingListModeButtons();
       renderShadowingSidebar();
     }
 
     function updateShadowingListModeButtons() {
       const bDate = document.getElementById('shModeByDateBtn');
+      const bDue = document.getElementById('shModeDueBtn');
       const bAll = document.getElementById('shModeAllBtn');
       if (bDate) bDate.classList.toggle('active', shadowingListMode === 'date');
+      if (bDue) bDue.classList.toggle('active', shadowingListMode === 'due');
       if (bAll) bAll.classList.toggle('active', shadowingListMode === 'all');
     }
 
@@ -28993,8 +29493,12 @@
         }
       }
 
+      renderShadowingSrDueBanner();
+
       const qSearch = (document.getElementById('shSearchInput') && document.getElementById('shSearchInput').value || '').trim().toLowerCase();
       let filtered = shadowingLessons.filter(function(item) {
+        const srSt = getShadowingLessonSrStatus(item, todayIso);
+        if (shadowingListMode === 'due' && !srSt.hasDue) return false;
         if (shadowingListMode === 'date' && !qSearch && item.dateIso !== selDate) return false;
         if (!qSearch) return true;
         const qTxt = htmlToPlainText(item.questionHtml).toLowerCase();
@@ -29004,6 +29508,11 @@
       });
 
       filtered.sort(function(a, b) {
+        if (shadowingListMode === 'due') {
+          const sa = getShadowingLessonSrStatus(a, todayIso);
+          const sb = getShadowingLessonSrStatus(b, todayIso);
+          if (sb.overdueDays !== sa.overdueDays) return sb.overdueDays - sa.overdueDays;
+        }
         const cmp = String(b.dateIso || '').localeCompare(String(a.dateIso || ''));
         if (cmp !== 0) return cmp;
         return (b.updatedAt || 0) - (a.updatedAt || 0);
@@ -29012,12 +29521,12 @@
       if (countEl) countEl.textContent = filtered.length + ' bài';
 
       if (filtered.length === 0) {
-        listEl.innerHTML =
-          '<div class="todo-empty-card" style="padding:14px 10px;">' +
-            (qSearch
-              ? 'Không tìm thấy bài Speaking nào khớp từ khóa.'
-              : ('Chưa có câu Speaking nào trong ngày <b>' + escapeHtml(formatFullDDMMYYYY(selDate)) + '</b>.<br/>Bấm <b>＋ Câu mới</b> để thêm bài luyện cho ngày này nhé!')) +
-          '</div>';
+        const emptyText = qSearch
+          ? 'Không tìm thấy bài Speaking nào khớp từ khóa.'
+          : (shadowingListMode === 'due'
+              ? '🎉 Tuyệt vời! Hôm nay bạn không còn câu Shadowing nào đến hạn ôn Spaced Repetition.'
+              : ('Chưa có câu Speaking nào trong ngày <b>' + escapeHtml(formatFullDDMMYYYY(selDate)) + '</b>.<br/>Bấm <b>＋ Câu mới</b> để thêm bài luyện cho ngày này nhé!'));
+        listEl.innerHTML = '<div class="todo-empty-card" style="padding:14px 10px;">' + emptyText + '</div>';
         return;
       }
 
@@ -29035,11 +29544,27 @@
         const qPlain = htmlToPlainText(item.questionHtml) || '(Chưa nhập câu hỏi)';
         const misCnt = Array.isArray(item.misWords) ? item.misWords.length : 0;
         const isAct = item.id === activeShadowingId;
+        const srSt = getShadowingLessonSrStatus(item, todayIso);
+
+        let srBadgeHtml = '';
+        if (srSt.isAllDone) {
+          srBadgeHtml = '<span class="sh-sr-mini-badge done">✅ SR 5/5</span>';
+        } else if (srSt.hasDue) {
+          const lblSr = srSt.overdueDays > 0
+            ? ('🔴 Trễ ' + srSt.overdueDays + 'ng (L' + (srSt.nextDueIdx + 1) + ')')
+            : ('🔥 Ôn hôm nay (L' + (srSt.nextDueIdx + 1) + ')');
+          srBadgeHtml = '<span class="sh-sr-mini-badge ' + (srSt.overdueDays > 0 ? 'overdue' : 'today') + '">' + escapeHtml(lblSr) + '</span>';
+        } else {
+          srBadgeHtml = '<span class="sh-sr-mini-badge">🔁 ' + srSt.doneCount + '/5' + (srSt.nextFutureDate ? (' • ' + formatShortDDMM(srSt.nextFutureDate)) : '') + '</span>';
+        }
 
         htmlOut +=
           '<div class="sh-lesson-item' + (isAct ? ' active' : '') + '" onclick="selectShadowingLesson(\'' + escapeJs(item.id) + '\')">' +
             '<div class="sh-lesson-head">' +
-              '<span class="sh-part-badge">' + escapeHtml(item.part || 'Speaking') + '</span>' +
+              '<div style="display:flex;align-items:center;gap:5px;flex-wrap:wrap;">' +
+                '<span class="sh-part-badge">' + escapeHtml(item.part || 'Speaking') + '</span>' +
+                srBadgeHtml +
+              '</div>' +
               '<button type="button" class="diary-del-btn" title="Xóa bài này" onclick="event.stopPropagation(); deleteShadowingLessonById(\'' + escapeJs(item.id) + '\')">✕</button>' +
             '</div>' +
             '<div class="sh-lesson-q">' + escapeHtml(qPlain) + '</div>' +
@@ -29668,24 +30193,42 @@
     function playShadowingSentenceChain(idx, myToken) {
       if (shSpeechState.runToken !== myToken) return;
       if (!shParsedSentences || idx >= shParsedSentences.length) {
-        // Hoàn thành 1 lượt đọc cả bài -> tự tăng bộ đếm số lần luyện!
+        // Hoàn thành 1 lượt đọc cả bài -> tự tăng bộ đếm số lần luyện & tự tick mốc Spaced Repetition đến hạn (nếu có)!
         const lesson = getActiveShadowingLesson();
+        let autoTickedStep = -1;
         if (lesson) {
           lesson.practiceCount = (Number(lesson.practiceCount) || 0) + 1;
+          const srSt = getShadowingLessonSrStatus(lesson, getLocalTodayIso());
+          if (srSt.hasDue) {
+            const sr = ensureShadowingLessonSr(lesson);
+            sr.completed[srSt.nextDueIdx] = true;
+            autoTickedStep = srSt.nextDueIdx + 1;
+          }
           lesson.updatedAt = Date.now();
           saveShadowingLessons();
           const repPill = document.getElementById('shPracticeRepPill');
           if (repPill) repPill.textContent = '🗣️ ' + lesson.practiceCount + ' lần';
+          renderActiveShadowingSrPanel();
           renderShadowingSidebar();
         }
         if (shadowingPrefs.loopAll) {
-          updateShadowingLiveStatus('🔁 Đã xong 1 lượt • Đang lặp lại từ đầu...', 'Lần luyện tiếp theo!');
+          updateShadowingLiveStatus(
+            autoTickedStep > 0
+              ? ('✅ Đã tự tick SR Lần ' + autoTickedStep + '/5 • Đang lặp lại từ đầu...')
+              : '🔁 Đã xong 1 lượt • Đang lặp lại từ đầu...',
+            'Lần luyện tiếp theo!'
+          );
           shSpeechState.pauseTimeout = setTimeout(function() {
             playShadowingSentenceChain(0, myToken);
           }, 1200);
         } else {
           stopShadowingSpeech(false);
-          showNotice('✅ Đã đọc xong cả bài Speaking! Bạn vừa hoàn thành thêm 1 lượt Shadowing.', 'success');
+          showNotice(
+            autoTickedStep > 0
+              ? ('🎉 Đã đọc xong cả bài & tự động tick hoàn thành mốc Spaced Repetition Lần ' + autoTickedStep + '/5!')
+              : '✅ Đã đọc xong cả bài Speaking! Bạn vừa hoàn thành thêm 1 lượt Shadowing.',
+            'success'
+          );
         }
         return;
       }
