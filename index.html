@@ -4987,17 +4987,21 @@
     .rain-meteor {
       position: absolute;
       transform: translateX(-50%);
-      padding: 6px 10px;
-      border-radius: 999px;
+      padding: 7px 12px;
+      border-radius: 16px;
       background: linear-gradient(135deg, var(--th-surface-soft) 0%, var(--th-surface-tint) 100%);
       border: 2px solid var(--th-accent-soft);
       color: var(--th-heading);
       font-size: 12px;
       font-weight: 800;
-      max-width: 175px;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
+      max-width: min(260px, calc(100% - 20px));
+      white-space: normal;
+      overflow: visible;
+      text-overflow: clip;
+      word-break: break-word;
+      overflow-wrap: anywhere;
+      line-height: 1.32;
+      text-align: center;
       box-shadow: 0 0 14px rgba(var(--th-accent-soft-rgb), 0.55);
       user-select: none;
     }
@@ -8420,7 +8424,7 @@
       .rain-meteor {
         font-size: 13.5px;
         padding: 8px 14px;
-        max-width: 240px;
+        max-width: min(380px, calc(100% - 28px));
       }
       .rain-tap-grid { gap: 11px; }
       .rain-tap-btn {
@@ -11165,15 +11169,17 @@
     }
 
     /* ============================================================
-       BONG BÓNG CHAT NHỎ NỔI BÊN GÓC TRÁI: GHI CHÚ GÁC LẠI LÚC HỌC
+       BONG BÓNG CHAT NHỎ NỔI BÊN PHẢI TRÊN CAO: GHI CHÚ GÁC LẠI LÚC HỌC
        ============================================================ */
     .parking-bubble-btn {
       position: fixed;
-      left: 14px;
-      bottom: 14px;
+      right: 14px;
+      top: 64px;
+      left: auto;
+      bottom: auto;
       z-index: 87;
-      width: 50px;
-      height: 50px;
+      width: 46px;
+      height: 46px;
       border-radius: 50%;
       border: 2px solid #ffffff;
       background: linear-gradient(135deg, var(--th-accent) 0%, var(--th-btn-hover) 100%);
@@ -11219,11 +11225,13 @@
     .parking-bubble-panel {
       display: none;
       position: fixed;
-      left: 14px;
-      bottom: 74px;
+      right: 14px;
+      top: 118px;
+      left: auto;
+      bottom: auto;
       z-index: 89;
       width: min(360px, calc(100vw - 28px));
-      max-height: min(475px, calc(100vh - 108px));
+      max-height: min(475px, calc(100vh - 138px));
       background: rgba(var(--th-surface-rgb), 0.98);
       backdrop-filter: blur(12px);
       -webkit-backdrop-filter: blur(12px);
@@ -11664,6 +11672,1542 @@
       .mem-back { font-size: 28px; }
       .ls-stage-card { max-width: 780px; margin: 0 auto 12px auto; padding: 26px 24px; }
       .wr-diff-text { font-size: 14.5px; line-height: 1.78; }
+      .parking-bubble-btn { right: 16px; top: 72px; width: 48px; height: 48px; }
+      .parking-bubble-panel { right: 16px; top: 128px; max-height: min(490px, calc(100vh - 150px)); }
+    }
+
+    /* ============================================================
+       BẢNG EMOJI ĐA DẠNG KHI VIẾT NHẬT KÝ & CHỌN TÂM TRẠNG
+       ============================================================ */
+    .mood-emoji-cats {
+      display: flex;
+      align-items: center;
+      gap: 3px;
+      overflow-x: auto;
+      scrollbar-width: none;
+      padding-bottom: 5px;
+      margin-bottom: 6px;
+      border-bottom: 1px dashed var(--th-border-soft);
+    }
+    .mood-emoji-cats::-webkit-scrollbar { display: none; }
+    .mood-emoji-cat-btn {
+      flex: 0 0 auto;
+      border: 1px solid transparent;
+      background: var(--th-surface-soft);
+      color: var(--th-heading);
+      font-size: 13px;
+      padding: 4px 7px;
+      border-radius: 8px;
+      cursor: pointer;
+      line-height: 1.1;
+      transition: all 0.13s;
+    }
+    .mood-emoji-cat-btn:hover { background: var(--th-surface-tint); }
+    .mood-emoji-cat-btn.active {
+      background: var(--th-accent);
+      color: #ffffff;
+      border-color: var(--th-accent);
+      box-shadow: 0 1px 5px rgba(var(--th-accent-rgb), 0.28);
+    }
+    .mood-emoji-grid {
+      max-height: 176px;
+      overflow-y: auto;
+      padding-right: 2px;
+      scrollbar-width: thin;
+    }
+
+    /* Thanh công cụ chèn Emoji nhanh ngay dưới ô viết Nhật ký */
+    .diary-emoji-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      margin-top: 6px;
+      padding: 5px 8px;
+      border-radius: 11px;
+      background: var(--th-surface-soft);
+      border: 1px solid var(--th-border-soft);
+    }
+    .diary-emoji-quick-row {
+      display: flex;
+      align-items: center;
+      gap: 2px;
+      flex: 1;
+      min-width: 0;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+    .diary-emoji-quick-row::-webkit-scrollbar { display: none; }
+    .diary-qemo-btn {
+      flex: 0 0 auto;
+      width: 28px;
+      height: 28px;
+      border: 1px solid transparent;
+      border-radius: 8px;
+      background: transparent;
+      font-size: 16px;
+      line-height: 1;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0;
+      transition: transform 0.12s, background 0.13s, border-color 0.13s;
+    }
+    .diary-qemo-btn:hover {
+      background: var(--th-surface-tint);
+      border-color: var(--th-border);
+      transform: scale(1.14);
+    }
+    .diary-qemo-btn:active { transform: scale(0.92); }
+
+    .diary-emoji-toggle-btn {
+      flex-shrink: 0;
+      border: 1px solid var(--th-border);
+      background: var(--th-surface);
+      color: var(--th-heading);
+      font-size: 11.5px;
+      font-weight: 800;
+      padding: 5px 10px;
+      border-radius: 999px;
+      cursor: pointer;
+      white-space: nowrap;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      transition: all 0.14s;
+    }
+    .diary-emoji-toggle-btn:hover {
+      background: var(--th-surface-tint);
+      border-color: var(--th-accent);
+    }
+    .diary-emoji-toggle-btn.open {
+      background: var(--th-accent);
+      color: #ffffff;
+      border-color: var(--th-accent);
+    }
+
+    /* Bảng chọn Emoji đầy đủ khi viết Nhật ký */
+    .diary-emoji-panel {
+      display: none;
+      margin-top: 7px;
+      padding: 9px 10px 10px 10px;
+      border-radius: 14px;
+      background: var(--th-surface);
+      border: 1.5px solid var(--th-border);
+      box-shadow: 0 6px 20px rgba(var(--th-accent-rgb), 0.12);
+      animation: popIn 0.15s ease-out;
+    }
+    .diary-emoji-panel.open { display: block; }
+    .diary-emoji-search-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 7px;
+    }
+    .diary-emoji-search-row input {
+      flex: 1;
+      padding: 6px 10px !important;
+      font-size: 12px !important;
+      border-radius: 999px !important;
+    }
+    .diary-emoji-cat-tabs {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      overflow-x: auto;
+      scrollbar-width: none;
+      padding-bottom: 6px;
+      margin-bottom: 7px;
+      border-bottom: 1px dashed var(--th-border-soft);
+    }
+    .diary-emoji-cat-tabs::-webkit-scrollbar { display: none; }
+    .diary-ecat-btn {
+      flex: 0 0 auto;
+      border: 1px solid var(--th-border-soft);
+      background: var(--th-surface-soft);
+      color: var(--th-heading);
+      font-size: 11px;
+      font-weight: 800;
+      padding: 4px 8px;
+      border-radius: 999px;
+      cursor: pointer;
+      white-space: nowrap;
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      transition: all 0.13s;
+    }
+    .diary-ecat-btn:hover { background: var(--th-surface-tint); }
+    .diary-ecat-btn.active {
+      background: var(--th-accent);
+      color: #ffffff;
+      border-color: var(--th-accent);
+    }
+    .diary-emoji-grid {
+      display: grid;
+      grid-template-columns: repeat(9, 1fr);
+      gap: 3px;
+      max-height: 196px;
+      overflow-y: auto;
+      padding-right: 2px;
+      scrollbar-width: thin;
+    }
+    @media (min-width: 768px) {
+      .diary-emoji-grid { grid-template-columns: repeat(10, 1fr); gap: 4px; }
+    }
+    .diary-emoji-cell {
+      height: 32px;
+      border: 1px solid transparent;
+      border-radius: 8px;
+      background: var(--th-surface-alt);
+      font-size: 18px;
+      line-height: 1;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0;
+      transition: transform 0.1s, background 0.12s, border-color 0.12s;
+    }
+    .diary-emoji-cell:hover {
+      background: var(--th-surface-tint);
+      border-color: var(--th-accent-soft);
+      transform: scale(1.16);
+      z-index: 2;
+    }
+    .diary-emoji-cell:active { transform: scale(0.9); }
+
+    /* ============================================================
+       SỬA BỐ CỤC THẺ NGÀY + TỔNG THỜI GIAN ĐO Ở TO-DO LIST
+       ============================================================ */
+    .todo-overview-card {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .todo-date-bar {
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 0;
+    }
+    .todo-date-nav {
+      flex: 1 1 200px;
+      min-width: 0;
+    }
+    .todo-date-nav input[type="date"] {
+      min-width: 112px;
+      max-width: 170px;
+    }
+    .todo-time-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      padding-top: 8px;
+      border-top: 1px dashed var(--th-border-soft);
+    }
+    .todo-day-time-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 12px;
+      padding: 5px 11px;
+    }
+    .todo-day-time-pill.is-empty {
+      background: var(--th-surface-alt);
+      border-style: dashed;
+      border-color: var(--th-border-soft);
+      color: var(--th-muted);
+      font-weight: 700;
+    }
+    .todo-time-footer-hint {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--th-muted);
+    }
+
+    /* ============================================================
+       DÁN & ĐÍNH ẢNH TRONG GHI CHÚ GÁC LẠI (TAB POMO + BONG BÓNG CHAT)
+       ============================================================ */
+    .parking-img-draft {
+      display: none;
+      align-items: center;
+      gap: 9px;
+      padding: 7px 9px;
+      margin-bottom: 8px;
+      border-radius: 11px;
+      background: var(--th-surface-soft);
+      border: 1.5px dashed var(--th-accent-soft);
+    }
+    .parking-img-draft.show { display: flex; }
+    .parking-img-draft.compact {
+      padding: 5px 7px;
+      margin-bottom: 2px;
+      gap: 7px;
+    }
+    .parking-img-draft img {
+      width: 58px;
+      height: 58px;
+      object-fit: cover;
+      border-radius: 8px;
+      border: 1px solid var(--th-border);
+      cursor: zoom-in;
+      flex-shrink: 0;
+      background: var(--th-surface);
+    }
+    .parking-img-draft.compact img {
+      width: 44px;
+      height: 44px;
+    }
+    .parking-img-draft-info {
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 3px;
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--th-heading);
+    }
+    .parking-img-pick-btn {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      border: 1.5px solid var(--th-border);
+      background: var(--th-surface-soft);
+      color: var(--th-heading);
+      font-size: 16px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin: 0;
+      transition: background 0.14s, border-color 0.14s;
+    }
+    .parking-img-pick-btn:hover {
+      background: var(--th-surface-tint);
+      border-color: var(--th-accent);
+    }
+    .pb-img-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: 1.5px solid var(--th-border);
+      background: var(--th-surface-soft);
+      color: var(--th-heading);
+      font-size: 15px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin: 0;
+      transition: background 0.14s, border-color 0.14s;
+    }
+    .pb-img-btn:hover {
+      background: var(--th-surface-tint);
+      border-color: var(--th-accent);
+    }
+    .parking-note-img-wrap {
+      margin-top: 6px;
+      margin-bottom: 2px;
+    }
+    .parking-note-img {
+      display: block;
+      max-width: 240px;
+      max-height: 170px;
+      width: auto;
+      height: auto;
+      object-fit: cover;
+      border-radius: 9px;
+      border: 1.5px solid var(--th-border);
+      cursor: zoom-in;
+      background: var(--th-surface);
+      transition: transform 0.14s, box-shadow 0.14s;
+    }
+    .parking-note-img:hover {
+      transform: scale(1.015);
+      box-shadow: 0 4px 12px rgba(var(--th-accent-rgb), 0.18);
+    }
+    .parking-note-img-wrap.compact .parking-note-img {
+      max-width: 195px;
+      max-height: 135px;
+    }
+
+    /* ============================================================
+       NÚT CHÈN EMOJI ĐA DẠNG TOÀN WEB (TRỪ 4 MỤC HỌC TẬP CHÍNH)
+       ============================================================ */
+    .uni-emoji-fab {
+      display: none;
+      position: fixed;
+      z-index: 150;
+      height: 28px;
+      padding: 0 8px;
+      border-radius: 999px;
+      border: 1.5px solid var(--th-border);
+      background: var(--th-surface);
+      color: var(--th-heading);
+      font-size: 13.5px;
+      font-weight: 800;
+      cursor: pointer;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      box-shadow: 0 4px 14px rgba(var(--th-accent-rgb), 0.22), 0 1px 4px rgba(0, 0, 0, 0.08);
+      user-select: none;
+      transition: transform 0.12s, background 0.13s, border-color 0.13s;
+    }
+    .uni-emoji-fab.show { display: inline-flex; }
+    .uni-emoji-fab:hover {
+      background: var(--th-surface-tint);
+      border-color: var(--th-accent);
+      transform: scale(1.06);
+    }
+    .uni-emoji-fab.open {
+      background: var(--th-accent);
+      color: #ffffff;
+      border-color: var(--th-accent);
+    }
+    .uni-emoji-popover {
+      display: none;
+      position: fixed;
+      z-index: 152;
+      width: min(362px, calc(100vw - 20px));
+      background: var(--th-surface);
+      border: 1.5px solid var(--th-border);
+      border-radius: 16px;
+      padding: 9px 10px 10px 10px;
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.22), 0 2px 8px rgba(var(--th-accent-rgb), 0.14);
+      animation: popIn 0.14s ease-out;
+    }
+    .uni-emoji-popover.open { display: block; }
+
+    /* ============================================================
+       CHẾ ĐỘ CHƠI GAME TỪ VỰNG TRÀN VIỀN (FULLSCREEN EDGE-TO-EDGE)
+       & MÀN HÌNH SẴN SÀNG + BỐ CỤC CÂN BẰNG MƯA SAO BĂNG
+       ============================================================ */
+    body.vocab-game-fs-open {
+      overflow: hidden !important;
+    }
+    body.vocab-game-fs-open .parking-bubble-btn,
+    body.vocab-game-fs-open .parking-bubble-panel,
+    body.vocab-game-fs-open .pomo-corner-widget,
+    body.vocab-game-fs-open .uni-emoji-fab,
+    body.vocab-game-fs-open .uni-emoji-popover {
+      opacity: 0 !important;
+      pointer-events: none !important;
+    }
+
+    #vocabGamesArea.game-fullscreen {
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      height: 100vh;
+      height: 100dvh;
+      z-index: 138;
+      background: var(--th-bg);
+      overflow-y: auto;
+      overflow-x: hidden;
+      padding: 16px 20px 28px 20px;
+      display: flex;
+      flex-direction: column;
+      animation: popIn 0.16s ease-out;
+    }
+    #vocabGamesArea.game-fullscreen:not(.rain-fs-mode):not(.farm-fs-mode) > * {
+      width: 100%;
+      max-width: 1120px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+    #vocabGamesArea.game-fullscreen.rain-fs-mode {
+      padding: 0;
+      overflow: hidden;
+      background: #140b20;
+    }
+    #vocabGamesArea.game-fullscreen.farm-fs-mode {
+      padding: 0;
+      overflow: hidden;
+      background: linear-gradient(180deg, #e7f6ff 0%, #f5fbef 44%, #eef7e3 100%);
+    }
+    :root[data-theme-mode="dark"] #vocabGamesArea.game-fullscreen.farm-fs-mode {
+      background: linear-gradient(180deg, #16232e 0%, #17271f 55%, #13211a 100%);
+    }
+
+    .vgame-exit-btn {
+      border: 1.5px solid rgba(255, 255, 255, 0.24);
+      background: rgba(255, 255, 255, 0.12);
+      color: #ffffff;
+      font-size: 12.5px;
+      font-weight: 800;
+      padding: 7px 13px;
+      border-radius: 10px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      white-space: nowrap;
+      transition: background 0.14s, transform 0.1s, border-color 0.14s;
+    }
+    .vgame-exit-btn:hover {
+      background: rgba(239, 83, 80, 0.28);
+      border-color: rgba(239, 154, 154, 0.65);
+    }
+    .vgame-exit-btn:active { transform: scale(0.95); }
+    .vgame-exit-btn.light {
+      border-color: var(--th-border);
+      background: var(--th-surface);
+      color: var(--th-heading);
+    }
+    .vgame-exit-btn.light:hover {
+      background: #ffebee;
+      border-color: #ef9a9a;
+      color: #c62828;
+    }
+
+    /* Màn hình Sẵn sàng (Ready Screen) */
+    .vgame-ready-shell {
+      width: 100%;
+      height: 100%;
+      min-height: calc(100dvh - 36px);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+    }
+    .rain-fs-mode .vgame-ready-shell {
+      min-height: 100dvh;
+      background:
+        radial-gradient(1.6px 1.6px at 14% 22%, rgba(255,255,255,0.75), transparent),
+        radial-gradient(1.3px 1.3px at 32% 70%, rgba(255,220,245,0.65), transparent),
+        radial-gradient(1.8px 1.8px at 66% 18%, rgba(210,232,255,0.7), transparent),
+        radial-gradient(1.5px 1.5px at 84% 62%, rgba(255,255,255,0.65), transparent),
+        radial-gradient(circle at 22% 18%, #3c1c52 0%, #221030 56%, #12091c 100%);
+      padding: 14px 18px 20px 18px;
+    }
+    .farm-fs-mode .vgame-ready-shell {
+      min-height: 100dvh;
+      padding: 14px 18px 20px 18px;
+    }
+    .vgame-ready-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      width: 100%;
+      max-width: 1120px;
+      margin: 0 auto;
+    }
+    .vgame-ready-center {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px 0;
+    }
+    .vgame-ready-card {
+      width: 100%;
+      max-width: 560px;
+      background: var(--th-surface);
+      color: var(--th-text);
+      border: 1.5px solid var(--th-border);
+      border-radius: 24px;
+      padding: 26px 24px 24px 24px;
+      text-align: center;
+      box-shadow: 0 18px 46px rgba(0, 0, 0, 0.16);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+    }
+    .rain-fs-mode .vgame-ready-card {
+      background: rgba(29, 17, 44, 0.9);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-color: rgba(244, 143, 177, 0.42);
+      color: #f8f2fc;
+      box-shadow: 0 22px 54px rgba(0, 0, 0, 0.52);
+    }
+    .vgame-ready-ico {
+      font-size: 52px;
+      line-height: 1;
+      filter: drop-shadow(0 6px 14px rgba(var(--th-accent-rgb), 0.3));
+    }
+    .vgame-ready-title {
+      font-size: 24px;
+      font-weight: 900;
+      color: var(--th-heading);
+      margin: 0;
+      letter-spacing: -0.2px;
+    }
+    .rain-fs-mode .vgame-ready-title { color: #ffffff; }
+    .vgame-ready-desc {
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--th-muted);
+      line-height: 1.5;
+      max-width: 460px;
+    }
+    .rain-fs-mode .vgame-ready-desc { color: #d8c8e8; }
+    .vgame-ready-pills {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      flex-wrap: wrap;
+    }
+    .vgame-ready-pill {
+      font-size: 12px;
+      font-weight: 800;
+      padding: 5px 11px;
+      border-radius: 999px;
+      background: var(--th-surface-soft);
+      border: 1px solid var(--th-border);
+      color: var(--th-heading);
+    }
+    .rain-fs-mode .vgame-ready-pill {
+      background: rgba(255, 255, 255, 0.1);
+      border-color: rgba(255, 255, 255, 0.2);
+      color: #ffe8f3;
+    }
+    .vgame-ready-options {
+      width: 100%;
+      background: var(--th-surface-soft);
+      border: 1px solid var(--th-border-soft);
+      border-radius: 16px;
+      padding: 12px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .rain-fs-mode .vgame-ready-options {
+      background: rgba(255, 255, 255, 0.06);
+      border-color: rgba(255, 255, 255, 0.14);
+    }
+    .vgame-ready-opt-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .vgame-ready-opt-lbl {
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--th-heading);
+    }
+    .rain-fs-mode .vgame-ready-opt-lbl { color: #f3d9eb; }
+    .vgame-start-btn {
+      width: 100%;
+      max-width: 340px;
+      padding: 14px 22px;
+      border: none;
+      border-radius: 15px;
+      background: linear-gradient(135deg, var(--th-accent) 0%, var(--th-btn-hover) 100%);
+      color: #ffffff;
+      font-size: 16.5px;
+      font-weight: 900;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      box-shadow: 0 8px 24px rgba(var(--th-accent-deep-rgb), 0.36);
+      transition: transform 0.13s, filter 0.15s, box-shadow 0.15s;
+      margin-top: 4px;
+    }
+    .vgame-start-btn:hover {
+      filter: brightness(1.06);
+      transform: translateY(-1.5px);
+      box-shadow: 0 11px 28px rgba(var(--th-accent-deep-rgb), 0.44);
+    }
+    .vgame-start-btn:active { transform: scale(0.96); }
+    .vgame-start-btn.farm-green {
+      background: linear-gradient(135deg, #43a047 0%, #2e7d32 100%);
+      box-shadow: 0 8px 24px rgba(46, 125, 50, 0.35);
+    }
+
+    /* ============================================================
+       MƯA SAO BĂNG TRÀN VIỀN 3 TẦNG CÂN BẰNG
+       ============================================================ */
+    .rain-fs-shell {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      background: #140b20;
+      color: #f8f2fc;
+    }
+    .rain-fs-topbar {
+      flex: 0 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      padding: 9px 14px;
+      background: rgba(24, 13, 38, 0.94);
+      border-bottom: 1.5px solid rgba(244, 143, 177, 0.25);
+      z-index: 6;
+    }
+    .rain-fs-top-left,
+    .rain-fs-top-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .rain-fs-mode-switch {
+      display: inline-flex;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      padding: 2.5px;
+      border-radius: 10px;
+      gap: 3px;
+    }
+    .rain-fs-mbtn {
+      border: none;
+      background: transparent;
+      color: #dfd2ed;
+      font-size: 11.5px;
+      font-weight: 800;
+      padding: 5px 10px;
+      border-radius: 7.5px;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.13s;
+    }
+    .rain-fs-mbtn:hover { color: #ffffff; }
+    .rain-fs-mbtn.active {
+      background: var(--th-accent);
+      color: #ffffff;
+      box-shadow: 0 2px 8px rgba(var(--th-accent-rgb), 0.35);
+    }
+    .rain-fs-speed-group {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      flex-wrap: wrap;
+    }
+    .rain-fs-topbar .rain-spd-btn,
+    .rain-fs-mode .vgame-ready-options .rain-spd-btn {
+      background: rgba(255, 255, 255, 0.09);
+      border-color: rgba(255, 255, 255, 0.18);
+      color: #e9dcf5;
+    }
+    .rain-fs-topbar .rain-spd-btn:hover,
+    .rain-fs-mode .vgame-ready-options .rain-spd-btn:hover {
+      background: rgba(255, 255, 255, 0.18);
+    }
+    .rain-fs-topbar .rain-spd-btn.active,
+    .rain-fs-mode .vgame-ready-options .rain-spd-btn.active {
+      background: var(--th-accent);
+      border-color: var(--th-accent);
+      color: #ffffff;
+    }
+    .rain-fs-hud-pill {
+      font-size: 12.5px;
+      font-weight: 800;
+      padding: 5px 11px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      color: #ffffff;
+      white-space: nowrap;
+    }
+    .rain-fs-hud-pill.gold {
+      background: rgba(255, 202, 40, 0.16);
+      border-color: rgba(255, 213, 79, 0.42);
+      color: #ffe082;
+    }
+    .rain-fs-hud-pill.green {
+      background: rgba(102, 187, 106, 0.2);
+      border-color: rgba(129, 199, 132, 0.45);
+      color: #b9f6ca;
+    }
+
+    .rain-sky.rain-sky-fs {
+      flex: 1 1 auto;
+      min-height: 0;
+      height: auto !important;
+      width: 100%;
+      margin: 0 !important;
+      border: none;
+      border-radius: 0 !important;
+      background:
+        radial-gradient(1.5px 1.5px at 9% 18%, rgba(255, 255, 255, 0.72), transparent),
+        radial-gradient(1.2px 1.2px at 24% 44%, rgba(244, 194, 255, 0.62), transparent),
+        radial-gradient(1.7px 1.7px at 42% 14%, rgba(255, 255, 255, 0.7), transparent),
+        radial-gradient(1.3px 1.3px at 61% 36%, rgba(196, 232, 255, 0.65), transparent),
+        radial-gradient(1.5px 1.5px at 78% 22%, rgba(255, 224, 244, 0.68), transparent),
+        radial-gradient(1.2px 1.2px at 91% 52%, rgba(255, 255, 255, 0.64), transparent),
+        radial-gradient(1.4px 1.4px at 16% 74%, rgba(220, 200, 255, 0.56), transparent),
+        radial-gradient(1.4px 1.4px at 72% 76%, rgba(255, 235, 245, 0.55), transparent),
+        radial-gradient(circle at 22% 16%, #3f1d54 0%, #241133 56%, #140b20 100%);
+      box-shadow: inset 0 -12px 26px rgba(0, 0, 0, 0.35);
+    }
+
+    .rain-fs-dock {
+      flex: 0 0 auto;
+      width: 100%;
+      padding: 12px 16px 14px 16px;
+      background: linear-gradient(180deg, rgba(28, 15, 44, 0.98) 0%, rgba(20, 11, 32, 0.99) 100%);
+      border-top: 1.5px solid rgba(244, 143, 177, 0.32);
+      box-shadow: 0 -8px 28px rgba(0, 0, 0, 0.34);
+      z-index: 6;
+    }
+    .rain-fs-dock-inner {
+      width: 100%;
+      max-width: 860px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .rain-hint-stage {
+      min-height: 40px;
+      padding: 8px 14px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      font-size: 13.5px;
+      font-weight: 800;
+      color: #e4d4f2;
+      line-height: 1.35;
+      word-break: break-word;
+      transition: background 0.16s, border-color 0.16s, color 0.16s;
+    }
+    .rain-hint-stage.is-hint {
+      background: rgba(255, 213, 79, 0.15);
+      border-color: rgba(255, 213, 79, 0.48);
+      color: #ffe082;
+    }
+    .rain-hint-stage.is-ok {
+      background: rgba(67, 160, 71, 0.22);
+      border-color: rgba(129, 199, 132, 0.5);
+      color: #b9f6ca;
+    }
+    .rain-hint-stage.is-miss {
+      background: rgba(239, 83, 80, 0.2);
+      border-color: rgba(239, 154, 154, 0.48);
+      color: #ffcdd2;
+    }
+    .rain-type-dock-row {
+      display: flex;
+      align-items: stretch;
+      gap: 10px;
+    }
+    .rain-type-dock-row input[type="text"] {
+      flex: 1;
+      height: 48px;
+      padding: 0 16px;
+      font-size: 16px;
+      font-weight: 700;
+      border-radius: 13px;
+      border: 2px solid rgba(244, 143, 177, 0.48);
+      background: rgba(255, 255, 255, 0.96);
+      color: #1f1629;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.22);
+    }
+    .rain-type-dock-row input[type="text"]:focus {
+      border-color: var(--th-accent);
+      box-shadow: 0 0 0 3px rgba(var(--th-accent-rgb), 0.28);
+    }
+    .rain-hint-action-btn {
+      height: 48px;
+      padding: 0 18px;
+      border-radius: 13px;
+      border: 1.5px solid rgba(255, 213, 79, 0.48);
+      background: rgba(255, 213, 79, 0.16);
+      color: #ffe082;
+      font-size: 13.5px;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      white-space: nowrap;
+      flex-shrink: 0;
+      transition: background 0.14s, transform 0.1s;
+    }
+    .rain-hint-action-btn:hover { background: rgba(255, 213, 79, 0.26); }
+    .rain-hint-action-btn:active { transform: scale(0.95); }
+    .rain-hint-action-btn .fc-kbd {
+      background: rgba(255, 255, 255, 0.16);
+      border-color: rgba(255, 224, 130, 0.45);
+      color: #fff3c4;
+    }
+    .rain-tap-dock-wrap {
+      display: flex;
+      align-items: stretch;
+      gap: 10px;
+    }
+    .rain-tap-dock-wrap .rain-tap-grid { flex: 1; }
+    .rain-fs-dock .rain-tap-btn {
+      background: rgba(255, 255, 255, 0.95);
+      border-color: rgba(244, 143, 177, 0.45);
+      color: #261433;
+      padding: 12px 10px;
+      font-size: 14px;
+      min-height: 48px;
+    }
+    .rain-fs-dock .rain-tap-btn:hover {
+      background: #fff4f8;
+      border-color: var(--th-accent);
+    }
+    .rain-fs-shortcuts {
+      text-align: center;
+      font-size: 11.5px;
+      font-weight: 600;
+      color: rgba(226, 212, 242, 0.78);
+    }
+    .rain-fs-shortcuts kbd {
+      font-family: 'SF Mono', 'Consolas', 'Courier New', monospace;
+      font-size: 10.5px;
+      font-weight: 800;
+      padding: 1.5px 6px;
+      border-radius: 5px;
+      background: rgba(255, 255, 255, 0.12);
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      margin: 0 2px;
+    }
+    .rain-fs-finish-wrap {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+      overflow-y: auto;
+    }
+    .rain-fs-finish-card {
+      width: 100%;
+      max-width: 560px;
+      background: rgba(29, 17, 44, 0.94);
+      border: 1.5px solid rgba(244, 143, 177, 0.42);
+      border-radius: 22px;
+      padding: 24px 22px;
+      text-align: center;
+      color: #f8f2fc;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+    }
+    .rain-fs-missed-box {
+      text-align: left;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 12px;
+      padding: 10px 12px;
+      margin: 12px 0;
+      font-size: 13px;
+      max-height: 210px;
+      overflow-y: auto;
+    }
+
+    /* ============================================================
+       GAME 7: NÔNG TRẠI TỪ VỰNG (COZY VOCAB FARM)
+       ============================================================ */
+    .farm-launch-card {
+      border-color: #81c784;
+      background: linear-gradient(150deg, var(--th-surface) 0%, #f1faf2 100%);
+    }
+    :root[data-theme-mode="dark"] .farm-launch-card {
+      background: linear-gradient(150deg, var(--th-surface) 0%, rgba(67, 160, 71, 0.14) 100%);
+      border-color: rgba(129, 199, 132, 0.45);
+    }
+    .farm-new-tag {
+      position: absolute;
+      top: 8px;
+      right: 8px;
+      background: linear-gradient(135deg, #43a047, #2e7d32);
+      color: #ffffff;
+      font-size: 9.5px;
+      font-weight: 900;
+      padding: 2px 7px;
+      border-radius: 999px;
+      letter-spacing: 0.3px;
+    }
+
+    .farm-shell {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      position: relative;
+    }
+    .farm-topbar {
+      flex: 0 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      padding: 9px 14px;
+      background: rgba(var(--th-surface-rgb), 0.92);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border-bottom: 1.5px solid rgba(102, 187, 106, 0.35);
+      box-shadow: 0 4px 16px rgba(46, 125, 50, 0.08);
+      z-index: 6;
+    }
+    .farm-top-left,
+    .farm-top-right {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      flex-wrap: wrap;
+    }
+    .farm-hud-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 5px 11px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 800;
+      background: var(--th-surface-soft);
+      border: 1.5px solid var(--th-border);
+      color: var(--th-heading);
+      white-space: nowrap;
+    }
+    .farm-hud-pill.coin {
+      background: #fff8e1;
+      border-color: #ffd54f;
+      color: #a65c00;
+    }
+    .farm-hud-pill.lv {
+      background: #e8f5e9;
+      border-color: #81c784;
+      color: #1b5e20;
+    }
+    :root[data-theme-mode="dark"] .farm-hud-pill.coin {
+      background: rgba(255, 193, 7, 0.18);
+      border-color: rgba(255, 213, 79, 0.45);
+      color: #ffe082;
+    }
+    :root[data-theme-mode="dark"] .farm-hud-pill.lv {
+      background: rgba(67, 160, 71, 0.22);
+      border-color: rgba(129, 199, 132, 0.45);
+      color: #a5e6ac;
+    }
+
+    .farm-body {
+      flex: 1 1 auto;
+      min-height: 0;
+      overflow-y: auto;
+      padding: 14px 16px 24px 16px;
+    }
+    .farm-layout-grid {
+      width: 100%;
+      max-width: 1240px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+      align-items: start;
+    }
+
+    .farm-meadow-banner {
+      background: linear-gradient(180deg, #dff4ff 0%, #effbe7 56%, #d9f0c7 100%);
+      border: 1.5px solid #aed581;
+      border-radius: 18px;
+      padding: 11px 14px;
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      box-shadow: 0 4px 14px rgba(85, 139, 47, 0.1);
+    }
+    :root[data-theme-mode="dark"] .farm-meadow-banner {
+      background: linear-gradient(180deg, #1b3140 0%, #1d3525 60%, #192e20 100%);
+      border-color: rgba(129, 199, 132, 0.35);
+    }
+    .farm-pets-parade {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .farm-pet-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(var(--th-surface-rgb), 0.88);
+      border: 1px solid rgba(102, 187, 106, 0.45);
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--th-text);
+      animation: farmFloat 3.4s ease-in-out infinite;
+    }
+    .farm-pet-badge:nth-child(even) { animation-delay: 0.9s; }
+    @keyframes farmFloat {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-3px); }
+    }
+    .farm-quick-cta {
+      border: none;
+      border-radius: 11px;
+      padding: 8px 14px;
+      background: linear-gradient(135deg, #43a047 0%, #2e7d32 100%);
+      color: #ffffff;
+      font-size: 12.5px;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      box-shadow: 0 4px 12px rgba(46, 125, 50, 0.28);
+      transition: transform 0.12s, filter 0.14s;
+      white-space: nowrap;
+    }
+    .farm-quick-cta:hover { filter: brightness(1.06); }
+    .farm-quick-cta:active { transform: scale(0.95); }
+
+    .farm-seeds-bar {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      overflow-x: auto;
+      padding-bottom: 4px;
+      margin-bottom: 12px;
+      scrollbar-width: thin;
+    }
+    .farm-seed-chip {
+      flex: 1 0 auto;
+      min-width: 128px;
+      border: 1.5px solid var(--th-border);
+      background: var(--th-surface);
+      border-radius: 13px;
+      padding: 7px 10px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      text-align: left;
+      transition: all 0.14s;
+    }
+    .farm-seed-chip:hover {
+      border-color: #66bb6a;
+      transform: translateY(-1px);
+    }
+    .farm-seed-chip.active {
+      background: linear-gradient(135deg, #e8f5e9 0%, #ffffff 100%);
+      border-color: #43a047;
+      box-shadow: 0 0 0 2.5px rgba(67, 160, 71, 0.22);
+    }
+    :root[data-theme-mode="dark"] .farm-seed-chip.active {
+      background: rgba(67, 160, 71, 0.24);
+      border-color: #81c784;
+    }
+    .farm-seed-ico { font-size: 24px; line-height: 1; }
+    .farm-seed-name { font-size: 12px; font-weight: 800; color: var(--th-text); }
+    .farm-seed-meta { font-size: 10.5px; font-weight: 700; color: var(--th-muted); }
+
+    .farm-field-frame {
+      background: linear-gradient(160deg, #c5e1a5 0%, #aed581 100%);
+      border: 3px solid #8bc34a;
+      border-radius: 22px;
+      padding: 13px;
+      box-shadow: 0 8px 24px rgba(85, 139, 47, 0.16), inset 0 2px 6px rgba(255, 255, 255, 0.45);
+    }
+    :root[data-theme-mode="dark"] .farm-field-frame {
+      background: linear-gradient(160deg, #243823 0%, #1c2e1c 100%);
+      border-color: #4a7846;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+    }
+    .farm-plots-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+    }
+    .farm-plot {
+      position: relative;
+      min-height: 126px;
+      border-radius: 16px;
+      padding: 10px 8px 9px 8px;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      text-align: center;
+      gap: 4px;
+      transition: transform 0.14s, box-shadow 0.15s, border-color 0.15s;
+      user-select: none;
+      overflow: hidden;
+    }
+    .farm-plot:hover { transform: translateY(-2px); }
+    .farm-plot:active { transform: scale(0.96); }
+
+    .farm-plot.empty {
+      background: linear-gradient(180deg, #b88b61 0%, #9c6f46 100%);
+      border: 2px dashed rgba(255, 243, 224, 0.65);
+      color: #fff8ee;
+      box-shadow: inset 0 4px 10px rgba(72, 42, 16, 0.3);
+    }
+    .farm-plot.empty:hover {
+      border-color: #ffffff;
+      box-shadow: 0 6px 16px rgba(72, 42, 16, 0.25), inset 0 4px 10px rgba(72, 42, 16, 0.25);
+    }
+    .farm-plot.growing {
+      background: linear-gradient(180deg, #8d5e37 0%, #744926 100%);
+      border: 2px solid #d7b28a;
+      color: #ffffff;
+      box-shadow: 0 5px 14px rgba(66, 38, 16, 0.22), inset 0 3px 8px rgba(45, 24, 8, 0.25);
+    }
+    .farm-plot.ripe {
+      background: linear-gradient(180deg, #fff8e1 0%, #ffe082 42%, #8d5e37 100%);
+      border: 2.5px solid #ffca28;
+      color: #3e2723;
+      box-shadow: 0 0 0 3px rgba(255, 202, 40, 0.32), 0 8px 20px rgba(245, 127, 23, 0.26);
+    }
+    .farm-plot.ripe .farm-plot-sprite {
+      animation: farmRipeBounce 1.2s ease-in-out infinite;
+    }
+    @keyframes farmRipeBounce {
+      0%, 100% { transform: scale(1) rotate(0deg); }
+      45% { transform: scale(1.12) rotate(-4deg); }
+      70% { transform: scale(1.08) rotate(4deg); }
+    }
+    .farm-plot.locked {
+      background: rgba(93, 122, 66, 0.42);
+      border: 2px dashed rgba(255, 255, 255, 0.45);
+      color: #2c471b;
+    }
+    :root[data-theme-mode="dark"] .farm-plot.locked {
+      background: rgba(255, 255, 255, 0.06);
+      color: #b7d8b4;
+    }
+    .farm-plot-sprite {
+      font-size: 36px;
+      line-height: 1.05;
+      filter: drop-shadow(0 3px 5px rgba(0, 0, 0, 0.22));
+    }
+    .farm-plot-word {
+      font-size: 11px;
+      font-weight: 800;
+      padding: 2px 7px;
+      border-radius: 7px;
+      background: rgba(25, 16, 10, 0.45);
+      color: #fff9f0;
+      max-width: 100%;
+      overflow: hidden;
+      white-space: nowrap;
+      text-overflow: ellipsis;
+    }
+    .farm-plot.ripe .farm-plot-word {
+      background: rgba(255, 255, 255, 0.9);
+      color: #4e342e;
+    }
+    .farm-plot-action-tag {
+      font-size: 10.5px;
+      font-weight: 900;
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.92);
+      color: #2e7d32;
+      white-space: nowrap;
+      box-shadow: 0 2px 5px rgba(0, 0, 0, 0.14);
+    }
+    .farm-plot.ripe .farm-plot-action-tag {
+      background: linear-gradient(135deg, #fb8c00, #ef6c00);
+      color: #ffffff;
+    }
+    .farm-stage-dots {
+      display: inline-flex;
+      gap: 4px;
+      align-items: center;
+    }
+    .farm-stage-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.35);
+    }
+    .farm-stage-dot.on {
+      background: #a5d6a7;
+      box-shadow: 0 0 5px rgba(165, 214, 167, 0.85);
+    }
+    .farm-plot.ripe .farm-stage-dot.on { background: #ff8f00; }
+
+    .farm-side-card {
+      background: var(--th-surface);
+      border: 1.5px solid var(--th-border-soft);
+      border-radius: 18px;
+      padding: 13px 14px;
+      margin-bottom: 12px;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.06);
+    }
+    .farm-side-title {
+      font-size: 13.5px;
+      font-weight: 900;
+      color: var(--th-heading);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      margin-bottom: 9px;
+    }
+    .farm-barn-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
+      margin-bottom: 8px;
+    }
+    .farm-barn-cell {
+      background: var(--th-surface-soft);
+      border: 1px solid var(--th-border-soft);
+      border-radius: 11px;
+      padding: 7px 4px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+    }
+    .farm-barn-cnt {
+      font-family: 'SF Mono', 'Consolas', 'Courier New', monospace;
+      font-size: 14px;
+      font-weight: 900;
+      color: var(--th-heading);
+    }
+    .farm-order-card {
+      background: var(--th-surface-alt);
+      border: 1.5px solid var(--th-border-soft);
+      border-left: 4px solid #fb8c00;
+      border-radius: 13px;
+      padding: 9px 10px;
+      margin-bottom: 8px;
+    }
+    .farm-order-card:last-child { margin-bottom: 0; }
+    .farm-order-card.ready {
+      border-left-color: #43a047;
+      background: linear-gradient(135deg, #f1faf2 0%, var(--th-surface) 100%);
+      border-color: #a5d6a7;
+    }
+    :root[data-theme-mode="dark"] .farm-order-card.ready {
+      background: rgba(67, 160, 71, 0.16);
+      border-color: rgba(129, 199, 132, 0.45);
+    }
+    .farm-order-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--th-text);
+      margin-bottom: 6px;
+    }
+    .farm-order-reqs {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-bottom: 7px;
+    }
+    .farm-req-pill {
+      font-size: 11.5px;
+      font-weight: 800;
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: var(--th-surface);
+      border: 1px solid var(--th-border);
+      color: var(--th-text-2);
+    }
+    .farm-req-pill.met {
+      background: #e8f5e9;
+      border-color: #81c784;
+      color: #1b5e20;
+    }
+    :root[data-theme-mode="dark"] .farm-req-pill.met {
+      background: rgba(67, 160, 71, 0.25);
+      color: #b9f6ca;
+    }
+
+    .farm-shop-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 8px 9px;
+      border-radius: 12px;
+      background: var(--th-surface-alt);
+      border: 1px solid var(--th-border-soft);
+      margin-bottom: 7px;
+    }
+    .farm-shop-item:last-child { margin-bottom: 0; }
+    .farm-shop-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
+    }
+    .farm-shop-ico { font-size: 24px; line-height: 1; flex-shrink: 0; }
+    .farm-shop-name { font-size: 12.5px; font-weight: 800; color: var(--th-text); }
+    .farm-shop-desc { font-size: 10.5px; font-weight: 600; color: var(--th-muted); line-height: 1.3; }
+
+    .farm-quiz-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 146;
+      background: rgba(16, 22, 18, 0.56);
+      backdrop-filter: blur(5px);
+      -webkit-backdrop-filter: blur(5px);
+      align-items: center;
+      justify-content: center;
+      padding: 14px;
+    }
+    .farm-quiz-overlay.open { display: flex; }
+    .farm-quiz-card {
+      width: 100%;
+      max-width: 520px;
+      background: var(--th-surface);
+      color: var(--th-text);
+      border: 2px solid #81c784;
+      border-radius: 22px;
+      padding: 18px 20px 20px 20px;
+      box-shadow: 0 20px 52px rgba(0, 0, 0, 0.34);
+      animation: popIn 0.16s ease-out;
+    }
+    .farm-quiz-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding-bottom: 9px;
+      margin-bottom: 12px;
+      border-bottom: 1.5px dashed var(--th-border-soft);
+    }
+    .farm-quiz-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 11px;
+      border-radius: 999px;
+      background: #e8f5e9;
+      color: #1b5e20;
+      font-size: 12px;
+      font-weight: 900;
+    }
+    :root[data-theme-mode="dark"] .farm-quiz-badge {
+      background: rgba(67, 160, 71, 0.25);
+      color: #a5e6ac;
+    }
+    .farm-quiz-prompt {
+      text-align: center;
+      background: var(--th-surface-soft);
+      border: 1.5px solid var(--th-border);
+      border-radius: 15px;
+      padding: 15px 14px;
+      margin-bottom: 13px;
+    }
+    .farm-quiz-prompt-lbl {
+      font-size: 11px;
+      font-weight: 800;
+      color: var(--th-muted);
+      margin-bottom: 5px;
+      text-transform: uppercase;
+      letter-spacing: 0.3px;
+    }
+    .farm-quiz-prompt-val {
+      font-size: 20px;
+      font-weight: 900;
+      color: var(--th-heading);
+      line-height: 1.38;
+      word-break: break-word;
+    }
+    .farm-quiz-opts {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 8px;
+    }
+    .farm-quiz-fb {
+      min-height: 22px;
+      margin-top: 10px;
+      text-align: center;
+      font-size: 12.5px;
+      font-weight: 800;
+      color: var(--th-accent-deep);
+    }
+
+    .farm-toast {
+      position: fixed;
+      left: 50%;
+      bottom: 22px;
+      transform: translateX(-50%) translateY(20px);
+      z-index: 155;
+      background: rgba(28, 45, 32, 0.94);
+      color: #ffffff;
+      border: 1.5px solid #81c784;
+      padding: 9px 18px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 800;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.28);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s, transform 0.2s;
+      white-space: nowrap;
+      max-width: calc(100vw - 24px);
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .farm-toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    @media (min-width: 768px) {
+      .rain-fs-topbar { padding: 11px 22px; }
+      .rain-fs-dock { padding: 14px 24px 16px 24px; }
+      .rain-tap-dock-wrap .rain-tap-grid { grid-template-columns: repeat(4, 1fr); }
+      .rain-type-dock-row input[type="text"] { height: 52px; font-size: 17px; }
+      .rain-hint-action-btn { height: 52px; padding: 0 22px; }
+      .rain-hint-stage { min-height: 44px; font-size: 14.5px; }
+
+      .farm-topbar { padding: 11px 22px; }
+      .farm-body { padding: 18px 24px 28px 24px; }
+      .farm-layout-grid {
+        grid-template-columns: 1.42fr 0.92fr;
+        gap: 18px;
+      }
+      .farm-plots-grid {
+        grid-template-columns: repeat(4, 1fr);
+        gap: 12px;
+      }
+      .farm-plot { min-height: 142px; padding: 12px 10px 10px 10px; }
+      .farm-plot-sprite { font-size: 42px; }
+      .farm-quiz-opts { grid-template-columns: 1fr 1fr; gap: 10px; }
+    }
+    @media (max-width: 640px) {
+      .rain-fs-shortcuts { display: none; }
+      .rain-tap-dock-wrap { flex-direction: column; }
+      .rain-tap-dock-wrap .rain-hint-action-btn { height: 40px; }
+      .rain-fs-topbar { padding: 7px 10px; gap: 6px; }
+      .rain-fs-dock { padding: 9px 10px 11px 10px; }
+      .rain-hint-stage { min-height: 36px; font-size: 12.5px; padding: 6px 10px; }
+      .rain-type-dock-row input[type="text"] { height: 44px; font-size: 15px; }
+      .rain-hint-action-btn { height: 44px; padding: 0 12px; font-size: 12.5px; }
+      .farm-plots-grid { gap: 8px; }
+      .farm-plot { min-height: 116px; }
+      .farm-plot-sprite { font-size: 32px; }
     }
 
   </style>
@@ -12135,6 +13679,14 @@
 
         <div id="pomoNotesRecentChips" class="parking-recent-chips"></div>
 
+        <div id="pomoNotePendingImgWrap" class="parking-img-draft">
+          <img id="pomoNotePendingImg" src="" alt="Ảnh đính kèm ghi chú" onclick="openParkingImageLightbox(this.src)" />
+          <div class="parking-img-draft-info">
+            <span>🖼️ Ảnh đã dán sẵn sàng lưu</span>
+            <button type="button" class="btn-link-tag" style="color:#c62828;padding:0;font-size:11px;" onclick="clearParkingPendingImg('card')">✕ Gỡ ảnh</button>
+          </div>
+        </div>
+
         <div class="parking-input-row">
           <select id="pomoNoteTagSelect" title="Loại ghi chú">
             <option value="💡 Ý tưởng">💡 Ý tưởng</option>
@@ -12145,9 +13697,12 @@
           <input
             type="text"
             id="pomoNoteInput"
-            placeholder="Ghi nhanh rồi nhấn Enter để quay lại tập trung..."
+            placeholder="Ghi nhanh hoặc Ctrl+V dán ảnh rồi nhấn Enter..."
+            onpaste="handleParkingPaste(event, 'card')"
             onkeydown="if(event.key==='Enter'){ event.preventDefault(); addPomoParkingNote(); }"
           />
+          <label class="parking-img-pick-btn" for="pomoNoteImgFile" title="Chọn ảnh đính kèm (hoặc Ctrl+V để dán ảnh trực tiếp)">🖼️</label>
+          <input type="file" id="pomoNoteImgFile" accept="image/*" onchange="handleParkingImgFilePicked(event, 'card')" />
           <button class="btn-mini btn-mini-primary" style="white-space:nowrap;" onclick="addPomoParkingNote()">+ Gác lại</button>
         </div>
 
@@ -12227,6 +13782,7 @@
               <span>😊 Chọn emoji tâm trạng</span>
               <button type="button" class="btn-link-tag" style="padding:0;font-size:11px;" onclick="closeAllMoodTrays()">✕ Đóng</button>
             </div>
+            <div id="quickMoodEmojiCats" class="mood-emoji-cats"></div>
             <div id="quickMoodEmojiGrid" class="mood-emoji-grid"></div>
             <div class="mood-custom-emoji-row">
               <span style="font-size:11px;font-weight:700;color:var(--th-muted);">Hoặc nhập emoji khác:</span>
@@ -12335,6 +13891,7 @@
               <span>😊 Chọn emoji tâm trạng</span>
               <button type="button" class="btn-link-tag" style="padding:0;font-size:11px;" onclick="closeAllMoodTrays()">✕ Đóng</button>
             </div>
+            <div id="diaryMoodEmojiCats" class="mood-emoji-cats"></div>
             <div id="diaryMoodEmojiGrid" class="mood-emoji-grid"></div>
             <div class="mood-custom-emoji-row">
               <span style="font-size:11px;font-weight:700;color:var(--th-muted);">Hoặc nhập emoji khác:</span>
@@ -12355,7 +13912,33 @@
           </div>
         </div>
         <textarea id="dailySummaryInput" oninput="onDiarySummaryInputChange()" placeholder="Hôm nay bạn đã hoàn thành những gì, rút kinh nghiệm gì cho ngày mai?"></textarea>
-        <button id="btnSaveSummary" class="btn btn-start" style="margin-top:7px;" onclick="submitDailySummary()">
+
+        <!-- Thanh chèn Emoji nhanh & Kho Emoji đa dạng khi viết Nhật ký -->
+        <div class="diary-emoji-toolbar">
+          <div id="diaryEmojiQuickRow" class="diary-emoji-quick-row"></div>
+          <button type="button" id="btnDiaryEmojiPicker" class="diary-emoji-toggle-btn" title="Mở kho emoji đa dạng để chèn vào nhật ký" onmousedown="event.preventDefault();" onclick="toggleDiaryEmojiPanel()">
+            😊 Thêm Emoji ▾
+          </button>
+        </div>
+
+        <div id="diaryEmojiPanel" class="diary-emoji-panel">
+          <div class="diary-emoji-search-row">
+            <input
+              type="text"
+              id="diaryEmojiSearchInput"
+              autocomplete="off"
+              data-lpignore="true"
+              data-form-type="other"
+              placeholder="🔍 Tìm emoji (VD: cười, khóc, tim, học, cà phê, biển, mèo, cháy)..."
+              oninput="renderDiaryEmojiGrid()"
+            />
+            <button type="button" class="rd-lk-close" title="Đóng bảng emoji" onclick="toggleDiaryEmojiPanel(false)">✕</button>
+          </div>
+          <div id="diaryEmojiCatTabs" class="diary-emoji-cat-tabs"></div>
+          <div id="diaryEmojiGrid" class="diary-emoji-grid"></div>
+        </div>
+
+        <button id="btnSaveSummary" class="btn btn-start" style="margin-top:8px;" onclick="submitDailySummary()">
           💾 Lưu Nhật ký cuối ngày
         </button>
       </div>
@@ -12424,7 +14007,7 @@
          ========================================================= -->
     <div id="panelTodo" class="tab-panel">
       <div class="todo-top-grid">
-      <div class="card">
+      <div class="card todo-overview-card">
         <div class="todo-date-bar">
           <div class="todo-date-nav">
             <button class="todo-nav-btn" title="Ngày trước" onclick="shiftTodoDate(-1)">‹</button>
@@ -12432,13 +14015,14 @@
             <button class="todo-nav-btn" title="Ngày sau" onclick="shiftTodoDate(1)">›</button>
             <button id="todoTodayBtn" class="todo-today-btn" onclick="jumpTodoToToday()">Hôm nay</button>
           </div>
-          <div style="display:flex;align-items:center;gap:5px;flex-wrap:wrap;justify-content:flex-end;">
-            <span id="todoDayTotalTimePill" class="todo-day-time-pill" title="Tổng thời gian bạn đã đo cho các đầu việc trong ngày này">⏱️ 0p</span>
-            <span id="todoStatPill" class="todo-stat-pill">0/0 xong</span>
-          </div>
+          <span id="todoStatPill" class="todo-stat-pill">0/0 xong</span>
         </div>
         <div class="todo-progress-track">
           <div id="todoProgressFill" class="todo-progress-fill"></div>
+        </div>
+        <div class="todo-time-footer">
+          <span id="todoDayTotalTimePill" class="todo-day-time-pill" title="Tổng thời gian bạn đã đo cho các đầu việc trong ngày này">⏱️ Tổng thời gian đo: 0p</span>
+          <span class="todo-time-footer-hint">▶ Bấm phát trên từng việc để bấm giờ</span>
         </div>
       </div>
 
@@ -14528,14 +16112,24 @@
         <button type="button" class="pb-tag-chip" data-tag="💭 Chợt nhớ" onclick="selectParkingBubbleTag(this)">💭 Chợt nhớ</button>
         <button type="button" class="pb-tag-chip" data-tag="🔍 Tra cứu sau" onclick="selectParkingBubbleTag(this)">🔍 Tra sau</button>
       </div>
+      <div id="pbPendingImgWrap" class="parking-img-draft compact">
+        <img id="pbPendingImg" src="" alt="Ảnh đính kèm" onclick="openParkingImageLightbox(this.src)" />
+        <div class="parking-img-draft-info">
+          <span>🖼️ Ảnh sẵn sàng gửi</span>
+          <button type="button" class="btn-link-tag" style="color:#c62828;padding:0;font-size:11px;" onclick="clearParkingPendingImg('bubble')">✕ Gỡ</button>
+        </div>
+      </div>
       <div class="pb-input-row">
+        <label class="pb-img-btn" for="pbImgFileInput" title="Chọn ảnh hoặc bấm Ctrl+V dán ảnh trực tiếp">🖼️</label>
+        <input type="file" id="pbImgFileInput" accept="image/*" onchange="handleParkingImgFilePicked(event, 'bubble')" />
         <input
           type="text"
           id="parkingBubbleInput"
           autocomplete="off"
           data-lpignore="true"
           data-form-type="other"
-          placeholder="Ghi nhanh ý chợt nhớ rồi Enter..."
+          placeholder="Ghi nhanh hoặc Ctrl+V dán ảnh..."
+          onpaste="handleParkingPaste(event, 'bubble')"
           onkeydown="if(event.key==='Enter'){ event.preventDefault(); addParkingNoteFromBubble(); } else if(event.key==='Escape'){ closeParkingBubble(); }"
         />
         <button type="button" class="pb-send-btn" title="Gửi ghi chú (Enter)" onclick="addParkingNoteFromBubble()">➤</button>
@@ -14596,6 +16190,33 @@
   </div>
 
   <audio id="customAudioPlayer" preload="auto"></audio>
+
+  <!-- Nút & Bảng chọn Emoji đa dạng cho mọi ô gõ (trừ Từ vựng, Writing, Dịch bài, Nghe chép) -->
+  <button
+    type="button"
+    id="uniEmojiFab"
+    class="uni-emoji-fab"
+    title="Chèn Emoji đa dạng vào ô đang gõ"
+    onmousedown="event.preventDefault();"
+    onclick="toggleUniversalEmojiPopover()"
+  >😊+</button>
+
+  <div id="uniEmojiPopover" class="uni-emoji-popover" role="dialog" aria-label="Bảng chọn Emoji đa dạng">
+    <div class="diary-emoji-search-row">
+      <input
+        type="text"
+        id="uniEmojiSearchInput"
+        autocomplete="off"
+        data-lpignore="true"
+        data-form-type="other"
+        placeholder="🔍 Tìm emoji (cười, tim, học, cà phê, biển, mèo...)"
+        oninput="renderUniversalEmojiGrid()"
+      />
+      <button type="button" class="rd-lk-close" title="Đóng (Esc)" onmousedown="event.preventDefault();" onclick="closeUniversalEmojiPopover()">✕</button>
+    </div>
+    <div id="uniEmojiCatTabs" class="diary-emoji-cat-tabs"></div>
+    <div id="uniEmojiGrid" class="diary-emoji-grid"></div>
+  </div>
 
   <script>
     // =========================================================================
@@ -17816,10 +19437,12 @@
         totalSec += getLiveSpentSecondsForTask(dateIso, t);
       });
       if (totalSec > 0) {
-        pill.textContent = '⏱️ ' + formatTodoDurationCompact(totalSec);
+        pill.textContent = '⏱️ Tổng thời gian đo: ' + formatTodoDurationCompact(totalSec);
         pill.classList.add('show');
+        pill.classList.remove('is-empty');
       } else {
-        pill.classList.remove('show');
+        pill.textContent = '⏱️ Chưa đo giờ hôm nay';
+        pill.classList.add('show', 'is-empty');
       }
     }
 
@@ -20982,6 +22605,22 @@
 
     // ==================== CHẾ ĐỘ 5: 4 TRÒ CHƠI HỌC TỪ VỰNG (ARCADE) ====================
 
+    let vocabGameFullscreenOpen = false;
+    let vocabGameReadySpec = null;
+    let farmActiveModal = null;
+
+    function setVocabGameFullscreen(enabled, modeClass) {
+      const area = document.getElementById('vocabGamesArea');
+      vocabGameFullscreenOpen = !!enabled;
+      if (area) {
+        area.classList.toggle('game-fullscreen', !!enabled);
+        area.classList.toggle('rain-fs-mode', !!(enabled && modeClass === 'rain'));
+        area.classList.toggle('farm-fs-mode', !!(enabled && modeClass === 'farm'));
+        if (enabled) area.scrollTop = 0;
+      }
+      document.body.classList.toggle('vocab-game-fs-open', !!enabled);
+    }
+
     function stopAllVocabGames() {
       if (matchTimerInt) { clearInterval(matchTimerInt); matchTimerInt = null; }
       if (rainRafId) { cancelAnimationFrame(rainRafId); rainRafId = null; }
@@ -20991,6 +22630,223 @@
       if (tfState) tfState.running = false;
       if (memoryState) memoryState.running = false;
       activeVocabGame = null;
+      vocabGameReadySpec = null;
+      farmActiveModal = null;
+      setVocabGameFullscreen(false, '');
+    }
+
+    function openVocabGameReadyScreen(gameKey, optArg) {
+      stopAllVocabGames();
+      const deck = getActiveVocabDeck();
+      if (!deck || deck.cards.length < 2) {
+        renderGamesLauncher();
+        return;
+      }
+      const rainMode = gameKey === 'rain' ? (optArg || 'type') : 'type';
+      const rainSpeed = loadRainSpeedKey(rainMode);
+      const memPairs = gameKey === 'memory' ? (optArg || Math.min(6, deck.cards.length)) : 6;
+      const farmData = loadVocabFarmData();
+      vocabGameReadySpec = {
+        key: gameKey,
+        rainMode: rainMode,
+        rainSpeed: rainSpeed,
+        memoryPairs: memPairs,
+        farmMode: farmData.quizMode || 'mixed'
+      };
+      setVocabGameFullscreen(true, gameKey === 'rain' ? 'rain' : (gameKey === 'farm' ? 'farm' : ''));
+      renderVocabGameReadyScreen();
+    }
+
+    function setReadyRainMode(mode) {
+      if (!vocabGameReadySpec || vocabGameReadySpec.key !== 'rain') return;
+      vocabGameReadySpec.rainMode = mode === 'tap' ? 'tap' : 'type';
+      vocabGameReadySpec.rainSpeed = loadRainSpeedKey(vocabGameReadySpec.rainMode);
+      renderVocabGameReadyScreen();
+    }
+
+    function setReadyRainSpeed(speedKey) {
+      if (!vocabGameReadySpec || vocabGameReadySpec.key !== 'rain') return;
+      if (!RAIN_SPEED_PRESETS[speedKey]) return;
+      vocabGameReadySpec.rainSpeed = speedKey;
+      saveRainSpeedKey(vocabGameReadySpec.rainMode, speedKey);
+      renderVocabGameReadyScreen();
+    }
+
+    function setReadyMemoryPairs(n) {
+      if (!vocabGameReadySpec || vocabGameReadySpec.key !== 'memory') return;
+      vocabGameReadySpec.memoryPairs = n;
+      renderVocabGameReadyScreen();
+    }
+
+    function setReadyFarmMode(mode) {
+      if (!vocabGameReadySpec || vocabGameReadySpec.key !== 'farm') return;
+      vocabGameReadySpec.farmMode = mode;
+      const fd = loadVocabFarmData();
+      fd.quizMode = mode;
+      saveVocabFarmData(fd);
+      renderVocabGameReadyScreen();
+    }
+
+    function renderVocabGameReadyScreen() {
+      const area = document.getElementById('vocabGamesArea');
+      if (!area || !vocabGameReadySpec) return;
+      const deck = getActiveVocabDeck();
+      const recs = loadVocabRecords();
+      const dk = deck.id;
+      const spec = vocabGameReadySpec;
+      const isRain = spec.key === 'rain';
+      const isFarm = spec.key === 'farm';
+      const fd = isFarm ? loadVocabFarmData() : null;
+
+      const metaMap = {
+        farm: {
+          ico: '🌾',
+          title: 'Nông Trại Từ Vựng',
+          desc: 'Gieo hạt, tưới nước, bón phân bằng cách trả lời từ vựng — thu hoạch nông sản, giao đơn hàng & nuôi thú cưng dễ thương!',
+          best: fd ? ('🌾 Cấp ' + fd.level + ' • 🪙 ' + fd.coins + ' xu') : '🌾 Cấp 1',
+          pills: ['🍓 4 giống cây', '🐾 5 thú cưng có buff', '📜 Đơn hàng thưởng lớn']
+        },
+        match: {
+          ico: '🧩',
+          title: 'Ghép Cặp Tốc Độ',
+          desc: 'Nối nhanh Từ tiếng Anh với Nghĩa tương ứng để phá kỷ lục thời gian!',
+          best: recs['match_' + dk] ? ('🏆 Kỷ lục: ' + recs['match_' + dk].toFixed(1) + 's') : '🏆 Chưa có kỷ lục',
+          pills: ['⏱️ Tính giờ tốc độ', '🔊 Đọc phát âm mỗi cặp đúng']
+        },
+        rain: {
+          ico: '☄️',
+          title: 'Mưa Sao Băng Từ Vựng',
+          desc: 'Chặn sao băng trước khi chạm đất bằng cách gõ từ tiếng Anh hoặc bấm chọn thật nhanh!',
+          best: recs['rain_' + dk] ? ('🏆 Kỷ lục: ' + recs['rain_' + dk] + ' điểm') : '🏆 Chưa có kỷ lục',
+          pills: ['❤️❤️❤️❤️❤️ 5 mạng', '🔔 Đúng: Ting • Sai/Rơi: Tẹt tẹt', '💡 Phím Shift: Gợi ý']
+        },
+        scramble: {
+          ico: '🔤',
+          title: 'Xếp Chữ Săn Điểm',
+          desc: 'Sắp xếp chữ cái hoặc từng từ thành đáp án hoàn chỉnh theo nghĩa & giọng đọc.',
+          best: recs['scramble_' + dk] ? ('🏆 Kỷ lục: ' + recs['scramble_' + dk] + ' điểm') : '🏆 Chưa có kỷ lục',
+          pills: ['🎯 Tối đa 10 câu', '🔊 Nghe phát âm hỗ trợ']
+        },
+        tf: {
+          ico: '⚡',
+          title: 'Đúng Hay Sai 45s',
+          desc: 'Phản xạ siêu tốc xác định cặp Từ – Nghĩa đúng hay sai trong 45 giây!',
+          best: recs['tf_' + dk] ? ('🏆 Kỷ lục: ' + recs['tf_' + dk] + ' điểm') : '🏆 Chưa có kỷ lục',
+          pills: ['⏱️ 45 giây', '🔥 Giữ combo nhân điểm']
+        },
+        listen: {
+          ico: '🎧',
+          title: 'Nghe Viết Chuẩn',
+          desc: 'Nghe phát âm chuẩn rồi gõ lại chính tả — cực tốt cho kỹ năng IELTS Listening!',
+          best: recs['listen_' + dk] ? ('🏆 Kỷ lục: ' + recs['listen_' + dk] + ' điểm') : '🏆 Chưa có kỷ lục',
+          pills: ['🎧 Nghe chuẩn & chậm', '💡 Mở gợi ý khi cần']
+        },
+        memory: {
+          ico: '🃏',
+          title: 'Lật Thẻ Trí Nhớ',
+          desc: 'Lật úp các thẻ để tìm cặp Từ & Nghĩa giống nhau với số lượt ít nhất!',
+          best: recs['memory_' + dk] ? ('🏆 Kỷ lục: ' + recs['memory_' + dk] + ' điểm') : '🏆 Chưa có kỷ lục',
+          pills: ['🧠 Rèn trí nhớ hình ảnh', '🔊 Đọc phát âm mỗi lần ghép']
+        }
+      };
+      const info = metaMap[spec.key] || metaMap.rain;
+
+      let extraOptsHtml = '';
+      if (isRain) {
+        let spdBtns = '';
+        ['very_slow', 'slow', 'normal', 'fast'].forEach(function(k) {
+          const pr = RAIN_SPEED_PRESETS[k];
+          spdBtns += '<button type="button" class="rain-spd-btn' + (spec.rainSpeed === k ? ' active' : '') + '" onclick="setReadyRainSpeed(\'' + k + '\')">' + pr.label + '</button>';
+        });
+        extraOptsHtml =
+          '<div class="vgame-ready-options">' +
+            '<div class="vgame-ready-opt-row">' +
+              '<span class="vgame-ready-opt-lbl">🎮 Chế độ chơi:</span>' +
+              '<div class="rain-fs-mode-switch">' +
+                '<button type="button" class="rain-fs-mbtn' + (spec.rainMode === 'type' ? ' active' : '') + '" onclick="setReadyRainMode(\'type\')">⌨️ Gõ từ</button>' +
+                '<button type="button" class="rain-fs-mbtn' + (spec.rainMode === 'tap' ? ' active' : '') + '" onclick="setReadyRainMode(\'tap\')">📱 Bấm nhanh</button>' +
+              '</div>' +
+            '</div>' +
+            '<div class="vgame-ready-opt-row">' +
+              '<span class="vgame-ready-opt-lbl">🎚️ Tốc độ rơi:</span>' +
+              '<div class="rain-speed-chips">' + spdBtns + '</div>' +
+            '</div>' +
+          '</div>';
+      } else if (isFarm) {
+        extraOptsHtml =
+          '<div class="vgame-ready-options">' +
+            '<div class="vgame-ready-opt-row">' +
+              '<span class="vgame-ready-opt-lbl">📝 Kiểu câu hỏi chăm cây:</span>' +
+              '<div class="todo-filter-chips">' +
+                '<button type="button" class="todo-filter-chip' + (spec.farmMode === 'mixed' ? ' active' : '') + '" onclick="setReadyFarmMode(\'mixed\')">🔀 Kết hợp</button>' +
+                '<button type="button" class="todo-filter-chip' + (spec.farmMode === 'type' ? ' active' : '') + '" onclick="setReadyFarmMode(\'type\')">⌨️ Gõ từ</button>' +
+                '<button type="button" class="todo-filter-chip' + (spec.farmMode === 'mcq' ? ' active' : '') + '" onclick="setReadyFarmMode(\'mcq\')">📱 Trắc nghiệm</button>' +
+              '</div>' +
+            '</div>' +
+          '</div>';
+      } else if (spec.key === 'memory') {
+        const pairOpts = [4, 6, 8].filter(function(n) { return n <= deck.cards.length; });
+        if (pairOpts.length > 0) {
+          let pHtml = '';
+          pairOpts.forEach(function(n) {
+            pHtml += '<button type="button" class="todo-filter-chip' + (spec.memoryPairs === n ? ' active' : '') + '" onclick="setReadyMemoryPairs(' + n + ')">' + n + ' cặp</button>';
+          });
+          extraOptsHtml =
+            '<div class="vgame-ready-options">' +
+              '<div class="vgame-ready-opt-row">' +
+                '<span class="vgame-ready-opt-lbl">🃏 Số cặp thẻ:</span>' +
+                '<div class="todo-filter-chips">' + pHtml + '</div>' +
+              '</div>' +
+            '</div>';
+        }
+      }
+
+      const pillsHtml = info.pills.map(function(p) {
+        return '<span class="vgame-ready-pill">' + escapeHtml(p) + '</span>';
+      }).join('');
+
+      area.innerHTML =
+        '<div class="vgame-ready-shell">' +
+          '<div class="vgame-ready-top">' +
+            '<button type="button" class="vgame-exit-btn' + (isRain ? '' : ' light') + '" onclick="renderGamesLauncher()">✕ Thoát <kbd class="fc-kbd">Esc</kbd></button>' +
+            '<div style="display:flex;align-items:center;gap:7px;flex-wrap:wrap;">' +
+              '<span class="vgame-ready-pill">📚 ' + escapeHtml(deck.name) + ' (' + deck.cards.length + ' từ)</span>' +
+              '<span class="vgame-ready-pill">' + escapeHtml(info.best) + '</span>' +
+            '</div>' +
+          '</div>' +
+          '<div class="vgame-ready-center">' +
+            '<div class="vgame-ready-card">' +
+              '<div class="vgame-ready-ico">' + info.ico + '</div>' +
+              '<h2 class="vgame-ready-title">' + escapeHtml(info.title) + '</h2>' +
+              '<div class="vgame-ready-desc">' + escapeHtml(info.desc) + '</div>' +
+              '<div class="vgame-ready-pills">' + pillsHtml + '</div>' +
+              extraOptsHtml +
+              '<button type="button" id="btnConfirmStartVocabGame" class="vgame-start-btn' + (isFarm ? ' farm-green' : '') + '" onclick="confirmStartReadyGame()">' + (isFarm ? '🌾 Vào Nông Trại' : '🚀 Bắt đầu chơi') + ' <kbd class="fc-kbd">Enter</kbd></button>' +
+            '</div>' +
+          '</div>' +
+          '<div style="height:10px;"></div>' +
+        '</div>';
+    }
+
+    function confirmStartReadyGame() {
+      if (!vocabGameReadySpec) return;
+      const spec = Object.assign({}, vocabGameReadySpec);
+      vocabGameReadySpec = null;
+      if (spec.key === 'farm') {
+        startVocabFarmGame();
+      } else if (spec.key === 'rain') {
+        startRainGame(spec.rainMode);
+      } else if (spec.key === 'match') {
+        startMatchGame();
+      } else if (spec.key === 'scramble') {
+        startScrambleGame();
+      } else if (spec.key === 'tf') {
+        startTrueFalseGame();
+      } else if (spec.key === 'listen') {
+        startListenSpellGame();
+      } else if (spec.key === 'memory') {
+        startMemoryFlipGame(spec.memoryPairs);
+      }
     }
 
     function renderGamesLauncher() {
@@ -21000,6 +22856,7 @@
       const deck = getActiveVocabDeck();
       const recs = loadVocabRecords();
       const dk = deck.id;
+      const fd = loadVocabFarmData();
 
       const bestMatch = recs['match_' + dk] ? (recs['match_' + dk].toFixed(1) + 's') : 'Chưa có';
       const bestRain = recs['rain_' + dk] ? (recs['rain_' + dk] + ' điểm') : 'Chưa có';
@@ -21015,50 +22872,58 @@
 
       area.innerHTML =
         '<div class="game-launcher-grid">' +
-          '<div class="game-launch-card" onclick="startMatchGame()">' +
+          '<div class="game-launch-card farm-launch-card" style="position:relative;" onclick="openVocabGameReadyScreen(\'farm\')">' +
+            '<span class="farm-new-tag">✨ MỚI</span>' +
+            '<div class="game-launch-ico">🌾</div>' +
+            '<div class="game-launch-title">Nông Trại Từ Vựng</div>' +
+            '<div class="game-launch-desc">Gieo hạt, tưới cây, thu hoạch bằng từ vựng • Giao đơn hàng & nuôi thú cưng!</div>' +
+            '<span class="game-launch-best">🌾 Lv.' + fd.level + ' • 🪙 ' + fd.coins + ' xu</span>' +
+          '</div>' +
+          '<div class="game-launch-card" onclick="openVocabGameReadyScreen(\'rain\', \'type\')">' +
+            '<div class="game-launch-ico">☄️</div>' +
+            '<div class="game-launch-title">Mưa Sao Băng</div>' +
+            '<div class="game-launch-desc">Tràn viền 5 mạng, chỉnh tốc độ, ting/tẹt tẹt sống động (Gõ từ / Bấm nhanh)</div>' +
+            '<span class="game-launch-best">🏆 ' + bestRain + '</span>' +
+          '</div>' +
+          '<div class="game-launch-card" onclick="openVocabGameReadyScreen(\'match\')">' +
             '<div class="game-launch-ico">🧩</div>' +
             '<div class="game-launch-title">Ghép Cặp Tốc Độ</div>' +
             '<div class="game-launch-desc">Nối nhanh Từ & Nghĩa phá kỷ lục thời gian + nghe phát âm</div>' +
             '<span class="game-launch-best">🏆 ' + bestMatch + '</span>' +
           '</div>' +
-          '<div class="game-launch-card" onclick="startRainGame(\'type\')">' +
-            '<div class="game-launch-ico">☄️</div>' +
-            '<div class="game-launch-title">Mưa Sao Băng</div>' +
-            '<div class="game-launch-desc">Chỉnh tốc độ Rất chậm → Nhanh, sao rơi tự xóa ô gõ (Gõ từ / Bấm nhanh)</div>' +
-            '<span class="game-launch-best">🏆 ' + bestRain + '</span>' +
-          '</div>' +
-          '<div class="game-launch-card" onclick="startScrambleGame()">' +
+          '<div class="game-launch-card" onclick="openVocabGameReadyScreen(\'scramble\')">' +
             '<div class="game-launch-ico">🔤</div>' +
             '<div class="game-launch-title">Xếp Chữ Săn Điểm</div>' +
             '<div class="game-launch-desc">Ghép chữ cái / cụm từ theo nghĩa & giọng đọc chuẩn</div>' +
             '<span class="game-launch-best">🏆 ' + bestScramble + '</span>' +
           '</div>' +
-          '<div class="game-launch-card" onclick="startTrueFalseGame()">' +
+          '<div class="game-launch-card" onclick="openVocabGameReadyScreen(\'tf\')">' +
             '<div class="game-launch-ico">⚡</div>' +
             '<div class="game-launch-title">Đúng Hay Sai 45s</div>' +
             '<div class="game-launch-desc">Phản xạ siêu tốc ghép cặp đúng/sai — giữ combo ăn thưởng!</div>' +
             '<span class="game-launch-best">🏆 ' + bestTf + '</span>' +
           '</div>' +
-          '<div class="game-launch-card" onclick="startListenSpellGame()">' +
+          '<div class="game-launch-card" onclick="openVocabGameReadyScreen(\'listen\')">' +
             '<div class="game-launch-ico">🎧</div>' +
             '<div class="game-launch-title">Nghe Viết Chuẩn</div>' +
             '<div class="game-launch-desc">Nghe phát âm rồi gõ chuẩn chính tả — luyện IELTS Listening cực đã!</div>' +
             '<span class="game-launch-best">🏆 ' + bestListen + '</span>' +
           '</div>' +
-          '<div class="game-launch-card" onclick="startMemoryFlipGame(6)">' +
+          '<div class="game-launch-card" onclick="openVocabGameReadyScreen(\'memory\', 6)">' +
             '<div class="game-launch-ico">🧠</div>' +
             '<div class="game-launch-title">Lật Thẻ Trí Nhớ</div>' +
             '<div class="game-launch-desc">Lật úp các thẻ tìm cặp Từ ↔ Nghĩa trong ít lượt nhất</div>' +
             '<span class="game-launch-best">🏆 ' + bestMemory + '</span>' +
           '</div>' +
         '</div>' +
-        '<div style="text-align:center;font-size:11.5px;color:var(--th-muted);">✨ Chơi xong mỗi trò chơi đều được cộng thêm XP nuôi cây ở tab 🌱 Cây!</div>';
+        '<div style="text-align:center;font-size:11.5px;color:var(--th-muted);">✨ Chơi tràn viền cực đã • Mỗi lượt hoàn thành đều cộng XP nuôi cây ở tab 🌱 Cây!</div>';
     }
 
     // ---------- GAME 1: GHÉP CẶP TỐC ĐỘ (MATCH BLITZ) ----------
     function startMatchGame() {
       stopAllVocabGames();
       activeVocabGame = 'match';
+      setVocabGameFullscreen(true, '');
       const deck = getActiveVocabDeck();
       const pairCount = Math.min(6, deck.cards.length);
       const chosen = shuffleArrayCopy(deck.cards).slice(0, pairCount);
@@ -21110,7 +22975,7 @@
 
       area.innerHTML =
         '<div class="game-stage-header">' +
-          '<button class="btn-mini btn-mini-soft" onclick="renderGamesLauncher()">‹ Chọn trò chơi</button>' +
+          '<button type="button" class="vgame-exit-btn light" onclick="renderGamesLauncher()">✕ Thoát <kbd class="fc-kbd">Esc</kbd></button>' +
           '<span id="matchTimerHud" class="game-hud-pill gold">⏱️ ' + secs.toFixed(1) + 's</span>' +
           '<span class="game-hud-pill">🔥 x' + matchState.combo + ' • ' + matchState.matchedPairs + '/' + matchState.totalPairs + '</span>' +
         '</div>' +
@@ -21223,6 +23088,27 @@
       } catch (e) {}
     }
 
+    function focusRainInputSafe() {
+      if (!rainState || rainState.inputMode !== 'type') return;
+      const inp = document.getElementById('rainTypeInput');
+      if (!inp) return;
+      try {
+        inp.focus({ preventScroll: true });
+      } catch (e) {
+        inp.focus();
+      }
+    }
+
+    function setRainHintBox(text, tone) {
+      const box = document.getElementById('rainHintLine');
+      if (!box) return;
+      box.textContent = text || '💡 Nhấn Shift bất cứ lúc nào để mở gợi ý chữ cái & nghe phát âm';
+      box.classList.remove('is-hint', 'is-ok', 'is-miss');
+      if (tone === 'hint') box.classList.add('is-hint');
+      else if (tone === 'ok') box.classList.add('is-ok');
+      else if (tone === 'miss') box.classList.add('is-miss');
+    }
+
     function setRainSpeed(speedKey) {
       if (!RAIN_SPEED_PRESETS[speedKey]) return;
       if (!rainState) return;
@@ -21232,10 +23118,83 @@
       document.querySelectorAll('#rainSpeedChips .rain-spd-btn').forEach(function(b) {
         b.classList.toggle('active', b.getAttribute('data-spd') === speedKey);
       });
-      if (rainState.inputMode === 'type') {
-        const inp = document.getElementById('rainTypeInput');
-        if (inp) inp.focus();
-      }
+      focusRainInputSafe();
+    }
+
+    const RAIN_MAX_HEARTS = 5;
+
+    function playRainSfx(kind) {
+      try {
+        if (!audioCtx) {
+          const Ctx = window.AudioContext || window.webkitAudioContext;
+          if (Ctx) audioCtx = new Ctx();
+        }
+        if (!audioCtx) return;
+        if (audioCtx.state === 'suspended') {
+          try { audioCtx.resume(); } catch (e) {}
+        }
+        const now = audioCtx.currentTime;
+
+        if (kind === 'ting') {
+          // Tiếng "ting" trong trẻo, sáng và sống động khi gõ/chọn đúng sao băng
+          const freqs = [1174.66, 2349.32]; // D6 + D7 harmonic
+          freqs.forEach(function(freq, idx) {
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+            osc.type = idx === 0 ? 'sine' : 'triangle';
+            osc.frequency.setValueAtTime(freq, now);
+            gain.gain.setValueAtTime(0.0001, now);
+            gain.gain.linearRampToValueAtTime(idx === 0 ? 0.24 : 0.09, now + 0.012);
+            gain.gain.exponentialRampToValueAtTime(0.0001, now + (idx === 0 ? 0.36 : 0.22));
+            osc.connect(gain);
+            gain.connect(audioCtx.destination);
+            osc.start(now);
+            osc.stop(now + 0.38);
+          });
+        } else if (kind === 'buzz') {
+          // Tiếng "tẹt tẹt" vui tai (2 nhịp ngắn) khi gõ sai hoặc sao băng rơi chạm đất
+          [0, 0.145].forEach(function(offset) {
+            const t0 = now + offset;
+            const osc = audioCtx.createOscillator();
+            const filter = audioCtx.createBiquadFilter();
+            const gain = audioCtx.createGain();
+
+            osc.type = 'sawtooth';
+            osc.frequency.setValueAtTime(185, t0);
+            osc.frequency.linearRampToValueAtTime(138, t0 + 0.105);
+
+            filter.type = 'lowpass';
+            filter.frequency.setValueAtTime(920, t0);
+
+            gain.gain.setValueAtTime(0.0001, t0);
+            gain.gain.linearRampToValueAtTime(0.18, t0 + 0.012);
+            gain.gain.setValueAtTime(0.16, t0 + 0.08);
+            gain.gain.exponentialRampToValueAtTime(0.0001, t0 + 0.115);
+
+            osc.connect(filter);
+            filter.connect(gain);
+            gain.connect(audioCtx.destination);
+            osc.start(t0);
+            osc.stop(t0 + 0.125);
+          });
+        } else if (kind === 'harvest') {
+          // Chùm chuông vui tai khi thu hoạch / giao đơn Nông Trại
+          [523.25, 659.25, 783.99, 1046.5].forEach(function(freq, idx) {
+            const t0 = now + idx * 0.065;
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+            osc.type = 'triangle';
+            osc.frequency.setValueAtTime(freq, t0);
+            gain.gain.setValueAtTime(0.0001, t0);
+            gain.gain.linearRampToValueAtTime(0.19, t0 + 0.015);
+            gain.gain.exponentialRampToValueAtTime(0.0001, t0 + 0.28);
+            osc.connect(gain);
+            gain.connect(audioCtx.destination);
+            osc.start(t0);
+            osc.stop(t0 + 0.3);
+          });
+        }
+      } catch (e) {}
     }
 
     function startRainGame(inputMode) {
@@ -21247,7 +23206,9 @@
         return;
       }
 
-      const modeUse = inputMode || 'tap';
+      setVocabGameFullscreen(true, 'rain');
+
+      const modeUse = inputMode || 'type';
       const speedKey = loadRainSpeedKey(modeUse);
       rainState = {
         running: true,
@@ -21256,7 +23217,7 @@
         speedMult: RAIN_SPEED_PRESETS[speedKey].mult,
         score: 0,
         combo: 0,
-        hearts: 3,
+        hearts: RAIN_MAX_HEARTS,
         wave: 1,
         meteors: [],
         nextMeteorId: 1,
@@ -21274,7 +23235,7 @@
 
     function switchRainControlMode(m) {
       if (!rainState) return;
-      startRainGame(m);
+      openVocabGameReadyScreen('rain', m);
     }
 
     function renderRainShell() {
@@ -21282,15 +23243,13 @@
       if (!area || !rainState) return;
 
       const controlsHtml = rainState.inputMode === 'type'
-        ? '<div class="todo-add-row" style="margin-top:0;">' +
-            '<input type="text" id="rainTypeInput" placeholder="Gõ từ tiếng Anh để bắn sao băng (sao rơi tự xóa ô gõ)..." autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" data-lpignore="true" data-form-type="other" oninput="onRainTypeInput()" onkeydown="if(event.key===\'Enter\'){ event.preventDefault(); submitRainTypeInput(); }" />' +
-            '<button id="btnRainHint" class="btn-mini btn-mini-soft" style="white-space:nowrap;" onclick="this.blur(); giveRainHint()" title="Gợi ý chữ cái (Phím Shift)">💡 Gợi ý<kbd class="fc-kbd">Shift</kbd></button>' +
-          '</div>' +
-          '<div id="rainHintLine" style="font-size:12px;font-weight:700;color:var(--th-accent-hover);margin-top:6px;min-height:17px;text-align:center;"></div>'
-        : '<div id="rainTapGrid" class="rain-tap-grid"></div>' +
-          '<div class="rain-hint-bar">' +
-            '<button id="btnRainHint" class="btn-mini btn-mini-soft" style="white-space:nowrap;" onclick="this.blur(); giveRainHint()" title="Gợi ý chữ cái & phát âm (Phím Shift)">💡 Gợi ý<kbd class="fc-kbd">Shift</kbd></button>' +
-            '<span id="rainHintLine" class="rain-hint-text"></span>' +
+        ? '<div class="rain-type-dock-row">' +
+            '<input type="text" id="rainTypeInput" placeholder="Gõ từ tiếng Anh để bắn sao băng..." autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" data-lpignore="true" data-form-type="other" oninput="onRainTypeInput()" onkeydown="if(event.key===\'Enter\'){ event.preventDefault(); submitRainTypeInput(); }" />' +
+            '<button type="button" id="btnRainHint" class="rain-hint-action-btn" onclick="this.blur(); giveRainHint()" title="Gợi ý chữ cái & phát âm (Phím Shift)">💡 Gợi ý <kbd class="fc-kbd">Shift</kbd></button>' +
+          '</div>'
+        : '<div class="rain-tap-dock-wrap">' +
+            '<div id="rainTapGrid" class="rain-tap-grid"></div>' +
+            '<button type="button" id="btnRainHint" class="rain-hint-action-btn" onclick="this.blur(); giveRainHint()" title="Gợi ý chữ cái & phát âm (Phím Shift)">💡 Gợi ý <kbd class="fc-kbd">Shift</kbd></button>' +
           '</div>';
 
       let spdHtml = '';
@@ -21300,35 +23259,38 @@
       });
 
       area.innerHTML =
-        '<div class="game-stage-header">' +
-          '<button class="btn-mini btn-mini-soft" onclick="renderGamesLauncher()">‹ Chọn game</button>' +
-          '<div class="todo-filter-chips">' +
-            '<button class="todo-filter-chip' + (rainState.inputMode === 'tap' ? ' active' : '') + '" onclick="switchRainControlMode(\'tap\')">📱 Bấm nhanh</button>' +
-            '<button class="todo-filter-chip' + (rainState.inputMode === 'type' ? ' active' : '') + '" onclick="switchRainControlMode(\'type\')">⌨️ Gõ từ</button>' +
+        '<div class="rain-fs-shell">' +
+          '<div class="rain-fs-topbar">' +
+            '<div class="rain-fs-top-left">' +
+              '<button type="button" class="vgame-exit-btn" onclick="renderGamesLauncher()" title="Thoát khỏi trò chơi (Esc)">✕ Thoát <kbd class="fc-kbd">Esc</kbd></button>' +
+              '<div class="rain-fs-mode-switch">' +
+                '<button type="button" class="rain-fs-mbtn' + (rainState.inputMode === 'type' ? ' active' : '') + '" onclick="switchRainControlMode(\'type\')">⌨️ Gõ từ</button>' +
+                '<button type="button" class="rain-fs-mbtn' + (rainState.inputMode === 'tap' ? ' active' : '') + '" onclick="switchRainControlMode(\'tap\')">📱 Bấm nhanh</button>' +
+              '</div>' +
+              '<div id="rainSpeedChips" class="rain-fs-speed-group">' + spdHtml + '</div>' +
+            '</div>' +
+            '<div class="rain-fs-top-right">' +
+              '<span id="rainHeartsHud" class="rain-fs-hud-pill">❤️❤️❤️❤️❤️</span>' +
+              '<span id="rainWaveHud" class="rain-fs-hud-pill gold">☄️ Đợt 1</span>' +
+              '<span id="rainScoreHud" class="rain-fs-hud-pill green">Điểm: 0</span>' +
+            '</div>' +
           '</div>' +
-        '</div>' +
-        '<div class="rain-speed-bar">' +
-          '<span>🎚️ Tốc độ rơi:</span>' +
-          '<div id="rainSpeedChips" class="rain-speed-chips">' + spdHtml + '</div>' +
-        '</div>' +
-        '<div class="game-stage-header" style="margin-bottom:7px;">' +
-          '<span id="rainHeartsHud" class="game-hud-pill">❤️❤️❤️</span>' +
-          '<span id="rainWaveHud" class="game-hud-pill gold">☄️ Đợt 1</span>' +
-          '<span id="rainScoreHud" class="game-hud-pill green">Điểm: 0</span>' +
-        '</div>' +
-        '<div id="rainSkyArena" class="rain-sky"><div class="rain-ground-line"></div></div>' +
-        '<div class="card" style="padding:10px;">' + controlsHtml + '</div>' +
-        '<div class="fc-shortcut-legend">' +
-          '⌨️ Phím tắt Mưa Sao Băng: ' +
-          '<kbd>Shift</kbd> Bấm nút Gợi ý 💡 (hiện chữ & phát âm)' +
-          (rainState.inputMode === 'type' ? ' • <kbd>Enter</kbd> Kiểm tra từ (sao rơi tự xóa ô gõ)' : '') +
+          '<div id="rainSkyArena" class="rain-sky rain-sky-fs"><div class="rain-ground-line"></div></div>' +
+          '<div class="rain-fs-dock">' +
+            '<div class="rain-fs-dock-inner">' +
+              '<div id="rainHintLine" class="rain-hint-stage">💡 Nhấn Shift bất cứ lúc nào để mở gợi ý chữ cái & nghe phát âm</div>' +
+              controlsHtml +
+              '<div class="rain-fs-shortcuts">' +
+                '⌨️ <kbd>Shift</kbd> Gợi ý & phát âm' +
+                (rainState.inputMode === 'type' ? ' • <kbd>Enter</kbd> Kiểm tra từ (sao rơi tự xóa ô gõ)' : '') +
+                ' • <kbd>Esc</kbd> Thoát game' +
+              '</div>' +
+            '</div>' +
+          '</div>' +
         '</div>';
 
       if (rainState.inputMode === 'type') {
-        setTimeout(function() {
-          const inp = document.getElementById('rainTypeInput');
-          if (inp) inp.focus();
-        }, 80);
+        setTimeout(function() { focusRainInputSafe(); }, 60);
       }
     }
 
@@ -21383,6 +23345,17 @@
         el.style.top = mObj.y + 'px';
         el.textContent = '☄️ ' + card.meaning;
         sky.appendChild(el);
+
+        // Giữ toàn bộ chữ của sao băng luôn nằm gọn trong khung bầu trời (không bị cắt mép trái/phải)
+        const skyW = sky.clientWidth || 320;
+        const elW = el.offsetWidth || 160;
+        const halfW = elW / 2;
+        const padX = 10;
+        const minPct = Math.min(50, ((halfW + padX) / skyW) * 100);
+        const maxPct = Math.max(50, 100 - minPct);
+        const safeX = Math.max(minPct, Math.min(maxPct, bestX));
+        mObj.xPct = safeX;
+        el.style.left = safeX.toFixed(1) + '%';
       }
     }
 
@@ -21443,9 +23416,9 @@
       rainState.wave = 1 + Math.floor(rainState.score / 70);
       rainState.hintLevel = 0;
 
-      const hintEl = document.getElementById('rainHintLine');
-      if (hintEl) hintEl.textContent = '✅ ' + mObj.card.term + ' — ' + mObj.card.meaning;
+      setRainHintBox('✅ ' + mObj.card.term + ' — ' + mObj.card.meaning, 'ok');
 
+      playRainSfx('ting');
       speakVocabWord(mObj.card.term);
       updateRainHud();
 
@@ -21462,6 +23435,7 @@
       if (target.card.id === cardId) {
         blastRainMeteor(target);
       } else {
+        playRainSfx('buzz');
         rainState.combo = 0;
         rainState.score = Math.max(0, rainState.score - 5);
         target.y += 18;
@@ -21489,6 +23463,7 @@
       onRainTypeInput();
       const inp = document.getElementById('rainTypeInput');
       if (inp && inp.value.trim()) {
+        playRainSfx('buzz');
         inp.style.borderColor = '#e53935';
         // Bôi đen chữ gõ sai để gõ lại từ khác ngay lập tức không cần xóa tay
         try { inp.select(); } catch (e) {}
@@ -21504,18 +23479,14 @@
       const term = target.card.term.trim();
       const revealCount = Math.min(term.length, Math.max(2, rainState.hintLevel * 2));
       const masked = term.slice(0, revealCount) + term.slice(revealCount).replace(/[^\s]/g, '_');
-      const hintEl = document.getElementById('rainHintLine');
-      if (hintEl) hintEl.textContent = '💡 Gợi ý: ' + masked;
+      setRainHintBox('💡 Gợi ý: ' + masked + '   (' + target.card.meaning + ')', 'hint');
       const hintBtn = document.getElementById('btnRainHint');
       if (hintBtn) {
         hintBtn.classList.add('key-press-pop');
         setTimeout(function() { if (hintBtn) hintBtn.classList.remove('key-press-pop'); }, 180);
       }
       speakVocabWord(term);
-      if (rainState.inputMode === 'type') {
-        const inp = document.getElementById('rainTypeInput');
-        if (inp) inp.focus();
-      }
+      focusRainInputSafe();
     }
 
     function updateRainHud() {
@@ -21523,7 +23494,7 @@
       const hEl = document.getElementById('rainHeartsHud');
       const wEl = document.getElementById('rainWaveHud');
       const sEl = document.getElementById('rainScoreHud');
-      if (hEl) hEl.textContent = '❤️'.repeat(Math.max(0, rainState.hearts)) + '🖤'.repeat(Math.max(0, 3 - rainState.hearts));
+      if (hEl) hEl.textContent = '❤️'.repeat(Math.max(0, rainState.hearts)) + '🖤'.repeat(Math.max(0, RAIN_MAX_HEARTS - rainState.hearts));
       if (wEl) wEl.textContent = '☄️ Đợt ' + rainState.wave;
       if (sEl) sEl.textContent = 'Điểm: ' + rainState.score + (rainState.combo >= 2 ? ' (🔥x' + rainState.combo + ')' : '');
     }
@@ -21547,8 +23518,6 @@
 
       const skyEl = document.getElementById('rainSkyArena');
       const skyH = (skyEl && skyEl.clientHeight) ? skyEl.clientHeight : 290;
-      const floorY = Math.max(240, skyH - 34);
-      const dangerY = Math.round(floorY * 0.74);
       let hitGround = false;
       const fallenCards = [];
       const surviving = [];
@@ -21556,7 +23525,10 @@
       rainState.meteors.forEach(function(m) {
         m.y += (m.baseSpeed * mult) * dt;
         const el = document.getElementById('rm_' + m.id);
-        if (m.y >= floorY) {
+        const elH = (el && el.offsetHeight) ? el.offsetHeight : 34;
+        const itemFloorY = Math.max(120, skyH - elH - 5);
+        const itemDangerY = Math.round(itemFloorY * 0.74);
+        if (m.y >= itemFloorY) {
           hitGround = true;
           fallenCards.push(m.card);
           if (el && el.parentNode) el.parentNode.removeChild(el);
@@ -21568,7 +23540,7 @@
         } else {
           if (el) {
             el.style.top = m.y.toFixed(1) + 'px';
-            el.classList.toggle('danger', m.y > dangerY);
+            el.classList.toggle('danger', m.y > itemDangerY);
           }
           surviving.push(m);
         }
@@ -21576,6 +23548,7 @@
 
       rainState.meteors = surviving;
       if (hitGround) {
+        playRainSfx('buzz');
         rainState.hintLevel = 0;
         // Sao băng đã rơi chạm đất → tự xóa sạch ô gõ để gõ ngay từ tiếp theo không bị kẹt!
         if (rainState.inputMode === 'type') {
@@ -21583,13 +23556,12 @@
           if (inp) {
             inp.value = '';
             inp.style.borderColor = '';
-            inp.focus();
+            focusRainInputSafe();
           }
         }
-        const hintEl = document.getElementById('rainHintLine');
-        if (hintEl && fallenCards.length > 0) {
+        if (fallenCards.length > 0) {
           const lastFallen = fallenCards[fallenCards.length - 1];
-          hintEl.textContent = '💔 Rơi mất: ' + lastFallen.term + ' — ' + lastFallen.meaning;
+          setRainHintBox('💔 Rơi mất: ' + lastFallen.term + ' — ' + lastFallen.meaning, 'miss');
         }
         updateRainHud();
         if (rainState.hearts <= 0) {
@@ -21624,27 +23596,36 @@
 
       let missedHtml = '';
       if (missed.length > 0) {
-        missedHtml = '<div style="text-align:left;background:var(--th-surface-soft);border-radius:10px;padding:9px 10px;margin:10px 0;font-size:12px;">' +
-          '<div style="font-weight:800;color:var(--th-accent-hover);margin-bottom:4px;">📌 Từ vừa rơi chạm đất (bấm để nghe):</div>';
+        missedHtml = '<div class="rain-fs-missed-box">' +
+          '<div style="font-weight:800;color:#ffe082;margin-bottom:6px;">📌 Từ vừa rơi chạm đất (bấm để nghe):</div>';
         missed.forEach(function(c) {
-          missedHtml += '<div style="padding:3px 0;cursor:pointer;" onclick="speakVocabWord(\'' + escapeJs(c.term) + '\')">🔊 <b>' + escapeHtml(c.term) + '</b> — ' + escapeHtml(c.meaning) + '</div>';
+          missedHtml += '<div style="padding:4px 0;cursor:pointer;border-top:1px dashed rgba(255,255,255,0.1);" onclick="speakVocabWord(\'' + escapeJs(c.term) + '\')">🔊 <b style="color:#ffffff;">' + escapeHtml(c.term) + '</b> — <span style="color:#dfd2ed;">' + escapeHtml(c.meaning) + '</span></div>';
         });
         missedHtml += '</div>';
       }
 
       const area = document.getElementById('vocabGamesArea');
       area.innerHTML =
-        '<div class="card" style="text-align:center;padding:20px 14px;">' +
-          '<div style="font-size:38px;margin-bottom:4px;">☄️</div>' +
-          '<div style="font-size:18px;font-weight:800;color:var(--th-heading);">Kết thúc • ' + finalScore + ' điểm!</div>' +
-          '<div style="font-size:12px;color:#2e7d32;font-weight:700;margin-top:4px;">' +
-            (isNewBest && finalScore > 0 ? '🏆 KỶ LỤC MỚI! ' : 'Kỷ lục: ' + (recs[key] || 0) + ' điểm • ') +
-            (finalScore > 0 ? ('+' + xp + ' XP') : '') +
+        '<div class="rain-fs-shell">' +
+          '<div class="rain-fs-topbar">' +
+            '<button type="button" class="vgame-exit-btn" onclick="renderGamesLauncher()">✕ Thoát <kbd class="fc-kbd">Esc</kbd></button>' +
+            '<span class="rain-fs-hud-pill gold">☄️ Mưa Sao Băng • Kết thúc</span>' +
           '</div>' +
-          missedHtml +
-          '<div class="btn-row" style="margin-top:10px;">' +
-            '<button class="btn btn-start" onclick="startRainGame(\'' + escapeJs(rainState.inputMode) + '\')">🔁 Chơi lại</button>' +
-            '<button class="btn btn-pause" onclick="renderGamesLauncher()">🎮 Trò chơi khác</button>' +
+          '<div class="rain-fs-finish-wrap">' +
+            '<div class="rain-fs-finish-card">' +
+              '<div style="font-size:48px;margin-bottom:6px;">☄️</div>' +
+              '<div style="font-size:24px;font-weight:900;color:#ffffff;">Kết thúc • ' + finalScore + ' điểm!</div>' +
+              '<div style="font-size:13.5px;color:#b9f6ca;font-weight:800;margin-top:6px;">' +
+                (isNewBest && finalScore > 0 ? '🏆 KỶ LỤC MỚI! ' : 'Kỷ lục: ' + (recs[key] || 0) + ' điểm • ') +
+                (finalScore > 0 ? ('+' + xp + ' XP') : '') +
+              '</div>' +
+              missedHtml +
+              '<div class="btn-row" style="margin-top:14px;">' +
+                '<button class="btn btn-start" onclick="startRainGame(\'' + escapeJs(rainState.inputMode) + '\')">🔁 Chơi lại ngay</button>' +
+                '<button class="btn btn-pause" onclick="openVocabGameReadyScreen(\'rain\', \'' + escapeJs(rainState.inputMode) + '\')">⚙️ Chỉnh lại</button>' +
+              '</div>' +
+              '<button class="btn" style="margin-top:8px;background:rgba(255,255,255,0.12);color:#ffffff;" onclick="renderGamesLauncher()">✕ Thoát về danh sách game</button>' +
+            '</div>' +
           '</div>' +
         '</div>';
     }
@@ -21653,6 +23634,7 @@
     function startScrambleGame() {
       stopAllVocabGames();
       activeVocabGame = 'scramble';
+      setVocabGameFullscreen(true, '');
       const deck = getActiveVocabDeck();
       const queue = shuffleArrayCopy(deck.cards).slice(0, Math.min(10, deck.cards.length));
       scrambleState = {
@@ -21725,7 +23707,7 @@
 
       area.innerHTML =
         '<div class="game-stage-header">' +
-          '<button class="btn-mini btn-mini-soft" onclick="renderGamesLauncher()">‹ Chọn game</button>' +
+          '<button type="button" class="vgame-exit-btn light" onclick="renderGamesLauncher()">✕ Thoát <kbd class="fc-kbd">Esc</kbd></button>' +
           '<span class="game-hud-pill">Câu ' + (scrambleState.index + 1) + '/' + scrambleState.queue.length + '</span>' +
           '<span class="game-hud-pill green">Điểm: ' + scrambleState.score + (scrambleState.combo >= 2 ? ' 🔥x' + scrambleState.combo : '') + '</span>' +
         '</div>' +
@@ -21859,6 +23841,7 @@
     function startTrueFalseGame() {
       stopAllVocabGames();
       activeVocabGame = 'tf';
+      setVocabGameFullscreen(true, '');
       tfState = {
         running: true,
         timeLeft: 45.0,
@@ -21919,7 +23902,7 @@
 
       area.innerHTML =
         '<div class="game-stage-header">' +
-          '<button class="btn-mini btn-mini-soft" onclick="renderGamesLauncher()">‹ Chọn game</button>' +
+          '<button type="button" class="vgame-exit-btn light" onclick="renderGamesLauncher()">✕ Thoát <kbd class="fc-kbd">Esc</kbd></button>' +
           '<span id="tfTimeHud" class="game-hud-pill gold">⏱️ ' + tfState.timeLeft.toFixed(1) + 's</span>' +
           '<span class="game-hud-pill green">Điểm: ' + tfState.score + ' 🔥x' + tfState.combo + '</span>' +
         '</div>' +
@@ -22031,6 +24014,7 @@
     function startListenSpellGame() {
       stopAllVocabGames();
       activeVocabGame = 'listen';
+      setVocabGameFullscreen(true, '');
       const deck = getActiveVocabDeck();
       if (deck.cards.length < 2) {
         renderGamesLauncher();
@@ -22103,7 +24087,7 @@
 
       area.innerHTML =
         '<div class="game-stage-header">' +
-          '<button class="btn-mini btn-mini-soft" onclick="renderGamesLauncher()">‹ Chọn game</button>' +
+          '<button type="button" class="vgame-exit-btn light" onclick="renderGamesLauncher()">✕ Thoát <kbd class="fc-kbd">Esc</kbd></button>' +
           '<span class="game-hud-pill gold">🎧 Câu ' + (listenState.idx + 1) + '/' + listenState.queue.length + '</span>' +
           '<span class="game-hud-pill green">Điểm: ' + listenState.score + (listenState.combo >= 2 ? ' 🔥x' + listenState.combo : '') + '</span>' +
         '</div>' +
@@ -22296,6 +24280,7 @@
     function startMemoryFlipGame(reqPairs) {
       stopAllVocabGames();
       activeVocabGame = 'memory';
+      setVocabGameFullscreen(true, '');
       const deck = getActiveVocabDeck();
       if (deck.cards.length < 2) {
         renderGamesLauncher();
@@ -22362,7 +24347,7 @@
 
       area.innerHTML =
         '<div class="game-stage-header">' +
-          '<button class="btn-mini btn-mini-soft" onclick="renderGamesLauncher()">‹ Chọn game</button>' +
+          '<button type="button" class="vgame-exit-btn light" onclick="renderGamesLauncher()">✕ Thoát <kbd class="fc-kbd">Esc</kbd></button>' +
           '<div class="todo-filter-chips">' + diffBtns + '</div>' +
         '</div>' +
         '<div class="game-stage-header" style="margin-bottom:8px;">' +
@@ -22456,6 +24441,820 @@
         '</div>';
     }
 
+    // ---------- GAME 7: NÔNG TRẠI TỪ VỰNG (COZY VOCAB FARM) ----------
+    const VOCAB_FARM_STORAGE_KEY = 'ypt_vocab_farm_v1';
+    const FARM_CROPS = [
+      { id: 'strawberry', name: 'Dâu Tây',    ico: '🍓', cost: 0,  sell: 20, xp: 12, stages: ['🌱', '🌿', '🌸', '🍓'], desc: 'Miễn phí • +20🪙' },
+      { id: 'carrot',     name: 'Cà Rốt',     ico: '🥕', cost: 0,  sell: 28, xp: 16, stages: ['🌱', '🌿', '🍀', '🥕'], desc: 'Miễn phí • +28🪙' },
+      { id: 'sunflower',  name: 'Hướng Dương',ico: '🌻', cost: 10, sell: 46, xp: 24, stages: ['🌱', '🌿', '🌼', '🌻'], desc: '10🪙 → +46🪙' },
+      { id: 'peach',      name: 'Đào Tiên',   ico: '🍑', cost: 20, sell: 82, xp: 36, stages: ['🌱', '🌿', '🌺', '🍑'], desc: '20🪙 → +82🪙' }
+    ];
+    const FARM_PETS = [
+      { id: 'dog',     ico: '🐶', name: 'Cún Con',   cost: 70,  desc: '+15% xu mỗi lần thu hoạch' },
+      { id: 'cat',     ico: '🐱', name: 'Mèo Mướp',  cost: 90,  desc: 'Tự hé mở chữ cái đầu khi gõ từ' },
+      { id: 'bee',     ico: '🐝', name: 'Ong Vàng',  cost: 120, desc: '+25% xu thưởng khi giao đơn hàng' },
+      { id: 'chicken', ico: '🐥', name: 'Gà Con',    cost: 140, desc: 'Mỗi 3 vụ thu hoạch đẻ Trứng Vàng (+30🪙)' },
+      { id: 'sheep',   ico: '🐑', name: 'Cừu Bông',  cost: 180, desc: '+0.3 XP học tập thêm khi giao đơn' }
+    ];
+    const FARM_PLOT_UNLOCK_COSTS = [0, 0, 0, 0, 0, 0, 40, 65, 90, 120, 155, 200];
+    const FARM_CUSTOMERS = [
+      { ico: '🐰', name: 'Thỏ Bông' },
+      { ico: '🐱', name: 'Mèo Cam' },
+      { ico: '🦊', name: 'Cáo Nhỏ' },
+      { ico: '🐻', name: 'Gấu Mật' },
+      { ico: '🐼', name: 'Gấu Trúc' },
+      { ico: '🦉', name: 'Cú Học Giỏi' },
+      { ico: '🦔', name: 'Nhím Xù' }
+    ];
+
+    let farmToastTimer = null;
+
+    function getFarmCropDef(cropId) {
+      return FARM_CROPS.find(function(c) { return c.id === cropId; }) || FARM_CROPS[0];
+    }
+
+    function createFarmOrder(farmLevel) {
+      const cust = FARM_CUSTOMERS[Math.floor(Math.random() * FARM_CUSTOMERS.length)];
+      const maxCropIdx = farmLevel >= 2 ? FARM_CROPS.length : 3;
+      const pool = FARM_CROPS.slice(0, maxCropIdx);
+      const numTypes = Math.random() < 0.55 ? 2 : 1;
+      const picked = shuffleArrayCopy(pool).slice(0, numTypes);
+      const reqs = {};
+      let baseVal = 0;
+      picked.forEach(function(c) {
+        const qty = numTypes === 1 ? (2 + Math.floor(Math.random() * 2)) : (1 + Math.floor(Math.random() * 2));
+        reqs[c.id] = qty;
+        baseVal += c.sell * qty;
+      });
+      return {
+        id: 'ord_' + Date.now() + '_' + Math.floor(Math.random() * 9999),
+        customerIco: cust.ico,
+        customerName: cust.name,
+        reqs: reqs,
+        rewardCoins: Math.round(baseVal * 1.55),
+        rewardXp: Math.round(Math.max(0.6, Math.min(2.0, baseVal / 75)) * 10) / 10
+      };
+    }
+
+    function createDefaultVocabFarmData() {
+      const plots = [];
+      for (let i = 0; i < 12; i++) plots.push(null);
+      return {
+        coins: 30,
+        level: 1,
+        farmXp: 0,
+        unlockedPlots: 6,
+        selectedSeed: 'strawberry',
+        quizMode: 'mixed',
+        plots: plots,
+        barn: { strawberry: 0, carrot: 0, sunflower: 0, peach: 0 },
+        pets: [],
+        orders: [createFarmOrder(1), createFarmOrder(1)],
+        totalHarvests: 0,
+        totalOrders: 0,
+        eggCounter: 0
+      };
+    }
+
+    function loadVocabFarmData() {
+      try {
+        const raw = localStorage.getItem(VOCAB_FARM_STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          const def = createDefaultVocabFarmData();
+          const data = Object.assign(def, parsed || {});
+          if (!Array.isArray(data.plots) || data.plots.length < 12) {
+            const np = [];
+            for (let i = 0; i < 12; i++) np.push((Array.isArray(data.plots) && data.plots[i]) || null);
+            data.plots = np;
+          }
+          data.barn = Object.assign({ strawberry: 0, carrot: 0, sunflower: 0, peach: 0 }, data.barn || {});
+          if (!Array.isArray(data.pets)) data.pets = [];
+          if (!Array.isArray(data.orders) || data.orders.length < 2) {
+            data.orders = [createFarmOrder(data.level || 1), createFarmOrder(data.level || 1)];
+          }
+          if (!data.selectedSeed) data.selectedSeed = 'strawberry';
+          if (!data.quizMode) data.quizMode = 'mixed';
+          return data;
+        }
+      } catch (e) {}
+      return createDefaultVocabFarmData();
+    }
+
+    function saveVocabFarmData(data) {
+      try {
+        localStorage.setItem(VOCAB_FARM_STORAGE_KEY, JSON.stringify(data));
+      } catch (e) {}
+    }
+
+    function showFarmToast(msg) {
+      let el = document.getElementById('vocabFarmToast');
+      if (!el) return;
+      el.textContent = msg;
+      el.classList.add('show');
+      if (farmToastTimer) clearTimeout(farmToastTimer);
+      farmToastTimer = setTimeout(function() {
+        const t = document.getElementById('vocabFarmToast');
+        if (t) t.classList.remove('show');
+      }, 2400);
+    }
+
+    function addFarmLevelXp(data, amount) {
+      data.farmXp = (data.farmXp || 0) + amount;
+      let leveled = false;
+      let need = data.level * 60;
+      while (data.farmXp >= need) {
+        data.farmXp -= need;
+        data.level += 1;
+        data.coins += 25;
+        leveled = true;
+        need = data.level * 60;
+      }
+      return leveled;
+    }
+
+    function pickVocabCardForFarmPlot(data) {
+      const deck = getActiveVocabDeck();
+      if (!deck || !deck.cards || deck.cards.length === 0) return null;
+      const usedIds = data.plots.filter(Boolean).map(function(p) { return p.cardId; });
+      let pool = deck.cards.filter(function(c) { return usedIds.indexOf(c.id) === -1 && !c.mastered; });
+      if (pool.length === 0) pool = deck.cards.filter(function(c) { return usedIds.indexOf(c.id) === -1; });
+      if (pool.length === 0) pool = deck.cards;
+      return pool[Math.floor(Math.random() * pool.length)];
+    }
+
+    function resolveFarmPlotCard(plot) {
+      if (!plot) return null;
+      const deck = getActiveVocabDeck();
+      if (deck && deck.cards) {
+        const found = deck.cards.find(function(c) { return c.id === plot.cardId; });
+        if (found) return found;
+      }
+      if (vocabState && Array.isArray(vocabState.decks)) {
+        for (let i = 0; i < vocabState.decks.length; i++) {
+          const found = (vocabState.decks[i].cards || []).find(function(c) { return c.id === plot.cardId; });
+          if (found) return found;
+        }
+      }
+      return {
+        id: plot.cardId || ('snap_' + Date.now()),
+        term: plot.term || 'vocabulary',
+        meaning: plot.meaning || 'từ vựng',
+        ipa: plot.ipa || ''
+      };
+    }
+
+    function startVocabFarmGame() {
+      stopAllVocabGames();
+      activeVocabGame = 'farm';
+      const deck = getActiveVocabDeck();
+      if (!deck || deck.cards.length < 2) {
+        renderGamesLauncher();
+        return;
+      }
+      setVocabGameFullscreen(true, 'farm');
+      renderVocabFarmUI();
+    }
+
+    function selectFarmSeed(cropId) {
+      const data = loadVocabFarmData();
+      data.selectedSeed = cropId;
+      saveVocabFarmData(data);
+      renderVocabFarmUI();
+    }
+
+    function setFarmQuizMode(mode) {
+      const data = loadVocabFarmData();
+      data.quizMode = mode;
+      saveVocabFarmData(data);
+      renderVocabFarmUI();
+    }
+
+    function renderVocabFarmUI() {
+      const area = document.getElementById('vocabGamesArea');
+      if (!area) return;
+      const data = loadVocabFarmData();
+      const deck = getActiveVocabDeck();
+      const needXp = data.level * 60;
+      const xpPct = Math.min(100, Math.round((data.farmXp / Math.max(1, needXp)) * 100));
+
+      let petsHtml = '';
+      if (data.pets.length === 0) {
+        petsHtml = '<span style="font-size:12px;font-weight:700;color:var(--th-muted);">🌿 Bãi cỏ xanh mát • Mua thú cưng ở Cửa hàng để nhận thưởng thêm nhé!</span>';
+      } else {
+        data.pets.forEach(function(pid) {
+          const p = FARM_PETS.find(function(x) { return x.id === pid; });
+          if (p) {
+            petsHtml += '<span class="farm-pet-badge" title="' + escapeHtml(p.desc) + '"><span>' + p.ico + '</span><span>' + escapeHtml(p.name) + '</span></span>';
+          }
+        });
+      }
+
+      let seedsHtml = '';
+      FARM_CROPS.forEach(function(c) {
+        const isAct = data.selectedSeed === c.id;
+        seedsHtml +=
+          '<button type="button" class="farm-seed-chip' + (isAct ? ' active' : '') + '" onclick="selectFarmSeed(\'' + c.id + '\')">' +
+            '<span class="farm-seed-ico">' + c.ico + '</span>' +
+            '<div>' +
+              '<div class="farm-seed-name">' + escapeHtml(c.name) + '</div>' +
+              '<div class="farm-seed-meta">' + escapeHtml(c.desc) + '</div>' +
+            '</div>' +
+          '</button>';
+      });
+
+      let plotsHtml = '';
+      for (let i = 0; i < 12; i++) {
+        if (i >= data.unlockedPlots) {
+          const cost = FARM_PLOT_UNLOCK_COSTS[i] || 150;
+          const isNext = i === data.unlockedPlots;
+          plotsHtml +=
+            '<div class="farm-plot locked" onclick="unlockFarmPlot(' + i + ')" title="Mở rộng thêm ô đất mới">' +
+              '<div style="font-size:24px;opacity:0.85;">' + (isNext ? '🔓' : '🔒') + '</div>' +
+              '<div style="font-size:11.5px;font-weight:800;">' + (isNext ? 'Mở ô đất' : 'Chưa mở') + '</div>' +
+              '<span class="farm-plot-action-tag" style="background:' + (data.coins >= cost && isNext ? '#fff8e1' : 'rgba(255,255,255,0.75)') + ';color:#a65c00;">🪙 ' + cost + '</span>' +
+            '</div>';
+          continue;
+        }
+
+        const p = data.plots[i];
+        if (!p) {
+          const selCrop = getFarmCropDef(data.selectedSeed);
+          plotsHtml +=
+            '<div class="farm-plot empty" onclick="onFarmPlotClick(' + i + ')" title="Bấm để gieo hạt & học 1 từ mới">' +
+              '<div style="font-size:26px;opacity:0.9;">➕</div>' +
+              '<div style="font-size:11.5px;font-weight:800;">Gieo ' + selCrop.ico + ' ' + escapeHtml(selCrop.name) + '</div>' +
+              '<span class="farm-plot-action-tag">🌱 Gieo hạt</span>' +
+            '</div>';
+        } else {
+          const cDef = getFarmCropDef(p.cropId);
+          const stage = Math.max(1, Math.min(3, p.stage || 1));
+          const isRipe = stage >= 3;
+          const sprite = cDef.stages[stage] || cDef.ico;
+          const dotsHtml =
+            '<div class="farm-stage-dots">' +
+              '<span class="farm-stage-dot' + (stage >= 1 ? ' on' : '') + '"></span>' +
+              '<span class="farm-stage-dot' + (stage >= 2 ? ' on' : '') + '"></span>' +
+              '<span class="farm-stage-dot' + (stage >= 3 ? ' on' : '') + '"></span>' +
+            '</div>';
+          const actLabel = isRipe ? '🧺 Thu hoạch!' : (stage === 1 ? '💧 Tưới nước' : '☀️ Bón phân');
+          const wordTag = isRipe ? (p.term || '') : (p.meaning || '');
+          plotsHtml +=
+            '<div class="farm-plot ' + (isRipe ? 'ripe' : 'growing') + '" onclick="onFarmPlotClick(' + i + ')" title="' + escapeHtml(isRipe ? ('Thu hoạch ' + cDef.name + ': ' + p.term) : ('Chăm cây: ' + p.meaning)) + '">' +
+              dotsHtml +
+              '<div class="farm-plot-sprite">' + sprite + '</div>' +
+              '<div class="farm-plot-word">' + escapeHtml(wordTag) + '</div>' +
+              '<span class="farm-plot-action-tag">' + actLabel + '</span>' +
+            '</div>';
+        }
+      }
+
+      let barnHtml = '';
+      let totalBarnItems = 0;
+      FARM_CROPS.forEach(function(c) {
+        const cnt = data.barn[c.id] || 0;
+        totalBarnItems += cnt;
+        barnHtml +=
+          '<div class="farm-barn-cell">' +
+            '<span style="font-size:20px;">' + c.ico + '</span>' +
+            '<span class="farm-barn-cnt">' + cnt + '</span>' +
+          '</div>';
+      });
+
+      let ordersHtml = '';
+      const hasBee = data.pets.indexOf('bee') !== -1;
+      data.orders.forEach(function(ord) {
+        let canFulfill = true;
+        let reqsHtml = '';
+        Object.keys(ord.reqs).forEach(function(cid) {
+          const need = ord.reqs[cid];
+          const have = data.barn[cid] || 0;
+          const cDef = getFarmCropDef(cid);
+          const met = have >= need;
+          if (!met) canFulfill = false;
+          reqsHtml += '<span class="farm-req-pill' + (met ? ' met' : '') + '">' + cDef.ico + ' ' + have + '/' + need + '</span>';
+        });
+        const finalCoins = hasBee ? Math.round(ord.rewardCoins * 1.25) : ord.rewardCoins;
+        ordersHtml +=
+          '<div class="farm-order-card' + (canFulfill ? ' ready' : '') + '">' +
+            '<div class="farm-order-head">' +
+              '<span>' + ord.customerIco + ' ' + escapeHtml(ord.customerName) + '</span>' +
+              '<span style="color:#a65c00;">🪙 +' + finalCoins + ' • +' + ord.rewardXp + ' XP</span>' +
+            '</div>' +
+            '<div class="farm-order-reqs">' + reqsHtml + '</div>' +
+            '<button type="button" class="btn-mini ' + (canFulfill ? 'btn-mini-primary' : 'btn-mini-soft') + '" style="width:100%;' + (canFulfill ? 'background:#43a047;' : 'opacity:0.65;') + '" ' + (canFulfill ? '' : 'disabled') + ' onclick="fulfillFarmOrder(\'' + escapeJs(ord.id) + '\')">' +
+              (canFulfill ? '🚚 Giao đơn nhận thưởng ngay!' : '🌱 Thu hoạch thêm để giao đơn') +
+            '</button>' +
+          '</div>';
+      });
+
+      let shopHtml =
+        '<div class="farm-shop-item">' +
+          '<div class="farm-shop-left">' +
+            '<span class="farm-shop-ico">🚿</span>' +
+            '<div>' +
+              '<div class="farm-shop-name">Mưa Phân Bón Siêu Tốc</div>' +
+              '<div class="farm-shop-desc">Tất cả cây đang trồng lập tức lớn vượt 1 giai đoạn!</div>' +
+            '</div>' +
+          '</div>' +
+          '<button type="button" class="btn-mini btn-mini-primary" style="white-space:nowrap;background:#43a047;" onclick="buyFarmBooster()">🪙 35</button>' +
+        '</div>';
+
+      FARM_PETS.forEach(function(pet) {
+        const owned = data.pets.indexOf(pet.id) !== -1;
+        shopHtml +=
+          '<div class="farm-shop-item">' +
+            '<div class="farm-shop-left">' +
+              '<span class="farm-shop-ico">' + pet.ico + '</span>' +
+              '<div>' +
+                '<div class="farm-shop-name">' + escapeHtml(pet.name) + '</div>' +
+                '<div class="farm-shop-desc">' + escapeHtml(pet.desc) + '</div>' +
+              '</div>' +
+            '</div>' +
+            (owned
+              ? '<span class="farm-hud-pill lv" style="font-size:11px;padding:4px 9px;">✓ Đã nuôi</span>'
+              : '<button type="button" class="btn-mini ' + (data.coins >= pet.cost ? 'btn-mini-primary' : 'btn-mini-soft') + '" style="white-space:nowrap;" onclick="buyFarmPet(\'' + pet.id + '\')">🪙 ' + pet.cost + '</button>') +
+          '</div>';
+      });
+
+      const ripeIdx = data.plots.findIndex(function(p, idx) { return idx < data.unlockedPlots && p && p.stage >= 3; });
+      const growIdx = data.plots.findIndex(function(p, idx) { return idx < data.unlockedPlots && p && p.stage < 3; });
+      const smartBtnLabel = ripeIdx !== -1
+        ? '🧺 Thu hoạch ngay'
+        : (growIdx !== -1 ? '💧 Chăm ô tiếp theo' : '🌱 Gieo hạt mới');
+
+      area.innerHTML =
+        '<div class="farm-shell">' +
+          '<div class="farm-topbar">' +
+            '<div class="farm-top-left">' +
+              '<button type="button" class="vgame-exit-btn light" onclick="renderGamesLauncher()">✕ Thoát <kbd class="fc-kbd">Esc</kbd></button>' +
+              '<span class="farm-hud-pill lv" title="Kinh nghiệm Nông Trại: ' + data.farmXp + '/' + needXp + ' (' + xpPct + '%)">🌾 Lv.' + data.level + ' (' + xpPct + '%)</span>' +
+              '<span class="farm-hud-pill coin">🪙 ' + data.coins + ' xu</span>' +
+              '<span class="farm-hud-pill">🧺 ' + data.totalHarvests + ' vụ</span>' +
+            '</div>' +
+            '<div class="farm-top-right">' +
+              '<div class="todo-filter-chips">' +
+                '<button type="button" class="todo-filter-chip' + (data.quizMode === 'mixed' ? ' active' : '') + '" onclick="setFarmQuizMode(\'mixed\')">🔀 Kết hợp</button>' +
+                '<button type="button" class="todo-filter-chip' + (data.quizMode === 'type' ? ' active' : '') + '" onclick="setFarmQuizMode(\'type\')">⌨️ Gõ từ</button>' +
+                '<button type="button" class="todo-filter-chip' + (data.quizMode === 'mcq' ? ' active' : '') + '" onclick="setFarmQuizMode(\'mcq\')">📱 Chọn</button>' +
+              '</div>' +
+            '</div>' +
+          '</div>' +
+
+          '<div class="farm-body">' +
+            '<div class="farm-layout-grid">' +
+              '<div>' +
+                '<div class="farm-meadow-banner">' +
+                  '<div class="farm-pets-parade">' + petsHtml + '</div>' +
+                  '<button type="button" class="farm-quick-cta" onclick="farmSmartAction()">' + smartBtnLabel + ' <kbd class="fc-kbd">Space</kbd></button>' +
+                '</div>' +
+                '<div class="farm-seeds-bar">' + seedsHtml + '</div>' +
+                '<div class="farm-field-frame">' +
+                  '<div class="farm-plots-grid">' + plotsHtml + '</div>' +
+                '</div>' +
+                '<div style="text-align:center;font-size:11.5px;font-weight:700;color:var(--th-muted);margin-top:9px;">' +
+                  '📚 Đang trồng từ bộ: <b>' + escapeHtml(deck.name) + '</b> (' + deck.cards.length + ' từ) • Bấm trực tiếp vào ô đất hoặc nhấn <kbd>Space</kbd> để làm nông liên tục!' +
+                '</div>' +
+              '</div>' +
+
+              '<div>' +
+                '<div class="farm-side-card">' +
+                  '<div class="farm-side-title">' +
+                    '<span>🧺 Kho Nông Sản</span>' +
+                    (totalBarnItems > 0 ? '<button type="button" class="btn-link-tag" style="font-size:11.5px;" onclick="sellAllFarmBarn()">💰 Bán nhanh lấy xu</button>' : '<span style="font-size:11px;color:var(--th-muted);">Chưa có hàng</span>') +
+                  '</div>' +
+                  '<div class="farm-barn-grid">' + barnHtml + '</div>' +
+                '</div>' +
+
+                '<div class="farm-side-card">' +
+                  '<div class="farm-side-title">' +
+                    '<span>📜 Đơn Hàng Khách Ghé (Thưởng x1.55)</span>' +
+                    '<span style="font-size:11px;color:var(--th-muted);">Đã giao: ' + data.totalOrders + '</span>' +
+                  '</div>' +
+                  ordersHtml +
+                '</div>' +
+
+                '<div class="farm-side-card">' +
+                  '<div class="farm-side-title"><span>🏪 Cửa Hàng Nông Trại</span></div>' +
+                  shopHtml +
+                '</div>' +
+              '</div>' +
+            '</div>' +
+          '</div>' +
+
+          '<div id="farmQuizOverlay" class="farm-quiz-overlay" onclick="if(event.target===this) closeFarmQuizModal()">' +
+            '<div id="farmQuizCard" class="farm-quiz-card"></div>' +
+          '</div>' +
+          '<div id="vocabFarmToast" class="farm-toast"></div>' +
+        '</div>';
+    }
+
+    function farmSmartAction() {
+      if (farmActiveModal) return;
+      const data = loadVocabFarmData();
+      for (let i = 0; i < data.unlockedPlots; i++) {
+        if (data.plots[i] && data.plots[i].stage >= 3) {
+          onFarmPlotClick(i);
+          return;
+        }
+      }
+      for (let i = 0; i < data.unlockedPlots; i++) {
+        if (data.plots[i] && data.plots[i].stage < 3) {
+          onFarmPlotClick(i);
+          return;
+        }
+      }
+      for (let i = 0; i < data.unlockedPlots; i++) {
+        if (!data.plots[i]) {
+          onFarmPlotClick(i);
+          return;
+        }
+      }
+    }
+
+    function unlockFarmPlot(idx) {
+      const data = loadVocabFarmData();
+      if (idx < data.unlockedPlots) return;
+      if (idx !== data.unlockedPlots) {
+        showFarmToast('🔓 Hãy mở lần lượt ô đất số ' + (data.unlockedPlots + 1) + ' trước nhé!');
+        return;
+      }
+      const cost = FARM_PLOT_UNLOCK_COSTS[idx] || 150;
+      if (data.coins < cost) {
+        playRainSfx('buzz');
+        showFarmToast('🪙 Cần ' + cost + ' xu để mở ô đất mới (hiện có ' + data.coins + ' xu)');
+        return;
+      }
+      data.coins -= cost;
+      data.unlockedPlots += 1;
+      saveVocabFarmData(data);
+      playRainSfx('harvest');
+      renderVocabFarmUI();
+      showFarmToast('🎉 Đã mở rộng ô đất số ' + data.unlockedPlots + ' thành công!');
+    }
+
+    function onFarmPlotClick(idx) {
+      const data = loadVocabFarmData();
+      if (idx < 0 || idx >= data.unlockedPlots) return;
+      const plot = data.plots[idx];
+
+      if (plot && plot.stage >= 3) {
+        harvestFarmPlot(idx);
+        return;
+      }
+
+      let action = 'plant';
+      let cropId = data.selectedSeed;
+      let card = null;
+
+      if (!plot) {
+        const crop = getFarmCropDef(cropId);
+        if (crop.cost > 0 && data.coins < crop.cost) {
+          playRainSfx('buzz');
+          showFarmToast('🪙 Giống ' + crop.name + ' cần ' + crop.cost + ' xu — hãy chọn 🍓 Dâu Tây hoặc 🥕 Cà Rốt miễn phí!');
+          return;
+        }
+        card = pickVocabCardForFarmPlot(data);
+        if (!card) {
+          showFarmToast('📚 Bộ từ chưa có từ nào để gieo hạt!');
+          return;
+        }
+        action = 'plant';
+      } else {
+        cropId = plot.cropId;
+        card = resolveFarmPlotCard(plot);
+        action = plot.stage === 1 ? 'water' : 'fertilize';
+      }
+
+      let askType = 'mcq';
+      if (data.quizMode === 'type') {
+        askType = 'type';
+      } else if (data.quizMode === 'mcq') {
+        askType = 'mcq';
+      } else {
+        askType = action === 'fertilize' ? 'type' : 'mcq';
+      }
+
+      const opts = askType === 'mcq' ? buildMcqOptionsFor(card) : [];
+      const hasCat = data.pets.indexOf('cat') !== -1;
+      farmActiveModal = {
+        plotIdx: idx,
+        action: action,
+        cropId: cropId,
+        card: card,
+        askType: askType,
+        options: opts,
+        hintLevel: (askType === 'type' && hasCat) ? 1 : 0,
+        locked: false
+      };
+
+      renderFarmQuizModal();
+    }
+
+    function renderFarmQuizModal() {
+      const ov = document.getElementById('farmQuizOverlay');
+      const box = document.getElementById('farmQuizCard');
+      if (!ov || !box || !farmActiveModal) return;
+
+      const m = farmActiveModal;
+      const cDef = getFarmCropDef(m.cropId);
+      const actionMap = {
+        plant: { badge: '🌱 Gieo hạt ' + cDef.ico + ' ' + cDef.name, sub: 'Trả lời đúng để gieo mầm từ vựng này!' },
+        water: { badge: '💧 Tưới nước cho ' + cDef.ico + ' ' + cDef.name, sub: 'Ôn lại từ vựng giúp mầm lớn nhanh!' },
+        fertilize: { badge: '☀️ Bón phân cho ' + cDef.ico + ' ' + cDef.name + ' chín!', sub: 'Nhớ lại chính tả để cây kết quả chín mọng!' }
+      };
+      const actInfo = actionMap[m.action] || actionMap.plant;
+
+      let bodyHtml = '';
+      if (m.askType === 'mcq') {
+        const keys = ['1', '2', '3', '4'];
+        bodyHtml = '<div class="farm-quiz-opts">';
+        m.options.forEach(function(opt, i) {
+          bodyHtml +=
+            '<button type="button" id="farmMcqOpt_' + i + '" class="mcq-opt-btn" onclick="submitFarmMcq(' + i + ')">' +
+              '<span class="mcq-opt-key">' + keys[i] + '</span>' +
+              '<span>' + escapeHtml(opt.term) + '</span>' +
+            '</button>';
+        });
+        bodyHtml += '</div>';
+      } else {
+        let initialHint = '';
+        if (m.hintLevel > 0) {
+          const term = (m.card.term || '').trim();
+          const rev = Math.min(term.length, Math.max(1, m.hintLevel * 2 - 1));
+          initialHint = '🐱 Mèo Mướp gợi ý: ' + term.slice(0, rev) + term.slice(rev).replace(/[^\s]/g, '_');
+        }
+        bodyHtml =
+          '<div class="todo-add-row" style="margin-top:0;">' +
+            '<input type="text" id="farmTypeInput" placeholder="Gõ từ tiếng Anh tương ứng rồi nhấn Enter..." autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" data-lpignore="true" data-form-type="other" onkeydown="if(event.key===\'Enter\'){ event.preventDefault(); submitFarmType(); }" />' +
+            '<button type="button" class="btn-mini btn-mini-primary" style="background:#43a047;white-space:nowrap;" onclick="submitFarmType()">✓ Chăm cây</button>' +
+          '</div>' +
+          '<div style="display:flex;align-items:center;justify-content:center;gap:8px;margin-top:9px;flex-wrap:wrap;">' +
+            '<button type="button" id="btnFarmHint" class="btn-mini btn-mini-soft" onclick="this.blur(); giveFarmQuizHint()">💡 Gợi ý chữ <kbd class="fc-kbd">Shift</kbd></button>' +
+            '<button type="button" class="btn-mini btn-mini-soft" onclick="speakVocabWord(\'' + escapeJs(m.card.term) + '\')">🔊 Nghe phát âm <kbd class="fc-kbd">M</kbd></button>' +
+          '</div>' +
+          (initialHint ? '<div id="farmQuizFb" class="farm-quiz-fb">' + escapeHtml(initialHint) + '</div>' : '<div id="farmQuizFb" class="farm-quiz-fb"></div>');
+      }
+
+      box.innerHTML =
+        '<div class="farm-quiz-head">' +
+          '<span class="farm-quiz-badge">' + escapeHtml(actInfo.badge) + '</span>' +
+          '<button type="button" class="rd-lk-close" title="Đóng (Esc)" onclick="closeFarmQuizModal()">✕</button>' +
+        '</div>' +
+        '<div class="farm-quiz-prompt">' +
+          '<div class="farm-quiz-prompt-lbl">' + escapeHtml(actInfo.sub) + '</div>' +
+          '<div class="farm-quiz-prompt-val">' + escapeHtml(m.card.meaning) + '</div>' +
+          (m.askType === 'mcq'
+            ? '<div style="margin-top:8px;"><button type="button" class="btn-speak" onclick="speakVocabWord(\'' + escapeJs(m.card.term) + '\', this)">🔊 Nghe phát âm</button></div>'
+            : '') +
+        '</div>' +
+        bodyHtml +
+        (m.askType === 'mcq' ? '<div id="farmQuizFb" class="farm-quiz-fb"></div>' : '');
+
+      ov.classList.add('open');
+      if (m.askType === 'type') {
+        setTimeout(function() {
+          const inp = document.getElementById('farmTypeInput');
+          if (inp) {
+            try { inp.focus({ preventScroll: true }); } catch (e) { inp.focus(); }
+          }
+        }, 50);
+      }
+    }
+
+    function closeFarmQuizModal() {
+      farmActiveModal = null;
+      const ov = document.getElementById('farmQuizOverlay');
+      if (ov) ov.classList.remove('open');
+    }
+
+    function giveFarmQuizHint() {
+      if (!farmActiveModal || farmActiveModal.askType !== 'type') return;
+      farmActiveModal.hintLevel += 1;
+      const term = (farmActiveModal.card.term || '').trim();
+      const rev = Math.min(term.length, Math.max(2, farmActiveModal.hintLevel * 2));
+      const masked = term.slice(0, rev) + term.slice(rev).replace(/[^\s]/g, '_');
+      const fb = document.getElementById('farmQuizFb');
+      if (fb) fb.textContent = '💡 Gợi ý: ' + masked;
+      speakVocabWord(term);
+      const inp = document.getElementById('farmTypeInput');
+      if (inp) {
+        try { inp.focus({ preventScroll: true }); } catch (e) { inp.focus(); }
+      }
+    }
+
+    function completeFarmActionSuccess() {
+      if (!farmActiveModal) return;
+      const m = farmActiveModal;
+      const data = loadVocabFarmData();
+      const crop = getFarmCropDef(m.cropId);
+      let toastMsg = '';
+
+      if (m.action === 'plant') {
+        if (crop.cost > 0) data.coins = Math.max(0, data.coins - crop.cost);
+        data.plots[m.plotIdx] = {
+          cropId: m.cropId,
+          stage: 1,
+          cardId: m.card.id,
+          term: m.card.term,
+          meaning: m.card.meaning,
+          ipa: m.card.ipa || ''
+        };
+        toastMsg = '🌱 Đã gieo ' + crop.ico + ' ' + crop.name + ' (' + m.card.term + ')!';
+      } else if (data.plots[m.plotIdx]) {
+        data.plots[m.plotIdx].stage = Math.min(3, (data.plots[m.plotIdx].stage || 1) + 1);
+        if (data.plots[m.plotIdx].stage >= 3) {
+          toastMsg = crop.ico + ' ' + crop.name + ' đã chín rực! Bấm vào ô để thu hoạch nhé!';
+        } else {
+          toastMsg = '💧 Đã tưới nước! Cây lớn thêm 1 bậc rồi!';
+        }
+      }
+
+      saveVocabFarmData(data);
+      playRainSfx('ting');
+      speakVocabWord(m.card.term);
+      closeFarmQuizModal();
+      renderVocabFarmUI();
+      showFarmToast(toastMsg);
+    }
+
+    function submitFarmMcq(optIdx) {
+      if (!farmActiveModal || farmActiveModal.locked || farmActiveModal.askType !== 'mcq') return;
+      const m = farmActiveModal;
+      const chosen = m.options[optIdx];
+      if (!chosen) return;
+      const btn = document.getElementById('farmMcqOpt_' + optIdx);
+      const fb = document.getElementById('farmQuizFb');
+
+      if (chosen.id === m.card.id) {
+        m.locked = true;
+        if (btn) btn.classList.add('correct');
+        if (fb) fb.textContent = '✅ Chính xác! ' + m.card.term + (m.card.ipa ? (' ' + m.card.ipa) : '');
+        setTimeout(function() { completeFarmActionSuccess(); }, 340);
+      } else {
+        playRainSfx('buzz');
+        if (btn) {
+          btn.classList.add('wrong');
+          btn.disabled = true;
+        }
+        if (fb) fb.textContent = '❌ Chưa đúng rồi — thử chọn lại đáp án khác nhé!';
+      }
+    }
+
+    function submitFarmType() {
+      if (!farmActiveModal || farmActiveModal.locked || farmActiveModal.askType !== 'type') return;
+      const m = farmActiveModal;
+      const inp = document.getElementById('farmTypeInput');
+      const fb = document.getElementById('farmQuizFb');
+      if (!inp) return;
+      const val = inp.value.trim().toLowerCase().replace(/\s+/g, ' ');
+      const ans = (m.card.term || '').trim().toLowerCase().replace(/\s+/g, ' ');
+      if (!val) {
+        try { inp.focus({ preventScroll: true }); } catch (e) { inp.focus(); }
+        return;
+      }
+      if (val === ans) {
+        m.locked = true;
+        inp.style.borderColor = '#43a047';
+        if (fb) fb.textContent = '✅ Chuẩn chính tả! ' + m.card.term;
+        setTimeout(function() { completeFarmActionSuccess(); }, 280);
+      } else {
+        playRainSfx('buzz');
+        inp.style.borderColor = '#e53935';
+        try { inp.select(); } catch (e) {}
+        if (fb) fb.textContent = '❌ Chưa khớp! Nhấn phím Shift để xem gợi ý chữ cái nhé.';
+        setTimeout(function() { if (inp) inp.style.borderColor = ''; }, 360);
+      }
+    }
+
+    function harvestFarmPlot(idx) {
+      const data = loadVocabFarmData();
+      const plot = data.plots[idx];
+      if (!plot || plot.stage < 3) return;
+      const crop = getFarmCropDef(plot.cropId);
+      const hasDog = data.pets.indexOf('dog') !== -1;
+      const hasChicken = data.pets.indexOf('chicken') !== -1;
+
+      const coinGain = hasDog ? Math.round(crop.sell * 1.15) : crop.sell;
+      data.coins += coinGain;
+      data.barn[crop.id] = (data.barn[crop.id] || 0) + 1;
+      data.totalHarvests = (data.totalHarvests || 0) + 1;
+      data.plots[idx] = null;
+
+      let extraEggMsg = '';
+      if (hasChicken) {
+        data.eggCounter = (data.eggCounter || 0) + 1;
+        if (data.eggCounter >= 3) {
+          data.eggCounter = 0;
+          data.coins += 30;
+          extraEggMsg = ' • 🥚 Gà Con tặng +30🪙!';
+        }
+      }
+
+      const leveled = addFarmLevelXp(data, crop.xp);
+      saveVocabFarmData(data);
+      playRainSfx('harvest');
+      awardVocabXP(0.3, 'Thu hoạch Nông Trại Từ Vựng');
+      renderVocabFarmUI();
+      showFarmToast('🧺 Thu hoạch ' + crop.ico + ' ' + crop.name + ': +' + coinGain + '🪙 (+1 vào kho)' + extraEggMsg + (leveled ? ' • 🎉 LÊN CẤP ' + data.level + '!' : ''));
+    }
+
+    function fulfillFarmOrder(orderId) {
+      const data = loadVocabFarmData();
+      const idx = data.orders.findIndex(function(o) { return o.id === orderId; });
+      if (idx === -1) return;
+      const ord = data.orders[idx];
+      for (const cid in ord.reqs) {
+        if ((data.barn[cid] || 0) < ord.reqs[cid]) {
+          playRainSfx('buzz');
+          showFarmToast('🧺 Kho chưa đủ nông sản để giao đơn này!');
+          return;
+        }
+      }
+      for (const cid in ord.reqs) {
+        data.barn[cid] -= ord.reqs[cid];
+      }
+      const hasBee = data.pets.indexOf('bee') !== -1;
+      const hasSheep = data.pets.indexOf('sheep') !== -1;
+      const gainCoins = hasBee ? Math.round(ord.rewardCoins * 1.25) : ord.rewardCoins;
+      const gainStudyXp = Math.round(((ord.rewardXp || 0.8) + (hasSheep ? 0.3 : 0)) * 10) / 10;
+
+      data.coins += gainCoins;
+      data.totalOrders = (data.totalOrders || 0) + 1;
+      const leveled = addFarmLevelXp(data, 35);
+      data.orders[idx] = createFarmOrder(data.level);
+      saveVocabFarmData(data);
+
+      playRainSfx('harvest');
+      awardVocabXP(gainStudyXp, 'Giao đơn Nông Trại Từ Vựng');
+      renderVocabFarmUI();
+      showFarmToast('🚚 Giao đơn cho ' + ord.customerIco + ' ' + ord.customerName + ': +' + gainCoins + '🪙 & +' + gainStudyXp + ' XP' + (leveled ? ' • 🎉 LÊN CẤP ' + data.level + '!' : ''));
+    }
+
+    function sellAllFarmBarn() {
+      const data = loadVocabFarmData();
+      let total = 0;
+      let cntAll = 0;
+      FARM_CROPS.forEach(function(c) {
+        const q = data.barn[c.id] || 0;
+        if (q > 0) {
+          total += Math.round(q * c.sell * 0.7);
+          cntAll += q;
+          data.barn[c.id] = 0;
+        }
+      });
+      if (cntAll === 0) return;
+      data.coins += total;
+      saveVocabFarmData(data);
+      playRainSfx('ting');
+      renderVocabFarmUI();
+      showFarmToast('💰 Đã bán lẻ ' + cntAll + ' nông sản thu về +' + total + '🪙!');
+    }
+
+    function buyFarmPet(petId) {
+      const pet = FARM_PETS.find(function(p) { return p.id === petId; });
+      if (!pet) return;
+      const data = loadVocabFarmData();
+      if (data.pets.indexOf(petId) !== -1) return;
+      if (data.coins < pet.cost) {
+        playRainSfx('buzz');
+        showFarmToast('🪙 Cần ' + pet.cost + ' xu để đón ' + pet.ico + ' ' + pet.name + ' về nông trại!');
+        return;
+      }
+      data.coins -= pet.cost;
+      data.pets.push(petId);
+      saveVocabFarmData(data);
+      playRainSfx('harvest');
+      renderVocabFarmUI();
+      showFarmToast('🎉 Chào mừng ' + pet.ico + ' ' + pet.name + ' về nông trại! (' + pet.desc + ')');
+    }
+
+    function buyFarmBooster() {
+      const data = loadVocabFarmData();
+      const hasGrowing = data.plots.some(function(p, i) { return i < data.unlockedPlots && p && p.stage < 3; });
+      if (!hasGrowing) {
+        showFarmToast('🌱 Hãy gieo ít nhất 1 cây đang lớn trước khi dùng Mưa Phân Bón nhé!');
+        return;
+      }
+      if (data.coins < 35) {
+        playRainSfx('buzz');
+        showFarmToast('🪙 Cần 35 xu để dùng Mưa Phân Bón Siêu Tốc!');
+        return;
+      }
+      data.coins -= 35;
+      let boosted = 0;
+      for (let i = 0; i < data.unlockedPlots; i++) {
+        if (data.plots[i] && data.plots[i].stage < 3) {
+          data.plots[i].stage = Math.min(3, data.plots[i].stage + 1);
+          boosted += 1;
+        }
+      }
+      saveVocabFarmData(data);
+      playRainSfx('harvest');
+      renderVocabFarmUI();
+      showFarmToast('🚿 Mưa Phân Bón! ' + boosted + ' cây vừa lớn vượt 1 giai đoạn!');
+    }
+
     // Phím tắt tiện lợi trên laptop khi học Flashcard / Đúng Sai
     let fcShiftTapAlone = false;
 
@@ -22493,7 +25292,72 @@
       return vocabSubtab === 'games' && activeVocabGame === 'rain' && !!(rainState && rainState.running);
     }
 
+    let farmShiftTapAlone = false;
+
     document.addEventListener('keydown', function(e) {
+      // Nông Trại Từ Vựng: Esc đóng khung câu hỏi trước, sau đó mới thoát game
+      if (activeVocabGame === 'farm' && vocabGameFullscreenOpen && !isAnyOverlayModalOpen()) {
+        if (e.key === 'Escape') {
+          e.preventDefault();
+          if (farmActiveModal) closeFarmQuizModal();
+          else renderGamesLauncher();
+          return;
+        }
+        if (farmActiveModal) {
+          if (farmActiveModal.askType === 'type') {
+            if (e.key === 'Shift') {
+              if (!e.repeat && !e.ctrlKey && !e.altKey && !e.metaKey) farmShiftTapAlone = true;
+              return;
+            }
+            farmShiftTapAlone = false;
+            return;
+          } else {
+            farmShiftTapAlone = false;
+            if (e.key >= '1' && e.key <= '4') {
+              e.preventDefault();
+              submitFarmMcq(Number(e.key) - 1);
+              return;
+            }
+            if (e.code === 'KeyM' || e.key === 'm' || e.key === 'M') {
+              e.preventDefault();
+              speakVocabWord(farmActiveModal.card.term);
+              return;
+            }
+            return;
+          }
+        } else {
+          farmShiftTapAlone = false;
+          const ae = document.activeElement;
+          const inInp = ae && (ae.tagName === 'INPUT' || ae.tagName === 'TEXTAREA');
+          if (!inInp && (e.code === 'Space' || e.key === ' ')) {
+            e.preventDefault();
+            farmSmartAction();
+            return;
+          }
+        }
+      } else {
+        farmShiftTapAlone = false;
+      }
+
+      // Thoát chế độ chơi game tràn viền bằng phím Esc
+      if (e.key === 'Escape' && vocabGameFullscreenOpen && !isAnyOverlayModalOpen()) {
+        e.preventDefault();
+        renderGamesLauncher();
+        return;
+      }
+      // Ở màn hình Sẵn sàng: nhấn Enter hoặc Space để Bắt đầu ngay
+      if (vocabGameReadySpec && vocabGameFullscreenOpen && !isAnyOverlayModalOpen()) {
+        if (e.key === 'Enter' || e.code === 'Space' || e.key === ' ') {
+          const ae = document.activeElement;
+          const isBtn = ae && ae.tagName === 'BUTTON' && ae.id !== 'btnConfirmStartVocabGame';
+          if (!isBtn) {
+            e.preventDefault();
+            confirmStartReadyGame();
+            return;
+          }
+        }
+      }
+
       // Mưa Sao Băng: nhấn phím Shift (kể cả khi con trỏ đang nằm trong ô gõ từ) sẽ bấm nút Gợi ý 💡
       if (isRainGameActiveNow()) {
         if (e.key === 'Shift') {
@@ -22643,6 +25507,15 @@
 
     document.addEventListener('keyup', function(e) {
       if (e.key !== 'Shift') return;
+
+      if (farmShiftTapAlone) {
+        farmShiftTapAlone = false;
+        if (activeVocabGame === 'farm' && farmActiveModal && farmActiveModal.askType === 'type') {
+          e.preventDefault();
+          giveFarmQuizHint();
+          return;
+        }
+      }
 
       if (rainShiftTapAlone) {
         rainShiftTapAlone = false;
@@ -30957,12 +33830,133 @@
       '☕ Hơi mệt nhưng cố gắng',
       '🌧️ Hơi xao nhãng'
     ];
-    const MOOD_EMOJI_CHOICES = [
-      '✨', '🌸', '🔥', '☕', '🌧️', '😊', '🥰', '🥳', '😎',
-      '😌', '🤩', '💪', '🧠', '📚', '🎯', '🎧', '🍵', '🫧',
-      '🌈', '🌙', '⭐', '❄️', '🍀', '🌊', '😴', '🥱', '😵‍💫',
-      '🥺', '😢', '😤', '🤯', '🫠', '🫶', '💖', '⚡', '🎉'
+    const DIARY_RECENT_EMOJIS_KEY = 'DIARY_RECENT_EMOJIS_V1';
+    const DIARY_EMOJI_GROUPS = [
+      {
+        id: 'recent', icon: '🕒', label: 'Gần đây',
+        tags: 'gan day recent thuong dung yeu thich',
+        emojis: ['✨', '💖', '🔥', '🥹', '😊', '💪', '📚', '☕', '🌸', '🎉', '🫶', '😌', '😎', '🥳', '🌊', '🌙']
+      },
+      {
+        id: 'faces', icon: '😊', label: 'Cảm xúc',
+        tags: 'cam xuc mat cuoi vui khoc buon met gian ngac nhien hai huoc yeu thuong smile happy cry sad tired angry love',
+        emojis: [
+          '😀', '😃', '😄', '😁', '😆', '🥹', '😅', '😂', '🤣', '😊',
+          '😇', '🙂', '🙃', '😉', '😌', '😍', '🥰', '😘', '😋', '😛',
+          '😜', '🤪', '🤨', '🧐', '🤓', '😎', '🥸', '🤩', '🥳', '😏',
+          '😒', '😞', '😔', '😟', '😕', '🙁', '😣', '😖', '😫', '😩',
+          '🥺', '😢', '😭', '😤', '😠', '😡', '🤯', '😳', '🥵', '🥶',
+          '😱', '😨', '😰', '😥', '😓', '🤗', '🤔', '🫣', '🤭', '🫢',
+          '🫡', '🤫', '🫠', '😶', '😐', '😑', '🙄', '😬', '😮‍💨', '😴',
+          '🥱', '😵‍💫', '🤒', '🤕', '🤢', '🤧', '🤠', '🤡', '👻', '👽'
+        ]
+      },
+      {
+        id: 'hearts', icon: '💖', label: 'Tim & Lung linh',
+        tags: 'tim trai tim yeu thuong lap lanh sao phao hoa lung linh heart sparkle star fire',
+        emojis: [
+          '❤️', '🩷', '🧡', '💛', '💚', '🩵', '💙', '💜', '🤎', '🖤',
+          '🤍', '💔', '❤️‍🔥', '❤️‍🩹', '💕', '💞', '💓', '💗', '💖', '💘',
+          '💝', '💟', '✨', '⭐', '🌟', '💫', '⚡', '🔥', '💥', '🫧',
+          '🎀', '👑', '💎', '🪄', '🎉', '🎊', '🎈', '🎁', '🎇', '🎆'
+        ]
+      },
+      {
+        id: 'study', icon: '📚', label: 'Học tập',
+        tags: 'hoc tap sach vo but ghi chep muc tieu ielts thi cu thanh cong diem cao study book goal brain laptop',
+        emojis: [
+          '📚', '📖', '📝', '✏️', '🖊️', '🖍️', '📓', '📔', '📒', '📑',
+          '🧠', '💡', '🎯', '🏆', '🥇', '🥈', '🥉', '🎖️', '🎓', '💻',
+          '⌨️', '🖥️', '📱', '⏰', '⏱️', '⏳', '📅', '📌', '📍', '📎',
+          '📏', '🔍', '📊', '📈', '🚀', '💯', '✅', '☑️', '🔔', '📣'
+        ]
+      },
+      {
+        id: 'hands', icon: '🫶', label: 'Cử chỉ',
+        tags: 'ban tay cu chi dong luc co len vo tay ok tym like clap muscle gesture',
+        emojis: [
+          '🫶', '🙌', '👏', '🙏', '🤝', '👍', '👎', '👊', '✊', '🤛',
+          '🤜', '🤞', '✌️', '🤟', '🤘', '👌', '🤌', '🤏', '👈', '👉',
+          '👆', '👇', '☝️', '✋', '🤚', '🖐️', '🖖', '👋', '🤙', '💪',
+          '🦾', '✍️', '💅', '🤳', '💃', '🕺', '🏃‍♀️', '🧘‍♀️', '🫂', '👀'
+        ]
+      },
+      {
+        id: 'nature', icon: '🌸', label: 'Thiên nhiên',
+        tags: 'hoa la cay bien song hoang hon mat troi mat trang may mua tuyet buom thien nhien flower beach sea sky moon sun',
+        emojis: [
+          '🌸', '🌺', '🌷', '🌹', '🥀', '🪷', '💐', '🌻', '🌼', '🪻',
+          '🌱', '🌿', '☘️', '🍀', '🪴', '🌳', '🌴', '🌵', '🍁', '🍂',
+          '🌊', '🏖️', '🏝️', '🐚', '🌅', '🌄', '🌈', '☀️', '🌤️', '⛅',
+          '☁️', '🌧️', '⛈️', '❄️', '☃️', '🌙', '🌛', '🌕', '🌌', '🦋'
+        ]
+      },
+      {
+        id: 'food', icon: '☕', label: 'Đồ ăn & Cafe',
+        tags: 'do an nuoc uong ca phe tra sua banh kem dau dao pizza mi tra coffee tea food cake',
+        emojis: [
+          '☕', '🧋', '🍵', '🧃', '🥤', '🥛', '🧊', '🍰', '🧁', '🎂',
+          '🍮', '🍪', '🍩', '🍫', '🍬', '🍭', '🍦', '🍨', '🍧', '🍓',
+          '🍑', '🍒', '🍇', '🍉', '🍋', '🍊', '🍎', '🥭', '🥑', '🥐',
+          '🍞', '🥞', '🧇', '🍕', '🍔', '🍟', '🍜', '🍝', '🍣', '🥗'
+        ]
+      },
+      {
+        id: 'animals', icon: '🐱', label: 'Dễ thương',
+        tags: 'dong vat thu cung meo cho tho gau truc ga con ech ca heo de thuong cute cat dog bunny bear',
+        emojis: [
+          '🐱', '🐈', '🐶', '🐰', '🐻', '🐻‍❄️', '🐼', '🐨', '🐯', '🦁',
+          '🦊', '🦝', '🐮', '🐷', '🐸', '🐵', '🐥', '🐣', '🐧', '🐦',
+          '🦢', '🦉', '🦄', '🐝', '🐞', '🐢', '🐠', '🐬', '🐳', '🐙',
+          '🦀', '🐾', '🧸', '🪼', '🦭', '🦦'
+        ]
+      },
+      {
+        id: 'life', icon: '🎧', label: 'Đời sống',
+        tags: 'am nhac tai nghe anh ve bong da game xe dap nen ngu doi song music headphones art camera football',
+        emojis: [
+          '🎧', '🎵', '🎶', '🎤', '🎸', '🎹', '🎨', '🖌️', '📷', '📸',
+          '🎬', '🎮', '🎲', '♟️', '⚽', '🏀', '🏸', '🚴‍♀️', '✈️', '🚗',
+          '🛵', '🏠', '🛏️', '🛋️', '🕯️', '🛁', '🪞', '💌', '📦', '🛍️',
+          '☂️', '🕶️', '👓', '🎒', '💼', '🔑', '🪙', '🧧', '💤', '🕊️'
+        ]
+      }
     ];
+
+    const DIARY_EMOJI_SEARCH_MAP = {
+      '😊': 'cuoi vui hanh phuc happy smile', '😄': 'cuoi tuoi vui', '😂': 'cuoi ra nuoc mat hai huoc haha',
+      '🤣': 'cuoi lan lon haha', '🥹': 'cam dong rung rung', '🥰': 'yeu thuong hanh phuc tim',
+      '😍': 'me man thich qua tim', '😘': 'hon yeu', '😌': 'binh yen nhe nhom thu gian',
+      '😎': 'ngau tu tin ba chu dinh cao cool', '🤩': 'hao hung tuyet voi ngoi sao', '🥳': 'an mung party vui',
+      '😤': 'quyet tam li lom co len buc', '😠': 'gian tuc', '😡': 'tuc gian',
+      '🥺': 'thuong nan ni', '😢': 'buon khoc', '😭': 'khoc nhieu buon',
+      '😴': 'ngu buon ngu', '🥱': 'ngap buon ngu met', '😫': 'met moi qua',
+      '🤯': 'no nao soc qua tai', '🫠': 'tan chay bat luc', '🤔': 'suy nghi',
+      '🫡': 'san sang tuan lenh', '🤗': 'om ap an ui', '🫣': 'ngai ngung len nhin',
+      '❤️': 'tim do yeu', '🩷': 'tim hong pastel', '💖': 'tim lap lanh happy',
+      '❤️‍🔥': 'tim chay ruc lua nhiet huyet', '🫶': 'tha tim yeu thuong', '💪': 'co len manh me quyet tam',
+      '🔥': 'chay nang suat dinh cao fire', '✨': 'lap lanh toa sang sparkle', '⭐': 'ngoi sao',
+      '👑': 'vuong mien ba chu dinh cao', '🏆': 'cup chien thang thanh tich', '🎯': 'muc tieu target',
+      '📚': 'sach hoc tap ielts', '📝': 'viet nhat ky ghi chep', '🧠': 'nao thong minh tu duy',
+      '💡': 'y tuong sang kien', '🚀': 'ten lua tien len dot pha', '💯': 'tram diem hoan hao',
+      '🌸': 'hoa anh dao hong sakura', '🌻': 'hoa huong duong', '🍀': 'co bon la may man',
+      '🌊': 'song bien mui ne', '🌅': 'hoang hon binh minh', '🌈': 'cau vong',
+      '🌙': 'mat trang dem', '❄️': 'tuyet snow lanh', '🌌': 'galaxy vu tru sao',
+      '☕': 'ca phe tinh tao coffee', '🧋': 'tra sua', '🍵': 'tra xanh matcha',
+      '🍰': 'banh ngot', '🍓': 'dau tay', '🍑': 'dao', '🍕': 'pizza',
+      '🐱': 'meo cute', '🐶': 'cho cun', '🐰': 'tho', '🐻': 'gau', '🐼': 'gau truc',
+      '🎧': 'tai nghe nghe nhac', '🎵': 'nhac', '🎨': 've tranh handmade', '⚽': 'bong da barca messi',
+      '🕯️': 'nen thom thu gian', '🛏️': 'giuong ngu nghi ngoi', '🎉': 'chuc mung phao giay'
+    };
+
+    const MOOD_EMOJI_CHOICES = DIARY_EMOJI_GROUPS.slice(1).reduce(function(acc, g) {
+      g.emojis.forEach(function(e) { if (acc.indexOf(e) === -1) acc.push(e); });
+      return acc;
+    }, []);
+
+    let moodEmojiActiveCat = { quick: 'faces', diary: 'faces' };
+    let diaryEmojiActiveCat = 'recent';
+    let diaryEmojiPanelOpen = false;
     const moodState = {
       quick: { emoji: '✨', text: 'Rất tập trung' },
       diary: { emoji: '✨', text: 'Rất tập trung' }
@@ -31103,20 +34097,429 @@
       }
     }
 
+    function loadRecentDiaryEmojis() {
+      const fallback = DIARY_EMOJI_GROUPS[0].emojis.slice();
+      try {
+        const raw = localStorage.getItem(DIARY_RECENT_EMOJIS_KEY);
+        if (!raw) return fallback;
+        const arr = JSON.parse(raw);
+        if (!Array.isArray(arr) || arr.length === 0) return fallback;
+        const merged = arr.filter(function(x) { return typeof x === 'string' && x.trim(); });
+        fallback.forEach(function(e) {
+          if (merged.indexOf(e) === -1 && merged.length < 24) merged.push(e);
+        });
+        return merged.slice(0, 24);
+      } catch (e) {
+        return fallback;
+      }
+    }
+
+    function recordRecentDiaryEmoji(emo) {
+      const clean = String(emo || '').trim();
+      if (!clean) return;
+      const cur = loadRecentDiaryEmojis().filter(function(x) { return x !== clean; });
+      cur.unshift(clean);
+      try {
+        localStorage.setItem(DIARY_RECENT_EMOJIS_KEY, JSON.stringify(cur.slice(0, 24)));
+      } catch (e) {}
+    }
+
+    function selectMoodEmojiCategory(target, catId) {
+      const key = target === 'diary' ? 'diary' : 'quick';
+      moodEmojiActiveCat[key] = catId || 'faces';
+      renderMoodEmojiGrid(key);
+    }
+
     function renderMoodEmojiGrid(target) {
       const key = target === 'diary' ? 'diary' : 'quick';
       const grid = document.getElementById(key + 'MoodEmojiGrid');
+      const catsEl = document.getElementById(key + 'MoodEmojiCats');
       if (!grid) return;
+      const curCat = moodEmojiActiveCat[key] || 'faces';
+
+      if (catsEl) {
+        let cHtml = '';
+        DIARY_EMOJI_GROUPS.forEach(function(g) {
+          const isAct = g.id === curCat;
+          cHtml +=
+            '<button type="button" class="mood-emoji-cat-btn' + (isAct ? ' active' : '') + '" ' +
+            'title="' + escapeHtml(g.label) + '" ' +
+            'onclick="selectMoodEmojiCategory(\'' + key + '\', \'' + g.id + '\')">' + g.icon + '</button>';
+        });
+        catsEl.innerHTML = cHtml;
+      }
+
+      const grp = DIARY_EMOJI_GROUPS.find(function(g) { return g.id === curCat; }) || DIARY_EMOJI_GROUPS[1];
+      const list = grp.id === 'recent' ? loadRecentDiaryEmojis() : grp.emojis;
       const curEmo = moodState[key].emoji || '';
-      let html = '';
-      MOOD_EMOJI_CHOICES.forEach(function(emo) {
+      let htmlOut = '';
+      list.forEach(function(emo) {
         const isAct = curEmo === emo;
-        html +=
+        htmlOut +=
           '<button type="button" class="mood-emoji-opt' + (isAct ? ' active' : '') + '" ' +
-          'onclick="selectMoodEmoji(\'' + key + '\', \'' + escapeJs(emo) + '\')">' + emo + '</button>';
+          'onclick="recordRecentDiaryEmoji(\'' + escapeJs(emo) + '\'); selectMoodEmoji(\'' + key + '\', \'' + escapeJs(emo) + '\'); renderDiaryEmojiQuickBar();">' + emo + '</button>';
       });
-      grid.innerHTML = html;
+      grid.innerHTML = htmlOut;
     }
+
+    // =========================================================================
+    // CHÈN EMOJI ĐA DẠNG TRỰC TIẾP VÀO NỘI DUNG NHẬT KÝ (#dailySummaryInput)
+    // =========================================================================
+    function renderDiaryEmojiQuickBar() {
+      const row = document.getElementById('diaryEmojiQuickRow');
+      if (!row) return;
+      const recent = loadRecentDiaryEmojis().slice(0, 11);
+      let htmlOut = '';
+      recent.forEach(function(emo) {
+        htmlOut +=
+          '<button type="button" class="diary-qemo-btn" title="Chèn ' + escapeHtml(emo) + '" ' +
+          'onmousedown="event.preventDefault();" ' +
+          'onclick="insertEmojiIntoDiary(\'' + escapeJs(emo) + '\')">' + emo + '</button>';
+      });
+      row.innerHTML = htmlOut;
+    }
+
+    function toggleDiaryEmojiPanel(forceState) {
+      const panel = document.getElementById('diaryEmojiPanel');
+      const btn = document.getElementById('btnDiaryEmojiPicker');
+      if (!panel) return;
+      const next = (typeof forceState === 'boolean') ? forceState : !diaryEmojiPanelOpen;
+      diaryEmojiPanelOpen = next;
+      panel.classList.toggle('open', diaryEmojiPanelOpen);
+      if (btn) {
+        btn.classList.toggle('open', diaryEmojiPanelOpen);
+        btn.textContent = diaryEmojiPanelOpen ? '😊 Đóng Emoji ▴' : '😊 Thêm Emoji ▾';
+      }
+      if (diaryEmojiPanelOpen) {
+        renderDiaryEmojiCatTabs();
+        renderDiaryEmojiGrid();
+      }
+    }
+
+    function selectDiaryEmojiCat(catId) {
+      diaryEmojiActiveCat = catId || 'recent';
+      const sInp = document.getElementById('diaryEmojiSearchInput');
+      if (sInp) sInp.value = '';
+      renderDiaryEmojiCatTabs();
+      renderDiaryEmojiGrid();
+    }
+
+    function renderDiaryEmojiCatTabs() {
+      const wrap = document.getElementById('diaryEmojiCatTabs');
+      if (!wrap) return;
+      let htmlOut = '';
+      DIARY_EMOJI_GROUPS.forEach(function(g) {
+        const isAct = g.id === diaryEmojiActiveCat;
+        htmlOut +=
+          '<button type="button" class="diary-ecat-btn' + (isAct ? ' active' : '') + '" ' +
+          'onmousedown="event.preventDefault();" ' +
+          'onclick="selectDiaryEmojiCat(\'' + g.id + '\')">' +
+            '<span>' + g.icon + '</span><span>' + escapeHtml(g.label) + '</span>' +
+          '</button>';
+      });
+      wrap.innerHTML = htmlOut;
+    }
+
+    function normalizeViSearchStr(str) {
+      return String(str || '').toLowerCase()
+        .normalize('NFD').replace(/[\u0300-\u036f]/g, '')
+        .replace(/đ/g, 'd').trim();
+    }
+
+    function renderDiaryEmojiGrid() {
+      const grid = document.getElementById('diaryEmojiGrid');
+      if (!grid) return;
+      const qRaw = (document.getElementById('diaryEmojiSearchInput') && document.getElementById('diaryEmojiSearchInput').value) || '';
+      const q = normalizeViSearchStr(qRaw);
+
+      let list = [];
+      if (q) {
+        const seen = new Set();
+        DIARY_EMOJI_GROUPS.slice(1).forEach(function(g) {
+          const groupMatch = normalizeViSearchStr(g.label + ' ' + (g.tags || '')).indexOf(q) !== -1;
+          g.emojis.forEach(function(emo) {
+            if (seen.has(emo)) return;
+            const kw = DIARY_EMOJI_SEARCH_MAP[emo] || '';
+            if (groupMatch || normalizeViSearchStr(kw).indexOf(q) !== -1 || emo.indexOf(qRaw.trim()) !== -1) {
+              seen.add(emo);
+              list.push(emo);
+            }
+          });
+        });
+      } else {
+        const grp = DIARY_EMOJI_GROUPS.find(function(g) { return g.id === diaryEmojiActiveCat; }) || DIARY_EMOJI_GROUPS[0];
+        list = grp.id === 'recent' ? loadRecentDiaryEmojis() : grp.emojis;
+      }
+
+      if (list.length === 0) {
+        grid.innerHTML = '<div style="grid-column:1/-1;text-align:center;font-size:12px;color:var(--th-muted);padding:14px 6px;">Không tìm thấy emoji phù hợp — thử từ khác như "cười", "tim", "học", "biển", "cà phê"...</div>';
+        return;
+      }
+
+      let htmlOut = '';
+      list.forEach(function(emo) {
+        htmlOut +=
+          '<button type="button" class="diary-emoji-cell" title="Chèn ' + escapeHtml(emo) + '" ' +
+          'onmousedown="event.preventDefault();" ' +
+          'onclick="insertEmojiIntoDiary(\'' + escapeJs(emo) + '\')">' + emo + '</button>';
+      });
+      grid.innerHTML = htmlOut;
+    }
+
+    function insertEmojiIntoDiary(emo) {
+      const ta = document.getElementById('dailySummaryInput');
+      if (!ta || !emo) return;
+      const val = ta.value || '';
+      const start = (typeof ta.selectionStart === 'number') ? ta.selectionStart : val.length;
+      const end = (typeof ta.selectionEnd === 'number') ? ta.selectionEnd : val.length;
+
+      ta.value = val.slice(0, start) + emo + val.slice(end);
+      const nextPos = start + emo.length;
+      ta.focus();
+      try { ta.setSelectionRange(nextPos, nextPos); } catch (e) {}
+
+      recordRecentDiaryEmoji(emo);
+      renderDiaryEmojiQuickBar();
+
+      if (diaryEmojiPanelOpen && diaryEmojiActiveCat === 'recent') {
+        renderDiaryEmojiGrid();
+      }
+      if (typeof onDiarySummaryInputChange === 'function') {
+        onDiarySummaryInputChange();
+      }
+    }
+
+    renderDiaryEmojiQuickBar();
+
+    // =========================================================================
+    // UNIVERSAL EMOJI PICKER: TỰ HIỆN Ở MỌI Ô GÕ TRỪ 4 MỤC HỌC TẬP CHÍNH
+    // (Loại trừ: Từ vựng #panelVocab, Writing #panelWriting, Dịch bài #panelReading, Nghe chép #panelDictation)
+    // =========================================================================
+    let uniEmojiTargetEl = null;
+    let uniEmojiOpen = false;
+    let uniEmojiActiveCat = 'recent';
+
+    function isEligibleForUniversalEmoji(el) {
+      if (!el || !el.tagName) return false;
+      const tag = el.tagName.toLowerCase();
+      if (tag !== 'textarea' && tag !== 'input') return false;
+      if (el.disabled || el.readOnly) return false;
+      if (tag === 'input') {
+        const tp = (el.getAttribute('type') || 'text').toLowerCase();
+        if (tp !== 'text' && tp !== 'search') return false;
+      }
+
+      const id = el.id || '';
+      // Ô Nhật ký cuối ngày đã có thanh Emoji riêng gắn cố định ngay bên dưới
+      if (id === 'dailySummaryInput' || id === 'diaryEmojiSearchInput' || id === 'uniEmojiSearchInput') return false;
+      // Loại trừ các ô kỹ thuật / URL / mật mã / tìm kiếm / khung chọn emoji riêng
+      if (/(?:search|url|key|driveLink|customEmoji|trim|quickTime|timeRange)/i.test(id)) return false;
+      if (el.classList && el.classList.contains('masked-secret-input')) return false;
+
+      // Loại trừ hoàn toàn 4 khu vực học tập chính: Từ vựng, Writing, Dịch bài, Nghe chép
+      if (el.closest && el.closest('#panelVocab, #panelWriting, #panelReading, #panelDictation, #themeStudioBackdrop')) {
+        return false;
+      }
+      return true;
+    }
+
+    function positionUniversalEmojiFab() {
+      const fab = document.getElementById('uniEmojiFab');
+      if (!fab) return;
+      if (!uniEmojiTargetEl || !document.body.contains(uniEmojiTargetEl)) {
+        fab.classList.remove('show', 'open');
+        return;
+      }
+      const r = uniEmojiTargetEl.getBoundingClientRect();
+      if (r.width < 20 || r.height < 12 || r.bottom < 0 || r.top > window.innerHeight) {
+        fab.classList.remove('show');
+        return;
+      }
+      const fabW = 46;
+      const fabH = 28;
+      let left = Math.min(window.innerWidth - fabW - 8, Math.max(8, r.right - fabW - 4));
+      let top = r.top - fabH - 4;
+      if (top < 6) {
+        top = Math.min(window.innerHeight - fabH - 8, r.bottom + 4);
+      }
+      fab.style.left = Math.round(left) + 'px';
+      fab.style.top = Math.round(top) + 'px';
+      fab.classList.add('show');
+    }
+
+    function positionUniversalEmojiPopover() {
+      const pop = document.getElementById('uniEmojiPopover');
+      if (!pop || !uniEmojiTargetEl) return;
+      const r = uniEmojiTargetEl.getBoundingClientRect();
+      const popW = Math.min(362, window.innerWidth - 20);
+      const popH = 296;
+      let left = r.right - popW;
+      if (left < 10) left = Math.max(10, Math.min(r.left, window.innerWidth - popW - 10));
+      let top = r.bottom + 8;
+      if (top + popH > window.innerHeight - 10) {
+        top = Math.max(10, r.top - popH - 8);
+      }
+      pop.style.left = Math.round(left) + 'px';
+      pop.style.top = Math.round(top) + 'px';
+    }
+
+    function renderUniversalEmojiCatTabs() {
+      const wrap = document.getElementById('uniEmojiCatTabs');
+      if (!wrap) return;
+      let htmlOut = '';
+      DIARY_EMOJI_GROUPS.forEach(function(g) {
+        const isAct = g.id === uniEmojiActiveCat;
+        htmlOut +=
+          '<button type="button" class="diary-ecat-btn' + (isAct ? ' active' : '') + '" ' +
+          'onmousedown="event.preventDefault();" ' +
+          'onclick="selectUniversalEmojiCat(\'' + g.id + '\')">' +
+            '<span>' + g.icon + '</span><span>' + escapeHtml(g.label) + '</span>' +
+          '</button>';
+      });
+      wrap.innerHTML = htmlOut;
+    }
+
+    function selectUniversalEmojiCat(catId) {
+      uniEmojiActiveCat = catId || 'recent';
+      const sInp = document.getElementById('uniEmojiSearchInput');
+      if (sInp) sInp.value = '';
+      renderUniversalEmojiCatTabs();
+      renderUniversalEmojiGrid();
+    }
+
+    function renderUniversalEmojiGrid() {
+      const grid = document.getElementById('uniEmojiGrid');
+      if (!grid) return;
+      const qRaw = (document.getElementById('uniEmojiSearchInput') && document.getElementById('uniEmojiSearchInput').value) || '';
+      const q = normalizeViSearchStr(qRaw);
+
+      let list = [];
+      if (q) {
+        const seen = new Set();
+        DIARY_EMOJI_GROUPS.slice(1).forEach(function(g) {
+          const groupMatch = normalizeViSearchStr(g.label + ' ' + (g.tags || '')).indexOf(q) !== -1;
+          g.emojis.forEach(function(emo) {
+            if (seen.has(emo)) return;
+            const kw = DIARY_EMOJI_SEARCH_MAP[emo] || '';
+            if (groupMatch || normalizeViSearchStr(kw).indexOf(q) !== -1 || emo.indexOf(qRaw.trim()) !== -1) {
+              seen.add(emo);
+              list.push(emo);
+            }
+          });
+        });
+      } else {
+        const grp = DIARY_EMOJI_GROUPS.find(function(g) { return g.id === uniEmojiActiveCat; }) || DIARY_EMOJI_GROUPS[0];
+        list = grp.id === 'recent' ? loadRecentDiaryEmojis() : grp.emojis;
+      }
+
+      if (list.length === 0) {
+        grid.innerHTML = '<div style="grid-column:1/-1;text-align:center;font-size:12px;color:var(--th-muted);padding:14px 6px;">Không tìm thấy emoji phù hợp — thử gõ "cười", "tim", "cà phê", "học"...</div>';
+        return;
+      }
+
+      let htmlOut = '';
+      list.forEach(function(emo) {
+        htmlOut +=
+          '<button type="button" class="diary-emoji-cell" title="Chèn ' + escapeHtml(emo) + '" ' +
+          'onmousedown="event.preventDefault();" ' +
+          'onclick="insertEmojiIntoUniversalTarget(\'' + escapeJs(emo) + '\')">' + emo + '</button>';
+      });
+      grid.innerHTML = htmlOut;
+    }
+
+    function toggleUniversalEmojiPopover(forceState) {
+      const pop = document.getElementById('uniEmojiPopover');
+      const fab = document.getElementById('uniEmojiFab');
+      if (!pop || !uniEmojiTargetEl) return;
+      const next = (typeof forceState === 'boolean') ? forceState : !uniEmojiOpen;
+      uniEmojiOpen = next;
+      pop.classList.toggle('open', uniEmojiOpen);
+      if (fab) fab.classList.toggle('open', uniEmojiOpen);
+      if (uniEmojiOpen) {
+        renderUniversalEmojiCatTabs();
+        renderUniversalEmojiGrid();
+        positionUniversalEmojiPopover();
+      }
+    }
+
+    function closeUniversalEmojiPopover() {
+      uniEmojiOpen = false;
+      const pop = document.getElementById('uniEmojiPopover');
+      const fab = document.getElementById('uniEmojiFab');
+      if (pop) pop.classList.remove('open');
+      if (fab) fab.classList.remove('open');
+    }
+
+    function insertEmojiIntoUniversalTarget(emo) {
+      const el = uniEmojiTargetEl;
+      if (!el || !emo) return;
+      const val = el.value || '';
+      const start = (typeof el.selectionStart === 'number') ? el.selectionStart : val.length;
+      const end = (typeof el.selectionEnd === 'number') ? el.selectionEnd : val.length;
+      el.value = val.slice(0, start) + emo + val.slice(end);
+      const nextPos = start + emo.length;
+      el.focus();
+      try { el.setSelectionRange(nextPos, nextPos); } catch (e) {}
+      try { el.dispatchEvent(new Event('input', { bubbles: true })); } catch (e) {}
+
+      recordRecentDiaryEmoji(emo);
+      renderDiaryEmojiQuickBar();
+      if (uniEmojiOpen && uniEmojiActiveCat === 'recent') {
+        renderUniversalEmojiGrid();
+      }
+    }
+
+    document.addEventListener('focusin', function(e) {
+      const t = e.target;
+      if (t && t.id === 'uniEmojiSearchInput') return;
+      if (isEligibleForUniversalEmoji(t)) {
+        uniEmojiTargetEl = t;
+        positionUniversalEmojiFab();
+        if (uniEmojiOpen) positionUniversalEmojiPopover();
+      } else {
+        const pop = document.getElementById('uniEmojiPopover');
+        const fab = document.getElementById('uniEmojiFab');
+        if (pop && t && pop.contains(t)) return;
+        if (fab && t && fab.contains(t)) return;
+        closeUniversalEmojiPopover();
+        uniEmojiTargetEl = null;
+        if (fab) fab.classList.remove('show', 'open');
+      }
+    });
+
+    document.addEventListener('mousedown', function(e) {
+      const t = e.target;
+      const pop = document.getElementById('uniEmojiPopover');
+      const fab = document.getElementById('uniEmojiFab');
+      if ((pop && pop.contains(t)) || (fab && fab.contains(t))) return;
+      if (uniEmojiTargetEl && t === uniEmojiTargetEl) return;
+      if (uniEmojiOpen) closeUniversalEmojiPopover();
+      if (!isEligibleForUniversalEmoji(t)) {
+        uniEmojiTargetEl = null;
+        if (fab) fab.classList.remove('show', 'open');
+      }
+    });
+
+    window.addEventListener('scroll', function() {
+      if (uniEmojiTargetEl) {
+        positionUniversalEmojiFab();
+        if (uniEmojiOpen) positionUniversalEmojiPopover();
+      }
+    }, true);
+
+    window.addEventListener('resize', function() {
+      if (uniEmojiTargetEl) {
+        positionUniversalEmojiFab();
+        if (uniEmojiOpen) positionUniversalEmojiPopover();
+      }
+    });
+
+    document.addEventListener('keydown', function(e) {
+      if (e.key === 'Escape' && uniEmojiOpen) {
+        closeUniversalEmojiPopover();
+        if (uniEmojiTargetEl) uniEmojiTargetEl.focus();
+      }
+    });
 
     function selectMoodEmoji(target, emojiStr) {
       const key = target === 'diary' ? 'diary' : 'quick';
@@ -33256,11 +36659,105 @@
       renderPomoNotesList();
     }
 
+    const parkingPendingImages = { card: '', bubble: '' };
+
+    function openParkingImageLightbox(src) {
+      if (!src) return;
+      const lb = document.getElementById('wrImgLightbox');
+      const img = document.getElementById('wrImgLightboxSrc');
+      if (img) img.src = src;
+      if (lb) lb.classList.add('open');
+    }
+
+    function setParkingPendingImg(where, dataUrl) {
+      const key = where === 'bubble' ? 'bubble' : 'card';
+      parkingPendingImages[key] = dataUrl || '';
+      const wrap = document.getElementById(key === 'bubble' ? 'pbPendingImgWrap' : 'pomoNotePendingImgWrap');
+      const imgEl = document.getElementById(key === 'bubble' ? 'pbPendingImg' : 'pomoNotePendingImg');
+      if (imgEl) imgEl.src = parkingPendingImages[key];
+      if (wrap) wrap.classList.toggle('show', !!parkingPendingImages[key]);
+    }
+
+    function clearParkingPendingImg(where) {
+      setParkingPendingImg(where, '');
+    }
+
+    function compressParkingImageFile(file, where) {
+      if (!file || !file.type || file.type.indexOf('image/') !== 0) {
+        showNotice('Vui lòng chọn hoặc dán tệp hình ảnh hợp lệ nhé.', 'warning');
+        return;
+      }
+      const reader = new FileReader();
+      reader.onload = function(ev) {
+        const img = new Image();
+        img.onload = function() {
+          const maxDim = 840;
+          let w = img.width;
+          let h = img.height;
+          const ratio = Math.min(1, maxDim / Math.max(w, h));
+          w = Math.max(1, Math.round(w * ratio));
+          h = Math.max(1, Math.round(h * ratio));
+          const canvas = document.createElement('canvas');
+          canvas.width = w;
+          canvas.height = h;
+          const ctx = canvas.getContext('2d');
+          ctx.fillStyle = '#ffffff';
+          ctx.fillRect(0, 0, w, h);
+          ctx.drawImage(img, 0, 0, w, h);
+          let outUrl = '';
+          try {
+            outUrl = canvas.toDataURL('image/jpeg', 0.78);
+          } catch (e) {
+            outUrl = ev.target.result;
+          }
+          setParkingPendingImg(where, outUrl);
+          const inp = document.getElementById(where === 'bubble' ? 'parkingBubbleInput' : 'pomoNoteInput');
+          if (inp) inp.focus();
+        };
+        img.src = ev.target.result;
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function handleParkingPaste(e, where) {
+      const cd = e && e.clipboardData;
+      if (!cd || !cd.items) return;
+      for (let i = 0; i < cd.items.length; i++) {
+        const it = cd.items[i];
+        if (it.type && it.type.indexOf('image/') === 0) {
+          const blob = it.getAsFile();
+          if (blob) {
+            e.preventDefault();
+            compressParkingImageFile(blob, where);
+            return;
+          }
+        }
+      }
+    }
+
+    function handleParkingImgFilePicked(e, where) {
+      const f = e && e.target && e.target.files && e.target.files[0];
+      if (f) compressParkingImageFile(f, where);
+      if (e && e.target) e.target.value = '';
+    }
+
+    // Hỗ trợ dán ảnh trực tiếp (Ctrl+V) ngay cả khi đang mở bong bóng chat mà chưa bấm vào ô chữ
+    document.addEventListener('paste', function(e) {
+      if (!parkingBubbleOpen) return;
+      const t = e.target;
+      if (t && (t.id === 'parkingBubbleInput' || t.id === 'pomoNoteInput')) return;
+      const panel = document.getElementById('parkingBubblePanel');
+      if (panel && t && panel.contains(t)) {
+        handleParkingPaste(e, 'bubble');
+      }
+    });
+
     function addPomoParkingNote() {
       const inp = document.getElementById('pomoNoteInput');
       const tagSel = document.getElementById('pomoNoteTagSelect');
       const text = (inp && inp.value || '').trim();
-      if (!text) {
+      const imgUrl = parkingPendingImages.card || '';
+      if (!text && !imgUrl) {
         if (inp) inp.focus();
         return;
       }
@@ -33273,6 +36770,7 @@
         id: 'pn_' + Date.now() + '_' + Math.floor(Math.random() * 1000),
         tag: (tagSel && tagSel.value) || '💡 Ý tưởng',
         text: text,
+        image: imgUrl,
         timeStr: formatClockTime(new Date()),
         subject: subj,
         done: false,
@@ -33280,9 +36778,10 @@
       });
 
       savePomoParkingMap(map);
-      inp.value = '';
+      if (inp) inp.value = '';
+      clearParkingPendingImg('card');
       renderPomoNotesList();
-      inp.focus();
+      if (inp) inp.focus();
     }
 
     function togglePomoParkingNote(dateIso, noteId) {
@@ -33319,7 +36818,7 @@
       todoMap[todayIso].push({
         id: 'td_' + Date.now() + '_' + Math.floor(Math.random() * 1000),
         subject: note.subject || GENERAL_TODO_SUBJECT,
-        text: note.text,
+        text: note.text || '🖼️ Ghi chú ảnh',
         done: false,
         createdAt: Date.now()
       });
@@ -33414,7 +36913,8 @@
     function addParkingNoteFromBubble() {
       const inp = document.getElementById('parkingBubbleInput');
       const text = (inp && inp.value || '').trim();
-      if (!text) {
+      const imgUrl = parkingPendingImages.bubble || '';
+      if (!text && !imgUrl) {
         if (inp) inp.focus();
         return;
       }
@@ -33426,16 +36926,18 @@
         id: 'pn_' + Date.now() + '_' + Math.floor(Math.random() * 1000),
         tag: parkingBubbleActiveTag || '💡 Ý tưởng',
         text: text,
+        image: imgUrl,
         timeStr: formatClockTime(new Date()),
         subject: subj,
         done: false,
         createdAt: Date.now()
       });
       savePomoParkingMap(map);
-      inp.value = '';
+      if (inp) inp.value = '';
+      clearParkingPendingImg('bubble');
       renderPomoNotesList();
       renderParkingBubble();
-      inp.focus();
+      if (inp) inp.focus();
     }
 
     function renderParkingBubble() {
@@ -33478,7 +36980,7 @@
           '<div class="pb-note-bubble' + (n.done ? ' done' : '') + '">' +
             '<button type="button" class="todo-checkbox" style="width:18px;height:18px;font-size:11px;' + (n.done ? 'background:#43a047;border-color:#43a047;' : 'border-color:var(--th-accent-soft);') + '" onclick="togglePomoParkingNote(\'' + escapeJs(selIso) + '\', \'' + escapeJs(n.id) + '\')">' + (n.done ? '✓' : '') + '</button>' +
             '<div style="flex:1;min-width:0;cursor:pointer;" onclick="togglePomoParkingNote(\'' + escapeJs(selIso) + '\', \'' + escapeJs(n.id) + '\')">' +
-              '<div class="pb-note-txt">' + escapeHtml(n.text) + '</div>' +
+              (n.text ? '<div class="pb-note-txt">' + escapeHtml(n.text) + '</div>' : '') +(n.image ? '<div class="parking-note-img-wrap compact"><img class="parking-note-img" src="' + n.image + '" alt="Ảnh ghi chú" title="Bấm để phóng to ảnh" onclick="event.stopPropagation(); openParkingImageLightbox(this.src)" /></div>' : '') +
               '<div class="pb-note-meta">' +
                 '<span class="parking-tag-pill">' + escapeHtml(n.tag || '💡 Ý tưởng') + '</span>' +
                 (n.timeStr ? '<span>🕒 ' + escapeHtml(n.timeStr) + '</span>' : '') +
@@ -33636,7 +37138,7 @@
           '<div class="parking-item' + (n.done ? ' done' : '') + '">' +
             '<button class="todo-checkbox" style="' + (n.done ? 'background:#43a047;border-color:#43a047;' : 'border-color:var(--th-accent-soft);') + '" title="Đánh dấu đã xử lý" onclick="togglePomoParkingNote(\'' + escapeJs(selectedIso) + '\', \'' + escapeJs(n.id) + '\')">' + (n.done ? '✓' : '') + '</button>' +
             '<div class="parking-item-body" title="Bấm để đánh dấu xong • Bấm ✏️ để chỉnh sửa" onclick="togglePomoParkingNote(\'' + escapeJs(selectedIso) + '\', \'' + escapeJs(n.id) + '\')">' +
-              '<div class="parking-item-text">' + escapeHtml(n.text) + '</div>' +
+              (n.text ? '<div class="parking-item-text">' + escapeHtml(n.text) + '</div>' : '') +(n.image ? '<div class="parking-note-img-wrap"><img class="parking-note-img" src="' + n.image + '" alt="Ảnh ghi chú" title="Bấm để phóng to ảnh" onclick="event.stopPropagation(); openParkingImageLightbox(this.src)" /></div>' : '') +
               '<div class="parking-item-meta">' +
                 '<span class="parking-tag-pill">' + escapeHtml(n.tag || '💡 Ý tưởng') + '</span>' +
                 (n.timeStr ? '<span>🕒 ' + escapeHtml(n.timeStr) + '</span>' : '') +
