@@ -14108,34 +14108,32 @@
               </div>
             </div>
 
-            <!-- Ô 2: Ô VIẾT BÀI RỘNG RÃI (ENTER NỘP • SHIFT BẬT/TẮT BÀI CHUẨN) -->
+            <!-- Ô 2: Ô VIẾT BÀI RỘNG RÃI (ENTER XUỐNG DÒNG • BẤM CHUỘT ĐỂ NỘP • SHIFT XEM BÀI CHUẨN) -->
             <div class="wr-box essay-box">
               <div class="wr-box-head">
                 <span id="wrEditorHeading" class="wr-box-lbl">✍️ Bài viết của bạn (Lần #1)</span>
                 <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
                   <span id="wrWordCountBadge" class="wr-word-badge">0 / 150 từ</span>
-                  <button type="button" id="wrEnterModeBtn" class="dict-toggle-pill active" style="padding:3px 8px;font-size:10.5px;" title="Đổi hành vi phím Enter: Nộp bài (Shift+Enter xuống dòng) hoặc Xuống dòng (Ctrl+Enter nộp)" onclick="toggleWritingEnterSubmitMode()">⏎ Enter: Nộp</button>
                 </div>
               </div>
 
               <textarea
                 id="wrEssayInput"
                 class="wr-essay-textarea"
-                placeholder="Viết bài IELTS Writing vào đây...&#10;• Bấm Shift (1 cái) để bật/tắt Bài chuẩn đối chiếu rồi viết tiếp&#10;• Bấm Enter để nộp bài • Shift+Enter để xuống dòng tạo đoạn mới"
+                placeholder="Viết bài IELTS Writing vào đây...&#10;• Nhấn Enter để xuống dòng tách đoạn bình thường&#10;• Bấm Shift (1 cái) để bật/tắt Bài chuẩn đối chiếu • Viết xong bấm nút ✓ Nộp bài"
                 oninput="onWritingDraftInput()"
-                onkeydown="handleWritingEssayKeydown(event)"
               ></textarea>
 
               <div class="wr-editor-foot">
                 <div style="display:flex;align-items:center;gap:7px;flex-wrap:wrap;">
                   <button type="button" id="btnWrSubmit" class="dict-btn dict-btn-check" style="padding:8px 15px;" onclick="this.blur(); submitWritingAttempt();">
-                    ✓ Nộp bài<kbd class="fc-kbd">Enter</kbd>
+                    ✓ Nộp bài
                   </button>
                   <button type="button" class="dict-btn dict-btn-ghost" style="padding:8px 12px;" title="Mở trang trắng viết lại đề này lần mới (các lần trước vẫn lưu đủ)" onclick="this.blur(); startNewWritingAttempt();">
                     🔄 Viết lại lần mới
                   </button>
                 </div>
-                <span id="wrEnterHintText" style="font-size:11px;font-weight:700;color:var(--th-muted);">Shift: Xem bài chuẩn • Enter: Nộp • Shift+Enter: Xuống dòng</span>
+                <span id="wrEnterHintText" style="font-size:11px;font-weight:700;color:var(--th-muted);">Enter: Xuống dòng • Shift: Xem bài chuẩn • Bấm ✓ Nộp bài để chấm &amp; so sánh</span>
               </div>
             </div>
           </div>
@@ -40130,7 +40128,7 @@
     let wrShiftDownMs = 0;
 
     let writingPrefs = {
-      enterToSubmit: true,
+      enterToSubmit: false,
       hideModelWhileWriting: true
     };
 
@@ -40140,7 +40138,7 @@
         if (raw) {
           const parsed = JSON.parse(raw);
           if (parsed && typeof parsed === 'object') {
-            writingPrefs = Object.assign({ enterToSubmit: true, hideModelWhileWriting: true }, parsed);
+            writingPrefs = Object.assign({ enterToSubmit: false, hideModelWhileWriting: true }, parsed, { enterToSubmit: false });
           }
         }
       } catch (e) {}
@@ -40670,38 +40668,20 @@
     }
 
     function toggleWritingEnterSubmitMode() {
-      writingPrefs.enterToSubmit = !writingPrefs.enterToSubmit;
+      writingPrefs.enterToSubmit = false;
       saveWritingPrefs();
       syncWritingEnterButtonUI();
     }
 
     function syncWritingEnterButtonUI() {
-      const btn = document.getElementById('wrEnterModeBtn');
       const hint = document.getElementById('wrEnterHintText');
-      if (btn) {
-        btn.classList.toggle('active', !!writingPrefs.enterToSubmit);
-        btn.textContent = writingPrefs.enterToSubmit ? '⏎ Enter: Nộp' : '⏎ Enter: Xuống dòng';
-      }
       if (hint) {
-        hint.textContent = writingPrefs.enterToSubmit
-          ? 'Shift: Bài chuẩn • Enter: Nộp • Shift+Enter: Xuống dòng'
-          : 'Shift: Bài chuẩn • Ctrl+Enter: Nộp • Enter: Xuống dòng';
+        hint.textContent = 'Enter: Xuống dòng • Shift: Xem bài chuẩn • Bấm ✓ Nộp bài để chấm & so sánh';
       }
     }
 
-    function handleWritingEssayKeydown(e) {
-      if (e.key !== 'Enter') return;
-      if (writingPrefs.enterToSubmit) {
-        if (!e.shiftKey) {
-          e.preventDefault();
-          submitWritingAttempt();
-        }
-      } else {
-        if (e.ctrlKey || e.metaKey) {
-          e.preventDefault();
-          submitWritingAttempt();
-        }
-      }
+    function handleWritingEssayKeydown() {
+      // Enter luôn dùng để xuống dòng bình thường; nộp bài hoàn toàn bằng bấm chuột nút ✓ Nộp bài
     }
 
     // =========================================================================
@@ -41340,7 +41320,7 @@
       if (list.length === 0) {
         wrap.innerHTML =
           '<div class="wr-model-hidden-box">' +
-            'Chưa có lần nộp bài nào cho đề này. Viết xong nhấn <b>Enter</b> để lưu lại lần viết đầu tiên!' +
+            'Chưa có lần nộp bài nào cho đề này. Viết xong bấm nút <b>✓ Nộp bài</b> để lưu lại lần viết đầu tiên!' +
           '</div>';
         return;
       }
@@ -41391,7 +41371,7 @@
       }
       saveWritingItems();
       updateWritingWordCountUI();
-      showNotice('📝 Đã đưa bài Lần #' + att.num + ' lên ô viết — sửa xong bấm Enter để nộp thành lần mới!', 'success');
+      showNotice('📝 Đã đưa bài Lần #' + att.num + ' lên ô viết — sửa xong bấm nút ✓ Nộp bài để nộp thành lần mới!', 'success');
     }
 
     function deleteWritingAttempt(attId) {
