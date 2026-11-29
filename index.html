@@ -33600,6 +33600,44 @@
       }
     });
 
+    function getReadingStickyOffset() {
+      let offset = 14;
+      const topBar = document.querySelector('.top-bar');
+      if (topBar) offset += topBar.getBoundingClientRect().height + 8;
+      const todoBar = document.getElementById('todoActiveTimerBar');
+      if (todoBar && todoBar.classList.contains('active')) {
+        offset += todoBar.getBoundingClientRect().height + 8;
+      }
+      return offset;
+    }
+
+    function scrollReadingElementIntoView(el) {
+      if (!el) return;
+      const rect = el.getBoundingClientRect();
+      const targetTop = Math.max(0, window.scrollY + rect.top - getReadingStickyOffset());
+      try {
+        window.scrollTo({ top: targetTop, behavior: 'smooth' });
+      } catch (e) {
+        window.scrollTo(0, targetTop);
+      }
+    }
+
+    function scrollToReadingRefTranslation() {
+      const box = document.getElementById('rdRevealBox');
+      if (!box || !box.classList.contains('show')) return;
+      const target = box.querySelector('.rd-ref-trans-card') || box;
+      scrollReadingElementIntoView(target);
+    }
+
+    function focusAndScrollToReadingInput() {
+      const ta = document.getElementById('rdUserTransInput');
+      if (ta) {
+        try { ta.focus({ preventScroll: true }); } catch (e) { ta.focus(); }
+      }
+      const practiceEl = document.getElementById('rdPracticeView');
+      if (practiceEl) scrollReadingElementIntoView(practiceEl);
+    }
+
     async function submitReadingSentence() {
       const art = getActiveReadingArticle();
       if (!art) return;
@@ -33618,6 +33656,11 @@
 
       renderReadingActiveView();
       renderReadingSidebar();
+
+      // Chủ động lướt mượt xuống ngay mục Bản dịch tham khảo (web) sau khi bấm Enter
+      setTimeout(function() {
+        scrollToReadingRefTranslation();
+      }, 50);
 
       // Đảm bảo có bản dịch web + cụm từ hay (tải live nếu nền chưa kịp xong)
       await ensureReadingSentenceDataLoaded(art, pIdx, sIdx, false);
@@ -33652,6 +33695,9 @@
         renderActiveReadingSrPanel();
         renderReadingSidebar();
         renderReadingActiveView();
+        setTimeout(function() {
+          scrollReadingElementIntoView(document.getElementById('rdFullArticleView'));
+        }, 50);
         showNotice('🏆 Tuyệt vời! Bạn đã hoàn thành dịch toàn bộ bài Reading "' + (art.title || '') + '"' + srAutoMsg, 'success');
         pretranslateAllReadingSentences(false);
         return;
@@ -33661,18 +33707,18 @@
         // Dịch xong 1 đoạn -> hiện full bài đọc đoạn đó + bản dịch tiếng Việt của đoạn đó (nhấn Enter lần nữa sẽ dịch tiếp đoạn sau)!
         readingViewMode = 'paragraph';
         renderReadingActiveView();
+        setTimeout(function() {
+          scrollReadingElementIntoView(document.getElementById('rdParagraphView'));
+        }, 50);
         showNotice('🎉 Đã dịch xong Đoạn ' + (pIdx + 1) + '! Xem lại đoạn song ngữ bên dưới rồi nhấn Enter để dịch tiếp Đoạn ' + (pIdx + 2) + ' nhé.', 'success');
         return;
       }
 
-      // Chuyển sang câu tiếp theo trong đoạn
+      // Chuyển sang câu tiếp theo trong đoạn và lướt nhẹ lên khung 2 ô tập dịch
       art.curSentIdx = sIdx + 1;
       saveReadingArticles();
       renderReadingActiveView();
-      setTimeout(function() {
-        const ta = document.getElementById('rdUserTransInput');
-        if (ta) ta.focus();
-      }, 45);
+      setTimeout(focusAndScrollToReadingInput, 45);
     }
 
     function goToNextReadingParagraph() {
@@ -33684,13 +33730,13 @@
         saveReadingArticles();
         readingViewMode = 'practice';
         renderReadingActiveView();
-        setTimeout(function() {
-          const ta = document.getElementById('rdUserTransInput');
-          if (ta) ta.focus();
-        }, 50);
+        setTimeout(focusAndScrollToReadingInput, 50);
       } else {
         readingViewMode = 'full';
         renderReadingActiveView();
+        setTimeout(function() {
+          scrollReadingElementIntoView(document.getElementById('rdFullArticleView'));
+        }, 50);
       }
     }
 
