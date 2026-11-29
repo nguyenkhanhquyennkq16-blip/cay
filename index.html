@@ -8817,6 +8817,12 @@
       padding: 1px 4px;
       border-radius: 5px;
       border-bottom: 2px solid #ec407a;
+      cursor: pointer;
+      transition: background 0.14s, color 0.14s;
+    }
+    .rd-hl-phrase:hover {
+      background: #f8bbd0;
+      color: #880e4f;
     }
     .rd-user-textarea {
       width: 100%;
@@ -8994,6 +9000,190 @@
       align-items: center;
       gap: 4px;
       flex-shrink: 0;
+    }
+
+    /* Nút nổi "🔍 Tra" khi bôi đen từ/cụm từ trong bài Reading */
+    .rd-sel-lookup-btn {
+      display: none;
+      position: fixed;
+      z-index: 132;
+      align-items: center;
+      gap: 5px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1.5px solid #ffffff;
+      background: linear-gradient(135deg, #ec407a 0%, #c2185b 100%);
+      color: #ffffff;
+      font-size: 12.5px;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 6px 18px rgba(194, 24, 91, 0.36);
+      transform: translate(-50%, -100%);
+      white-space: nowrap;
+      user-select: none;
+      transition: transform 0.12s ease, filter 0.14s ease;
+    }
+    .rd-sel-lookup-btn.show {
+      display: inline-flex;
+      animation: popIn 0.14s ease-out;
+    }
+    .rd-sel-lookup-btn:hover { filter: brightness(1.07); }
+    .rd-sel-lookup-btn:active { transform: translate(-50%, -100%) scale(0.94); }
+
+    /* Popup tra từ vựng AI chuẩn ngữ cảnh ngay tại chỗ */
+    .rd-lookup-popover {
+      display: none;
+      position: fixed;
+      z-index: 135;
+      width: min(390px, calc(100vw - 20px));
+      max-height: min(460px, calc(100vh - 28px));
+      overflow-y: auto;
+      background: #ffffff;
+      border: 1.5px solid #f49ab6;
+      border-radius: 17px;
+      padding: 13px 14px 12px 14px;
+      box-shadow: 0 14px 36px rgba(136, 14, 79, 0.22), 0 2px 8px rgba(0, 0, 0, 0.08);
+      animation: popIn 0.16s ease-out;
+    }
+    .rd-lookup-popover.open { display: block; }
+    .rd-lk-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 8px;
+      padding-bottom: 8px;
+      margin-bottom: 9px;
+      border-bottom: 1px dashed #f4c8db;
+    }
+    .rd-lk-term-wrap {
+      flex: 1;
+      min-width: 0;
+    }
+    .rd-lk-term {
+      font-size: 17px;
+      font-weight: 900;
+      color: #880e4f;
+      line-height: 1.25;
+      word-break: break-word;
+    }
+    .rd-lk-subline {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 3px;
+    }
+    .rd-lk-ipa {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: #6b5360;
+    }
+    .rd-lk-head-acts {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      flex-shrink: 0;
+    }
+    .rd-lk-close {
+      width: 26px;
+      height: 26px;
+      border: none;
+      border-radius: 50%;
+      background: #f5eef2;
+      color: #7b5365;
+      font-size: 12px;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .rd-lk-close:hover { background: #fce4ec; color: #c2185b; }
+    .rd-lk-meaning-box {
+      background: linear-gradient(135deg, #f2fbf4 0%, #ffffff 100%);
+      border: 1.5px solid #a5d6a7;
+      border-left: 4px solid #43a047;
+      border-radius: 12px;
+      padding: 9px 11px;
+      margin-bottom: 8px;
+    }
+    .rd-lk-meaning-lbl {
+      font-size: 10.5px;
+      font-weight: 800;
+      color: #2e7d32;
+      text-transform: uppercase;
+      letter-spacing: 0.25px;
+      margin-bottom: 3px;
+    }
+    .rd-lk-meaning-val {
+      font-size: 15px;
+      font-weight: 800;
+      color: #1b3622;
+      line-height: 1.45;
+      word-break: break-word;
+    }
+    .rd-lk-note {
+      font-size: 12.5px;
+      line-height: 1.5;
+      color: #4a2838;
+      background: #fff8fb;
+      border: 1px solid #f4d2e2;
+      border-radius: 10px;
+      padding: 8px 10px;
+      margin-bottom: 8px;
+    }
+    .rd-lk-extra {
+      font-size: 11.5px;
+      line-height: 1.45;
+      color: #6b5360;
+      margin-bottom: 8px;
+    }
+    .rd-lk-syn-row {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 5px;
+      margin-bottom: 9px;
+    }
+    .rd-lk-syn-chip {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2.5px 8px;
+      border-radius: 999px;
+      background: #eef2ff;
+      color: #3949ab;
+      border: 1px solid #c5cae9;
+    }
+    .rd-lk-actions {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      flex-wrap: wrap;
+      padding-top: 8px;
+      border-top: 1px dashed #f2cadc;
+    }
+    .rd-lk-loading {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 12px 4px;
+      font-size: 13px;
+      font-weight: 700;
+      color: #ad1457;
+    }
+    .rd-lk-ai-tip {
+      margin-top: 8px;
+      padding: 7px 9px;
+      border-radius: 9px;
+      background: #fff6f9;
+      border: 1px dashed #f4a4c0;
+      font-size: 11px;
+      color: #7b5365;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
     }
 
     /* Giao diện Full Đoạn & Full Bài đọc song ngữ 2 cột */
@@ -11297,7 +11487,7 @@
                   <!-- Ô bên trái: 1 câu trong bài Reading -->
                   <div class="rd-pane-box en-box">
                     <div class="rd-pane-head">
-                      <span class="rd-pane-lbl">🇬🇧 Câu gốc trong bài Reading</span>
+                      <span class="rd-pane-lbl">🇬🇧 Câu gốc trong bài Reading <span style="font-weight:600;color:#9e6b7f;font-size:11px;">• Bôi đen từ để 🔍 Tra</span></span>
                       <button type="button" class="btn-speak" style="height:28px;font-size:12px;padding:0 10px;" onclick="this.blur(); speakCurrentReadingSentence(this)">🔊 Nghe</button>
                     </div>
                     <div id="rdCurrentEnSentence" class="rd-en-sentence"></div>
@@ -11347,7 +11537,8 @@
                     <div class="srec-section-head" style="margin-bottom:4px;">
                       <span class="srec-section-title" style="font-size:13px;">✨ Từ vựng / Cụm từ học thuật quan trọng (theo ngữ cảnh câu)</span>
                       <div class="srec-head-actions">
-                        <button type="button" id="btnRdAiExtract" class="btn-mini btn-mini-soft" style="padding:4px 9px;font-size:11px;" title="Dịch sát nghĩa, đúng logic + trích từ học thuật theo ngữ cảnh bằng AI (Gemini/Groq/OpenAI)" onclick="this.blur(); analyzeCurrentReadingSentenceWithAi();">🤖 Dịch chuẩn AI (câu này)</button>
+                        <button type="button" id="btnRdRescanPhrases" class="btn-mini btn-mini-soft" style="padding:4px 9px;font-size:11px;" title="Quét lại các cụm từ, thành ngữ, phrasal verbs & collocations hay trong câu này" onclick="this.blur(); rescanCurrentReadingSentencePhrases();">🔍 Quét cụm hay</button>
+                        <button type="button" id="btnRdAiExtract" class="btn-mini btn-mini-soft" style="padding:4px 9px;font-size:11px;" title="Dịch sát nghĩa, đúng logic + trích cụm/từ học thuật theo ngữ cảnh bằng AI (Gemini/Groq/OpenAI)" onclick="this.blur(); analyzeCurrentReadingSentenceWithAi();">🤖 Dịch chuẩn AI (câu này)</button>
                         <button type="button" id="btnRdAiPara" class="btn-mini btn-mini-soft" style="padding:4px 9px;font-size:11px;" title="Dịch nguyên đoạn hiện tại theo đúng ngữ cảnh 3 tiêu chí IELTS Reading" onclick="this.blur(); translateCurrentReadingParagraphWithAi(true);">✨ Dịch AI cả đoạn</button>
                       </div>
                     </div>
@@ -11634,6 +11825,18 @@
     <div id="recallToastBody" class="recall-toast-body"></div>
     <div id="recallToastBar" class="recall-toast-bar"></div>
   </div>
+
+  <!-- Nút nổi "🔍 Tra" & Popup tra từ vựng AI theo ngữ cảnh bài Reading -->
+  <button
+    type="button"
+    id="rdSelLookupBtn"
+    class="rd-sel-lookup-btn"
+    title="Tra nghĩa từ/cụm từ đang bôi đen theo đúng ngữ cảnh bài Reading"
+    onmousedown="event.preventDefault();"
+    onclick="openReadingSelectionLookup()"
+  >🔍 Tra</button>
+
+  <div id="rdLookupPopover" class="rd-lookup-popover" role="dialog" aria-label="Tra từ vựng theo ngữ cảnh"></div>
 
   <audio id="customAudioPlayer" preload="auto"></audio>
 
@@ -27051,6 +27254,7 @@
 
     function switchTab(tabName) {
       closeBottomSheet();
+      if (typeof closeReadingLookupUI === 'function') closeReadingLookupUI();
       if (tabName !== 'vocab') stopAllVocabGames();
       if (tabName !== 'dictation') { stopDictPlayback(); stopDictPreviewPlayback(); }
       if (tabName !== 'shadowing') { stopShadowingSpeech(false); }
@@ -31406,25 +31610,217 @@
       ['hitherto', 'từ trước đến nay']
     ];
 
+    const READING_PHRASE_ENGINE_VER = 2;
+
     const READING_STOPWORDS = new Set([
       'the','be','to','of','and','a','in','that','have','i','it','for','not','on','with','he','as','you','do','at',
       'this','but','his','by','from','they','we','say','her','she','or','an','will','my','one','all','would','there',
       'their','what','so','up','out','if','about','who','get','which','go','me','when','make','can','like','time','no',
-      'just','him','know','take','people','into','year','your','good','some','could','them','see','other','than','then',
-      'now','look','only','come','its','over','think','also','back','after','use','two','how','our','work','first','well',
-      'way','even','new','want','because','any','these','give','day','most','us','is','are','was','were','been','being',
-      'had','has','did','does','doing','very','much','many','more','such','may','might','must','should','shall','can',
-      'cannot','could','between','through','during','before','under','above','around','while','where','since','until',
-      'both','each','every','few','own','same','too','still','often','always','never','sometimes','almost','already',
-      'however','therefore','although','though','without','within','across','along','among','toward','towards','against',
-      'upon','become','became','becomes','becoming','made','makes','making','used','using','found','find','finds',
-      'called','known','shown','shows','showed','given','gives','taken','takes','keep','kept','help','helps','helped',
-      'need','needs','needed','seem','seems','seemed','able','unable','high','low','large','small','long','short',
-      'great','little','old','young','early','late','next','last','different','important','possible','likely','certain',
-      'human','world','life','part','place','case','point','thing','things','number','group','area','areas','city','cities',
-      'country','countries','study','studies','research','example','examples','water','food','land','home','house','time','times'
+      'just','him','know','take','people','into','year','years','your','good','some','could','them','see','other','others',
+      'another','than','then','now','look','only','come','its','over','think','also','back','after','use','two','three',
+      'four','five','six','seven','eight','nine','ten','how','our','work','first','second','third','fourth','fifth','well',
+      'way','ways','even','new','want','because','any','these','those','give','day','days','most','us','is','are','was',
+      'were','been','being','had','has','having','did','does','doing','very','much','many','more','such','may','might',
+      'must','should','shall','cannot','between','through','during','before','under','above','around','while','where',
+      'since','until','both','each','every','few','own','same','too','still','often','always','never','sometimes','usually',
+      'almost','already','quite','rather','pretty','enough','either','neither','whether','really','actually','probably',
+      'perhaps','maybe','however','therefore','although','though','without','within','across','along','among','toward',
+      'towards','against','upon','behind','inside','outside','beyond','become','became','becomes','becoming','made','makes',
+      'making','used','using','found','find','finds','called','known','shown','shows','showed','given','gives','giving',
+      'taken','takes','taking','keep','kept','keeping','help','helps','helped','need','needs','needed','seem','seems',
+      'seemed','able','unable','high','low','large','small','long','short','great','little','old','young','early','late',
+      'next','last','different','important','possible','likely','certain','several','various','similar','general','special',
+      'common','simple','single','double','hundred','thousand','million','billion','human','world','life','part','parts',
+      'place','places','case','cases','point','points','thing','things','number','numbers','group','groups','area','areas',
+      'city','cities','country','countries','study','studies','research','example','examples','water','food','land','home',
+      'house','houses','times','anyone','someone','everyone','nobody','anything','something','everything','nothing',
+      'child','children','parent','parents','grandparent','grandparents','mother','father','sister','brother','family',
+      'friend','friends','person','persons','woman','women','man','men','student','students','teacher','teachers','member',
+      'members','school','office','system','company','business','service','problem','question','answer','reason','result',
+      'story','change','health','money','today','tomorrow','yesterday','morning','evening','night','minute','minutes',
+      'hour','hours','week','weeks','month','months','getting','going','coming','saying','telling','asking','trying',
+      'leaving','putting','letting','seeing','looking','working','finding','showing','calling','thinking','feeling','living',
+      'moving','turning','starting','running','playing','bringing','holding','writing','reading','hearing','meeting',
+      'paying','sitting','standing','losing','sending','falling','staying','buying','waiting','building','growing',
+      'opening','walking','winning','offering','remember','consider','appear','expect','suggest','continue','follow',
+      'create','speak','allow','spend','believe','happen','include','provide','remain','instead','indeed','details','cards','card'
     ]);
 
+    // Kho cụm từ / thành ngữ / phrasal verb / cấu trúc tự nhiên (bắt cả dạng chia động từ!)
+    // Mỗi mục: { re: RegExp, canonical: string, pos: string, vi: string, note: string, ipa?: string }
+    const READING_SMART_EXPRESSIONS = [
+      // Cụm cố định, thành ngữ & biểu đạt tự nhiên hay gặp trong IELTS Reading
+      { re: /\bin\s+one\s+form\s+or\s+another\b/i, canonical: 'in one form or another', pos: 'idiom', ipa: '/ɪn wʌn fɔːm ɔːr əˈnʌð.ər/', vi: 'dưới hình thức này hay hình thức khác', note: 'Diễn tả một sự vật/hiện tượng đã tồn tại ở nhiều dạng biến thể khác nhau.' },
+      { re: /\bin\s+some\s+form\s+or\s+other\b/i, canonical: 'in some form or other', pos: 'idiom', ipa: '/ɪn sʌm fɔːm ɔːr ˈʌð.ər/', vi: 'dưới một hình thức nào đó', note: 'Chỉ sự tồn tại ở dạng này hay dạng khác không cố định.' },
+      { re: /\bone\s+way\s+or\s+another\b/i, canonical: 'one way or another', pos: 'idiom', ipa: '/wʌn weɪ ɔːr əˈnʌð.ər/', vi: 'bằng cách này hay cách khác', note: 'Dù theo phương thức nào thì kết quả vẫn xảy ra.' },
+      { re: /\bfor\s+a\s+(?:very\s+)?long\s+time\b/i, canonical: 'for a long time', pos: 'phr', ipa: '/fɔːr ə lɒŋ taɪm/', vi: 'trong một thời gian dài / từ rất lâu rồi', note: 'Cụm trạng ngữ chỉ khoảng thời gian kéo dài, thường đi với thì hiện tại hoàn thành.' },
+      { re: /\b(?:have|has|had)\s+been\s+around\b|\b(?:be|is|are|was|were)\s+around\b/i, canonical: 'be around', pos: 'phr. v', ipa: '/biː əˈraʊnd/', vi: 'đã tồn tại, có mặt, xuất hiện (từ lâu)', note: 'Trong ngữ cảnh lịch sử/đồ vật, "have been around" mang nghĩa đã xuất hiện và tồn tại từ lâu.' },
+      { re: /\bnot\s+only\b[^.?!;]{1,75}\bbut\s+also\b/i, canonical: 'not only ... but also', pos: 'struct', ipa: '/nɒt ˈəʊn.li ... bʌt ˈɔːl.səʊ/', vi: 'không chỉ ... mà còn ...', note: 'Cấu trúc nhấn mạnh song song hai thông tin/ý tưởng bổ sung cho nhau.', skipDirectHighlight: true },
+      { re: /\bcontact\s+details\b/i, canonical: 'contact details', pos: 'colloc', ipa: '/ˈkɒn.tækt ˈdiː.teɪlz/', vi: 'thông tin liên hệ (số điện thoại, email, địa chỉ)', note: 'Collocation chuẩn Anh-Anh rất phổ biến trong IELTS.' },
+      { re: /\bjob\s+descriptions?\b/i, canonical: 'job description', pos: 'colloc', ipa: '/dʒɒb dɪˈskrɪp.ʃən/', vi: 'mô tả công việc / chức danh công việc', note: 'Danh từ ghép chỉ bản tóm tắt vai trò, nhiệm vụ nghề nghiệp.' },
+      { re: /\bbusiness\s+cards?\b/i, canonical: 'business card', pos: 'colloc', ipa: '/ˈbɪz.nəs kɑːd/', vi: 'danh thiếp', note: 'Thẻ ghi tên, chức vụ và thông tin liên hệ dùng trong giao tiếp công việc.' },
+      { re: /\bsooner\s+or\s+later\b/i, canonical: 'sooner or later', pos: 'idiom', ipa: '/ˈsuː.nər ɔː ˈleɪ.tər/', vi: 'sớm hay muộn', note: 'Chắc chắn sẽ xảy ra vào một thời điểm nào đó.' },
+      { re: /\bmore\s+or\s+less\b/i, canonical: 'more or less', pos: 'phr', ipa: '/mɔːr ɔː les/', vi: 'ít nhiều, gần như, xấp xỉ', note: 'Diễn tả mức độ gần đúng hoặc tương đối.' },
+      { re: /\bby\s+and\s+large\b/i, canonical: 'by and large', pos: 'idiom', ipa: '/baɪ ənd lɑːdʒ/', vi: 'nhìn chung, xét về tổng thể', note: 'Cụm khái quát hóa rất hay gặp trong văn nghị luận/Reading.' },
+      { re: /\bfor\s+the\s+most\s+part\b/i, canonical: 'for the most part', pos: 'phr', ipa: '/fɔː ðə məʊst pɑːt/', vi: 'phần lớn, hầu hết, nhìn chung', note: 'Đúng trong đa số trường hợp (nhưng không tuyệt đối 100%).' },
+      { re: /\bin\s+the\s+long\s+run\b/i, canonical: 'in the long run', pos: 'idiom', ipa: '/ɪn ðə lɒŋ rʌn/', vi: 'về lâu dài', note: 'Xét kết quả sau một khoảng thời gian dài.' },
+      { re: /\bin\s+the\s+short\s+run\b|\bin\s+the\s+short\s+term\b/i, canonical: 'in the short term', pos: 'phr', ipa: '/ɪn ðə ʃɔːt tɜːm/', vi: 'trong ngắn hạn', note: 'Xét trong khoảng thời gian gần trước mắt.' },
+      { re: /\bin\s+the\s+long\s+term\b/i, canonical: 'in the long term', pos: 'phr', ipa: '/ɪn ðə lɒŋ tɜːm/', vi: 'trong dài hạn', note: 'Xét tác động kéo dài trong tương lai xa.' },
+      { re: /\bas\s+a\s+matter\s+of\s+fact\b/i, canonical: 'as a matter of fact', pos: 'phr', ipa: '/æz ə ˈmæt.ər əv fækt/', vi: 'thực tế là, trên thực tế', note: 'Dùng để bổ sung chi tiết thực tế hoặc điều chỉnh lại nhận định trước đó.' },
+      { re: /\bin\s+other\s+words\b/i, canonical: 'in other words', pos: 'phr', ipa: '/ɪn ˈʌð.ə wɜːdz/', vi: 'nói cách khác', note: 'Diễn đạt lại ý vừa nêu cho rõ ràng hơn.' },
+      { re: /\bon\s+the\s+one\s+hand\b/i, canonical: 'on the one hand', pos: 'phr', ipa: '/ɒn ðə wʌn hænd/', vi: 'một mặt thì', note: 'Mở đầu cho vế lập luận thứ nhất khi so sánh hai mặt.' },
+      { re: /\bon\s+the\s+other\s+hand\b/i, canonical: 'on the other hand', pos: 'phr', ipa: '/ɒn ði ˈʌð.ə hænd/', vi: 'mặt khác', note: 'Giới thiệu quan điểm hoặc khía cạnh đối lập.' },
+      { re: /\bon\s+the\s+contrary\b/i, canonical: 'on the contrary', pos: 'phr', ipa: '/ɒn ðə ˈkɒn.trə.ri/', vi: 'trái lại, ngược lại hoàn toàn', note: 'Phủ nhận trực tiếp ý vừa nêu trước đó.' },
+      { re: /\bon\s+the\s+whole\b/i, canonical: 'on the whole', pos: 'phr', ipa: '/ɒn ðə həʊl/', vi: 'nhìn chung, xét toàn diện', note: 'Đưa ra đánh giá tổng quan sau khi cân nhắc nhiều mặt.' },
+      { re: /\bas\s+a\s+whole\b/i, canonical: 'as a whole', pos: 'phr', ipa: '/æz ə həʊl/', vi: 'với tư cách một tổng thể, nói chung', note: 'Xét toàn bộ hệ thống/nhóm thay vì từng phần riêng lẻ.' },
+      { re: /\bat\s+the\s+same\s+time\b/i, canonical: 'at the same time', pos: 'phr', ipa: '/æt ðə seɪm taɪm/', vi: 'đồng thời, cùng lúc đó / tuy nhiên', note: 'Vừa chỉ sự song song về thời gian, vừa dùng để đưa ra ý tương phản nhẹ.' },
+      { re: /\bto\s+(?:a\s+)?(?:large|great|certain|significant|considerable)\s+extent\b|\bto\s+some\s+extent\b/i, canonical: 'to a ... extent', pos: 'colloc', ipa: '/tuː ə ... ɪkˈstent/', vi: 'ở một mức độ (lớn/nhất định/đáng kể)', note: 'Cụm hedging học thuật quan trọng trong IELTS để tránh khẳng định cực đoan.' },
+      { re: /\bby\s+no\s+means\b/i, canonical: 'by no means', pos: 'idiom', ipa: '/baɪ nəʊ miːnz/', vi: 'hoàn toàn không, chẳng chút nào', note: 'Cách phủ định trang trọng, nhấn mạnh hơn "not at all".' },
+      { re: /\bat\s+all\s+costs\b/i, canonical: 'at all costs', pos: 'idiom', ipa: '/æt ɔːl kɒsts/', vi: 'bằng mọi giá', note: 'Làm mọi cách bất chấp khó khăn hay tốn kém.' },
+      { re: /\bat\s+first\s+glance\b/i, canonical: 'at first glance', pos: 'idiom', ipa: '/æt fɜːst ɡlɑːns/', vi: 'thoạt nhìn, mới nhìn qua', note: 'Ấn tượng ban đầu trước khi phân tích sâu.' },
+      { re: /\bfrom\s+scratch\b/i, canonical: 'from scratch', pos: 'idiom', ipa: '/frɒm skrætʃ/', vi: 'từ đầu, từ con số không', note: 'Bắt đầu làm lại hoàn toàn mà không dùng thứ có sẵn.' },
+      { re: /\bout\s+of\s+date\b/i, canonical: 'out of date', pos: 'phr', ipa: '/aʊt əv deɪt/', vi: 'lỗi thời, cũ kỹ, hết hạn', note: 'Không còn phù hợp hoặc cập nhật với hiện tại.' },
+      { re: /\bup\s+to\s+date\b/i, canonical: 'up to date', pos: 'phr', ipa: '/ʌp tə deɪt/', vi: 'cập nhật, mới nhất, bắt kịp thời đại', note: 'Chứa thông tin hoặc công nghệ mới nhất.' },
+      { re: /\bbehind\s+the\s+scenes\b/i, canonical: 'behind the scenes', pos: 'idiom', ipa: '/bɪˈhaɪnd ðə siːnz/', vi: 'ở hậu trường, âm thầm phía sau', note: 'Diễn ra kín đáo không công khai trước công chúng.' },
+      { re: /\bat\s+the\s+end\s+of\s+the\s+day\b/i, canonical: 'at the end of the day', pos: 'idiom', ipa: '/æt ði end əv ðə deɪ/', vi: 'suy cho cùng, rốt cuộc thì', note: 'Đưa ra kết luận quan trọng nhất sau khi cân nhắc mọi yếu tố.' },
+      { re: /\bin\s+the\s+first\s+place\b/i, canonical: 'in the first place', pos: 'phr', ipa: '/ɪn ðə fɜːst pleɪs/', vi: 'ngay từ đầu / thứ nhất là', note: 'Chỉ thời điểm khởi đầu hoặc lý do đầu tiên.' },
+      { re: /\bfirst\s+and\s+foremost\b/i, canonical: 'first and foremost', pos: 'idiom', ipa: '/fɜːst ənd ˈfɔː.məʊst/', vi: 'trước hết và quan trọng nhất', note: 'Nhấn mạnh yếu tố ưu tiên hàng đầu.' },
+      { re: /\blast\s+but\s+not\s+least\b/i, canonical: 'last but not least', pos: 'idiom', ipa: '/lɑːst bʌt nɒt liːst/', vi: 'sau cùng nhưng không kém phần quan trọng', note: 'Giới thiệu điểm cuối cùng vẫn mang giá trị lớn.' },
+      { re: /\btrial\s+and\s+error\b/i, canonical: 'trial and error', pos: 'colloc', ipa: '/ˌtraɪ.əl ənd ˈer.ər/', vi: 'thử và sai (rút kinh nghiệm qua thực nghiệm)', note: 'Phương pháp thử nhiều cách cho đến khi tìm ra cách đúng.' },
+      { re: /\bhand\s+in\s+hand\b/i, canonical: 'hand in hand', pos: 'idiom', ipa: '/hænd ɪn hænd/', vi: 'song hành, gắn bó mật thiết với nhau', note: 'Hai hiện tượng luôn đi đôi và tác động qua lại.' },
+      { re: /\bside\s+by\s+side\b/i, canonical: 'side by side', pos: 'phr', ipa: '/saɪd baɪ saɪd/', vi: 'sát cánh bên nhau, song song nhau', note: 'Tồn tại cạnh nhau hoặc hợp tác cùng nhau.' },
+      { re: /\bstep\s+by\s+step\b/i, canonical: 'step by step', pos: 'phr', ipa: '/step baɪ step/', vi: 'từng bước một, tuần tự', note: 'Tiến hành chậm rãi theo trình tự từng giai đoạn.' },
+      { re: /\blittle\s+by\s+little\b/i, canonical: 'little by little', pos: 'phr', ipa: '/ˈlɪt.əl baɪ ˈlɪt.əl/', vi: 'dần dần, từng chút một', note: 'Thay đổi từ từ qua thời gian.' },
+      { re: /\bfrom\s+time\s+to\s+time\b/i, canonical: 'from time to time', pos: 'phr', ipa: '/frɒm taɪm tə taɪm/', vi: 'thỉnh thoảng, đôi khi', note: 'Xảy ra không thường xuyên nhưng lặp lại theo đợt.' },
+      { re: /\bonce\s+in\s+a\s+while\b/i, canonical: 'once in a while', pos: 'phr', ipa: '/wʌns ɪn ə waɪl/', vi: 'thỉnh thoảng, đôi lúc', note: 'Thỉnh thoảng mới xảy ra một lần.' },
+      { re: /\btime\s+and\s+again\b|\btime\s+and\s+time\s+again\b/i, canonical: 'time and again', pos: 'idiom', ipa: '/taɪm ənd əˈɡen/', vi: 'hết lần này đến lần khác, lặp đi lặp lại', note: 'Nhấn mạnh một sự việc lặp lại rất nhiều lần.' },
+      { re: /\bover\s+(?:the\s+)?(?:past\s+)?(?:few\s+)?(?:years|decades|centuries|time)\b/i, canonical: 'over time / over the years', pos: 'phr', ipa: '/ˈəʊ.və taɪm/', vi: 'theo thời gian / qua nhiều năm (thập kỷ, thế kỷ)', note: 'Chỉ quá trình biến đổi dần dần xuyên suốt thời gian.' },
+      { re: /\bon\s+a\s+(?:daily|regular|weekly|monthly|routine)\s+basis\b/i, canonical: 'on a daily/regular basis', pos: 'colloc', ipa: '/ɒn ə ˈreɡ.jə.lər ˈbeɪ.sɪs/', vi: 'thường xuyên, đều đặn hằng ngày / định kỳ', note: 'Cách diễn đạt trang trọng hơn "every day / regularly".' },
+      { re: /\bin\s+the\s+meantime\b/i, canonical: 'in the meantime', pos: 'phr', ipa: '/ɪn ðə ˈmiːn.taɪm/', vi: 'trong lúc đó, trong thời gian chờ đợi', note: 'Chỉ khoảng thời gian xen giữa hai sự kiện.' },
+      { re: /\bin\s+the\s+wake\s+of\b/i, canonical: 'in the wake of', pos: 'phr', ipa: '/ɪn ðə weɪk əv/', vi: 'sau khi xảy ra / là hệ quả trực tiếp của', note: 'Thường đứng trước một biến cố lớn (khủng hoảng, chiến tranh, cải cách).' },
+      { re: /\bin\s+light\s+of\b|\bin\s+the\s+light\s+of\b/i, canonical: 'in light of', pos: 'phr', ipa: '/ɪn laɪt əv/', vi: 'xét đến, dựa trên (những bằng chứng/tình hình mới)', note: 'Dùng khi điều chỉnh nhận định dựa trên thông tin mới.' },
+      { re: /\bby\s+virtue\s+of\b/i, canonical: 'by virtue of', pos: 'phr', ipa: '/baɪ ˈvɜː.tʃuː əv/', vi: 'nhờ vào, do bởi (một đặc tính hay địa vị)', note: 'Cụm giới từ học thuật tương đương "because of / due to".' },
+      { re: /\bon\s+the\s+grounds\s+(?:of|that)\b/i, canonical: 'on the grounds that', pos: 'phr', ipa: '/ɒn ðə ɡraʊndz ðæt/', vi: 'với lý do rằng, trên cơ sở rằng', note: 'Đưa ra căn cứ chính thức cho một quyết định hoặc lập luận.' },
+      { re: /\bin\s+tandem\s+with\b/i, canonical: 'in tandem with', pos: 'phr', ipa: '/ɪn ˈtæn.dəm wɪð/', vi: 'song song với, kết hợp đồng bộ cùng', note: 'Hai quá trình diễn ra cùng lúc và hỗ trợ lẫn nhau.' },
+      { re: /\bat\s+odds\s+with\b/i, canonical: 'at odds with', pos: 'idiom', ipa: '/æt ɒdz wɪð/', vi: 'mâu thuẫn với, trái ngược với', note: 'Không thống nhất hoặc xung đột với một quan điểm/dữ liệu khác.' },
+      { re: /\bat\s+the\s+expense\s+of\b/i, canonical: 'at the expense of', pos: 'phr', ipa: '/æt ði ɪkˈspens əv/', vi: 'phải đánh đổi bằng, gây tổn hại cho', note: 'Đạt được điều này nhưng làm thiệt hại điều khác.' },
+      { re: /\bat\s+the\s+heart\s+of\b/i, canonical: 'at the heart of', pos: 'idiom', ipa: '/æt ðə hɑːt əv/', vi: 'nằm ở cốt lõi / trọng tâm của', note: 'Yếu tố trung tâm quan trọng nhất của một vấn đề.' },
+      { re: /\bin\s+the\s+face\s+of\b/i, canonical: 'in the face of', pos: 'phr', ipa: '/ɪn ðə feɪs əv/', vi: 'trước (khó khăn, thử thách, sự phản đối)', note: 'Đối mặt với tình huống bất lợi hoặc áp lực lớn.' },
+      { re: /\bin\s+the\s+midst\s+of\b/i, canonical: 'in the midst of', pos: 'phr', ipa: '/ɪn ðə mɪdst əv/', vi: 'giữa lúc, đang trong tâm điểm của', note: 'Đang diễn ra ở giữa một giai đoạn hoặc sự kiện.' },
+      { re: /\bon\s+the\s+(?:verge|brink)\s+of\b/i, canonical: 'on the verge/brink of', pos: 'idiom', ipa: '/ɒn ðə vɜːdʒ əv/', vi: 'trên bờ vực của, sắp sửa bước vào', note: 'Rất gần với một biến cố (tuyệt chủng, khủng hoảng, đột phá).' },
+      { re: /\bwith\s+(?:regard|respect)\s+to\b/i, canonical: 'with regard/respect to', pos: 'phr', ipa: '/wɪð rɪˈɡɑːd tuː/', vi: 'liên quan đến, xét về phương diện', note: 'Chuyển hướng sang một khía cạnh cụ thể trong văn học thuật.' },
+      { re: /\bin\s+terms\s+of\b/i, canonical: 'in terms of', pos: 'phr', ipa: '/ɪn tɜːmz əv/', vi: 'xét về mặt, về khía cạnh', note: 'Thu hẹp phạm vi so sánh hoặc phân tích vào một tiêu chí cụ thể.' },
+      { re: /\bin\s+spite\s+of\b/i, canonical: 'in spite of', pos: 'phr', ipa: '/ɪn spaɪt əv/', vi: 'mặc dù, bất chấp', note: 'Cụm giới từ chỉ sự nhượng bộ (đồng nghĩa với "despite").' },
+      { re: /\bregardless\s+of\b/i, canonical: 'regardless of', pos: 'phr', ipa: '/rɪˈɡɑːd.ləs əv/', vi: 'bất kể, không phân biệt', note: 'Không bị ảnh hưởng bởi yếu tố nêu sau nó.' },
+      { re: /\bprior\s+to\b/i, canonical: 'prior to', pos: 'phr', ipa: '/ˈpraɪ.ər tuː/', vi: 'trước khi', note: 'Cách diễn đạt trang trọng hơn "before".' },
+      { re: /\bowing\s+to\b/i, canonical: 'owing to', pos: 'phr', ipa: '/ˈəʊ.ɪŋ tuː/', vi: 'do bởi, nhờ vào', note: 'Chỉ nguyên nhân, tương đương "due to / because of".' },
+      { re: /\bin\s+addition\s+to\b/i, canonical: 'in addition to', pos: 'phr', ipa: '/ɪn əˈdɪʃ.ən tuː/', vi: 'ngoài ra, bên cạnh', note: 'Bổ sung thêm một yếu tố nữa.' },
+      { re: /\bin\s+contrast\s+(?:to|with)\b/i, canonical: 'in contrast to', pos: 'phr', ipa: '/ɪn ˈkɒn.trɑːst tuː/', vi: 'trái ngược với', note: 'Nêu bật sự khác biệt rõ rệt giữa hai đối tượng.' },
+      { re: /\bin\s+favour\s+of\b|\bin\s+favor\s+of\b/i, canonical: 'in favour of', pos: 'phr', ipa: '/ɪn ˈfeɪ.vər əv/', vi: 'ủng hộ, thiên về, nghiêng về phía', note: 'Tán thành hoặc chọn lựa phương án này thay vì phương án khác.' },
+      { re: /\bin\s+charge\s+of\b/i, canonical: 'in charge of', pos: 'phr', ipa: '/ɪn tʃɑːdʒ əv/', vi: 'chịu trách nhiệm, phụ trách', note: 'Nắm quyền quản lý hoặc phụ trách một công việc/nhóm.' },
+      { re: /\bin\s+turn\b/i, canonical: 'in turn', pos: 'phr', ipa: '/ɪn tɜːn/', vi: 'lần lượt / đến lượt nó lại (gây ra)', note: 'Rất hay dùng trong chuỗi nhân quả: A gây ra B, và B "in turn" gây ra C.' },
+      { re: /\bin\s+particular\b/i, canonical: 'in particular', pos: 'phr', ipa: '/ɪn pəˈtɪk.jə.lər/', vi: 'đặc biệt là, cụ thể là', note: 'Nhấn mạnh một đối tượng nổi bật trong nhóm vừa nhắc.' },
+      { re: /\bneedless\s+to\s+say\b/i, canonical: 'needless to say', pos: 'phr', ipa: '/ˈniːd.ləs tə seɪ/', vi: 'không cần phải nói, hiển nhiên là', note: 'Giới thiệu một điều ai cũng dễ dàng đoán được.' },
+      { re: /\bit\s+goes\s+without\s+saying\b/i, canonical: 'it goes without saying', pos: 'idiom', ipa: '/ɪt ɡəʊz wɪˈðaʊt ˈseɪ.ɪŋ/', vi: 'điều hiển nhiên khỏi phải bàn cãi', note: 'Nhấn mạnh sự thật rõ ràng đến mức không cần giải thích.' },
+      { re: /\bbeyond\s+(?:a\s+shadow\s+of\s+a\s+)?doubt\b|\bwithout\s+doubt\b/i, canonical: 'beyond / without doubt', pos: 'phr', ipa: '/bɪˈjɒnd daʊt/', vi: 'không còn nghi ngờ gì nữa, chắc chắn', note: 'Khẳng định độ chắc chắn rất cao.' },
+      { re: /\bno\s+wonder\b|\blittle\s+wonder\b/i, canonical: 'no wonder', pos: 'phr', ipa: '/nəʊ ˈwʌn.dər/', vi: 'chẳng có gì ngạc nhiên khi', note: 'Cho thấy kết quả hoàn toàn dễ hiểu dựa trên nguyên nhân trước đó.' },
+      { re: /\bno\s+longer\b/i, canonical: 'no longer', pos: 'phr', ipa: '/nəʊ ˈlɒŋ.ɡər/', vi: 'không còn nữa', note: 'Chỉ sự việc từng đúng trong quá khứ nhưng nay đã chấm dứt.' },
+      { re: /\ba\s+(?:wide|broad|vast|diverse)\s+(?:range|variety|array)\s+of\b/i, canonical: 'a wide range/variety of', pos: 'colloc', ipa: '/ə waɪd reɪndʒ əv/', vi: 'một loạt đa dạng các ...', note: 'Cụm chỉ số lượng và chủng loại phong phú.' },
+      { re: /\bthe\s+(?:vast|overwhelming|great)\s+majority\s+of\b/i, canonical: 'the vast majority of', pos: 'colloc', ipa: '/ðə vɑːst məˈdʒɒr.ə.ti əv/', vi: 'đại đa số, phần lớn áp đảo', note: 'Chỉ tỷ lệ rất cao (thường trên 80%).' },
+      { re: /\ba\s+(?:great|good)\s+deal\s+of\b/i, canonical: 'a great deal of', pos: 'phr', ipa: '/ə ɡreɪt diːl əv/', vi: 'một lượng lớn, rất nhiều (đi với danh từ không đếm được)', note: 'Cách nói trang trọng hơn "a lot of".' },
+      { re: /\bunder\s+pressure\b/i, canonical: 'under pressure', pos: 'phr', ipa: '/ˈʌn.də ˈpreʃ.ər/', vi: 'chịu áp lực', note: 'Ở trong trạng thái bị thúc ép hoặc căng thẳng.' },
+      { re: /\bat\s+risk(?:\s+of)?\b/i, canonical: 'at risk (of)', pos: 'phr', ipa: '/æt rɪsk/', vi: 'có nguy cơ, đứng trước rủi ro', note: 'Dễ gặp nguy hiểm hoặc tổn thất.' },
+      { re: /\bon\s+average\b/i, canonical: 'on average', pos: 'phr', ipa: '/ɒn ˈæv.ər.ɪdʒ/', vi: 'trung bình thì', note: 'Thường đi với số liệu thống kê trong bài đọc.' },
+      { re: /\bso\s+far\b|\bup\s+until\s+now\b/i, canonical: 'so far / up until now', pos: 'phr', ipa: '/səʊ fɑːr/', vi: 'cho đến nay, tính tới thời điểm hiện tại', note: 'Thường đi với thì hiện tại hoàn thành.' },
+
+      // Cụm động từ & Collocations động từ chia theo thì linh hoạt
+      { re: /\bhand(?:s|ed|ing)?\s+out\b/i, canonical: 'hand out', pos: 'phr. v', ipa: '/hænd aʊt/', vi: 'phát ra, trao tay, phân phát (danh thiếp, tài liệu...)', note: 'Đưa trực tiếp vật gì đó cho từng người.' },
+      { re: /\bhand(?:s|ed|ing)?\s+down\b/i, canonical: 'hand down', pos: 'phr. v', ipa: '/hænd daʊn/', vi: 'truyền lại (cho thế hệ sau) / tuyên án', note: 'Thường dùng cho kiến thức, truyền thống gia đình hoặc văn hóa.' },
+      { re: /\bhand(?:s|ed|ing)?\s+over\b/i, canonical: 'hand over', pos: 'phr. v', ipa: '/hænd ˈəʊ.vər/', vi: 'bàn giao, trao lại quyền kiểm soát', note: 'Chuyển giao tài sản, quyền lực hoặc trách nhiệm.' },
+      { re: /\bplay(?:s|ed|ing)?\s+a\s+(?:crucial|vital|key|major|significant|central|pivotal|important)\s+role(?:\s+in)?\b/i, canonical: 'play a crucial/key role', pos: 'colloc', ipa: '/pleɪ ə ˈkruː.ʃəl rəʊl/', vi: 'đóng vai trò then chốt / quan trọng', note: 'Collocation kinh điển trong IELTS Reading & Writing.' },
+      { re: /\bgain(?:s|ed|ing)?\s+(?:remarkable\s+|significant\s+)?momentum\b/i, canonical: 'gain momentum', pos: 'colloc', ipa: '/ɡeɪn məʊˈmen.təm/', vi: 'ngày càng phát triển mạnh, tạo đà tăng tốc', note: 'Xu hướng hoặc phong trào đang lớn mạnh nhanh chóng.' },
+      { re: /\b(?:take|takes|took|taken|taking)\s+into\s+(?:account|consideration)\b/i, canonical: 'take into account / consideration', pos: 'colloc', ipa: '/teɪk ˈɪn.tuː əˈkaʊnt/', vi: 'cân nhắc, tính đến, xem xét', note: 'Đưa một yếu tố vào quá trình suy xét trước khi quyết định.' },
+      { re: /\b(?:take|takes|took|taken|taking)\s+advantage\s+of\b/i, canonical: 'take advantage of', pos: 'colloc', ipa: '/teɪk ədˈvɑːn.tɪdʒ əv/', vi: 'tận dụng (cơ hội) / lợi dụng', note: 'Nghĩa tích cực là tận dụng hiệu quả; nghĩa tiêu cực là lợi dụng ai đó.' },
+      { re: /\b(?:take|takes|took|taken|taking)\s+place\b/i, canonical: 'take place', pos: 'colloc', ipa: '/teɪk pleɪs/', vi: 'diễn ra, xảy ra (có sắp đặt)', note: 'Thường dùng cho sự kiện, quá trình hoặc biến đổi.' },
+      { re: /\b(?:take|takes|took|taken|taking)\s+part\s+in\b/i, canonical: 'take part in', pos: 'colloc', ipa: '/teɪk pɑːt ɪn/', vi: 'tham gia vào', note: 'Đồng nghĩa với "participate in".' },
+      { re: /\b(?:make|makes|made|making)\s+use\s+of\b/i, canonical: 'make use of', pos: 'colloc', ipa: '/meɪk juːs əv/', vi: 'tận dụng, sử dụng hiệu quả', note: 'Khai thác nguồn lực/công cụ sẵn có.' },
+      { re: /\b(?:make|makes|made|making)\s+sense(?:\s+of)?\b/i, canonical: 'make sense (of)', pos: 'colloc', ipa: '/meɪk sens/', vi: 'có lý, hợp lý / hiểu rõ được', note: '"make sense" = hợp lý; "make sense of sth" = giải mã/hiểu được thứ phức tạp.' },
+      { re: /\b(?:make|makes|made|making)\s+a\s+(?:big\s+|huge\s+|significant\s+)?difference\b/i, canonical: 'make a difference', pos: 'colloc', ipa: '/meɪk ə ˈdɪf.ər.əns/', vi: 'tạo ra sự khác biệt đáng kể', note: 'Tác động tích cực làm thay đổi tình hình.' },
+      { re: /\b(?:give|gives|gave|given|giving)\s+rise\s+to\b/i, canonical: 'give rise to', pos: 'colloc', ipa: '/ɡɪv raɪz tuː/', vi: 'gây ra, làm nảy sinh, dẫn đến', note: 'Văn phong học thuật chỉ nguyên nhân phát sinh một hiện tượng mới.' },
+      { re: /\b(?:give|gives|gave|given|giving)\s+way\s+to\b/i, canonical: 'give way to', pos: 'phr. v', ipa: '/ɡɪv weɪ tuː/', vi: 'nhường chỗ cho (cái mới thay thế cái cũ)', note: 'Rất hay gặp trong bài đọc về lịch sử và công nghệ.' },
+      { re: /\b(?:pave|paves|paved|paving)\s+the\s+way\s+for\b/i, canonical: 'pave the way for', pos: 'idiom', ipa: '/peɪv ðə weɪ fɔːr/', vi: 'mở đường, tạo tiền đề cho', note: 'Tạo điều kiện thuận lợi để sự kiện/phát minh sau đó xảy ra.' },
+      { re: /\b(?:shed|sheds|shedding)\s+(?:new\s+)?light\s+on\b/i, canonical: 'shed light on', pos: 'idiom', ipa: '/ʃed laɪt ɒn/', vi: 'làm sáng tỏ (bí ẩn, vấn đề)', note: 'Cung cấp manh mối/bằng chứng mới giúp hiểu rõ hơn.' },
+      { re: /\b(?:pose|poses|posed|posing)\s+a\s+(?:serious\s+|major\s+|significant\s+)?(?:threat|risk|challenge)\s+to\b/i, canonical: 'pose a threat/challenge to', pos: 'colloc', ipa: '/pəʊz ə θret tuː/', vi: 'gây ra mối đe dọa / đặt ra thách thức cho', note: 'Collocation chuẩn học thuật thay cho "cause danger".' },
+      { re: /\b(?:bear|bears|bore|bearing|keep|keeps|kept|keeping)\s+in\s+mind\b/i, canonical: 'bear/keep in mind', pos: 'idiom', ipa: '/beər ɪn maɪnd/', vi: 'ghi nhớ, lưu tâm rằng', note: 'Nhắc người đọc đừng quên một chi tiết quan trọng.' },
+      { re: /\b(?:call|calls|called|calling)\s+into\s+question\b/i, canonical: 'call into question', pos: 'idiom', ipa: '/kɔːl ˈɪn.tuː ˈkwes.tʃən/', vi: 'đặt dấu hỏi, nghi ngờ tính đúng đắn của', note: 'Thách thức một giả thuyết hay niềm tin lâu nay.' },
+      { re: /\b(?:cast|casts|casting)\s+doubt\s+on\b/i, canonical: 'cast doubt on', pos: 'idiom', ipa: '/kɑːst daʊt ɒn/', vi: 'gieo nghi ngờ, làm lung lay niềm tin về', note: 'Bằng chứng mới khiến giả thuyết cũ kém thuyết phục.' },
+      { re: /\b(?:date|dates|dated|dating)\s+back\s+to\b/i, canonical: 'date back to', pos: 'phr. v', ipa: '/deɪt bæk tuː/', vi: 'có niên đại từ, bắt nguồn từ thời kỳ', note: 'Rất thường xuất hiện trong bài IELTS Reading về khảo cổ & lịch sử.' },
+      { re: /\b(?:trace|traces|traced|tracing)\s+(?:its\s+origins\s+)?back\s+to\b/i, canonical: 'trace back to', pos: 'phr. v', ipa: '/treɪs bæk tuː/', vi: 'truy nguồn gốc ngược về thời điểm', note: 'Lần theo dấu vết lịch sử để tìm khởi nguồn.' },
+      { re: /\b(?:carr(?:y|ies|ied|ying))\s+out\b/i, canonical: 'carry out', pos: 'phr. v', ipa: '/ˈkær.i aʊt/', vi: 'tiến hành, thực hiện (nghiên cứu, thí nghiệm)', note: 'Collocation chuẩn đi với "study / experiment / survey / research".' },
+      { re: /\b(?:bring|brings|brought|bringing)\s+about\b/i, canonical: 'bring about', pos: 'phr. v', ipa: '/brɪŋ əˈbaʊt/', vi: 'mang lại, gây ra (sự thay đổi lớn)', note: 'Làm phát sinh một sự chuyển biến đáng kể.' },
+      { re: /\b(?:come|comes|came|coming)\s+up\s+with\b/i, canonical: 'come up with', pos: 'phr. v', ipa: '/kʌm ʌp wɪð/', vi: 'nghĩ ra, đề xuất (ý tưởng, giải pháp)', note: 'Sáng tạo hoặc tìm ra một phương án mới.' },
+      { re: /\b(?:come|comes|came|coming)\s+across\b/i, canonical: 'come across', pos: 'phr. v', ipa: '/kʌm əˈkrɒs/', vi: 'tình cờ bắt gặp, phát hiện ngẫu nhiên', note: 'Gặp thứ gì đó ngoài dự tính.' },
+      { re: /\b(?:cut|cuts|cutting)\s+(?:down|back)\s+on\b/i, canonical: 'cut down/back on', pos: 'phr. v', ipa: '/kʌt daʊn ɒn/', vi: 'cắt giảm (lượng tiêu thụ, chi phí, khí thải)', note: 'Giảm bớt mức độ sử dụng hoặc phát thải.' },
+      { re: /\b(?:point|points|pointed|pointing)\s+out\b/i, canonical: 'point out', pos: 'phr. v', ipa: '/pɔɪnt aʊt/', vi: 'chỉ ra, nêu rõ', note: 'Thường đi với tác giả/nhà khoa học khi nhấn mạnh một sự thật.' },
+      { re: /\b(?:turn|turns|turned|turning)\s+out\b/i, canonical: 'turn out', pos: 'phr. v', ipa: '/tɜːn aʊt/', vi: 'hóa ra, rốt cuộc lại là', note: 'Kết quả thực tế khác với suy đoán ban đầu.' },
+      { re: /\b(?:end|ends|ended|ending)\s+up\b/i, canonical: 'end up', pos: 'phr. v', ipa: '/end ʌp/', vi: 'rốt cuộc, kết cục là', note: 'Chỉ kết cục cuối cùng của một chuỗi hành động.' },
+      { re: /\b(?:account|accounts|accounted|accounting)\s+for\b/i, canonical: 'account for', pos: 'phr. v', ipa: '/əˈkaʊnt fɔːr/', vi: 'chiếm (tỷ lệ) / giải thích cho (nguyên nhân)', note: 'Hai nghĩa học thuật cốt lõi: tỷ trọng số liệu hoặc lý giải nguyên nhân.' },
+      { re: /\b(?:stem|stems|stemmed|stemming)\s+from\b/i, canonical: 'stem from', pos: 'phr. v', ipa: '/stem frɒm/', vi: 'bắt nguồn từ, xuất phát từ', note: 'Chỉ căn nguyên sâu xa của vấn đề.' },
+      { re: /\b(?:result|results|resulted|resulting)\s+in\b/i, canonical: 'result in', pos: 'phr. v', ipa: '/rɪˈzʌlt ɪn/', vi: 'dẫn đến, gây ra (kết quả)', note: 'Đứng trước kết quả/hệ quả.' },
+      { re: /\b(?:result|results|resulted|resulting)\s+from\b/i, canonical: 'result from', pos: 'phr. v', ipa: '/rɪˈzʌlt frɒm/', vi: 'bắt nguồn từ, là hệ quả của', note: 'Đứng trước nguyên nhân.' },
+      { re: /\b(?:rely|relies|relied|relying)\s+(?:heavily\s+)?on\b/i, canonical: 'rely on', pos: 'phr. v', ipa: '/rɪˈlaɪ ɒn/', vi: 'dựa vào, phụ thuộc vào', note: 'Cần có yếu tố nào đó để duy trì hoặc vận hành.' },
+      { re: /\b(?:cope|copes|coped|coping)\s+with\b/i, canonical: 'cope with', pos: 'phr. v', ipa: '/kəʊp wɪð/', vi: 'đối phó với, xoay xở vượt qua', note: 'Xử lý thành công khó khăn hoặc áp lực.' },
+      { re: /\b(?:deal|deals|dealt|dealing)\s+with\b/i, canonical: 'deal with', pos: 'phr. v', ipa: '/diːl wɪð/', vi: 'giải quyết, xử lý / bàn về', note: 'Xử lý vấn đề hoặc đề cập tới một chủ đề.' },
+      { re: /\b(?:set|sets|setting)\s+up\b/i, canonical: 'set up', pos: 'phr. v', ipa: '/set ʌp/', vi: 'thành lập, thiết lập, dựng lên', note: 'Xây dựng hệ thống, tổ chức hoặc thí nghiệm.' },
+      { re: /\b(?:set|sets|setting)\s+out(?:\s+to)?\b/i, canonical: 'set out (to)', pos: 'phr. v', ipa: '/set aʊt/', vi: 'bắt tay thực hiện (với mục tiêu rõ ràng) / khởi hành', note: 'Rất phổ biến khi mô tả mục tiêu ban đầu của nhà nghiên cứu.' },
+      { re: /\b(?:put|puts|putting)\s+forward\b/i, canonical: 'put forward', pos: 'phr. v', ipa: '/pʊt ˈfɔː.wəd/', vi: 'đề xuất, đưa ra (giả thuyết, ý kiến)', note: 'Giới thiệu học thuyết hoặc kế hoạch để xem xét.' },
+      { re: /\b(?:rule|rules|ruled|ruling)\s+out\b/i, canonical: 'rule out', pos: 'phr. v', ipa: '/ruːl aʊt/', vi: 'loại trừ (khả năng, giả thuyết)', note: 'Loại bỏ hoàn toàn một giả định.' },
+      { re: /\b(?:phase|phases|phased|phasing)\s+out\b/i, canonical: 'phase out', pos: 'phr. v', ipa: '/feɪz aʊt/', vi: 'loại bỏ dần dần theo lộ trình', note: 'Ngừng sử dụng từ từ một công nghệ hoặc chính sách cũ.' },
+      { re: /\b(?:wipe|wipes|wiped|wiping)\s+out\b/i, canonical: 'wipe out', pos: 'phr. v', ipa: '/waɪp aʊt/', vi: 'xóa sổ, tiêu diệt hoàn toàn', note: 'Hủy diệt triệt để quần thể, loài vật hoặc nền văn minh.' },
+      { re: /\b(?:stand|stands|stood|standing)\s+out\b/i, canonical: 'stand out', pos: 'phr. v', ipa: '/stænd aʊt/', vi: 'nổi bật, vượt trội dễ nhận thấy', note: 'Khác biệt rõ rệt so với số đông.' },
+      { re: /\b(?:draw|draws|drew|drawn|drawing)\s+on\b/i, canonical: 'draw on', pos: 'phr. v', ipa: '/drɔː ɒn/', vi: 'khai thác, vận dụng (kinh nghiệm, nguồn dữ liệu)', note: 'Tận dụng vốn kiến thức hoặc nguồn lực có sẵn.' },
+      { re: /\b(?:pass|passes|passed|passing)\s+down\b/i, canonical: 'pass down', pos: 'phr. v', ipa: '/pɑːs daʊn/', vi: 'truyền lại qua các thế hệ', note: 'Dùng cho truyền thống, di sản hoặc tri thức.' },
+      { re: /\b(?:pay|pays|paid|paying)\s+off\b/i, canonical: 'pay off', pos: 'phr. v', ipa: '/peɪ ɒf/', vi: 'đem lại thành quả xứng đáng', note: 'Nỗ lực hoặc khoản đầu tư cuối cùng đã gặt hái kết quả tốt.' },
+      { re: /\b(?:opt|opts|opted|opting)\s+for\b/i, canonical: 'opt for', pos: 'phr. v', ipa: '/ɒpt fɔːr/', vi: 'lựa chọn (phương án nào đó)', note: 'Cách dùng học thuật trang trọng hơn "choose".' },
+      { re: /\b(?:fall|falls|fell|fallen|falling)\s+short\s+of\b/i, canonical: 'fall short of', pos: 'idiom', ipa: '/fɔːl ʃɔːt əv/', vi: 'không đạt được (kỳ vọng, tiêu chuẩn)', note: 'Thấp hơn mức yêu cầu hoặc mục tiêu đề ra.' },
+      { re: /\b(?:hinge|hinges|hinged|hinging)\s+on\b/i, canonical: 'hinge on', pos: 'phr. v', ipa: '/hɪndʒ ɒn/', vi: 'phụ thuộc hoàn toàn vào', note: 'Thành bại của vấn đề phụ thuộc vào yếu tố cốt lõi này.' },
+      { re: /\b(?:take|takes|took|taken|taking)\s+over\b/i, canonical: 'take over', pos: 'phr. v', ipa: '/teɪk ˈəʊ.vər/', vi: 'tiếp quản, nắm quyền kiểm soát / thay thế', note: 'Tiếp nhận quyền điều hành hoặc lấn át cái cũ.' },
+      { re: /\b(?:keep|keeps|kept|keeping)\s+up\s+with\b/i, canonical: 'keep up with', pos: 'phr. v', ipa: '/kiːp ʌp wɪð/', vi: 'theo kịp, bắt kịp (tốc độ, xu hướng)', note: 'Không bị tụt lại phía sau trước thay đổi nhanh.' },
+      { re: /\b(?:run|runs|ran|running)\s+out\s+of\b/i, canonical: 'run out of', pos: 'phr. v', ipa: '/rʌn aʊt əv/', vi: 'cạn kiệt, hết sạch', note: 'Sử dụng hết nguồn dự trữ.' },
+      { re: /\b(?:get|gets|got|getting)\s+rid\s+of\b/i, canonical: 'get rid of', pos: 'phr. v', ipa: '/ɡet rɪd əv/', vi: 'loại bỏ, tống khứ', note: 'Xóa bỏ thứ gây phiền toái hoặc không cần thiết.' },
+      { re: /\b(?:be|is|are|was|were|been)\s+(?:closely\s+)?associated\s+with\b/i, canonical: 'be associated with', pos: 'colloc', ipa: '/biː əˈsəʊ.si.eɪ.tɪd wɪð/', vi: 'có liên quan mật thiết đến, gắn liền với', note: 'Chỉ mối liên hệ giữa hai hiện tượng trong nghiên cứu.' },
+      { re: /\b(?:be|is|are|was|were|been)\s+attributed\s+to\b/i, canonical: 'be attributed to', pos: 'colloc', ipa: '/biː əˈtrɪb.juː.tɪd tuː/', vi: 'được cho là do, quy nguyên nhân cho', note: 'Nêu nguyên nhân được giới chuyên môn giải thích.' },
+      { re: /\b(?:be|is|are|was|were|been)\s+made\s+up\s+of\b/i, canonical: 'be made up of', pos: 'phr. v', ipa: '/biː meɪd ʌp əv/', vi: 'được cấu thành từ, bao gồm', note: 'Đồng nghĩa với "consist of / be composed of".' },
+      { re: /\b(?:be|is|are|was|were|been)\s+(?:widely\s+)?(?:regarded|considered|viewed|seen|known)\s+as\b/i, canonical: 'be regarded/known as', pos: 'colloc', ipa: '/biː rɪˈɡɑː.dɪd æz/', vi: 'được xem như là, được công nhận là', note: 'Giới thiệu nhận định chung của xã hội hoặc học giới.' },
+      { re: /\b(?:be|is|are|was|were|been)\s+referred\s+to\s+as\b/i, canonical: 'be referred to as', pos: 'colloc', ipa: '/biː rɪˈfɜːd tuː æz/', vi: 'được gọi là, được nhắc đến với tên gọi', note: 'Đưa ra thuật ngữ chuyên ngành của một khái niệm.' },
+      { re: /\b(?:be|is|are|was|were|been)\s+prone\s+to\b/i, canonical: 'be prone to', pos: 'colloc', ipa: '/biː prəʊn tuː/', vi: 'dễ bị, có xu hướng dễ mắc phải (điều tiêu cực)', note: 'Thường đi với rủi ro, lỗi sai hoặc bệnh tật.' },
+      { re: /\b(?:be|is|are|was|were|been)\s+vulnerable\s+to\b/i, canonical: 'be vulnerable to', pos: 'colloc', ipa: '/biː ˈvʌl.nər.ə.bəl tuː/', vi: 'dễ bị tổn thương trước', note: 'Thiếu khả năng chống chịu trước tác động xấu.' },
+      { re: /\b(?:be|is|are|was|were|been)\s+conducive\s+to\b/i, canonical: 'be conducive to', pos: 'colloc', ipa: '/biː kənˈdjuː.sɪv tuː/', vi: 'có lợi cho, tạo điều kiện thuận lợi cho', note: 'Môi trường hoặc điều kiện thúc đẩy kết quả tích cực.' },
+      { re: /\b(?:be|is|are|was|were|been)\s+indicative\s+of\b/i, canonical: 'be indicative of', pos: 'colloc', ipa: '/biː ɪnˈdɪk.ə.tɪv əv/', vi: 'là dấu hiệu cho thấy, biểu thị cho', note: 'Từ vựng C1-C2 thay cho "show".' },
+      { re: /\b(?:be|is|are|was|were|been)\s+synonymous\s+with\b/i, canonical: 'be synonymous with', pos: 'colloc', ipa: '/biː sɪˈnɒn.ɪ.məs wɪð/', vi: 'đồng nghĩa với, gắn liền như biểu tượng của', note: 'Hai khái niệm gần như gắn chặt với nhau trong nhận thức.' },
+      { re: /\b(?:have|has|had)\s+(?:a\s+)?(?:profound|major|significant|lasting|direct|negative|positive)?\s*(?:impact|effect|influence)\s+on\b/i, canonical: 'have an impact/effect on', pos: 'colloc', ipa: '/hæv ən ˈɪm.pækt ɒn/', vi: 'tạo ra tác động / ảnh hưởng lên', note: 'Collocation phổ biến khi phân tích hệ quả.' },
+      { re: /\b(?:have|has|had)\s+access\s+to\b/i, canonical: 'have access to', pos: 'colloc', ipa: '/hæv ˈæk.ses tuː/', vi: 'có quyền tiếp cận, được sử dụng', note: 'Khả năng tiếp cận nguồn lực, thông tin hoặc dịch vụ.' },
+      { re: /\b(?:have|has|had)\s+a\s+tendency\s+to\b/i, canonical: 'have a tendency to', pos: 'colloc', ipa: '/hæv ə ˈten.dən.si tuː/', vi: 'có khuynh hướng, hay có xu hướng', note: 'Cách diễn đạt học thuật hơn "tend to / often".' }
+    ];
+
+    const READING_COMPOUND_MODIFIERS = new Set([
+      'contact','job','business','credit','identity','gold','silver','paper','plastic','digital','online','mobile',
+      'social','cultural','economic','financial','political','historical','scientific','medical','mental','physical',
+      'urban','rural','local','global','public','private','natural','human','modern','ancient','daily','annual',
+      'carbon','climate','energy','solar','wind','water','soil','air','sea','ocean','forest','wildlife','food','diet',
+      'sleep','brain','memory','stress','health','life','living','working','work','career','market','trade','tax',
+      'income','price','cost','housing','traffic','transport','education','research','data','information','media',
+      'language','communication','technology','computer','software','network','security','privacy','safety','risk',
+      'birth','death','age','gender','crime','law','policy','power','waste','noise','light','heat','blood','heart',
+      'kindergarten','primary','secondary','higher','vocational','consumer','customer','client','employee','employer'
+    ]);
+
+    const READING_OF_HEADS = new Set([
+      'sense','way','quality','standard','lack','shortage','rate','level','scale','means','source','risk','threat',
+      'loss','cost','impact','effect','role','point','state','form','forms','sign','signs','evidence','proof',
+      'method','process','system','network','field','branch','period','length','span','course','face','wake','light',
+      'view','terms','means','piece','body','series','variety','range','array','majority','minority','proportion','share'
+    ]);
 
     // =========================================================================
     // BỘ MÁY DỊCH IELTS READING NÂNG CẤP (CHUẨN 3 TIÊU CHÍ + NGỮ CẢNH CẢ ĐOẠN)
@@ -31741,7 +32137,9 @@
         'YÊU CẦU KỸ THUẬT BẮT BUỘC:\n' +
         '- Dịch theo ngữ cảnh toàn bộ đoạn văn để các đại từ, thuật ngữ chuyên ngành và mạch lập luận ăn khớp chính xác.\n' +
         '- Giữ nguyên cấu trúc logic (nguyên nhân - kết quả, tương phản, điều kiện, nhượng bộ, mệnh đề quan hệ) sát câu gốc, không lược bỏ chi tiết, không phóng tác thoát ý quá đà.\n' +
-        '- Với MỖI câu (đúng số thứ tự index từ 1 đến ' + para.sentences.length + '), cung cấp bản dịch tiếng Việt ("vi") VÀ danh sách 3–6 từ vựng/cụm từ học thuật quan trọng xuất hiện trong câu đó ("phrases") kèm loại từ ngắn gọn ("pos": như "n", "v", "adj", "adv", "phr", "colloc") và nghĩa tiếng Việt ("vi") CHÍNH XÁC THEO NGỮ CẢNH CỦA BÀI.\n' +
+        '- Với MỖI câu (đúng số thứ tự index từ 1 đến ' + para.sentences.length + '), cung cấp bản dịch tiếng Việt ("vi") VÀ danh sách 2–6 cụm từ/từ vựng hay ho, đắt giá xuất hiện trong câu đó ("phrases").\n' +
+        '- ƯU TIÊN SỐ 1 khi trích "phrases": bắt trọn CẢ CỤM từ tự nhiên đi liền nhau — bao gồm thành ngữ/cụm cố định (VD: "in one form or another", "for a long time", "in the long run"), cụm động từ phrasal verbs (VD: "have been around", "hand out", "carry out"), collocations & danh từ ghép (VD: "contact details", "job descriptions", "gain momentum"), và cấu trúc hay ("not only ... but also"). Sau đó mới chọn từ đơn B2–C2 thực sự đắt giá. TUYỆT ĐỐI KHÔNG trích các từ cơ bản vô nghĩa như "another", "children", "people", "important", "thing".\n' +
+        '- Trường "en" giữ đúng nguyên cụm như xuất hiện trong câu gốc (hoặc ghi kèm dạng nguyên mẫu nếu là động từ chia), kèm "pos" ("idiom", "phr. v", "colloc", "phr", "struct", "n", "v", "adj", "adv") và "vi" là nghĩa tiếng Việt CHÍNH XÁC THEO NGỮ CẢNH BÀI.\n' +
         '- CHỈ trả về JSON hợp lệ theo đúng cấu trúc: {"sentences":[{"index":1,"vi":"...","phrases":[{"en":"...","pos":"...","vi":"..."}]}]}';
 
       const usrPrompt =
@@ -33034,86 +33432,171 @@
     function extractCandidatePhrasesFromSentence(sentenceEn) {
       const raw = String(sentenceEn || '').trim();
       if (!raw) return [];
-      const lower = raw.toLowerCase();
       const found = [];
       const usedKeys = new Set();
+      const occupiedRanges = [];
 
-      const addCandidate = function(enTxt, viTxt) {
-        const clean = String(enTxt || '').trim().replace(/^[^A-Za-z0-9]+|[^A-Za-z0-9]+$/g, '');
-        if (!clean || clean.length < 3) return;
-        const key = clean.toLowerCase();
-        if (usedKeys.has(key)) return;
-        // Không thêm từ đơn nếu đã nằm trọn trong cụm dài đã tìm thấy
-        for (let i = 0; i < found.length; i++) {
-          const existing = found[i].en.toLowerCase();
-          if (existing.indexOf(' ') !== -1 && (' ' + existing + ' ').indexOf(' ' + key + ' ') !== -1) return;
+      const isRangeCovered = function(start, end) {
+        for (let i = 0; i < occupiedRanges.length; i++) {
+          const r = occupiedRanges[i];
+          if (start >= r[0] && end <= r[1]) return true;
         }
-        usedKeys.add(key);
-        found.push({ en: clean, vi: viTxt || '' });
+        return false;
       };
 
-      // 1. Ưu tiên khớp kho collocation / cụm học thuật IELTS chuẩn (ưu tiên cụm dài trước)
+      const addCandidate = function(enTxt, viTxt, posTxt, surfaceTxt, matchStart, matchEnd) {
+        const clean = String(enTxt || '').trim().replace(/^[^A-Za-z0-9]+|[^A-Za-z0-9]+$/g, '');
+        if (!clean || clean.length < 3) return false;
+        const key = clean.toLowerCase();
+        if (usedKeys.has(key)) return false;
+
+        // Không thêm từ đơn nếu đã nằm gọn bên trong một cụm nhiều từ đã tìm thấy
+        if (key.indexOf(' ') === -1) {
+          for (let i = 0; i < found.length; i++) {
+            const exEn = String(found[i].en || '').toLowerCase();
+            const exSurf = String(found[i].surface || exEn).toLowerCase();
+            if ((exEn.indexOf(' ') !== -1 && (' ' + exEn + ' ').indexOf(' ' + key + ' ') !== -1) ||
+                (exSurf.indexOf(' ') !== -1 && (' ' + exSurf + ' ').indexOf(' ' + key + ' ') !== -1)) {
+              return false;
+            }
+          }
+        }
+        if (typeof matchStart === 'number' && typeof matchEnd === 'number' && isRangeCovered(matchStart, matchEnd)) {
+          return false;
+        }
+
+        usedKeys.add(key);
+        if (typeof matchStart === 'number' && typeof matchEnd === 'number') {
+          occupiedRanges.push([matchStart, matchEnd]);
+        }
+        const item = { en: clean, vi: viTxt || '' };
+        if (posTxt) item.pos = posTxt;
+        if (surfaceTxt && surfaceTxt.toLowerCase() !== key) item.surface = surfaceTxt;
+        found.push(item);
+        return true;
+      };
+
+      // 1. ƯU TIÊN SỐ 1: Khớp kho biểu đạt thông minh / thành ngữ / cụm cố định / phrasal verbs chia thì (READING_SMART_EXPRESSIONS)
+      for (let i = 0; i < READING_SMART_EXPRESSIONS.length && found.length < 6; i++) {
+        const exp = READING_SMART_EXPRESSIONS[i];
+        const m = raw.match(exp.re);
+        if (m) {
+          const surface = m[0].trim();
+          const start = m.index;
+          const end = start + m[0].length;
+          if (exp.skipDirectHighlight) {
+            // Cấu trúc ngắt quãng như "not only ... but also": thêm vào danh sách cụm hay mà không khóa vùng giữa
+            addCandidate(exp.canonical, exp.vi, exp.pos, '', undefined, undefined);
+          } else {
+            addCandidate(surface, exp.vi, exp.pos, surface, start, end);
+          }
+        }
+      }
+
+      // 2. Khớp kho cụm học thuật IELTS chuẩn (READING_CURATED_PHRASES — ưu tiên cụm dài trước)
       const sortedCurated = READING_CURATED_PHRASES.slice().sort(function(a, b) { return b[0].length - a[0].length; });
-      sortedCurated.forEach(function(pair) {
+      for (let i = 0; i < sortedCurated.length && found.length < 6; i++) {
+        const pair = sortedCurated[i];
         const pat = pair[0].replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
         const re = new RegExp('\\b' + pat + '\\b', 'i');
         const m = raw.match(re);
-        if (m && found.length < 6) {
-          addCandidate(m[0], pair[1]);
+        if (m) {
+          const isMulti = pair[0].indexOf(' ') !== -1;
+          addCandidate(m[0], pair[1], isMulti ? 'colloc' : 'academic', m[0], m.index, m.index + m[0].length);
         }
-      });
+      }
 
-      // 2. Bắt cụm từ ghép có dấu gạch nối học thuật (VD: large-scale, long-term, cost-effective, well-established)
-      const hyphenMatches = raw.match(/\b[A-Za-z]{2,}-[A-Za-z]{2,}(?:\s+[A-Za-z]{3,})?\b/g) || [];
-      hyphenMatches.forEach(function(hm) {
-        if (found.length < 6) addCandidate(hm, '');
-      });
+      // 3. Bắt cụm từ ghép có dấu gạch nối học thuật / số đo (VD: 24-carat gold, large-scale, long-term, cost-effective, well-established)
+      const hyphenRe = /\b[A-Za-z0-9]{2,}-[A-Za-z]{2,}(?:\s+[A-Za-z]{3,})?\b/g;
+      let hm;
+      while ((hm = hyphenRe.exec(raw)) !== null && found.length < 6) {
+        const txt = hm[0].trim();
+        if (/[A-Za-z]{2,}/.test(txt)) {
+          addCandidate(txt, '', 'colloc', txt, hm.index, hm.index + hm[0].length);
+        }
+      }
 
-      // 3. Bắt cụm Động từ + Giới từ (phrasal verbs) phổ biến
-      const phrasalRe = /\b([A-Za-z]{3,})\s+(out|up|down|off|away|back|over|through|into|onto|upon|for|with|from|to)\b/gi;
+      // 4. Bắt cụm Động từ + Giới từ (phrasal verbs 2-3 từ) chưa có trong mục 1 & tra sẵn nghĩa từ READING_PHRASAL_DICT
+      const phrasalRe = /\b([A-Za-z]{3,})\s+(out|up|down|off|away|back|over|through|into|onto|upon|for|with|from|to|around)(?:\s+(on|of|with|to|for))?\b/gi;
       const commonPvStems = new Set([
-        'carry','carried','carries','bring','brought','brings','cut','cuts','cutting','come','came','comes',
-        'point','points','pointed','set','sets','setting','break','broke','broken','lead','leads','led',
+        'hand','hands','handed','handing','carry','carried','carries','bring','brought','brings','cut','cuts','cutting',
+        'come','came','comes','point','points','pointed','set','sets','setting','break','broke','broken','lead','leads','led',
         'result','results','resulted','stem','stems','stemmed','rely','relies','relied','cope','copes','coped',
         'deal','deals','dealt','adapt','adapts','adapted','turn','turns','turned','end','ends','ended',
         'contribute','contributes','contributed','account','accounts','accounted','draw','draws','drew',
         'depend','depends','depended','focus','focuses','focused','consist','consists','refer','refers','referred',
-        'figure','find','found','give','gave','take','took','pick','put','look','wipe','phase','rule','stand','lay','opt'
+        'figure','find','found','give','gave','take','took','pick','picked','put','look','looked','wipe','phase','rule',
+        'stand','stood','lay','opt','pass','passed','pay','paid','hold','held','fall','fell','ward','wear','wore','hinge'
       ]);
       let pm;
       while ((pm = phrasalRe.exec(raw)) !== null && found.length < 6) {
         const vLower = pm[1].toLowerCase();
-        if (commonPvStems.has(vLower)) {
-          addCandidate(pm[0], '');
+        if (!commonPvStems.has(vLower)) continue;
+        const full3 = pm[0].trim();
+        const full2 = (pm[1] + ' ' + pm[2]).trim();
+        const norm3 = normalizeReadingVerbHeadForLookup(full3.toLowerCase());
+        const norm2 = normalizeReadingVerbHeadForLookup(full2.toLowerCase());
+        if (pm[3] && READING_PHRASAL_DICT[norm3]) {
+          addCandidate(full3, READING_PHRASAL_DICT[norm3].vi, 'phr. v', full3, pm.index, pm.index + full3.length);
+        } else if (READING_PHRASAL_DICT[norm2]) {
+          addCandidate(full2, READING_PHRASAL_DICT[norm2].vi, 'phr. v', full2, pm.index, pm.index + full2.length);
+        } else if (!pm[3]) {
+          addCandidate(full2, '', 'phr. v', full2, pm.index, pm.index + full2.length);
         }
       }
 
-      // 4. Bắt cụm Tính từ/Trạng từ học thuật + Danh từ (VD: densely populated, rapid expansion, crucial factor)
-      const tokens = raw.match(/[A-Za-z]+(?:-[A-Za-z]+)*/g) || [];
+      // 5. Bắt cụm Danh từ học thuật dạng "Head + of + Noun" (VD: sense of belonging, quality of life, lack of evidence)
+      const ofRe = /\b([A-Za-z]{3,})\s+of\s+(?:the\s+)?([A-Za-z]{4,})\b/gi;
+      let om;
+      while ((om = ofRe.exec(raw)) !== null && found.length < 6) {
+        const hLow = om[1].toLowerCase();
+        const nLow = om[2].toLowerCase();
+        if (READING_OF_HEADS.has(hLow) && !READING_STOPWORDS.has(nLow)) {
+          addCandidate(om[0].trim(), '', 'colloc', om[0].trim(), om.index, om.index + om[0].length);
+        }
+      }
+
+      // 6. Bắt cụm Collocation / Danh từ ghép 2 từ (VD: contact details, job descriptions, urban farming, carbon emissions, rapid expansion)
+      const tokenMatches = [];
+      const tokRe = /[A-Za-z]+(?:-[A-Za-z]+)*/g;
+      let tm;
+      while ((tm = tokRe.exec(raw)) !== null) {
+        tokenMatches.push({ word: tm[0], start: tm.index, end: tm.index + tm[0].length });
+      }
       const adjSuffixRe = /(?:al|ic|ive|ous|ful|less|able|ible|ary|ory|ent|ant|ed|ing|ly)$/i;
-      for (let i = 0; i < tokens.length - 1 && found.length < 6; i++) {
-        const w1 = tokens[i];
-        const w2 = tokens[i + 1];
-        const l1 = w1.toLowerCase();
-        const l2 = w2.toLowerCase();
-        if (l1.length >= 5 && l2.length >= 5 && !READING_STOPWORDS.has(l1) && !READING_STOPWORDS.has(l2) && adjSuffixRe.test(l1)) {
-          addCandidate(w1 + ' ' + w2, '');
-          i++;
+      for (let i = 0; i < tokenMatches.length - 1 && found.length < 6; i++) {
+        const t1 = tokenMatches[i];
+        const t2 = tokenMatches[i + 1];
+        // Phải đứng liền nhau (chỉ cách bởi khoảng trắng, không cách bởi dấu phẩy/chấm)
+        const between = raw.slice(t1.end, t2.start);
+        if (!/^\s+$/.test(between)) continue;
+        const l1 = t1.word.toLowerCase();
+        const l2 = t2.word.toLowerCase();
+        const isModCompound = READING_COMPOUND_MODIFIERS.has(l1) && l2.length >= 4 && (!READING_STOPWORDS.has(l2) || l2 === 'details' || l2 === 'cards' || l2 === 'card');
+        const isAdjNoun = l1.length >= 5 && l2.length >= 5 && !READING_STOPWORDS.has(l1) && !READING_STOPWORDS.has(l2) && adjSuffixRe.test(l1);
+        if (isModCompound || isAdjNoun) {
+          if (addCandidate(t1.word + ' ' + t2.word, '', 'colloc', t1.word + ' ' + t2.word, t1.start, t2.end)) {
+            i++;
+          }
         }
       }
 
-      // 5. Bổ sung các từ đơn học thuật nổi bật nhất (ưu tiên từ dài / đuôi học thuật C1-C2) cho đủ 4-6 mục
-      const scoredWords = [];
-      tokens.forEach(function(w) {
-        const lw = w.toLowerCase();
-        if (lw.length < 6 || READING_STOPWORDS.has(lw)) return;
-        let score = lw.length;
-        if (/(?:tion|sion|ment|ity|ance|ence|ology|ism|ist|ize|ise|ate|ify|ious|eous|able|ible)$/i.test(lw)) score += 4;
-        scoredWords.push({ w: w, score: score });
-      });
-      scoredWords.sort(function(a, b) { return b.score - a.score; });
-      for (let i = 0; i < scoredWords.length && found.length < 6; i++) {
-        addCandidate(scoredWords[i].w, '');
+      // 7. Chỉ bổ sung từ đơn thực sự có giá trị (từ dài/học thuật B2-C2) nếu câu vẫn còn ít hơn 4 mục
+      if (found.length < 4) {
+        const scoredWords = [];
+        tokenMatches.forEach(function(t) {
+          const lw = t.word.toLowerCase();
+          if (lw.length < 7 || READING_STOPWORDS.has(lw)) return;
+          if (isRangeCovered(t.start, t.end)) return;
+          let score = lw.length;
+          if (/(?:tion|sion|ment|ity|ance|ence|ology|ism|ist|ize|ise|ate|ify|ious|eous|able|ible)$/i.test(lw)) score += 5;
+          scoredWords.push({ w: t.word, start: t.start, end: t.end, score: score });
+        });
+        scoredWords.sort(function(a, b) { return b.score - a.score; });
+        for (let i = 0; i < scoredWords.length && found.length < 5; i++) {
+          const sw = scoredWords[i];
+          addCandidate(sw.w, '', '', sw.w, sw.start, sw.end);
+        }
       }
 
       return found.slice(0, 6);
@@ -33144,7 +33627,8 @@
         }
       }
 
-      if (forceRefreshTrans || !sent.phrasesLoaded || !Array.isArray(sent.phrases) || sent.phrases.length === 0) {
+      const needsV2PhraseUpgrade = (sent.transSource !== 'ai' && sent.transSource !== 'pasted' && (Number(sent.phrasesVer) || 0) < READING_PHRASE_ENGINE_VER);
+      if (forceRefreshTrans || needsV2PhraseUpgrade || !sent.phrasesLoaded || !Array.isArray(sent.phrases) || sent.phrases.length === 0) {
         const cands = extractCandidatePhrasesFromSentence(sent.en);
         const needVi = cands.filter(function(c) { return !c.vi; });
         if (needVi.length > 0) {
@@ -33157,6 +33641,7 @@
         }
         sent.phrases = cands;
         sent.phrasesLoaded = true;
+        sent.phrasesVer = READING_PHRASE_ENGINE_VER;
         changed = true;
       }
 
@@ -33392,19 +33877,122 @@
     }
 
     function highlightPhrasesInEnglishSentence(enText, phrases) {
-      let htmlOut = escapeHtml(enText);
-      if (!Array.isArray(phrases) || phrases.length === 0) return htmlOut;
-      const sorted = phrases.slice().sort(function(a, b) { return String(b.en || '').length - String(a.en || '').length; });
+      const raw = String(enText || '');
+      if (!raw || !Array.isArray(phrases) || phrases.length === 0) return escapeHtml(raw);
+
+      const sorted = phrases.slice().sort(function(a, b) {
+        const la = String((a && (a.surface || a.en)) || '').length;
+        const lb = String((b && (b.surface || b.en)) || '').length;
+        return lb - la;
+      });
+
+      const ranges = [];
+      const overlaps = function(s, e) {
+        for (let i = 0; i < ranges.length; i++) {
+          if (s < ranges[i].end && e > ranges[i].start) return true;
+        }
+        return false;
+      };
+
       sorted.forEach(function(ph) {
-        const term = String(ph.en || '').trim();
-        if (term.length < 3) return;
-        const escaped = escapeHtml(term).replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+        const surface = String((ph && (ph.surface || ph.en)) || '').trim();
+        if (surface.length < 3 || surface.indexOf('...') !== -1) return;
+        const escapedPat = surface.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
         try {
-          const re = new RegExp('(?![^<]*>)\\b(' + escaped + ')\\b', 'i');
-          htmlOut = htmlOut.replace(re, '<span class="rd-hl-phrase">$1</span>');
+          const re = new RegExp('\\b' + escapedPat + '\\b', 'i');
+          const m = raw.match(re);
+          if (m && typeof m.index === 'number') {
+            const st = m.index;
+            const en = st + m[0].length;
+            if (!overlaps(st, en)) {
+              ranges.push({ start: st, end: en, term: m[0] });
+            }
+          }
         } catch (e) {}
       });
-      return htmlOut;
+
+      if (ranges.length === 0) return escapeHtml(raw);
+      ranges.sort(function(a, b) { return a.start - b.start; });
+
+      let out = '';
+      let cursor = 0;
+      ranges.forEach(function(r) {
+        if (r.start > cursor) out += escapeHtml(raw.slice(cursor, r.start));
+        out +=
+          '<span class="rd-hl-phrase" data-rd-hl-term="' + escapeHtml(r.term) + '" title="Bấm để tra nghĩa cụm này theo ngữ cảnh" onclick="onClickReadingHighlightedPhrase(event, this)">' +
+            escapeHtml(raw.slice(r.start, r.end)) +
+          '</span>';
+        cursor = r.end;
+      });
+      if (cursor < raw.length) out += escapeHtml(raw.slice(cursor));
+      return out;
+    }
+
+    function onClickReadingHighlightedPhrase(e, spanEl) {
+      // Nếu người dùng đang kéo chuột bôi đen vùng chữ thì không cướp sự kiện (để hiện nút 🔍 Tra)
+      const sel = window.getSelection ? window.getSelection() : null;
+      if (sel && !sel.isCollapsed && String(sel.toString() || '').trim().length >= 2) return;
+      if (e && e.stopPropagation) e.stopPropagation();
+      const term = String((spanEl && spanEl.getAttribute('data-rd-hl-term')) || (spanEl && spanEl.textContent) || '').trim();
+      if (!term) return;
+      const art = getActiveReadingArticle();
+      if (!art || !art.paragraphs[art.curParaIdx]) return;
+      const para = art.paragraphs[art.curParaIdx];
+      const sent = para.sentences[art.curSentIdx];
+      if (!sent) return;
+      const rect = spanEl.getBoundingClientRect();
+      readingPendingSel = {
+        term: term,
+        rect: { left: rect.left, right: rect.right, top: rect.top, bottom: rect.bottom, width: rect.width, height: rect.height },
+        ctx: {
+          articleId: art.id,
+          articleTitle: art.title || '',
+          pIdx: art.curParaIdx,
+          sIdx: art.curSentIdx,
+          sentenceEn: sent.en,
+          paragraphEn: para.sentences.map(function(s) { return s.en; }).join(' ')
+        }
+      };
+      openReadingSelectionLookup(false);
+    }
+
+    async function rescanCurrentReadingSentencePhrases() {
+      const art = getActiveReadingArticle();
+      if (!art || !art.paragraphs[art.curParaIdx]) return;
+      const pIdx = art.curParaIdx;
+      const sIdx = art.curSentIdx;
+      const sent = art.paragraphs[pIdx].sentences[sIdx];
+      if (!sent) return;
+
+      const btn = document.getElementById('btnRdRescanPhrases');
+      if (btn) { btn.disabled = true; btn.textContent = '⏳ Đang quét...'; }
+
+      try {
+        const cfg = getEffectiveReadingAiConfig();
+        if (cfg) {
+          await analyzeCurrentReadingSentenceWithAi();
+          return;
+        }
+        const cands = extractCandidatePhrasesFromSentence(sent.en);
+        const needVi = cands.filter(function(c) { return !c.vi; });
+        if (needVi.length > 0) {
+          try {
+            const vis = await translateBatchToVietnamese(needVi.map(function(x) { return x.en; }));
+            needVi.forEach(function(item, idx) {
+              if (vis[idx]) item.vi = String(vis[idx]).trim();
+            });
+          } catch (e) {}
+        }
+        sent.phrases = cands;
+        sent.phrasesLoaded = true;
+        sent.phrasesVer = READING_PHRASE_ENGINE_VER;
+        art.updatedAt = Date.now();
+        saveReadingArticles();
+        renderReadingPracticeStage(art);
+        showNotice('🔍 Đã quét lại ' + cands.length + ' cụm từ / từ vựng hay cho câu này!', 'success');
+      } finally {
+        if (btn) { btn.disabled = false; btn.textContent = '🔍 Quét cụm hay'; }
+      }
     }
 
     function renderReadingPracticeStage(art) {
@@ -33445,6 +34033,13 @@
       const submitBtn = document.getElementById('btnRdSubmitSent');
 
       if (sent.checked) {
+        if (sent.transSource !== 'ai' && sent.transSource !== 'pasted' && (Number(sent.phrasesVer) || 0) < READING_PHRASE_ENGINE_VER) {
+          ensureReadingSentenceDataLoaded(art, pIdx, sIdx, false).then(function() {
+            if (activeReadingId === art.id && art.curParaIdx === pIdx && art.curSentIdx === sIdx && readingViewMode === 'practice') {
+              renderReadingPracticeStage(art);
+            }
+          });
+        }
         if (revealBox) revealBox.classList.add('show');
         if (submitBtn) submitBtn.innerHTML = '✓ Cập nhật bài dịch';
         if (nextActionBtn) {
@@ -33558,12 +34153,19 @@
     document.addEventListener('keydown', function(e) {
       const rdPanel = document.getElementById('panelReading');
       if (!rdPanel || !rdPanel.classList.contains('active')) return;
+      const lp = document.getElementById('rdLookupPopover');
+      if (e.key === 'Escape' && lp && lp.classList.contains('open')) {
+        e.preventDefault();
+        closeReadingLookupUI();
+        return;
+      }
       const bs = document.getElementById('bottomSheet');
       const bm = document.getElementById('breakModalBackdrop');
       const rg = document.getElementById('recallGateBackdrop');
       if ((bs && bs.classList.contains('open')) ||
           (bm && bm.classList.contains('open')) ||
-          (rg && rg.classList.contains('open'))) {
+          (rg && rg.classList.contains('open')) ||
+          (lp && lp.classList.contains('open'))) {
         return;
       }
 
@@ -33833,7 +34435,8 @@
         const sysPrompt =
           'Bạn là chuyên gia biên dịch IELTS Reading Band 9.0. Hãy dịch câu mục tiêu sang tiếng Việt dựa trên ngữ cảnh cả đoạn văn, tuân thủ TUYỆT ĐỐI 3 tiêu chí:\n' +
           criteria + '\n' +
-          'CHỈ trả về JSON hợp lệ: {"vi": "...", "phrases": [{"en": "...", "pos": "n/v/adj/adv/phr/colloc", "vi": "nghĩa chuẩn theo đúng ngữ cảnh bài"}]}';
+          'KHI TRÍCH "phrases" (2–6 mục): ưu tiên bắt TRỌN CỤM TỪ HAY đi liền nhau (thành ngữ như "in one form or another", cụm cố định như "for a long time", phrasal verbs như "have been around", "hand out", collocations như "contact details", "job descriptions", cấu trúc "not only ... but also"), sau đó mới lấy từ đơn B2–C2 đắt giá. KHÔNG trích từ cơ bản như "another", "children", "people". Trường "en" nên khớp với cụm xuất hiện trong câu để highlight chính xác.\n' +
+          'CHỈ trả về JSON hợp lệ: {"vi": "...", "phrases": [{"en": "...", "pos": "idiom/phr. v/colloc/phr/struct/n/v/adj/adv", "vi": "nghĩa chuẩn theo đúng ngữ cảnh bài"}]}';
 
         const usrPrompt =
           (art.title ? ('Bài Reading: ' + art.title + '\n') : '') +
@@ -33871,7 +34474,7 @@
       }
     }
 
-    function saveReadingPhraseToVocab(enPhrase, viMeaning) {
+    function saveReadingPhraseToVocab(enPhrase, viMeaning, optIpa, optExample) {
       const deck = (typeof getActiveVocabDeck === 'function') ? getActiveVocabDeck() : null;
       if (!deck) {
         showNotice('Chưa tìm thấy bộ từ vựng để lưu.', 'warning');
@@ -33884,19 +34487,20 @@
         showNotice('Cụm "' + cleanEn + '" đã có trong bộ từ "' + deck.name + '" rồi!', 'warning');
         return;
       }
+      const cleanIpa = String(optIpa || '').trim();
       const card = {
         id: 'vc_' + Date.now() + '_' + Math.floor(Math.random() * 10000),
         term: cleanEn,
-        ipa: '',
+        ipa: cleanIpa,
         meaning: String(viMeaning || '').trim() || '(Từ hay bài Reading)',
-        example: '',
+        example: String(optExample || '').trim(),
         mastered: false,
         createdAt: Date.now()
       };
       deck.cards.unshift(card);
       if (typeof saveVocabData === 'function') saveVocabData();
       if (typeof renderVocabDeckBar === 'function') renderVocabDeckBar();
-      if (typeof lookupAccurateIpa === 'function') {
+      if (!cleanIpa && typeof lookupAccurateIpa === 'function') {
         lookupAccurateIpa(cleanEn, 'en-GB').then(function(info) {
           if (info && info.ipa) {
             card.ipa = info.ipa;
@@ -34094,6 +34698,795 @@
       });
       if (anyMissing) pretranslateAllReadingSentences(false);
     }
+
+
+    // =========================================================================
+    // TRA TỪ VỰNG TẠI CHỖ KHI BÔI ĐEN TRONG BÀI READING (AI THEO NGỮ CẢNH + TỪ ĐIỂN CHUẨN)
+    // =========================================================================
+    const READING_PHRASAL_DICT = {
+      'hand out': { pos: 'phr. v', ipa: '/hænd aʊt/', vi: 'phát ra, trao tay, phân phát (tài liệu, danh thiếp, quà...)', note: 'Cụm động từ chỉ hành động đưa hoặc phát vật gì đó cho từng người trong một nhóm.' },
+      'hand in': { pos: 'phr. v', ipa: '/hænd ɪn/', vi: 'nộp (bài tập, đơn từ, tài liệu)', note: 'Đưa tài liệu/bài làm cho người có thẩm quyền kiểm tra hoặc xử lý.' },
+      'hand over': { pos: 'phr. v', ipa: '/hænd ˈəʊ.vər/', vi: 'bàn giao, trao lại (quyền lực, tài sản, trách nhiệm)', note: 'Chuyển giao thứ gì đó hoặc quyền kiểm soát cho người khác.' },
+      'hand down': { pos: 'phr. v', ipa: '/hænd daʊn/', vi: 'truyền lại (qua nhiều thế hệ) / tuyên án', note: 'Thường dùng cho kiến thức, truyền thống hoặc tài sản truyền từ thế hệ trước sang thế hệ sau.' },
+      'give out': { pos: 'phr. v', ipa: '/ɡɪv aʊt/', vi: 'phân phát / tỏa ra (nhiệt, ánh sáng) / cạn kiệt, ngừng hoạt động', note: 'Nghĩa phụ thuộc ngữ cảnh: phân phát cho mọi người, phát ra năng lượng, hoặc máy móc/sức lực bị kiệt.' },
+      'give in': { pos: 'phr. v', ipa: '/ɡɪv ɪn/', vi: 'nhượng bộ, đầu hàng / nộp bài', note: 'Chấp nhận thua cuộc hoặc đồng ý làm điều gì sau khi phản đối.' },
+      'give up': { pos: 'phr. v', ipa: '/ɡɪv ʌp/', vi: 'từ bỏ, bỏ cuộc', note: 'Ngừng cố gắng hoặc ngừng một thói quen.' },
+      'carry out': { pos: 'phr. v', ipa: '/ˈkær.i aʊt/', vi: 'tiến hành, thực hiện (nghiên cứu, thí nghiệm, kế hoạch)', note: 'Cụm động từ rất phổ biến trong IELTS Reading học thuật.' },
+      'carry on': { pos: 'phr. v', ipa: '/ˈkær.i ɒn/', vi: 'tiếp tục (làm việc gì)', note: 'Duy trì tiếp diễn một hoạt động.' },
+      'turn out': { pos: 'phr. v', ipa: '/tɜːn aʊt/', vi: 'hóa ra, rốt cuộc lại là / sản xuất ra', note: 'Diễn tả kết quả bất ngờ khác với dự đoán ban đầu.' },
+      'turn down': { pos: 'phr. v', ipa: '/tɜːn daʊn/', vi: 'từ chối (lời đề nghị) / vặn nhỏ (âm lượng, nhiệt độ)', note: 'Trong văn học thuật thường mang nghĩa từ chối một đề xuất hoặc đơn xin.' },
+      'turn into': { pos: 'phr. v', ipa: '/tɜːn ˈɪn.tuː/', vi: 'biến thành, chuyển hóa thành', note: 'Thay đổi bản chất hoặc hình dạng sang trạng thái khác.' },
+      'point out': { pos: 'phr. v', ipa: '/pɔɪnt aʊt/', vi: 'chỉ ra, nêu rõ (một sự thật, lỗi sai, luận điểm)', note: 'Thường đi với các học giả/chuyên gia trong bài IELTS Reading.' },
+      'figure out': { pos: 'phr. v', ipa: '/ˈfɪɡ.ər aʊt/', vi: 'tìm ra lời giải, hiểu ra (sau khi suy nghĩ)', note: 'Giải quyết hoặc nắm bắt được nguyên nhân/cách thức của một vấn đề.' },
+      'work out': { pos: 'phr. v', ipa: '/wɜːk aʊt/', vi: 'tính toán ra, tìm ra cách giải quyết / diễn ra tốt đẹp / tập thể dục', note: 'Trong ngữ cảnh học thuật thường có nghĩa tính ra số liệu hoặc tìm ra giải pháp.' },
+      'find out': { pos: 'phr. v', ipa: '/faɪnd aʊt/', vi: 'phát hiện ra, tìm hiểu được (thông tin, sự thật)', note: 'Biết được một sự thật sau khi điều tra hoặc nghiên cứu.' },
+      'bring about': { pos: 'phr. v', ipa: '/brɪŋ əˈbaʊt/', vi: 'mang lại, gây ra (sự thay đổi lớn)', note: 'Thường chỉ nguyên nhân tạo ra một biến chuyển xã hội, kinh tế hoặc khoa học.' },
+      'bring up': { pos: 'phr. v', ipa: '/brɪŋ ʌp/', vi: 'nuôi dưỡng (trẻ em) / đề cập đến (một chủ đề)', note: 'Xem ngữ cảnh: nuôi dạy con cái hoặc nêu ra một vấn đề để thảo luận.' },
+      'set up': { pos: 'phr. v', ipa: '/set ʌp/', vi: 'thành lập, thiết lập, dựng lên (tổ chức, hệ thống, thí nghiệm)', note: 'Bắt đầu xây dựng hoặc tổ chức một hệ thống/cơ sở mới.' },
+      'set out': { pos: 'phr. v', ipa: '/set aʊt/', vi: 'bắt đầu thực hiện (với mục tiêu rõ ràng) / khởi hành / trình bày rõ', note: 'Trong IELTS Reading hay gặp "set out to do sth" = bắt tay thực hiện mục tiêu gì.' },
+      'take up': { pos: 'phr. v', ipa: '/teɪk ʌp/', vi: 'bắt đầu theo đuổi (sở thích, công việc) / chiếm (thời gian, không gian)', note: 'Dùng cho việc bắt đầu một hoạt động mới hoặc chiếm diện tích/thời lượng.' },
+      'take over': { pos: 'phr. v', ipa: '/teɪk ˈəʊ.vər/', vi: 'tiếp quản, nắm quyền kiểm soát, thay thế', note: 'Tiếp nhận quyền quản lý hoặc lấn át, thay thế cái cũ.' },
+      'take on': { pos: 'phr. v', ipa: '/teɪk ɒn/', vi: 'đảm nhận (trách nhiệm) / tuyển dụng / mang (một đặc điểm mới)', note: 'Trong văn bản học thuật hay gặp "take on a new role/meaning".' },
+      'make up': { pos: 'phr. v', ipa: '/meɪk ʌp/', vi: 'chiếm (tỷ lệ), cấu thành / bịa đặt (câu chuyện) / bù đắp', note: 'Trong IELTS Reading thường mang nghĩa "cấu thành / chiếm bao nhiêu phần trăm".' },
+      'make up for': { pos: 'phr. v', ipa: '/meɪk ʌp fɔːr/', vi: 'bù đắp cho (sự thiếu hụt, thiệt hại)', note: 'Đền bù hoặc cân bằng lại một khuyết điểm hay tổn thất.' },
+      'come across': { pos: 'phr. v', ipa: '/kʌm əˈkrɒs/', vi: 'tình cờ bắt gặp, phát hiện ngẫu nhiên / tạo ấn tượng như thế nào', note: 'Gặp hoặc tìm thấy thứ gì đó không có chủ đích trước.' },
+      'come up with': { pos: 'phr. v', ipa: '/kʌm ʌp wɪð/', vi: 'nghĩ ra, đề xuất (ý tưởng, giải pháp, kế hoạch)', note: 'Sáng tạo hoặc đưa ra một phương án mới.' },
+      'put off': { pos: 'phr. v', ipa: '/pʊt ɒf/', vi: 'trì hoãn / làm nản lòng, khiến ai mất hứng', note: 'Dời việc gì sang lúc khác hoặc làm ai đó không còn muốn làm gì.' },
+      'put forward': { pos: 'phr. v', ipa: '/pʊt ˈfɔː.wəd/', vi: 'đề xuất, đưa ra (giả thuyết, ý kiến, kế hoạch)', note: 'Rất hay gặp trong IELTS Reading khi tác giả giới thiệu học thuyết của nhà nghiên cứu.' },
+      'look into': { pos: 'phr. v', ipa: '/lʊk ˈɪn.tuː/', vi: 'điều tra, xem xét, nghiên cứu kỹ', note: 'Tìm hiểu sâu hơn về một hiện tượng hoặc vấn đề.' },
+      'break down': { pos: 'phr. v', ipa: '/breɪk daʊn/', vi: 'phân hủy, phân tích chia nhỏ / hư hỏng / đổ vỡ (quan hệ, đàm phán)', note: 'Trong bài khoa học thường nghĩa là phân hủy (hóa học/sinh học) hoặc tách nhỏ dữ liệu.' },
+      'cut down on': { pos: 'phr. v', ipa: '/kʌt daʊn ɒn/', vi: 'cắt giảm (lượng tiêu thụ, khí thải, chi phí)', note: 'Giảm bớt quy mô hoặc tần suất của một thứ gì đó.' },
+      'cut back on': { pos: 'phr. v', ipa: '/kʌt bæk ɒn/', vi: 'cắt giảm (chi tiêu, nguồn lực, tiêu thụ)', note: 'Thu hẹp mức chi hoặc mức sử dụng để tiết kiệm.' },
+      'keep up with': { pos: 'phr. v', ipa: '/kiːp ʌp wɪð/', vi: 'bắt kịp, theo kịp (tốc độ, xu hướng, tiến độ)', note: 'Duy trì cùng nhịp độ với sự thay đổi hoặc với người khác.' },
+      'run out of': { pos: 'phr. v', ipa: '/rʌn aʊt əv/', vi: 'cạn kiệt, hết sạch (tài nguyên, thời gian)', note: 'Dùng hết hoàn toàn nguồn dự trữ.' },
+      'end up': { pos: 'phr. v', ipa: '/end ʌp/', vi: 'rốt cuộc, kết cục là (rơi vào tình huống nào đó)', note: 'Chỉ kết quả cuối cùng thường ngoài dự tính.' },
+      'rule out': { pos: 'phr. v', ipa: '/ruːl aʊt/', vi: 'loại trừ (khả năng, giả thuyết)', note: 'Khẳng định một khả năng là không thể xảy ra.' },
+      'phase out': { pos: 'phr. v', ipa: '/feɪz aʊt/', vi: 'loại bỏ dần dần (theo từng giai đoạn)', note: 'Thường dùng cho chính sách ngừng sử dụng công nghệ cũ hoặc nhiên liệu hóa thạch.' },
+      'wipe out': { pos: 'phr. v', ipa: '/waɪp aʊt/', vi: 'xóa sổ, tiêu diệt hoàn toàn', note: 'Phá hủy triệt để một loài, quần thể hoặc nền văn minh.' },
+      'stand out': { pos: 'phr. v', ipa: '/stænd aʊt/', vi: 'nổi bật, dễ nhận thấy hơn hẳn', note: 'Khác biệt rõ rệt và vượt trội so với phần còn lại.' },
+      'stem from': { pos: 'phr. v', ipa: '/stem frɒm/', vi: 'bắt nguồn từ, xuất phát từ', note: 'Chỉ nguồn gốc hoặc nguyên nhân sâu xa của một hiện tượng.' },
+      'account for': { pos: 'phr. v', ipa: '/əˈkaʊnt fɔːr/', vi: 'chiếm (tỷ lệ bao nhiêu) / lý giải cho (nguyên nhân)', note: 'Hai nghĩa học thuật cốt lõi trong IELTS: tỷ trọng số liệu hoặc giải thích nguyên nhân.' },
+      'result in': { pos: 'phr. v', ipa: '/rɪˈzʌlt ɪn/', vi: 'dẫn đến, gây ra (kết quả)', note: 'Theo sau bởi hệ quả.' },
+      'result from': { pos: 'phr. v', ipa: '/rɪˈzʌlt frɒm/', vi: 'bắt nguồn từ, là kết quả của', note: 'Theo sau bởi nguyên nhân.' },
+      'rely on': { pos: 'phr. v', ipa: '/rɪˈlaɪ ɒn/', vi: 'phụ thuộc vào, dựa vào, tin cậy vào', note: 'Cần có ai/cái gì để tồn tại hoặc hoạt động.' },
+      'cope with': { pos: 'phr. v', ipa: '/kəʊp wɪð/', vi: 'đối phó với, xoay xở vượt qua (khó khăn)', note: 'Xử lý thành công một tình huống khó khăn hoặc áp lực.' },
+      'deal with': { pos: 'phr. v', ipa: '/diːl wɪð/', vi: 'giải quyết, xử lý / đề cập đến (chủ đề)', note: 'Xử lý vấn đề hoặc (sách/bài viết) bàn về một chủ đề.' },
+      'draw on': { pos: 'phr. v', ipa: '/drɔː ɒn/', vi: 'dựa vào, khai thác, vận dụng (kinh nghiệm, nguồn dữ liệu)', note: 'Sử dụng vốn kiến thức hoặc nguồn lực sẵn có.' },
+      'pass down': { pos: 'phr. v', ipa: '/pɑːs daʊn/', vi: 'truyền lại (cho thế hệ sau)', note: 'Dùng cho di sản văn hóa, kiến thức hoặc vật gia truyền.' },
+      'single out': { pos: 'phr. v', ipa: '/ˈsɪŋ.ɡəl aʊt/', vi: 'chọn riêng ra, chỉ đích danh (để khen hoặc phê bình)', note: 'Tách riêng một đối tượng nổi bật khỏi một nhóm.' },
+      'spell out': { pos: 'phr. v', ipa: '/spel aʊt/', vi: 'nêu rõ ràng, giải thích chi tiết từng điểm', note: 'Trình bày tường minh để không gây hiểu lầm.' },
+      'pay off': { pos: 'phr. v', ipa: '/peɪ ɒf/', vi: 'đem lại kết quả xứng đáng / trả hết nợ', note: 'Nỗ lực hoặc khoản đầu tư cuối cùng đã gặt hái thành công.' },
+      'opt for': { pos: 'phr. v', ipa: '/ɒpt fɔːr/', vi: 'lựa chọn (một phương án thay vì phương án khác)', note: 'Từ vựng trang trọng tương đương "choose".' },
+      'hold back': { pos: 'phr. v', ipa: '/həʊld bæk/', vi: 'kìm hãm, cản trở / giữ lại, giấu kín', note: 'Ngăn cản sự phát triển hoặc do dự không tiến lên.' },
+      'get rid of': { pos: 'phr. v', ipa: '/ɡet rɪd əv/', vi: 'loại bỏ, tống khứ', note: 'Làm cho thứ gì đó không mong muốn biến mất.' },
+      'pick up': { pos: 'phr. v', ipa: '/pɪk ʌp/', vi: 'học lỏm, tiếp thu nhanh / nhặt lên / khởi sắc trở lại (kinh tế)', note: 'Đa nghĩa: cần xem ngữ cảnh câu (học kỹ năng, đón người, hay tăng tốc trở lại).' },
+      'fall behind': { pos: 'phr. v', ipa: '/fɔːl bɪˈhaɪnd/', vi: 'tụt lại phía sau, chậm tiến độ', note: 'Không theo kịp tốc độ phát triển hoặc lịch trình.' },
+      'fall short of': { pos: 'phr. v', ipa: '/fɔːl ʃɔːt əv/', vi: 'không đạt được (kỳ vọng, mục tiêu, tiêu chuẩn)', note: 'Thấp hơn mức yêu cầu hoặc mong đợi.' },
+      'ward off': { pos: 'phr. v', ipa: '/wɔːd ɒf/', vi: 'xua đuổi, ngăn chặn, phòng tránh (nguy hiểm, bệnh tật)', note: 'Ngăn không cho điều xấu tiếp cận hoặc xảy ra.' },
+      'wear off': { pos: 'phr. v', ipa: '/weər ɒf/', vi: 'dần mất tác dụng, phai nhạt dần', note: 'Thường dùng cho cảm giác, thuốc hoặc sự hào hứng ban đầu giảm dần.' },
+      'hinge on': { pos: 'phr. v', ipa: '/hɪndʒ ɒn/', vi: 'phụ thuộc hoàn toàn vào', note: 'Kết quả của một sự việc phụ thuộc cốt lõi vào yếu tố nào đó.' }
+    };
+
+    const readingLookupCache = {};
+    let readingPendingSel = null;
+    let readingActiveLookup = null;
+    let readingLookupSeq = 0;
+
+    function normalizeReadingVerbHeadForLookup(phraseLower) {
+      const clean = String(phraseLower || '').trim().replace(/\s+/g, ' ');
+      if (READING_PHRASAL_DICT[clean]) return clean;
+      const parts = clean.split(' ');
+      if (parts.length < 2) return clean;
+      const v = parts[0];
+      const rest = parts.slice(1).join(' ');
+      const irregularMap = {
+        'handed': 'hand', 'hands': 'hand', 'handing': 'hand',
+        'gave': 'give', 'given': 'give', 'gives': 'give', 'giving': 'give',
+        'carried': 'carry', 'carries': 'carry', 'carrying': 'carry',
+        'turned': 'turn', 'turns': 'turn', 'turning': 'turn',
+        'pointed': 'point', 'points': 'point', 'pointing': 'point',
+        'figured': 'figure', 'figures': 'figure', 'figuring': 'figure',
+        'worked': 'work', 'works': 'work', 'working': 'work',
+        'found': 'find', 'finds': 'find', 'finding': 'find',
+        'brought': 'bring', 'brings': 'bring', 'bringing': 'bring',
+        'sets': 'set', 'setting': 'set',
+        'took': 'take', 'taken': 'take', 'takes': 'take', 'taking': 'take',
+        'made': 'make', 'makes': 'make', 'making': 'make',
+        'came': 'come', 'comes': 'come', 'coming': 'come',
+        'puts': 'put', 'putting': 'put',
+        'looked': 'look', 'looks': 'look', 'looking': 'look',
+        'broke': 'break', 'broken': 'break', 'breaks': 'break', 'breaking': 'break',
+        'cuts': 'cut', 'cutting': 'cut',
+        'kept': 'keep', 'keeps': 'keep', 'keeping': 'keep',
+        'ran': 'run', 'runs': 'run', 'running': 'run',
+        'ended': 'end', 'ends': 'end', 'ending': 'end',
+        'ruled': 'rule', 'rules': 'rule', 'ruling': 'rule',
+        'phased': 'phase', 'phases': 'phase', 'phasing': 'phase',
+        'wiped': 'wipe', 'wipes': 'wipe', 'wiping': 'wipe',
+        'stood': 'stand', 'stands': 'stand', 'standing': 'stand',
+        'stemmed': 'stem', 'stems': 'stem', 'stemming': 'stem',
+        'accounted': 'account', 'accounts': 'account', 'accounting': 'account',
+        'resulted': 'result', 'results': 'result', 'resulting': 'result',
+        'relied': 'rely', 'relies': 'rely', 'relying': 'rely',
+        'coped': 'cope', 'copes': 'cope', 'coping': 'cope',
+        'dealt': 'deal', 'deals': 'deal', 'dealing': 'deal',
+        'drew': 'draw', 'drawn': 'draw', 'draws': 'draw', 'drawing': 'draw',
+        'passed': 'pass', 'passes': 'pass', 'passing': 'pass',
+        'singled': 'single', 'singles': 'single', 'singling': 'single',
+        'spelled': 'spell', 'spelt': 'spell', 'spells': 'spell', 'spelling': 'spell',
+        'paid': 'pay', 'pays': 'pay', 'paying': 'pay',
+        'opted': 'opt', 'opts': 'opt', 'opting': 'opt',
+        'held': 'hold', 'holds': 'hold', 'holding': 'hold',
+        'got': 'get', 'gotten': 'get', 'gets': 'get', 'getting': 'get',
+        'picked': 'pick', 'picks': 'pick', 'picking': 'pick',
+        'fell': 'fall', 'fallen': 'fall', 'falls': 'fall', 'falling': 'fall',
+        'warded': 'ward', 'wards': 'ward', 'warding': 'ward',
+        'wore': 'wear', 'worn': 'wear', 'wears': 'wear', 'wearing': 'wear',
+        'hinged': 'hinge', 'hinges': 'hinge', 'hinging': 'hinge'
+      };
+      if (irregularMap[v]) {
+        const cand = irregularMap[v] + ' ' + rest;
+        if (READING_PHRASAL_DICT[cand]) return cand;
+      }
+      return clean;
+    }
+
+    function hideReadingSelectionButton() {
+      const btn = document.getElementById('rdSelLookupBtn');
+      if (btn) btn.classList.remove('show');
+    }
+
+    function closeReadingLookupUI() {
+      hideReadingSelectionButton();
+      const pop = document.getElementById('rdLookupPopover');
+      if (pop) pop.classList.remove('open');
+      readingActiveLookup = null;
+    }
+
+    function findReadingEnglishContainer(node) {
+      let el = (node && node.nodeType === 3) ? node.parentElement : node;
+      while (el && el !== document.body) {
+        if (el.id === 'rdCurrentEnSentence') return { type: 'practice', el: el };
+        if (el.classList && el.classList.contains('en-box')) {
+          const inner = document.getElementById('rdCurrentEnSentence');
+          if (inner) return { type: 'practice', el: inner };
+        }
+        if (el.classList && el.classList.contains('rd-bilingual-pane') && !el.classList.contains('vi-pane')) {
+          return { type: 'bilingual', el: el };
+        }
+        el = el.parentElement;
+      }
+      return null;
+    }
+
+    function extractReadingSelectionContext(range, containerInfo) {
+      const art = getActiveReadingArticle();
+      if (!art || !art.paragraphs || art.paragraphs.length === 0) return null;
+
+      let pIdx = art.curParaIdx;
+      let sIdx = art.curSentIdx;
+
+      if (containerInfo.type === 'bilingual') {
+        let el = (range.commonAncestorContainer.nodeType === 3)
+          ? range.commonAncestorContainer.parentElement
+          : range.commonAncestorContainer;
+        while (el && el !== containerInfo.el) {
+          if (el.getAttribute && el.getAttribute('data-rd-pair')) {
+            const pairStr = el.getAttribute('data-rd-pair');
+            const m = pairStr.match(/p(\d+)_s(\d+)/);
+            if (m) {
+              pIdx = parseInt(m[1], 10);
+              sIdx = parseInt(m[2], 10);
+            }
+            break;
+          }
+          el = el.parentElement;
+        }
+      }
+
+      const para = art.paragraphs[pIdx];
+      const sent = para && para.sentences[sIdx];
+      const sentenceEn = sent ? sent.en : (containerInfo.el.textContent || '').trim();
+      const paragraphEn = para
+        ? para.sentences.map(function(s) { return s.en; }).join(' ')
+        : sentenceEn;
+
+      return {
+        articleId: art.id,
+        articleTitle: art.title || '',
+        pIdx: pIdx,
+        sIdx: sIdx,
+        sentenceEn: sentenceEn,
+        paragraphEn: paragraphEn
+      };
+    }
+
+    function checkAndShowReadingSelectionBtn() {
+      const rdPanel = document.getElementById('panelReading');
+      if (!rdPanel || !rdPanel.classList.contains('active')) {
+        hideReadingSelectionButton();
+        return;
+      }
+      const sel = window.getSelection ? window.getSelection() : null;
+      if (!sel || sel.isCollapsed || sel.rangeCount === 0) {
+        hideReadingSelectionButton();
+        return;
+      }
+
+      const rawText = String(sel.toString() || '').replace(/\s+/g, ' ').trim();
+      const cleanTerm = rawText.replace(/^[^A-Za-z0-9]+|[^A-Za-z0-9]+$/g, '').trim();
+      if (!cleanTerm || cleanTerm.length < 2 || cleanTerm.length > 90 || !/[A-Za-z]/.test(cleanTerm)) {
+        hideReadingSelectionButton();
+        return;
+      }
+
+      const range = sel.getRangeAt(0);
+      const c1 = findReadingEnglishContainer(range.startContainer);
+      const c2 = findReadingEnglishContainer(range.endContainer);
+      if (!c1 || !c2 || c1.el !== c2.el) {
+        hideReadingSelectionButton();
+        return;
+      }
+
+      const rect = range.getBoundingClientRect();
+      if (!rect || (rect.width === 0 && rect.height === 0)) {
+        hideReadingSelectionButton();
+        return;
+      }
+
+      const ctx = extractReadingSelectionContext(range, c1);
+      if (!ctx) {
+        hideReadingSelectionButton();
+        return;
+      }
+
+      readingPendingSel = {
+        term: cleanTerm,
+        rect: { left: rect.left, right: rect.right, top: rect.top, bottom: rect.bottom, width: rect.width, height: rect.height },
+        ctx: ctx
+      };
+
+      const btn = document.getElementById('rdSelLookupBtn');
+      if (!btn) return;
+      const cx = Math.min(window.innerWidth - 52, Math.max(52, rect.left + rect.width / 2));
+      const topY = Math.max(46, rect.top - 8);
+      btn.style.left = cx + 'px';
+      btn.style.top = topY + 'px';
+      btn.classList.add('show');
+    }
+
+    function positionReadingLookupPopover(anchorRect) {
+      const pop = document.getElementById('rdLookupPopover');
+      if (!pop || !anchorRect) return;
+      const vw = window.innerWidth;
+      const vh = window.innerHeight;
+      const popW = Math.min(390, vw - 20);
+      let left = anchorRect.left + anchorRect.width / 2 - popW / 2;
+      left = Math.max(10, Math.min(vw - popW - 10, left));
+
+      pop.style.left = left + 'px';
+      // Ưu tiên mở ngay dưới vùng bôi đen; nếu sát mép dưới thì lật lên trên
+      const estH = pop.offsetHeight || 270;
+      let top = anchorRect.bottom + 10;
+      if (top + estH > vh - 12 && anchorRect.top - estH - 10 > 12) {
+        top = anchorRect.top - estH - 10;
+      } else if (top + estH > vh - 12) {
+        top = Math.max(12, vh - estH - 12);
+      }
+      pop.style.top = top + 'px';
+    }
+
+    function renderReadingLookupPopoverContent(state) {
+      const pop = document.getElementById('rdLookupPopover');
+      if (!pop) return;
+
+      if (state.loading) {
+        pop.innerHTML =
+          '<div class="rd-lk-head">' +
+            '<div class="rd-lk-term-wrap">' +
+              '<div class="rd-lk-term">' + escapeHtml(state.term) + '</div>' +
+            '</div>' +
+            '<div class="rd-lk-head-acts">' +
+              '<button type="button" class="rd-lk-close" onclick="closeReadingLookupUI()">✕</button>' +
+            '</div>' +
+          '</div>' +
+          '<div class="rd-lk-loading">⏳ ' + escapeHtml(state.loadingMsg || 'Đang tra nghĩa chính xác theo ngữ cảnh câu...') + '</div>';
+        return;
+      }
+
+      const d = state.data || {};
+      const displayTerm = d.headword || state.term;
+      const isAi = d.sourceType === 'ai';
+      const badgeCls = isAi ? 'rd-source-badge ai-src' : 'rd-source-badge auto-src';
+      const badgeTxt = isAi ? ('✨ ' + (d.sourceLabel || 'AI') + ' • Chuẩn ngữ cảnh') : ('📖 ' + (d.sourceLabel || 'Từ điển & Ngữ cảnh'));
+
+      let synsHtml = '';
+      if (Array.isArray(d.synonyms) && d.synonyms.length > 0) {
+        synsHtml =
+          '<div class="rd-lk-syn-row">' +
+            '<span style="font-size:11px;font-weight:800;color:#7b5365;">🔁 Paraphrase:</span>' +
+            d.synonyms.slice(0, 4).map(function(sy) {
+              return '<span class="rd-lk-syn-chip">' + escapeHtml(sy) + '</span>';
+            }).join('') +
+          '</div>';
+      }
+
+      const aiTipHtml = !isAi
+        ? '<div class="rd-lk-ai-tip">' +
+            '<span>💡 Gắn <b>Gemini Key miễn phí</b> để AI tra siêu chuẩn theo ngữ cảnh câu!</span>' +
+            '<div style="display:flex;gap:6px;align-items:center;flex-shrink:0;">' +
+              '<button type="button" class="btn-link-tag" style="white-space:nowrap;font-size:11px;" onclick="copyCurrentReadingLookupPrompt()">📋 Hỏi AI</button>' +
+              '<button type="button" class="btn-link-tag" style="white-space:nowrap;font-size:11px;" onclick="openReadingAiConfigFromLookup()">⚙️ Gắn Key</button>' +
+            '</div>' +
+          '</div>'
+        : '';
+
+      pop.innerHTML =
+        '<div class="rd-lk-head">' +
+          '<div class="rd-lk-term-wrap">' +
+            '<div class="rd-lk-term">' +
+              escapeHtml(displayTerm) +
+              (d.pos ? '<span class="rd-pos-badge">' + escapeHtml(d.pos) + '</span>' : '') +
+            '</div>' +
+            '<div class="rd-lk-subline">' +
+              (d.ipa ? '<span class="rd-lk-ipa">' + escapeHtml(d.ipa) + '</span>' : '') +
+              '<span class="' + badgeCls + '">' + escapeHtml(badgeTxt) + '</span>' +
+            '</div>' +
+          '</div>' +
+          '<div class="rd-lk-head-acts">' +
+            '<button type="button" class="btn-speak" style="min-width:28px;height:28px;font-size:12px;padding:0;" title="Nghe phát âm" onclick="this.blur(); speakVocabWord(\'' + escapeJs(displayTerm) + '\', this)">🔊</button>' +
+            '<button type="button" class="rd-lk-close" title="Đóng (Esc)" onclick="closeReadingLookupUI()">✕</button>' +
+          '</div>' +
+        '</div>' +
+        '<div class="rd-lk-meaning-box">' +
+          '<div class="rd-lk-meaning-lbl">🎯 Nghĩa chính xác trong câu này</div>' +
+          '<div class="rd-lk-meaning-val">' + escapeHtml(d.meaningVi || '(Không tìm thấy nghĩa phù hợp)') + '</div>' +
+        '</div>' +
+        (d.contextNote ? '<div class="rd-lk-note"><b>💡 Ngữ cảnh:</b> ' + escapeHtml(d.contextNote) + '</div>' : '') +
+        (d.otherMeanings ? '<div class="rd-lk-extra"><b>📚 Nghĩa khác:</b> ' + escapeHtml(d.otherMeanings) + '</div>' : '') +
+        synsHtml +
+        '<div class="rd-lk-actions">' +
+          '<div style="display:flex;gap:5px;flex-wrap:wrap;">' +
+            '<button type="button" class="btn-mini btn-mini-primary" style="padding:5px 9px;font-size:11.5px;" onclick="this.blur(); saveCurrentReadingLookupToVocab();">📖 Lưu Từ vựng</button>' +
+            '<button type="button" class="btn-mini btn-mini-soft" style="padding:5px 9px;font-size:11.5px;" onclick="this.blur(); addCurrentReadingLookupToSentence();">＋ Thêm vào câu</button>' +
+          '</div>' +
+          '<button type="button" class="btn-link-tag" style="font-size:11.5px;" onclick="this.blur(); retryCurrentReadingLookup(true);">🔄 Tra lại</button>' +
+        '</div>' +
+        aiTipHtml;
+    }
+
+    function copyCurrentReadingLookupPrompt() {
+      if (!readingActiveLookup) return;
+      const p =
+        'Hãy giải thích chính xác nghĩa tiếng Việt, loại từ, phiên âm IPA và sắc thái sử dụng của từ/cụm từ "' +
+        readingActiveLookup.term +
+        '" theo ĐÚNG NGỮ CẢNH của câu IELTS Reading sau (không dịch từng chữ rời rạc):\n\n' +
+        'Câu: ' + (readingActiveLookup.ctx.sentenceEn || '') + '\n\n' +
+        'Đoạn văn: ' + (readingActiveLookup.ctx.paragraphEn || '');
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(p).then(function() {
+          showNotice('📋 Đã copy câu hỏi tra ngữ cảnh cho "' + readingActiveLookup.term + '" — dán sang Gemini là có ngay!', 'success');
+        }).catch(function() { prompt('Copy để hỏi AI:', p); });
+      } else {
+        prompt('Copy để hỏi AI:', p);
+      }
+    }
+
+    function openReadingAiConfigFromLookup() {
+      closeReadingLookupUI();
+      const det = document.getElementById('rdEngineDetails');
+      if (det) {
+        det.open = true;
+        scrollReadingElementIntoView(det);
+      }
+      setTimeout(function() {
+        const inp = document.getElementById('rdAiKeyInput');
+        if (inp) inp.focus();
+      }, 120);
+    }
+
+    async function lookupReadingSelectionWithAi(term, ctx) {
+      const cfg = getEffectiveReadingAiConfig();
+      if (!cfg) return null;
+
+      const sysPrompt =
+        'Bạn là từ điển học thuật Anh-Việt IELTS Band 9.0. ' +
+        'Nhiệm vụ: Tra cứu chính xác từ hoặc cụm từ tiếng Anh người dùng vừa bôi đen DỰA TRÊN ĐÚNG NGỮ CẢNH CỦA CÂU VÀ ĐOẠN VĂN.\n' +
+        'QUY TẮC BẮT BUỘC (KHÔNG ĐƯỢC DỊCH TÀO LAO):\n' +
+        '1. Nhận diện đúng đơn vị từ vựng (cụm động từ phrasal verb như "hand out" = phân phát/trao tay chứ KHÔNG dịch từng chữ "tay ngoài", thành ngữ idiom, collocation, danh từ ghép, thuật ngữ chuyên ngành).\n' +
+        '2. Nghĩa tiếng Việt ("meaningVi") PHẢI khớp chính xác 100% với cách từ/cụm này được dùng trong câu gốc, tự nhiên và chuẩn học thuật.\n' +
+        '3. "headword": giữ đúng cụm người dùng chọn (hoặc dạng nguyên mẫu chuẩn nếu cần, nhưng vẫn rõ ràng).\n' +
+        '4. "pos": loại từ chính xác trong câu này (n, v, phr. v, adj, adv, idiom, colloc, n. phr...).\n' +
+        '5. "ipa": phiên âm IPA Anh-Anh chuẩn (VD: /hænd aʊt/).\n' +
+        '6. "contextNote": giải thích ngắn gọn 1–2 câu bằng tiếng Việt về sắc thái / cách tác giả dùng cụm này trong câu.\n' +
+        '7. "otherMeanings": nếu từ/cụm đa nghĩa thì nêu ngắn 1 dòng nghĩa phổ biến khác, không thì để rỗng "".\n' +
+        '8. "synonyms": mảng 1–3 từ/cụm đồng nghĩa học thuật tiếng Anh thay thế được trong ngữ cảnh này.\n' +
+        'CHỈ trả về JSON hợp lệ: {"headword":"...","pos":"...","ipa":"...","meaningVi":"...","contextNote":"...","otherMeanings":"...","synonyms":["..."]}';
+
+      const usrPrompt =
+        (ctx.articleTitle ? ('Chủ đề bài Reading: ' + ctx.articleTitle + '\n') : '') +
+        'Đoạn văn ngữ cảnh:\n' + ctx.paragraphEn + '\n\n' +
+        'Câu chứa từ cần tra:\n' + ctx.sentenceEn + '\n\n' +
+        'Từ / cụm từ người dùng đang bôi đen cần tra: "' + term + '"';
+
+      const parsed = await callReadingAiJson(sysPrompt, usrPrompt);
+      if (!parsed || !parsed.meaningVi) return null;
+
+      return {
+        headword: String(parsed.headword || term).trim(),
+        pos: String(parsed.pos || '').trim(),
+        ipa: String(parsed.ipa || '').trim(),
+        meaningVi: String(parsed.meaningVi || '').trim(),
+        contextNote: String(parsed.contextNote || '').trim(),
+        otherMeanings: String(parsed.otherMeanings || '').trim(),
+        synonyms: Array.isArray(parsed.synonyms) ? parsed.synonyms.map(function(x) { return String(x || '').trim(); }).filter(Boolean) : [],
+        sourceType: 'ai',
+        sourceLabel: cfg.label
+      };
+    }
+
+    async function fetchGoogleDictDetailedVi(text) {
+      const clean = String(text || '').trim();
+      if (!clean) return { primary: '', dictParts: [] };
+      try {
+        const url = 'https://translate.googleapis.com/translate_a/single?client=gtx&sl=en&tl=vi&dt=t&dt=bd&q=' + encodeURIComponent(clean);
+        const res = await fetch(url);
+        if (!res.ok) return { primary: '', dictParts: [] };
+        const data = await res.json();
+        const primary = (Array.isArray(data) && Array.isArray(data[0]))
+          ? data[0].map(function(p) { return p[0] || ''; }).join('').trim()
+          : '';
+        const dictParts = [];
+        if (Array.isArray(data) && Array.isArray(data[1])) {
+          data[1].forEach(function(group) {
+            const pos = group[0] || '';
+            const terms = Array.isArray(group[1]) ? group[1].slice(0, 5) : [];
+            if (terms.length > 0) {
+              dictParts.push({ pos: pos, terms: terms });
+            }
+          });
+        }
+        return { primary: primary, dictParts: dictParts };
+      } catch (e) {
+        return { primary: '', dictParts: [] };
+      }
+    }
+
+    async function lookupReadingSelectionFree(term, ctx) {
+      const lower = term.toLowerCase().replace(/\s+/g, ' ').trim();
+      const normPhrasal = normalizeReadingVerbHeadForLookup(lower);
+
+      // 0. Kiểm tra kho thành ngữ, cụm cố định & biểu đạt thông minh (READING_SMART_EXPRESSIONS) trước tiên
+      for (let i = 0; i < READING_SMART_EXPRESSIONS.length; i++) {
+        const exp = READING_SMART_EXPRESSIONS[i];
+        const m = term.match(exp.re);
+        if (m && m[0].trim().length >= Math.floor(term.length * 0.72)) {
+          return {
+            headword: exp.canonical,
+            pos: exp.pos || 'phr',
+            ipa: exp.ipa || '',
+            meaningVi: exp.vi,
+            contextNote: exp.note || 'Cụm từ / cách diễn đạt tự nhiên hay gặp trong IELTS Reading.',
+            otherMeanings: '',
+            synonyms: [],
+            sourceType: 'dict',
+            sourceLabel: 'Kho Cụm từ & Thành ngữ IELTS'
+          };
+        }
+      }
+
+      // 1. Kiểm tra kho cụm động từ & cụm học thuật chuẩn trước (chống dịch word-by-word sai nghĩa!)
+      if (READING_PHRASAL_DICT[normPhrasal]) {
+        const entry = READING_PHRASAL_DICT[normPhrasal];
+        return {
+          headword: term,
+          pos: entry.pos,
+          ipa: entry.ipa,
+          meaningVi: entry.vi,
+          contextNote: entry.note,
+          otherMeanings: '',
+          synonyms: [],
+          sourceType: 'dict',
+          sourceLabel: 'Kho Phrasal Verb & IELTS'
+        };
+      }
+
+      // Kiểm tra trong READING_CURATED_PHRASES
+      for (let i = 0; i < READING_CURATED_PHRASES.length; i++) {
+        if (READING_CURATED_PHRASES[i][0].toLowerCase() === lower) {
+          let ipaVal = '';
+          if (typeof lookupAccurateIpa === 'function') {
+            try {
+              const info = await lookupAccurateIpa(term, 'en-GB');
+              if (info && info.ipa) ipaVal = info.ipa;
+            } catch (e) {}
+          }
+          return {
+            headword: term,
+            pos: term.indexOf(' ') !== -1 ? 'colloc / phr' : 'academic',
+            ipa: ipaVal,
+            meaningVi: READING_CURATED_PHRASES[i][1],
+            contextNote: 'Cụm từ / từ vựng học thuật thường gặp trong IELTS Reading.',
+            otherMeanings: '',
+            synonyms: [],
+            sourceType: 'dict',
+            sourceLabel: 'Kho học thuật IELTS'
+          };
+        }
+      }
+
+      // Kiểm tra xem câu hiện tại đã có sẵn cụm này từ bản dịch AI chưa
+      const art = getActiveReadingArticle();
+      const curSent = art && art.paragraphs[ctx.pIdx] && art.paragraphs[ctx.pIdx].sentences[ctx.sIdx];
+      if (curSent && Array.isArray(curSent.phrases)) {
+        const matched = curSent.phrases.find(function(p) {
+          return String(p.en || '').trim().toLowerCase() === lower;
+        });
+        if (matched && matched.vi) {
+          let ipaVal = '';
+          if (typeof lookupAccurateIpa === 'function') {
+            try {
+              const info = await lookupAccurateIpa(term, 'en-GB');
+              if (info && info.ipa) ipaVal = info.ipa;
+            } catch (e) {}
+          }
+          return {
+            headword: matched.en,
+            pos: matched.pos || '',
+            ipa: ipaVal,
+            meaningVi: matched.vi,
+            contextNote: 'Lấy từ bảng từ vựng học thuật đã phân tích cho câu này.',
+            otherMeanings: '',
+            synonyms: [],
+            sourceType: 'dict',
+            sourceLabel: 'Từ vựng câu hiện tại'
+          };
+        }
+      }
+
+      // 2. Gọi song song Từ điển Anh-Anh (dictionaryapi.dev) + Google Dictionary (dt=bd)
+      const isSingleWord = term.indexOf(' ') === -1;
+      const tasks = [fetchGoogleDictDetailedVi(term)];
+      if (isSingleWord) {
+        tasks.push(
+          fetch('https://api.dictionaryapi.dev/api/v2/entries/en/' + encodeURIComponent(lower))
+            .then(function(r) { return r.ok ? r.json() : null; })
+            .catch(function() { return null; })
+        );
+      } else {
+        tasks.push(Promise.resolve(null));
+      }
+
+      const results = await Promise.all(tasks);
+      const gDict = results[0] || { primary: '', dictParts: [] };
+      const enDictArr = results[1];
+
+      let ipa = '';
+      let pos = '';
+      let enDef = '';
+      let synonyms = [];
+
+      if (Array.isArray(enDictArr) && enDictArr[0]) {
+        const entry = enDictArr[0];
+        if (entry.phonetic) ipa = entry.phonetic;
+        if (!ipa && Array.isArray(entry.phonetics)) {
+          const foundP = entry.phonetics.find(function(p) { return p && p.text; });
+          if (foundP) ipa = foundP.text;
+        }
+        if (Array.isArray(entry.meanings) && entry.meanings[0]) {
+          pos = entry.meanings[0].partOfSpeech || '';
+          const d0 = entry.meanings[0].definitions && entry.meanings[0].definitions[0];
+          if (d0 && d0.definition) enDef = d0.definition;
+          entry.meanings.forEach(function(m) {
+            if (Array.isArray(m.synonyms)) {
+              m.synonyms.forEach(function(s) {
+                if (synonyms.length < 4 && synonyms.indexOf(s) === -1) synonyms.push(s);
+              });
+            }
+          });
+        }
+      } else if (typeof lookupAccurateIpa === 'function') {
+        try {
+          const info = await lookupAccurateIpa(term, 'en-GB');
+          if (info && info.ipa) ipa = info.ipa;
+        } catch (e) {}
+      }
+
+      // Ghép nghĩa gọn, chính xác từ dt=bd
+      let meaningVi = gDict.primary || '';
+      let otherMeanings = '';
+      if (gDict.dictParts && gDict.dictParts.length > 0) {
+        const firstGroup = gDict.dictParts[0];
+        if (!pos && firstGroup.pos) pos = firstGroup.pos;
+        const primaryLower = meaningVi.toLowerCase();
+        const extras = firstGroup.terms.filter(function(t) { return t.toLowerCase() !== primaryLower; });
+        if (!meaningVi && firstGroup.terms.length > 0) {
+          meaningVi = firstGroup.terms.slice(0, 3).join(', ');
+        } else if (extras.length > 0) {
+          meaningVi = meaningVi + ' (' + extras.slice(0, 2).join(', ') + ')';
+        }
+        if (gDict.dictParts.length > 1) {
+          otherMeanings = gDict.dictParts.slice(1, 3).map(function(g) {
+            return '[' + g.pos + '] ' + g.terms.slice(0, 3).join(', ');
+          }).join(' • ');
+        }
+      }
+
+      let contextNote = '';
+      if (enDef) {
+        const defVi = await translateTextToVietnameseApi(enDef);
+        contextNote = defVi ? (defVi + ' (' + enDef + ')') : enDef;
+      }
+
+      return {
+        headword: term,
+        pos: pos,
+        ipa: ipa,
+        meaningVi: meaningVi || '(Chưa tra được nghĩa)',
+        contextNote: contextNote,
+        otherMeanings: otherMeanings,
+        synonyms: synonyms,
+        sourceType: 'dict',
+        sourceLabel: 'Từ điển Anh-Việt'
+      };
+    }
+
+    async function openReadingSelectionLookup(forceRefresh) {
+      if (!readingPendingSel && !readingActiveLookup) return;
+      const selInfo = readingPendingSel || {
+        term: readingActiveLookup.term,
+        rect: readingActiveLookup.rect,
+        ctx: readingActiveLookup.ctx
+      };
+      hideReadingSelectionButton();
+
+      const pop = document.getElementById('rdLookupPopover');
+      if (!pop) return;
+
+      const cfg = getEffectiveReadingAiConfig();
+      const cacheKey = [
+        selInfo.term.toLowerCase(),
+        selInfo.ctx.sentenceEn,
+        cfg ? cfg.provider : 'free'
+      ].join('||');
+
+      readingActiveLookup = {
+        term: selInfo.term,
+        rect: selInfo.rect,
+        ctx: selInfo.ctx,
+        data: null
+      };
+
+      pop.classList.add('open');
+
+      if (!forceRefresh && readingLookupCache[cacheKey]) {
+        readingActiveLookup.data = readingLookupCache[cacheKey];
+        renderReadingLookupPopoverContent({ loading: false, term: selInfo.term, data: readingActiveLookup.data });
+        positionReadingLookupPopover(selInfo.rect);
+        return;
+      }
+
+      renderReadingLookupPopoverContent({
+        loading: true,
+        term: selInfo.term,
+        loadingMsg: cfg
+          ? ('✨ ' + cfg.label + ' đang phân tích nghĩa chính xác theo ngữ cảnh câu...')
+          : '🔍 Đang tra từ điển chuẩn học thuật...'
+      });
+      positionReadingLookupPopover(selInfo.rect);
+
+      const mySeq = ++readingLookupSeq;
+      let result = null;
+
+      if (cfg) {
+        try {
+          result = await lookupReadingSelectionWithAi(selInfo.term, selInfo.ctx);
+        } catch (err) {
+          result = null;
+        }
+      }
+      if (!result) {
+        result = await lookupReadingSelectionFree(selInfo.term, selInfo.ctx);
+      }
+
+      if (mySeq !== readingLookupSeq) return;
+      if (!pop.classList.contains('open')) return;
+
+      readingLookupCache[cacheKey] = result;
+      readingActiveLookup.data = result;
+      renderReadingLookupPopoverContent({ loading: false, term: selInfo.term, data: result });
+      positionReadingLookupPopover(selInfo.rect);
+    }
+
+    function retryCurrentReadingLookup(forceRefresh) {
+      if (!readingActiveLookup) return;
+      readingPendingSel = {
+        term: readingActiveLookup.term,
+        rect: readingActiveLookup.rect,
+        ctx: readingActiveLookup.ctx
+      };
+      openReadingSelectionLookup(!!forceRefresh);
+    }
+
+    function saveCurrentReadingLookupToVocab() {
+      if (!readingActiveLookup || !readingActiveLookup.data) return;
+      const d = readingActiveLookup.data;
+      const term = d.headword || readingActiveLookup.term;
+      saveReadingPhraseToVocab(term, d.meaningVi || '', d.ipa || '', readingActiveLookup.ctx.sentenceEn || '');
+    }
+
+    function addCurrentReadingLookupToSentence() {
+      if (!readingActiveLookup || !readingActiveLookup.data) return;
+      const art = getActiveReadingArticle();
+      if (!art) return;
+      const ctx = readingActiveLookup.ctx;
+      const sent = art.paragraphs[ctx.pIdx] && art.paragraphs[ctx.pIdx].sentences[ctx.sIdx];
+      if (!sent) return;
+
+      const d = readingActiveLookup.data;
+      const enVal = String(d.headword || readingActiveLookup.term || '').trim();
+      const viVal = String(d.meaningVi || '').trim();
+      if (!enVal) return;
+
+      if (!Array.isArray(sent.phrases)) sent.phrases = [];
+      const existing = sent.phrases.find(function(p) {
+        return String(p.en || '').trim().toLowerCase() === enVal.toLowerCase();
+      });
+      if (existing) {
+        existing.vi = viVal || existing.vi;
+        if (d.pos) existing.pos = d.pos;
+      } else {
+        sent.phrases.unshift({ en: enVal, pos: d.pos || '', vi: viVal || '(Đã tra)' });
+      }
+      sent.phrasesLoaded = true;
+      art.updatedAt = Date.now();
+      saveReadingArticles();
+      renderReadingActiveView();
+      showNotice('✨ Đã thêm "' + enVal + '" vào mục Từ vựng học thuật của câu này!', 'success');
+    }
+
+    // Lắng nghe thao tác bôi đen bằng chuột / cảm ứng / bàn phím trong tab Dịch bài
+    document.addEventListener('mouseup', function(e) {
+      const btn = document.getElementById('rdSelLookupBtn');
+      const pop = document.getElementById('rdLookupPopover');
+      if ((btn && btn.contains(e.target)) || (pop && pop.contains(e.target))) return;
+      setTimeout(checkAndShowReadingSelectionBtn, 15);
+    });
+
+    document.addEventListener('touchend', function(e) {
+      const btn = document.getElementById('rdSelLookupBtn');
+      const pop = document.getElementById('rdLookupPopover');
+      if ((btn && btn.contains(e.target)) || (pop && pop.contains(e.target))) return;
+      setTimeout(checkAndShowReadingSelectionBtn, 120);
+    });
+
+    document.addEventListener('mousedown', function(e) {
+      const btn = document.getElementById('rdSelLookupBtn');
+      const pop = document.getElementById('rdLookupPopover');
+      if (btn && btn.contains(e.target)) return;
+      if (pop && pop.contains(e.target)) return;
+      if (pop && pop.classList.contains('open')) {
+        closeReadingLookupUI();
+      } else {
+        hideReadingSelectionButton();
+      }
+    });
+
+    document.addEventListener('selectionchange', function() {
+      const rdPanel = document.getElementById('panelReading');
+      if (!rdPanel || !rdPanel.classList.contains('active')) return;
+      const sel = window.getSelection ? window.getSelection() : null;
+      if (!sel || sel.isCollapsed) {
+        hideReadingSelectionButton();
+      }
+    });
+
+    window.addEventListener('scroll', function() {
+      const btn = document.getElementById('rdSelLookupBtn');
+      if (btn && btn.classList.contains('show')) {
+        checkAndShowReadingSelectionBtn();
+      }
+    }, { passive: true });
 
     function hideNotice() { document.getElementById('noticeBox').style.display = 'none'; }
   </script>
