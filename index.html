@@ -8906,6 +8906,76 @@
       flex: 1;
       min-width: 0;
     }
+    .rd-engine-details {
+      margin-top: 9px;
+      padding: 8px 11px;
+      border-radius: 12px;
+      background: #fff7fa;
+      border: 1px solid #f4c8db;
+    }
+    .rd-engine-details[open] {
+      background: #ffffff;
+      border-color: #f49ab6;
+      box-shadow: 0 3px 12px rgba(236, 64, 122, 0.08);
+    }
+    .rd-engine-status-pill {
+      font-size: 10.5px;
+      font-weight: 800;
+      padding: 2.5px 8px;
+      border-radius: 999px;
+      background: #eef2ff;
+      color: #3949ab;
+      border: 1px solid #c5cae9;
+      white-space: nowrap;
+    }
+    .rd-engine-status-pill.ai-ready {
+      background: #e8f5e9;
+      color: #1b5e20;
+      border-color: #a5d6a7;
+    }
+    .rd-source-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      font-size: 10px;
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: #e8f5e9;
+      color: #1b5e20;
+      border: 1px solid #a5d6a7;
+      white-space: nowrap;
+    }
+    .rd-source-badge.ai-src {
+      background: linear-gradient(135deg, #fce4ec 0%, #eef2ff 100%);
+      color: #880e4f;
+      border-color: #f48fb1;
+    }
+    .rd-source-badge.auto-src {
+      background: #f1f5f9;
+      color: #475569;
+      border-color: #cbd5e1;
+    }
+    .rd-pos-badge {
+      display: inline-block;
+      font-size: 10px;
+      font-weight: 800;
+      padding: 1px 6px;
+      border-radius: 6px;
+      background: #eef2ff;
+      color: #3949ab;
+      margin-left: 5px;
+      vertical-align: middle;
+    }
+    .rd-criteria-preview {
+      font-size: 11.5px;
+      line-height: 1.5;
+      color: #5d3a49;
+      background: #fff9fc;
+      border: 1px dashed #f4a4c0;
+      border-radius: 10px;
+      padding: 8px 10px;
+    }
     .rd-phrase-en {
       font-size: 13.5px;
       font-weight: 800;
@@ -11086,6 +11156,88 @@
               </div>
             </details>
 
+            <!-- Bộ máy dịch chuẩn IELTS Reading (3 tiêu chí: Sát nghĩa & logic • Học thuật khách quan • Từ vựng theo ngữ cảnh) -->
+            <details id="rdEngineDetails" class="rd-engine-details">
+              <summary>
+                <span>🧠 Bộ máy dịch IELTS Reading (Chuẩn 3 tiêu chí)</span>
+                <span id="rdEngineStatusPill" class="rd-engine-status-pill">🌐 Miễn phí nâng cấp</span>
+              </summary>
+              <div class="ringtone-body">
+                <div class="rd-criteria-preview">
+                  <b>🎯 Tiêu chí dịch mặc định đang áp dụng:</b><br/>
+                  1. Dịch sát nghĩa &amp; giữ đúng logic câu gốc, không dịch thoát ý quá đà.<br/>
+                  2. Giữ giọng văn học thuật, khách quan, tự nhiên.<br/>
+                  3. Liệt kê từ vựng/cụm từ học thuật quan trọng kèm nghĩa theo đúng ngữ cảnh bài.
+                </div>
+
+                <div class="dict-engine-grid" style="margin-bottom:4px;">
+                  <div>
+                    <label for="rdAiProviderSelect" style="font-size:11.5px;">⚡ Chọn bộ máy dịch</label>
+                    <select id="rdAiProviderSelect" onchange="onReadingAiProviderChange()">
+                      <option value="auto">✨ Tự động (Dùng AI theo ngữ cảnh cả đoạn nếu có Key)</option>
+                      <option value="gemini">✨ Google Gemini API (Khuyên dùng • Miễn phí tại aistudio.google.com)</option>
+                      <option value="groq">⚡ Groq API — Llama 3.3 70B (Miễn phí tại console.groq.com)</option>
+                      <option value="openai">🤖 OpenAI API — GPT-4o-mini</option>
+                      <option value="free">🌐 Miễn phí không cần Key (Google Dịch + Kho học thuật IELTS)</option>
+                    </select>
+                  </div>
+                  <div id="rdAiKeyWrap">
+                    <label id="rdAiKeyLabel" for="rdAiKeyInput" style="font-size:11.5px;">🔑 API Key (lưu an toàn trên máy bạn)</label>
+                    <div class="ipa-input-wrap">
+                      <input type="password" id="rdAiKeyInput" placeholder="Dán Gemini (AIza...), Groq (gsk_...) hoặc OpenAI key..." oninput="saveReadingAiPrefsFromForm(true)" />
+                      <button type="button" id="btnRdTestAiKey" class="btn-ipa-fetch" onclick="testReadingAiConnection()">🧪 Thử</button>
+                    </div>
+                  </div>
+                </div>
+
+                <div>
+                  <label for="rdCriteriaInput" style="font-size:11.5px;">📜 Tùy chỉnh yêu cầu / tiêu chí dịch gửi AI</label>
+                  <textarea id="rdCriteriaInput" style="min-height:86px;font-size:12.5px;line-height:1.48;"></textarea>
+                </div>
+
+                <div style="display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap;">
+                  <div style="display:flex;gap:6px;flex-wrap:wrap;">
+                    <button type="button" class="btn-mini btn-mini-primary" onclick="saveReadingAiPrefsFromForm(false)">💾 Lưu bộ máy dịch</button>
+                    <button type="button" class="btn-mini btn-mini-soft" onclick="resetReadingCriteriaDefault()">↩ Mặc định 3 tiêu chí</button>
+                  </div>
+                  <button type="button" class="btn-mini btn-mini-soft" onclick="retranslateWholeReadingArticleWithAi()">✨ Dịch lại cả bài bằng AI</button>
+                </div>
+              </div>
+            </details>
+
+            <!-- Cầu nối 1-Click: Copy Prompt 3 tiêu chí gửi Gemini/ChatGPT & Dán kết quả vào bài (0 cần API Key) -->
+            <details id="rdAiAssistDetails" class="rd-engine-details">
+              <summary>
+                <span>📋 Dùng Prompt 3 tiêu chí với Gemini / ChatGPT (Không cần API Key)</span>
+                <span style="font-size:11px;color:#c2185b;">Mở ▾</span>
+              </summary>
+              <div class="ringtone-body">
+                <div style="font-size:11.5px;color:#6b5360;line-height:1.45;">
+                  Bấm <b>Copy Prompt 3 tiêu chí</b> rồi dán sang Gemini/ChatGPT, sau đó copy toàn bộ câu trả lời (cả bản dịch lẫn mục từ vựng học thuật) dán vào ô bên dưới — web sẽ tự khớp từng câu &amp; gắn từ vựng đúng theo ngữ cảnh từng câu!
+                </div>
+                <div style="display:flex;gap:6px;flex-wrap:wrap;">
+                  <button type="button" class="btn-mini btn-mini-primary" onclick="copyReadingIeltsPrompt('all')">📋 Copy Prompt 3 tiêu chí + Cả bài</button>
+                  <button type="button" class="btn-mini btn-mini-soft" onclick="copyReadingIeltsPrompt('para')">📄 Copy Prompt + Đoạn hiện tại</button>
+                </div>
+                <textarea
+                  id="rdAiPasteInput"
+                  style="min-height:118px;font-size:12.5px;line-height:1.48;font-family:'SF Mono','Consolas',monospace;"
+                  placeholder="Dán kết quả Gemini / ChatGPT trả về vào đây (hỗ trợ cả dạng JSON lẫn văn bản thường có đánh số câu 1. 2. 3... + danh sách từ vựng học thuật ở dưới)..."
+                ></textarea>
+                <div style="display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap;">
+                  <select id="rdAiPasteScope" style="width:auto;min-width:170px;font-size:12px;font-weight:700;">
+                    <option value="auto">✨ Tự nhận diện (Cả bài hoặc Đoạn hiện tại)</option>
+                    <option value="all">📚 Áp dụng cho cả bài</option>
+                    <option value="para">📄 Chỉ áp dụng cho Đoạn hiện tại</option>
+                  </select>
+                  <div style="display:flex;gap:6px;flex-wrap:wrap;">
+                    <button type="button" class="btn-mini btn-mini-primary" onclick="applyPastedAiReadingResult()">📥 Áp dụng bản dịch &amp; Từ vựng AI</button>
+                    <button type="button" class="btn-mini btn-mini-soft" onclick="document.getElementById('rdAiPasteInput').value='';">🧹 Xóa</button>
+                  </div>
+                </div>
+              </div>
+            </details>
+
             <!-- Khung Spaced Repetition 5 mốc tích hợp trực tiếp cho bài Reading đang mở -->
             <div id="rdActiveSrPanel" class="sh-sr-panel">
               <div class="sh-sr-panel-head">
@@ -11115,7 +11267,7 @@
               </div>
               <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
                 <span id="rdOverallProgressPill" class="todo-stat-pill">0/0 câu</span>
-                <button type="button" id="btnRdPretranslateAll" class="btn-mini btn-mini-soft" onclick="pretranslateAllReadingSentences(true)" title="Dịch trước toàn bộ các câu còn lại sang tiếng Việt">🌐 Dịch sẵn cả bài</button>
+                <button type="button" id="btnRdPretranslateAll" class="btn-mini btn-mini-soft" onclick="pretranslateAllReadingSentences(true)" title="Dịch toàn bộ bài theo 3 tiêu chí IELTS Reading (ưu tiên AI theo ngữ cảnh từng đoạn nếu có Key)">✨ Dịch chuẩn IELTS cả bài</button>
               </div>
             </div>
 
@@ -11179,10 +11331,13 @@
                 <div id="rdRevealBox" class="rd-reveal-box">
                   <div class="rd-ref-trans-card">
                     <div class="rd-ref-trans-head">
-                      <span>🌐 Bản dịch tiếng Việt tham khảo (Web)</span>
-                      <div style="display:flex;gap:8px;align-items:center;">
-                        <button type="button" class="btn-link-tag" style="color:#2e7d32;" onclick="editCurrentReadingRefTranslation()">✏️ Sửa bản dịch</button>
-                        <button type="button" class="btn-link-tag" style="color:#2e7d32;" onclick="retranslateCurrentReadingSentence()">🔄 Dịch lại</button>
+                      <span style="display:inline-flex;align-items:center;gap:6px;flex-wrap:wrap;">
+                        <span>🌐 Bản dịch học thuật chuẩn IELTS</span>
+                        <span id="rdTransSourceBadge" class="rd-source-badge auto-src">🌐 Tự động</span>
+                      </span>
+                      <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+                        <button type="button" class="btn-link-tag" style="color:#2e7d32;" onclick="this.blur(); editCurrentReadingRefTranslation();">✏️ Sửa bản dịch</button>
+                        <button type="button" class="btn-link-tag" style="color:#2e7d32;" onclick="this.blur(); retranslateCurrentReadingSentence();">🔄 Dịch lại</button>
                       </div>
                     </div>
                     <div id="rdRefTransBody" class="rd-ref-trans-body">⏳ Đang dịch sang tiếng Việt...</div>
@@ -11190,9 +11345,10 @@
 
                   <div class="rd-phrases-card">
                     <div class="srec-section-head" style="margin-bottom:4px;">
-                      <span class="srec-section-title" style="font-size:13px;">✨ Từ / Cụm từ tiếng Anh hay &amp; Nghĩa trong câu này</span>
+                      <span class="srec-section-title" style="font-size:13px;">✨ Từ vựng / Cụm từ học thuật quan trọng (theo ngữ cảnh câu)</span>
                       <div class="srec-head-actions">
-                        <button type="button" id="btnRdAiExtract" class="btn-mini btn-mini-soft" style="padding:4px 9px;font-size:11px;" title="Dùng Groq/OpenAI Key (nếu đã lưu ở tab Nghe chép) để phân tích sâu cụm C1-C2" onclick="analyzeCurrentReadingSentenceWithAi()">🤖 Phân tích sâu AI</button>
+                        <button type="button" id="btnRdAiExtract" class="btn-mini btn-mini-soft" style="padding:4px 9px;font-size:11px;" title="Dịch sát nghĩa, đúng logic + trích từ học thuật theo ngữ cảnh bằng AI (Gemini/Groq/OpenAI)" onclick="this.blur(); analyzeCurrentReadingSentenceWithAi();">🤖 Dịch chuẩn AI (câu này)</button>
+                        <button type="button" id="btnRdAiPara" class="btn-mini btn-mini-soft" style="padding:4px 9px;font-size:11px;" title="Dịch nguyên đoạn hiện tại theo đúng ngữ cảnh 3 tiêu chí IELTS Reading" onclick="this.blur(); translateCurrentReadingParagraphWithAi(true);">✨ Dịch AI cả đoạn</button>
                       </div>
                     </div>
                     <div id="rdSentencePhrasesGrid" class="rd-phrases-grid"></div>
@@ -11236,6 +11392,7 @@
                   </div>
                   <div style="display:flex;gap:7px;flex-wrap:wrap;">
                     <button type="button" id="btnRdContinueNextPara" class="btn-mini btn-mini-primary" onclick="this.blur(); goToNextReadingParagraph();">▶ Dịch đoạn tiếp theo →<kbd class="fc-kbd">Enter</kbd></button>
+                    <button type="button" id="btnRdParaAiRetrans" class="btn-mini btn-mini-soft" onclick="this.blur(); translateCurrentReadingParagraphWithAi(true);">✨ Dịch lại đoạn bằng AI (3 tiêu chí)</button>
                     <button type="button" class="btn-mini btn-mini-soft" onclick="switchReadingView('practice')">✍️ Quay lại tập dịch</button>
                   </div>
                 </div>
@@ -31015,13 +31172,25 @@
     // TAB DỊCH BÀI READING (2 Ô TẬP DỊCH TỪNG CÂU + TỪ/CỤM HAY + FULL ĐOẠN + FULL BÀI)
     // =========================================================================
     const READING_STORE_KEY = 'POMO_READING_TRANSLATE_V1';
+    const READING_AI_PREFS_KEY = 'POMO_READING_AI_PREFS_V1';
+    const DEFAULT_READING_CRITERIA =
+      '1. Dịch sát nghĩa và giữ đúng logic của câu gốc để tôi hiểu rõ cách tác giả diễn đạt, không dịch thoát ý quá đà.\n' +
+      '2. Giữ giọng văn học thuật, khách quan, tự nhiên.\n' +
+      '3. Sau bản dịch, liệt kê các từ vựng/cụm từ học thuật quan trọng kèm nghĩa theo đúng ngữ cảnh bài.';
 
     let readingArticles = [];
     let activeReadingId = null;
-    let readingListMode = 'date'; // 'date' | 'all'
+    let readingListMode = 'date'; // 'date' | 'due' | 'all'
     let readingViewMode = 'practice'; // 'practice' | 'paragraph' | 'full'
     let readingBilingualSource = 'web'; // 'web' | 'user'
     let readingPretranslateToken = 0;
+    let readingAiPrefs = {
+      provider: 'auto', // 'auto' | 'gemini' | 'groq' | 'openai' | 'free'
+      geminiKey: '',
+      groqKey: '',
+      openaiKey: '',
+      criteriaText: DEFAULT_READING_CRITERIA
+    };
 
     // Kho collocation / cụm từ IELTS học thuật phổ biến kèm nghĩa chuẩn tiếng Việt
     const READING_CURATED_PHRASES = [
@@ -31140,7 +31309,101 @@
       ['nevertheless', 'tuy nhiên'],
       ['furthermore', 'hơn nữa'],
       ['conversely', 'ngược lại'],
-      ['subsequently', 'sau đó']
+      ['subsequently', 'sau đó'],
+      ['curb the menace', 'kiềm chế mối đe dọa'],
+      ['dispel the myth', 'xóa tan quan niệm sai lầm'],
+      ['dispel', 'xóa tan, xua tan (nghi ngờ / hiểu lầm)'],
+      ['hunter-gatherer', 'người săn bắt - hái lượm'],
+      ['soil salinity', 'độ mặn của đất'],
+      ['water table', 'mực nước ngầm'],
+      ['fossil fuels', 'nhiên liệu hóa thạch'],
+      ['biodiversity loss', 'suy giảm đa dạng sinh học'],
+      ['ecological balance', 'cân bằng sinh thái'],
+      ['cognitive function', 'chức năng nhận thức'],
+      ['cognitive decline', 'suy giảm nhận thức'],
+      ['circadian rhythm', 'nhịp sinh học'],
+      ['empirical study', 'nghiên cứu thực nghiệm'],
+      ['anecdotal evidence', 'bằng chứng giai thoại / chưa kiểm chứng'],
+      ['corroborate', 'củng cố, xác nhận (bằng chứng / giả thuyết)'],
+      ['refute', 'bác bỏ (lập luận / giả thuyết)'],
+      ['substantiate', 'chứng minh, củng cố bằng chứng'],
+      ['undermine', 'làm suy yếu, hủy hoại dần'],
+      ['bolster', 'củng cố, tăng cường'],
+      ['precipitate', 'đẩy nhanh, gây ra đột ngột'],
+      ['perpetuate', 'duy trì kéo dài (tình trạng tiêu cực)'],
+      ['proliferate', 'sinh sôi, phát triển nhanh chóng'],
+      ['disseminate', 'phổ biến, lan truyền (thông tin / kiến thức)'],
+      ['decipher', 'giải mã'],
+      ['unravel', 'làm sáng tỏ, gỡ rối'],
+      ['excavate', 'khai quật'],
+      ['remnants', 'tàn tích, dấu tích còn sót lại'],
+      ['artefacts', 'hiện vật khảo cổ'],
+      ['artifacts', 'hiện vật khảo cổ'],
+      ['chronological', 'theo trình tự thời gian'],
+      ['indigenous', 'bản địa'],
+      ['sedentary', 'ít vận động / định cư một chỗ'],
+      ['nomadic', 'du mục'],
+      ['prevalent', 'phổ biến, thịnh hành'],
+      ['detrimental', 'có hại, gây bất lợi'],
+      ['negligible', 'không đáng kể'],
+      ['marginal', 'nhỏ bé, không đáng kể / ngoài lề'],
+      ['substantial', 'đáng kể, lớn'],
+      ['pivotal', 'then chốt, mang tính bước ngoặt'],
+      ['paramount', 'tối quan trọng'],
+      ['plausible', 'hợp lý, có vẻ đáng tin'],
+      ['ambiguous', 'mơ hồ, đa nghĩa'],
+      ['controversial', 'gây tranh cãi'],
+      ['contentious', 'gây tranh cãi gay gắt'],
+      ['intrinsic', 'nội tại, vốn có'],
+      ['extrinsic', 'bên ngoài, ngoại sinh'],
+      ['innate', 'bẩm sinh'],
+      ['tangible', 'hữu hình, rõ ràng'],
+      ['intangible', 'vô hình'],
+      ['finite', 'hữu hạn'],
+      ['abundant', 'dồi dào, phong phú'],
+      ['depletion', 'sự cạn kiệt'],
+      ['intervention', 'sự can thiệp'],
+      ['implications', 'hàm ý, hệ quả'],
+      ['ramifications', 'hệ lụy sâu rộng'],
+      ['correlation', 'mối tương quan'],
+      ['causation', 'quan hệ nhân quả'],
+      ['paradigm shift', 'sự thay đổi hệ hình / tư duy nền tảng'],
+      ['status quo', 'hiện trạng'],
+      ['at odds with', 'mâu thuẫn với'],
+      ['in tandem with', 'song song với, kết hợp cùng'],
+      ['in light of', 'xét đến, dựa trên'],
+      ['by virtue of', 'nhờ vào, do bởi'],
+      ['in the wake of', 'sau khi xảy ra / là hệ quả của'],
+      ['on the grounds that', 'với lý do rằng'],
+      ['bear witness to', 'chứng kiến, là minh chứng cho'],
+      ['give way to', 'nhường chỗ cho'],
+      ['stem the tide', 'ngăn chặn xu hướng (tiêu cực)'],
+      ['call into question', 'đặt dấu hỏi, nghi ngờ tính đúng đắn của'],
+      ['cast doubt on', 'gieo nghi ngờ về'],
+      ['hinge on', 'phụ thuộc hoàn toàn vào'],
+      ['predicated on', 'dựa trên nền tảng là'],
+      ['be indicative of', 'cho thấy, là dấu hiệu của'],
+      ['be conducive to', 'có lợi cho, tạo điều kiện cho'],
+      ['be synonymous with', 'đồng nghĩa với'],
+      ['be tantamount to', 'tương đương với'],
+      ['yield insights into', 'mang lại hiểu biết sâu sắc về'],
+      ['exert influence on', 'tạo ảnh hưởng lên'],
+      ['exert pressure on', 'gây áp lực lên'],
+      ['pose a challenge', 'đặt ra thách thức'],
+      ['address the issue', 'giải quyết vấn đề'],
+      ['bridge the divide', 'thu hẹp khoảng cách'],
+      ['conventional wisdom', 'quan niệm thông thường'],
+      ['prevailing view', 'quan điểm phổ biến hiện hành'],
+      ['school of thought', 'trường phái tư tưởng'],
+      ['turning point', 'bước ngoặt'],
+      ['tipping point', 'điểm bùng phát / điểm giới hạn'],
+      ['by-product', 'sản phẩm phụ / hệ quả đi kèm'],
+      ['double-edged sword', 'con dao hai lưỡi'],
+      ['albeit', 'mặc dù'],
+      ['whereby', 'nhờ đó mà, theo cách mà'],
+      ['notwithstanding', 'mặc dù, bất chấp'],
+      ['heretofore', 'cho đến nay'],
+      ['hitherto', 'từ trước đến nay']
     ];
 
     const READING_STOPWORDS = new Set([
@@ -31161,6 +31424,691 @@
       'human','world','life','part','place','case','point','thing','things','number','group','area','areas','city','cities',
       'country','countries','study','studies','research','example','examples','water','food','land','home','house','time','times'
     ]);
+
+
+    // =========================================================================
+    // BỘ MÁY DỊCH IELTS READING NÂNG CẤP (CHUẨN 3 TIÊU CHÍ + NGỮ CẢNH CẢ ĐOẠN)
+    // =========================================================================
+    function loadReadingAiPrefs() {
+      try {
+        const raw = localStorage.getItem(READING_AI_PREFS_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (parsed && typeof parsed === 'object') {
+            readingAiPrefs = Object.assign({
+              provider: 'auto',
+              geminiKey: '',
+              groqKey: '',
+              openaiKey: '',
+              criteriaText: DEFAULT_READING_CRITERIA
+            }, parsed);
+          }
+        }
+      } catch (e) {}
+      if (!String(readingAiPrefs.criteriaText || '').trim()) {
+        readingAiPrefs.criteriaText = DEFAULT_READING_CRITERIA;
+      }
+      if (typeof dictPrefs !== 'undefined' && dictPrefs) {
+        if (!readingAiPrefs.groqKey && dictPrefs.groqKey) readingAiPrefs.groqKey = dictPrefs.groqKey;
+        if (!readingAiPrefs.openaiKey && dictPrefs.openaiKey) readingAiPrefs.openaiKey = dictPrefs.openaiKey;
+      }
+      syncReadingAiPrefsUI();
+    }
+
+    function saveReadingAiPrefs() {
+      try {
+        localStorage.setItem(READING_AI_PREFS_KEY, JSON.stringify(readingAiPrefs));
+      } catch (e) {}
+      if (typeof dictPrefs !== 'undefined' && dictPrefs) {
+        let dictChanged = false;
+        if (readingAiPrefs.groqKey && !dictPrefs.groqKey) { dictPrefs.groqKey = readingAiPrefs.groqKey; dictChanged = true; }
+        if (readingAiPrefs.openaiKey && !dictPrefs.openaiKey) { dictPrefs.openaiKey = readingAiPrefs.openaiKey; dictChanged = true; }
+        if (dictChanged && typeof saveDictPrefs === 'function') saveDictPrefs();
+      }
+      updateReadingEngineStatusBadge();
+    }
+
+    function getEffectiveReadingAiConfig() {
+      const prov = readingAiPrefs.provider || 'auto';
+      if (prov === 'free') return null;
+
+      const gKey = String(readingAiPrefs.geminiKey || '').trim();
+      const qKey = String(readingAiPrefs.groqKey || (typeof dictPrefs !== 'undefined' && dictPrefs && dictPrefs.groqKey) || '').trim();
+      const oKey = String(readingAiPrefs.openaiKey || (typeof dictPrefs !== 'undefined' && dictPrefs && dictPrefs.openaiKey) || '').trim();
+
+      if (prov === 'gemini') return gKey ? { provider: 'gemini', key: gKey, label: 'Gemini AI' } : null;
+      if (prov === 'groq') return qKey ? { provider: 'groq', key: qKey, label: 'Groq Llama 70B' } : null;
+      if (prov === 'openai') return oKey ? { provider: 'openai', key: oKey, label: 'OpenAI GPT-4o-mini' } : null;
+
+      if (gKey) return { provider: 'gemini', key: gKey, label: 'Gemini AI' };
+      if (qKey) return { provider: 'groq', key: qKey, label: 'Groq Llama 70B' };
+      if (oKey) return { provider: 'openai', key: oKey, label: 'OpenAI GPT-4o-mini' };
+      return null;
+    }
+
+    function syncReadingAiPrefsUI() {
+      const provSel = document.getElementById('rdAiProviderSelect');
+      const keyWrap = document.getElementById('rdAiKeyWrap');
+      const keyLbl = document.getElementById('rdAiKeyLabel');
+      const keyInp = document.getElementById('rdAiKeyInput');
+      const critTa = document.getElementById('rdCriteriaInput');
+
+      if (provSel) provSel.value = readingAiPrefs.provider || 'auto';
+      if (critTa) critTa.value = readingAiPrefs.criteriaText || DEFAULT_READING_CRITERIA;
+
+      const prov = readingAiPrefs.provider || 'auto';
+      if (keyWrap) keyWrap.style.display = (prov === 'free') ? 'none' : 'block';
+
+      if (keyInp && keyLbl) {
+        if (prov === 'gemini') {
+          keyLbl.textContent = '✨ Gemini API Key (miễn phí tại aistudio.google.com/apikey)';
+          keyInp.placeholder = 'Dán Gemini key (AIza...)...';
+          keyInp.value = readingAiPrefs.geminiKey || '';
+        } else if (prov === 'groq') {
+          keyLbl.textContent = '⚡ Groq API Key (miễn phí tại console.groq.com)';
+          keyInp.placeholder = 'Dán Groq key (gsk_...)...';
+          keyInp.value = readingAiPrefs.groqKey || '';
+        } else if (prov === 'openai') {
+          keyLbl.textContent = '🤖 OpenAI API Key';
+          keyInp.placeholder = 'Dán OpenAI key (sk-...)...';
+          keyInp.value = readingAiPrefs.openaiKey || '';
+        } else {
+          keyLbl.textContent = '🔑 Dán Gemini (AIza...) / Groq (gsk_...) / OpenAI (sk-...) Key';
+          keyInp.placeholder = 'Tự nhận diện loại Key khi bạn dán vào đây...';
+          keyInp.value = readingAiPrefs.geminiKey || readingAiPrefs.groqKey || readingAiPrefs.openaiKey || '';
+        }
+      }
+      updateReadingEngineStatusBadge();
+    }
+
+    function updateReadingEngineStatusBadge() {
+      const pill = document.getElementById('rdEngineStatusPill');
+      if (!pill) return;
+      const cfg = getEffectiveReadingAiConfig();
+      if (cfg) {
+        pill.textContent = '✨ ' + cfg.label + ' (Chuẩn 3 tiêu chí)';
+        pill.classList.add('ai-ready');
+      } else {
+        pill.textContent = '🌐 Miễn phí nâng cấp • Hỗ trợ Prompt AI';
+        pill.classList.remove('ai-ready');
+      }
+    }
+
+    function onReadingAiProviderChange() {
+      const provSel = document.getElementById('rdAiProviderSelect');
+      if (!provSel) return;
+      readingAiPrefs.provider = provSel.value;
+      saveReadingAiPrefs();
+      syncReadingAiPrefsUI();
+    }
+
+    function saveReadingAiPrefsFromForm(silent) {
+      const provSel = document.getElementById('rdAiProviderSelect');
+      const keyInp = document.getElementById('rdAiKeyInput');
+      const critTa = document.getElementById('rdCriteriaInput');
+
+      if (provSel) readingAiPrefs.provider = provSel.value;
+      if (critTa) {
+        const cTxt = critTa.value.trim();
+        readingAiPrefs.criteriaText = cTxt || DEFAULT_READING_CRITERIA;
+      }
+
+      if (keyInp) {
+        const rawKey = keyInp.value.trim();
+        const prov = readingAiPrefs.provider || 'auto';
+        if (prov === 'gemini') {
+          readingAiPrefs.geminiKey = rawKey;
+        } else if (prov === 'groq') {
+          readingAiPrefs.groqKey = rawKey;
+        } else if (prov === 'openai') {
+          readingAiPrefs.openaiKey = rawKey;
+        } else if (prov === 'auto') {
+          if (!rawKey) {
+            readingAiPrefs.geminiKey = '';
+            readingAiPrefs.groqKey = '';
+            readingAiPrefs.openaiKey = '';
+          } else if (rawKey.indexOf('AIza') === 0) {
+            readingAiPrefs.geminiKey = rawKey;
+          } else if (rawKey.indexOf('gsk_') === 0) {
+            readingAiPrefs.groqKey = rawKey;
+          } else if (rawKey.indexOf('sk-') === 0) {
+            readingAiPrefs.openaiKey = rawKey;
+          } else {
+            readingAiPrefs.geminiKey = rawKey;
+          }
+        }
+      }
+
+      saveReadingAiPrefs();
+      if (!silent) {
+        const cfg = getEffectiveReadingAiConfig();
+        showNotice(
+          cfg
+            ? ('✅ Đã lưu bộ máy dịch ' + cfg.label + ' với 3 tiêu chí IELTS Reading! Từ giờ mọi đoạn/bài sẽ dịch sát nghĩa & trích từ theo đúng ngữ cảnh.')
+            : '✅ Đã lưu cài đặt dịch IELTS Reading (chế độ miễn phí + hỗ trợ Copy/Dán Prompt 3 tiêu chí).',
+          'success'
+        );
+      }
+    }
+
+    function resetReadingCriteriaDefault() {
+      readingAiPrefs.criteriaText = DEFAULT_READING_CRITERIA;
+      const critTa = document.getElementById('rdCriteriaInput');
+      if (critTa) critTa.value = DEFAULT_READING_CRITERIA;
+      saveReadingAiPrefs();
+      showNotice('↩ Đã khôi phục đúng 3 tiêu chí dịch IELTS Reading mặc định!', 'success');
+    }
+
+    function parseJsonFromAiReply(rawText) {
+      let clean = String(rawText || '').trim();
+      clean = clean.replace(/^```(?:json)?\s*/i, '').replace(/\s*```$/i, '').trim();
+      try {
+        return JSON.parse(clean);
+      } catch (e) {
+        const objMatch = clean.match(/\{[\s\S]*\}/);
+        if (objMatch) {
+          try { return JSON.parse(objMatch[0]); } catch (e2) {}
+        }
+        const arrMatch = clean.match(/\[[\s\S]*\]/);
+        if (arrMatch) {
+          try { return JSON.parse(arrMatch[0]); } catch (e3) {}
+        }
+      }
+      return null;
+    }
+
+    async function callReadingAiJson(systemPrompt, userPrompt) {
+      const cfg = getEffectiveReadingAiConfig();
+      if (!cfg) throw new Error('NO_KEY');
+
+      if (cfg.provider === 'gemini') {
+        const models = ['gemini-2.5-flash', 'gemini-2.0-flash'];
+        let lastErr = null;
+        for (let m = 0; m < models.length; m++) {
+          try {
+            const url = 'https://generativelanguage.googleapis.com/v1beta/models/' + models[m] + ':generateContent?key=' + encodeURIComponent(cfg.key);
+            const resp = await fetch(url, {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({
+                systemInstruction: { parts: [{ text: systemPrompt }] },
+                contents: [{ role: 'user', parts: [{ text: userPrompt }] }],
+                generationConfig: {
+                  temperature: 0.15,
+                  responseMimeType: 'application/json'
+                }
+              })
+            });
+            const data = await resp.json();
+            if (!resp.ok) {
+              throw new Error((data && data.error && data.error.message) || ('HTTP ' + resp.status));
+            }
+            const txt = data && data.candidates && data.candidates[0] && data.candidates[0].content && data.candidates[0].content.parts
+              ? data.candidates[0].content.parts.map(function(p) { return p.text || ''; }).join('')
+              : '';
+            const parsed = parseJsonFromAiReply(txt);
+            if (parsed) return parsed;
+            throw new Error('Phản hồi AI không đúng định dạng JSON');
+          } catch (err) {
+            lastErr = err;
+          }
+        }
+        throw lastErr || new Error('Không gọi được Gemini API');
+      }
+
+      const useGroq = (cfg.provider === 'groq');
+      const endpoint = useGroq
+        ? 'https://api.groq.com/openai/v1/chat/completions'
+        : 'https://api.openai.com/openai/v1/chat/completions';
+      const model = useGroq ? 'llama-3.3-70b-versatile' : 'gpt-4o-mini';
+
+      const resp = await fetch(endpoint, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'Authorization': 'Bearer ' + cfg.key
+        },
+        body: JSON.stringify({
+          model: model,
+          temperature: 0.15,
+          messages: [
+            { role: 'system', content: systemPrompt },
+            { role: 'user', content: userPrompt }
+          ]
+        })
+      });
+      const data = await resp.json();
+      if (!resp.ok) {
+        throw new Error((data && data.error && data.error.message) || ('HTTP ' + resp.status));
+      }
+      const raw = data && data.choices && data.choices[0] && data.choices[0].message && data.choices[0].message.content || '';
+      const parsed = parseJsonFromAiReply(raw);
+      if (!parsed) throw new Error('Phản hồi AI không đúng định dạng JSON');
+      return parsed;
+    }
+
+    async function testReadingAiConnection() {
+      saveReadingAiPrefsFromForm(true);
+      const cfg = getEffectiveReadingAiConfig();
+      if (!cfg) {
+        showNotice('Bạn chưa dán API Key. Hãy dán Gemini Key (miễn phí tại aistudio.google.com) hoặc Groq Key nhé!', 'warning');
+        return;
+      }
+      const btn = document.getElementById('btnRdTestAiKey');
+      if (btn) { btn.disabled = true; btn.textContent = '⏳...'; }
+      try {
+        const res = await callReadingAiJson(
+          'Return valid JSON only.',
+          'Translate "Empirical evidence corroborates this hypothesis." into academic Vietnamese. Return JSON: {"vi":"..."}'
+        );
+        if (res && res.vi) {
+          showNotice('✅ Kết nối ' + cfg.label + ' thành công! Dịch thử: "' + res.vi + '"', 'success');
+        } else {
+          showNotice('✅ Đã kết nối ' + cfg.label + '!', 'success');
+        }
+      } catch (err) {
+        showNotice('❌ Không kết nối được ' + cfg.label + ': ' + (err.message || 'Kiểm tra lại API Key'), 'error');
+      } finally {
+        if (btn) { btn.disabled = false; btn.textContent = '🧪 Thử'; }
+      }
+    }
+
+    function polishAcademicVietnamese(viText, enText) {
+      let out = String(viText || '').trim();
+      if (!out) return '';
+      out = out
+        .replace(/\s+([,.;:!?])/g, '$1')
+        .replace(/([(\[“"‘'])\s+/g, '$1')
+        .replace(/\s+([)\]”"’'])/g, '$1')
+        .replace(/\s{2,}/g, ' ')
+        .trim();
+      if (/^[A-Z]/.test(String(enText || '').trim()) && out.length > 0) {
+        out = out.charAt(0).toUpperCase() + out.slice(1);
+      }
+      return out;
+    }
+
+    function buildReadingParagraphAiPrompts(para, articleTitle) {
+      const criteria = String(readingAiPrefs.criteriaText || DEFAULT_READING_CRITERIA).trim();
+      const numberedLines = para.sentences.map(function(s, idx) {
+        return (idx + 1) + '. ' + s.en;
+      }).join('\n');
+
+      const sysPrompt =
+        'Bạn là chuyên gia biên dịch IELTS Reading Band 9.0 và giảng viên tiếng Anh học thuật. ' +
+        'Hãy dịch đoạn văn IELTS Reading sang tiếng Việt tuân thủ TUYỆT ĐỐI các tiêu chí người học đặt ra:\n' +
+        criteria + '\n\n' +
+        'YÊU CẦU KỸ THUẬT BẮT BUỘC:\n' +
+        '- Dịch theo ngữ cảnh toàn bộ đoạn văn để các đại từ, thuật ngữ chuyên ngành và mạch lập luận ăn khớp chính xác.\n' +
+        '- Giữ nguyên cấu trúc logic (nguyên nhân - kết quả, tương phản, điều kiện, nhượng bộ, mệnh đề quan hệ) sát câu gốc, không lược bỏ chi tiết, không phóng tác thoát ý quá đà.\n' +
+        '- Với MỖI câu (đúng số thứ tự index từ 1 đến ' + para.sentences.length + '), cung cấp bản dịch tiếng Việt ("vi") VÀ danh sách 3–6 từ vựng/cụm từ học thuật quan trọng xuất hiện trong câu đó ("phrases") kèm loại từ ngắn gọn ("pos": như "n", "v", "adj", "adv", "phr", "colloc") và nghĩa tiếng Việt ("vi") CHÍNH XÁC THEO NGỮ CẢNH CỦA BÀI.\n' +
+        '- CHỈ trả về JSON hợp lệ theo đúng cấu trúc: {"sentences":[{"index":1,"vi":"...","phrases":[{"en":"...","pos":"...","vi":"..."}]}]}';
+
+      const usrPrompt =
+        (articleTitle ? ('Chủ đề bài Reading: ' + articleTitle + '\n\n') : '') +
+        'Đoạn văn IELTS Reading gồm ' + para.sentences.length + ' câu (giữ đúng thứ tự index 1..' + para.sentences.length + '):\n' +
+        numberedLines;
+
+      return { sysPrompt: sysPrompt, usrPrompt: usrPrompt };
+    }
+
+    async function translateReadingParagraphWithAi(art, pIdx, forceOverwrite) {
+      if (!art || !art.paragraphs || !art.paragraphs[pIdx]) return false;
+      const cfg = getEffectiveReadingAiConfig();
+      if (!cfg) return false;
+
+      const para = art.paragraphs[pIdx];
+      if (!forceOverwrite) {
+        const allAiDone = para.sentences.every(function(s) {
+          return String(s.vi || '').trim() && s.phrasesLoaded && s.transSource === 'ai';
+        });
+        if (allAiDone) return true;
+      }
+
+      const prompts = buildReadingParagraphAiPrompts(para, art.title || '');
+      const parsed = await callReadingAiJson(prompts.sysPrompt, prompts.usrPrompt);
+      const list = Array.isArray(parsed)
+        ? parsed
+        : (parsed && Array.isArray(parsed.sentences) ? parsed.sentences : null);
+
+      if (!list || list.length === 0) return false;
+
+      let updatedAny = false;
+      list.forEach(function(item, arrIdx) {
+        if (!item) return;
+        const targetIdx = (typeof item.index === 'number' && item.index >= 1 && item.index <= para.sentences.length)
+          ? (item.index - 1)
+          : arrIdx;
+        const sent = para.sentences[targetIdx];
+        if (!sent) return;
+
+        if (item.vi && String(item.vi).trim()) {
+          if (forceOverwrite || sent.transSource !== 'manual') {
+            sent.vi = String(item.vi).trim();
+            sent.transSource = 'ai';
+            sent.transModel = cfg.label;
+            updatedAny = true;
+          }
+        }
+        if (Array.isArray(item.phrases) && item.phrases.length > 0) {
+          sent.phrases = item.phrases
+            .filter(function(x) { return x && x.en && x.vi; })
+            .map(function(x) {
+              return {
+                en: String(x.en).trim(),
+                pos: x.pos ? String(x.pos).trim() : '',
+                vi: String(x.vi).trim()
+              };
+            });
+          sent.phrasesLoaded = true;
+          updatedAny = true;
+        }
+      });
+
+      if (updatedAny) {
+        art.updatedAt = Date.now();
+        saveReadingArticles();
+      }
+      return updatedAny;
+    }
+
+    async function translateCurrentReadingParagraphWithAi(showToast) {
+      const art = getActiveReadingArticle();
+      if (!art || !art.paragraphs[art.curParaIdx]) return;
+      const cfg = getEffectiveReadingAiConfig();
+      if (!cfg) {
+        const det = document.getElementById('rdEngineDetails');
+        if (det) det.open = true;
+        showNotice('💡 Để AI tự dịch sát nghĩa & phân tích từ học thuật theo ngữ cảnh cả đoạn, bạn dán Gemini Key miễn phí (aistudio.google.com) hoặc dùng khung "📋 Copy Prompt 3 tiêu chí" ngay bên trên nhé!', 'warning');
+        return;
+      }
+
+      const b1 = document.getElementById('btnRdAiPara');
+      const b2 = document.getElementById('btnRdParaAiRetrans');
+      if (b1) { b1.disabled = true; b1.textContent = '⏳ Đang dịch cả đoạn...'; }
+      if (b2) { b2.disabled = true; b2.textContent = '⏳ AI đang dịch đoạn...'; }
+
+      try {
+        const ok = await translateReadingParagraphWithAi(art, art.curParaIdx, true);
+        if (activeReadingId === art.id) renderReadingActiveView();
+        if (showToast) {
+          showNotice(
+            ok
+              ? ('✨ ' + cfg.label + ' đã dịch sát nghĩa cả Đoạn ' + (art.curParaIdx + 1) + ' theo đúng 3 tiêu chí IELTS Reading & trích từ vựng theo ngữ cảnh!')
+              : 'Không nhận được kết quả hợp lệ từ AI cho đoạn này.',
+            ok ? 'success' : 'warning'
+          );
+        }
+      } catch (err) {
+        showNotice('⚠️ Lỗi gọi AI (' + (err.message || 'kiểm tra mạng/key') + ').', 'warning');
+      } finally {
+        if (b1) { b1.disabled = false; b1.textContent = '✨ Dịch AI cả đoạn'; }
+        if (b2) { b2.disabled = false; b2.textContent = '✨ Dịch lại đoạn bằng AI (3 tiêu chí)'; }
+      }
+    }
+
+    async function retranslateWholeReadingArticleWithAi() {
+      const art = getActiveReadingArticle();
+      if (!art || !art.paragraphs || art.paragraphs.length === 0) {
+        showNotice('Bạn hãy paste và tách bài Reading trước nhé!', 'warning');
+        return;
+      }
+      const cfg = getEffectiveReadingAiConfig();
+      if (!cfg) {
+        const det = document.getElementById('rdEngineDetails');
+        if (det) det.open = true;
+        showNotice('Bạn hãy dán Gemini Key hoặc Groq Key vào ô trên (hoặc dùng khung Copy Prompt 3 tiêu chí không cần key) nhé!', 'warning');
+        return;
+      }
+      await pretranslateAllReadingSentences(true, true);
+    }
+
+    function copyReadingIeltsPrompt(scope) {
+      const art = getActiveReadingArticle();
+      if (!art || !art.paragraphs || art.paragraphs.length === 0) {
+        showNotice('Bạn hãy paste bài Reading và bấm "Bắt đầu tập dịch" trước khi copy Prompt nhé!', 'warning');
+        return;
+      }
+      const criteria = String(readingAiPrefs.criteriaText || DEFAULT_READING_CRITERIA).trim();
+      const targetParas = (scope === 'para')
+        ? [{ pIdx: art.curParaIdx, para: art.paragraphs[art.curParaIdx] }]
+        : art.paragraphs.map(function(p, idx) { return { pIdx: idx, para: p }; });
+
+      let sentNum = 1;
+      const textBlocks = targetParas.map(function(item) {
+        const lines = item.para.sentences.map(function(s) {
+          return (sentNum++) + '. ' + s.en;
+        });
+        return (scope === 'para' ? '' : ('[Đoạn ' + (item.pIdx + 1) + ']\n')) + lines.join('\n');
+      }).join('\n\n');
+
+      const promptOut =
+        'Hãy dịch đoạn văn IELTS Reading sau sang tiếng Việt theo tiêu chí:\n' +
+        criteria + '\n\n' +
+        'Định dạng trả lời để tôi dán lại vào web học:\n' +
+        '- Phần 1 (Bản dịch): Giữ đúng số thứ tự từng câu (1., 2., 3. ...) khớp 1-1 với câu tiếng Anh gốc.\n' +
+        '- Phần 2 (Từ vựng/cụm từ học thuật quan trọng): Liệt kê mỗi mục 1 dòng dạng: - **từ/cụm từ tiếng Anh** (loại từ): nghĩa tiếng Việt theo đúng ngữ cảnh bài.\n\n' +
+        (art.title ? ('Tiêu đề bài: ' + art.title + '\n\n') : '') +
+        textBlocks;
+
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(promptOut).then(function() {
+          showNotice('📋 Đã copy Prompt 3 tiêu chí (' + (sentNum - 1) + ' câu)! Dán sang Gemini/ChatGPT rồi copy kết quả dán lại vào ô bên dưới nhé!', 'success');
+        }).catch(function() {
+          prompt('Copy Prompt 3 tiêu chí bên dưới:', promptOut);
+        });
+      } else {
+        prompt('Copy Prompt 3 tiêu chí bên dưới:', promptOut);
+      }
+    }
+
+    function parseVocabItemsFromAiMarkdown(lines) {
+      const vocab = [];
+      const seen = new Set();
+      lines.forEach(function(rawLine) {
+        let line = String(rawLine || '').trim();
+        if (!line) return;
+        line = line.replace(/^[-*•▪▸]+\s*/, '').replace(/^\d+[\.)]\s*/, '').trim();
+        if (!line || line.length < 4) return;
+        let en = '';
+        let pos = '';
+        let vi = '';
+        const mBold = line.match(/^\*\*([^*]+)\*\*\s*(?:\(([^)]{1,24})\))?\s*[:\-–—=]\s*(.+)$/);
+        if (mBold) {
+          en = mBold[1].trim();
+          pos = (mBold[2] || '').trim();
+          vi = mBold[3].trim();
+        } else {
+          const mPlain = line.match(/^([A-Za-z][A-Za-z0-9\s\-'\/]{1,65}?)\s*(?:\(([^)]{1,24})\))?\s*[:\-–—=]\s*(.+)$/);
+          if (mPlain) {
+            en = mPlain[1].replace(/\*\*/g, '').trim();
+            pos = (mPlain[2] || '').trim();
+            vi = mPlain[3].replace(/\*\*/g, '').trim();
+          }
+        }
+        if (en && vi && /[A-Za-z]/.test(en) && !seen.has(en.toLowerCase())) {
+          seen.add(en.toLowerCase());
+          vocab.push({ en: en, pos: pos, vi: vi });
+        }
+      });
+      return vocab;
+    }
+
+    function attachVocabListToTargetSentences(targetSents, vocabItems) {
+      if (!Array.isArray(targetSents) || targetSents.length === 0 || !Array.isArray(vocabItems) || vocabItems.length === 0) return 0;
+      let attached = 0;
+      const unmatched = [];
+
+      vocabItems.forEach(function(item) {
+        const cleanEn = String(item.en || '').trim().toLowerCase();
+        const words = cleanEn.split(/\s+/).filter(function(w) { return w.length >= 4; });
+        let matchedAny = false;
+
+        targetSents.forEach(function(s) {
+          const sLow = String(s.en || '').toLowerCase();
+          let hit = sLow.indexOf(cleanEn) !== -1;
+          if (!hit && words.length > 0) {
+            const hitCount = words.filter(function(w) {
+              const stem = w.length > 5 ? w.slice(0, w.length - 2) : w;
+              return sLow.indexOf(stem) !== -1;
+            }).length;
+            if (hitCount >= Math.min(2, words.length)) hit = true;
+          }
+          if (hit) {
+            if (!Array.isArray(s.phrases)) s.phrases = [];
+            const exists = s.phrases.some(function(p) { return String(p.en || '').toLowerCase() === cleanEn; });
+            if (!exists) {
+              s.phrases.unshift({ en: item.en, pos: item.pos || '', vi: item.vi });
+              s.phrasesLoaded = true;
+              attached++;
+            } else {
+              s.phrases.forEach(function(p) {
+                if (String(p.en || '').toLowerCase() === cleanEn) {
+                  p.vi = item.vi;
+                  if (item.pos) p.pos = item.pos;
+                }
+              });
+              attached++;
+            }
+            matchedAny = true;
+          }
+        });
+
+        if (!matchedAny) unmatched.push(item);
+      });
+
+      if (unmatched.length > 0 && targetSents[0]) {
+        if (!Array.isArray(targetSents[0].phrases)) targetSents[0].phrases = [];
+        unmatched.forEach(function(item) {
+          const exists = targetSents[0].phrases.some(function(p) { return String(p.en || '').toLowerCase() === item.en.toLowerCase(); });
+          if (!exists) {
+            targetSents[0].phrases.push({ en: item.en, pos: item.pos || '', vi: item.vi });
+            targetSents[0].phrasesLoaded = true;
+            attached++;
+          }
+        });
+      }
+      return attached;
+    }
+
+    function applyPastedAiReadingResult() {
+      const art = getActiveReadingArticle();
+      if (!art || !art.paragraphs || art.paragraphs.length === 0) {
+        showNotice('Chưa có bài Reading đang mở để áp dụng!', 'warning');
+        return;
+      }
+      const ta = document.getElementById('rdAiPasteInput');
+      const raw = (ta && ta.value || '').trim();
+      if (!raw) {
+        showNotice('Bạn hãy dán kết quả dịch & từ vựng từ Gemini/ChatGPT vào ô trước nhé!', 'warning');
+        if (ta) ta.focus();
+        return;
+      }
+
+      const scopeSel = document.getElementById('rdAiPasteScope');
+      const scopePref = scopeSel ? scopeSel.value : 'auto';
+
+      const allSents = [];
+      art.paragraphs.forEach(function(p) {
+        (p.sentences || []).forEach(function(s) { allSents.push(s); });
+      });
+      const paraSents = (art.paragraphs[art.curParaIdx] && art.paragraphs[art.curParaIdx].sentences) || [];
+
+      const jsonData = parseJsonFromAiReply(raw);
+      if (jsonData && (Array.isArray(jsonData) || Array.isArray(jsonData.sentences))) {
+        const arr = Array.isArray(jsonData) ? jsonData : jsonData.sentences;
+        const target = (scopePref === 'para' || (scopePref === 'auto' && arr.length <= paraSents.length && paraSents.length < allSents.length))
+          ? paraSents
+          : allSents;
+        let updated = 0;
+        arr.forEach(function(item, idx) {
+          const tIdx = (typeof item.index === 'number' && item.index >= 1 && item.index <= target.length) ? (item.index - 1) : idx;
+          const s = target[tIdx];
+          if (!s) return;
+          if (item.vi) { s.vi = String(item.vi).trim(); s.transSource = 'pasted'; updated++; }
+          if (Array.isArray(item.phrases) && item.phrases.length > 0) {
+            s.phrases = item.phrases.filter(function(x) { return x && x.en && x.vi; }).map(function(x) {
+              return { en: String(x.en).trim(), pos: x.pos ? String(x.pos).trim() : '', vi: String(x.vi).trim() };
+            });
+            s.phrasesLoaded = true;
+          }
+        });
+        art.updatedAt = Date.now();
+        saveReadingArticles();
+        renderReadingActiveView();
+        showNotice('✅ Đã áp dụng bản dịch & từ vựng AI (JSON) cho ' + updated + ' câu!', 'success');
+        return;
+      }
+
+      const rawLines = raw.replace(/\r\n/g, '\n').split('\n');
+      let vocabStartIdx = rawLines.length;
+      for (let i = 0; i < rawLines.length; i++) {
+        const ln = rawLines[i].trim();
+        if (/^(?:#{1,4}\s*|\*{2})?(?:phần\s*2|3\.|từ vựng|cụm từ|key vocab|academic vocab|vocabulary)/i.test(ln)) {
+          vocabStartIdx = i + 1;
+          break;
+        }
+        if (i >= 1 && /^[-*•]\s*\*\*[A-Za-z]/.test(ln)) {
+          vocabStartIdx = i;
+          break;
+        }
+      }
+
+      const transRawLines = rawLines.slice(0, vocabStartIdx).map(function(x) { return x.trim(); }).filter(function(x) {
+        if (!x) return false;
+        if (/^(?:#{1,4}\s*|\*{2})?(?:phần\s*1|bản dịch|\[đoạn\s*\d+\]|đoạn\s*\d+\s*:?$)/i.test(x)) return false;
+        return true;
+      });
+      const vocabRawLines = rawLines.slice(vocabStartIdx);
+
+      const numberedTrans = [];
+      let hasNumbering = false;
+      transRawLines.forEach(function(ln) {
+        const m = ln.match(/^(\d+)[\.)]\s*(.+)$/);
+        if (m) {
+          hasNumbering = true;
+          numberedTrans.push({ num: parseInt(m[1], 10), text: m[2].replace(/^\*\*|\*\*$/g, '').trim() });
+        } else if (!hasNumbering) {
+          const sents = splitReadingParagraphIntoSentences(ln.replace(/\*\*/g, ''));
+          sents.forEach(function(st) { numberedTrans.push({ num: numberedTrans.length + 1, text: st }); });
+        }
+      });
+
+      const useParaTarget = (scopePref === 'para') ||
+        (scopePref === 'auto' && numberedTrans.length > 0 && numberedTrans.length <= paraSents.length && paraSents.length < allSents.length);
+      const targetSents = useParaTarget ? paraSents : allSents;
+
+      let updatedTrans = 0;
+      numberedTrans.forEach(function(item, idx) {
+        const tIdx = (hasNumbering && item.num >= 1 && item.num <= targetSents.length) ? (item.num - 1) : idx;
+        const s = targetSents[tIdx];
+        if (s && item.text) {
+          s.vi = item.text;
+          s.transSource = 'pasted';
+          updatedTrans++;
+        }
+      });
+
+      const parsedVocab = parseVocabItemsFromAiMarkdown(vocabRawLines);
+      const attachedVocab = attachVocabListToTargetSentences(targetSents, parsedVocab);
+
+      if (updatedTrans === 0 && attachedVocab === 0) {
+        showNotice('Không nhận diện được câu dịch hoặc mục từ vựng nào. Hãy kiểm tra lại định dạng văn bản vừa dán nhé!', 'warning');
+        return;
+      }
+
+      art.updatedAt = Date.now();
+      saveReadingArticles();
+      renderReadingActiveView();
+      if (ta) ta.value = '';
+      const det = document.getElementById('rdAiAssistDetails');
+      if (det) det.open = false;
+
+      const msgParts = [];
+      if (updatedTrans > 0) msgParts.push('cập nhật bản dịch ' + updatedTrans + ' câu');
+      if (attachedVocab > 0) msgParts.push('gắn ' + attachedVocab + ' lượt từ vựng học thuật theo ngữ cảnh');
+      showNotice('✅ Đã ' + msgParts.join(' & ') + ' từ bản AI của bạn!', 'success');
+    }
 
     function loadReadingArticles() {
       try {
@@ -31654,6 +32602,7 @@
     }
 
     function initReadingModule() {
+      loadReadingAiPrefs();
       const todayIso = getLocalTodayIso();
       const loaded = loadReadingArticles();
       if (loaded === null) {
@@ -32175,22 +33124,34 @@
       const sent = art.paragraphs[pIdx].sentences[sIdx];
       let changed = false;
 
+      const aiCfg = getEffectiveReadingAiConfig();
+      const needsAi = aiCfg && (forceRefreshTrans || !String(sent.vi || '').trim() || !sent.phrasesLoaded || (sent.transSource !== 'ai' && sent.transSource !== 'pasted' && sent.transSource !== 'manual'));
+      if (needsAi) {
+        try {
+          const ok = await translateReadingParagraphWithAi(art, pIdx, !!forceRefreshTrans);
+          if (ok && String(sent.vi || '').trim()) {
+            return;
+          }
+        } catch (e) {}
+      }
+
       if (forceRefreshTrans || !String(sent.vi || '').trim()) {
         const translated = await translateTextToVietnameseApi(sent.en);
         if (translated) {
-          sent.vi = translated;
+          sent.vi = polishAcademicVietnamese(translated, sent.en);
+          sent.transSource = 'auto';
           changed = true;
         }
       }
 
-      if (!sent.phrasesLoaded || !Array.isArray(sent.phrases) || sent.phrases.length === 0) {
+      if (forceRefreshTrans || !sent.phrasesLoaded || !Array.isArray(sent.phrases) || sent.phrases.length === 0) {
         const cands = extractCandidatePhrasesFromSentence(sent.en);
         const needVi = cands.filter(function(c) { return !c.vi; });
         if (needVi.length > 0) {
           try {
             const vis = await translateBatchToVietnamese(needVi.map(function(x) { return x.en; }));
             needVi.forEach(function(item, idx) {
-              if (vis[idx]) item.vi = vis[idx];
+              if (vis[idx]) item.vi = String(vis[idx]).trim();
             });
           } catch (e) {}
         }
@@ -32205,12 +33166,60 @@
       }
     }
 
-    async function pretranslateAllReadingSentences(showToast) {
+    async function pretranslateAllReadingSentences(showToast, forceAiOverwrite) {
       const art = getActiveReadingArticle();
       if (!art || !art.paragraphs || art.paragraphs.length === 0) return;
       const myToken = ++readingPretranslateToken;
       const btn = document.getElementById('btnRdPretranslateAll');
-      if (btn && showToast) { btn.disabled = true; btn.textContent = '⏳ Đang dịch...'; }
+      const aiCfg = getEffectiveReadingAiConfig();
+
+      if (btn && showToast) {
+        btn.disabled = true;
+        btn.textContent = aiCfg ? ('⏳ ' + aiCfg.label + ' đang dịch...') : '⏳ Đang dịch...';
+      }
+
+      if (aiCfg) {
+        let translatedParas = 0;
+        let failedAi = false;
+        for (let pIdx = 0; pIdx < art.paragraphs.length; pIdx++) {
+          if (readingPretranslateToken !== myToken) break;
+          const para = art.paragraphs[pIdx];
+          const needPara = forceAiOverwrite || para.sentences.some(function(s) {
+            return !String(s.vi || '').trim() || !s.phrasesLoaded || (s.transSource !== 'ai' && s.transSource !== 'pasted' && s.transSource !== 'manual');
+          });
+          if (!needPara) continue;
+          if (btn && showToast) {
+            btn.textContent = '⏳ AI dịch Đoạn ' + (pIdx + 1) + '/' + art.paragraphs.length + '...';
+          }
+          try {
+            const ok = await translateReadingParagraphWithAi(art, pIdx, !!forceAiOverwrite);
+            if (ok) {
+              translatedParas++;
+              if (activeReadingId === art.id) renderReadingActiveView();
+            }
+          } catch (err) {
+            failedAi = true;
+            if (showToast) {
+              showNotice('⚠️ ' + aiCfg.label + ' gặp lỗi ở Đoạn ' + (pIdx + 1) + ' (' + (err.message || 'giới hạn tốc độ') + '). Đang tự bổ sung bằng dịch tự động...', 'warning');
+            }
+            break;
+          }
+        }
+
+        if (!failedAi && readingPretranslateToken === myToken) {
+          if (btn) { btn.disabled = false; btn.textContent = '✨ Dịch chuẩn IELTS cả bài'; }
+          if (activeReadingId === art.id) renderReadingActiveView();
+          if (showToast) {
+            showNotice(
+              translatedParas > 0
+                ? ('✨ ' + aiCfg.label + ' đã dịch sát nghĩa & trích từ học thuật theo ngữ cảnh cho ' + translatedParas + ' đoạn văn (chuẩn 3 tiêu chí)!')
+                : '✅ Toàn bộ bài Reading này đã có bản dịch chuẩn IELTS 3 tiêu chí rồi!',
+              'success'
+            );
+          }
+          return;
+        }
+      }
 
       const missing = [];
       art.paragraphs.forEach(function(p) {
@@ -32220,8 +33229,10 @@
       });
 
       if (missing.length === 0) {
-        if (btn && showToast) { btn.disabled = false; btn.textContent = '🌐 Dịch sẵn cả bài'; }
-        if (showToast) showNotice('✅ Toàn bộ các câu trong bài Reading này đã có bản dịch tiếng Việt!', 'success');
+        if (btn) { btn.disabled = false; btn.textContent = '✨ Dịch chuẩn IELTS cả bài'; }
+        if (showToast) {
+          showNotice('✅ Toàn bộ các câu đã có bản dịch! Mẹo: Dán Gemini Key miễn phí hoặc dùng "📋 Copy Prompt 3 tiêu chí" để nâng cấp lên bản dịch AI học thuật chuẩn 9.0.', 'success');
+        }
         return;
       }
 
@@ -32232,7 +33243,10 @@
         try {
           const res = await translateBatchToVietnamese(batch.map(function(s) { return s.en; }));
           batch.forEach(function(s, idx) {
-            if (res[idx] && !String(s.vi || '').trim()) s.vi = res[idx];
+            if (res[idx] && !String(s.vi || '').trim()) {
+              s.vi = polishAcademicVietnamese(res[idx], s.en);
+              s.transSource = 'auto';
+            }
           });
           saveReadingArticles();
           if (activeReadingId === art.id && readingViewMode !== 'practice') {
@@ -32241,10 +33255,10 @@
         } catch (e) {}
       }
 
-      if (btn) { btn.disabled = false; btn.textContent = '🌐 Dịch sẵn cả bài'; }
+      if (btn) { btn.disabled = false; btn.textContent = '✨ Dịch chuẩn IELTS cả bài'; }
       if (activeReadingId === art.id) renderReadingActiveView();
       if (showToast && readingPretranslateToken === myToken) {
-        showNotice('✅ Đã dịch xong toàn bộ ' + missing.length + ' câu sang Tiếng Việt!', 'success');
+        showNotice('✅ Đã dịch xong ' + missing.length + ' câu sang Tiếng Việt!', 'success');
       }
     }
 
@@ -32457,7 +33471,23 @@
       const sent = art.paragraphs[pIdx].sentences[sIdx];
       const refBody = document.getElementById('rdRefTransBody');
       if (refBody) {
-        refBody.textContent = sent.vi ? sent.vi : '⏳ Đang dịch sang tiếng Việt...';
+        refBody.textContent = sent.vi ? sent.vi : '⏳ Đang dịch chuẩn IELTS Reading sang tiếng Việt...';
+      }
+      const badge = document.getElementById('rdTransSourceBadge');
+      if (badge) {
+        if (sent.transSource === 'ai') {
+          badge.className = 'rd-source-badge ai-src';
+          badge.textContent = '✨ ' + (sent.transModel || 'AI') + ' • Chuẩn 3 tiêu chí';
+        } else if (sent.transSource === 'pasted') {
+          badge.className = 'rd-source-badge ai-src';
+          badge.textContent = '📋 Bản AI 3 tiêu chí đã dán';
+        } else if (sent.transSource === 'manual') {
+          badge.className = 'rd-source-badge';
+          badge.textContent = '✏️ Đã chỉnh sửa';
+        } else {
+          badge.className = 'rd-source-badge auto-src';
+          badge.textContent = '🌐 Dịch tự động';
+        }
       }
       renderReadingPhrasesListHtml('rdSentencePhrasesGrid', sent.phrases || [], pIdx, sIdx, true);
     }
@@ -32474,7 +33504,7 @@
         out +=
           '<div class="rd-phrase-item">' +
             '<div class="rd-phrase-main">' +
-              '<div class="rd-phrase-en">' + escapeHtml(ph.en) + '</div>' +
+              '<div class="rd-phrase-en">' + escapeHtml(ph.en) + (ph.pos ? '<span class="rd-pos-badge">' + escapeHtml(ph.pos) + '</span>' : '') + '</div>' +
               '<div class="rd-phrase-vi">' + escapeHtml(ph.vi || '(đang tra nghĩa...)') + '</div>' +
             '</div>' +
             '<div class="rd-phrase-acts">' +
@@ -32679,6 +33709,7 @@
       const edited = prompt('Chỉnh sửa bản dịch tiếng Việt tham khảo cho câu này:', sent.vi || '');
       if (edited === null) return;
       sent.vi = edited.trim();
+      sent.transSource = 'manual';
       art.updatedAt = Date.now();
       saveReadingArticles();
       renderReadingPracticeStage(art);
@@ -32735,60 +33766,62 @@
       if (!art) return;
       const pIdx = art.curParaIdx;
       const sIdx = art.curSentIdx;
-      const sent = art.paragraphs[pIdx].sentences[sIdx];
-      const groqKey = (typeof dictPrefs !== 'undefined' && dictPrefs && dictPrefs.groqKey) ? dictPrefs.groqKey.trim() : '';
-      const openaiKey = (typeof dictPrefs !== 'undefined' && dictPrefs && dictPrefs.openaiKey) ? dictPrefs.openaiKey.trim() : '';
+      const para = art.paragraphs[pIdx];
+      const sent = para.sentences[sIdx];
+      const cfg = getEffectiveReadingAiConfig();
 
-      if (!groqKey && !openaiKey) {
-        showNotice('💡 Bạn có thể dán Groq API key miễn phí (ở tab 🎧 Nghe chép → Groq Whisper) để bật phân tích sâu C1-C2 bằng AI. Hiện tại web vẫn tự động trích xuất & dịch cụm từ hay miễn phí!', 'warning');
+      if (!cfg) {
+        const det = document.getElementById('rdEngineDetails');
+        if (det) det.open = true;
+        showNotice('💡 Bạn có thể dán Gemini API Key miễn phí (aistudio.google.com) hoặc Groq Key vào mục "🧠 Bộ máy dịch IELTS Reading" phía trên để AI dịch tự động chuẩn 3 tiêu chí, hoặc dùng khung "📋 Copy Prompt 3 tiêu chí" không cần Key nhé!', 'warning');
         return;
       }
 
       const btn = document.getElementById('btnRdAiExtract');
-      if (btn) { btn.disabled = true; btn.textContent = '⏳ AI đang phân tích...'; }
+      if (btn) { btn.disabled = true; btn.textContent = '⏳ AI đang dịch...'; }
 
       try {
-        const useGroq = !!groqKey;
-        const endpoint = useGroq ? 'https://api.groq.com/openai/v1/chat/completions' : 'https://api.openai.com/v1/chat/completions';
-        const model = useGroq ? 'llama-3.3-70b-versatile' : 'gpt-4o-mini';
-        const promptTxt =
-          'Translate this IELTS Reading sentence into natural, accurate Vietnamese and extract 4 to 6 high-value English words/collocations/phrases with concise Vietnamese meanings in context.\n' +
-          'Return ONLY valid JSON: {"vi": "...", "phrases": [{"en": "...", "vi": "..."}]}\n' +
-          'Sentence: ' + sent.en;
+        const criteria = String(readingAiPrefs.criteriaText || DEFAULT_READING_CRITERIA).trim();
+        const paraContext = para.sentences.map(function(s, i) { return (i + 1) + '. ' + s.en; }).join(' ');
 
-        const resp = await fetch(endpoint, {
-          method: 'POST',
-          headers: {
-            'Content-Type': 'application/json',
-            'Authorization': 'Bearer ' + (useGroq ? groqKey : openaiKey)
-          },
-          body: JSON.stringify({
-            model: model,
-            temperature: 0.2,
-            messages: [{ role: 'user', content: promptTxt }]
-          })
-        });
-        const data = await resp.json();
-        const raw = data && data.choices && data.choices[0] && data.choices[0].message && data.choices[0].message.content || '';
-        const jsonMatch = raw.match(/\{[\s\S]*\}/);
-        if (jsonMatch) {
-          const parsed = JSON.parse(jsonMatch[0]);
-          if (parsed.vi) sent.vi = String(parsed.vi).trim();
+        const sysPrompt =
+          'Bạn là chuyên gia biên dịch IELTS Reading Band 9.0. Hãy dịch câu mục tiêu sang tiếng Việt dựa trên ngữ cảnh cả đoạn văn, tuân thủ TUYỆT ĐỐI 3 tiêu chí:\n' +
+          criteria + '\n' +
+          'CHỈ trả về JSON hợp lệ: {"vi": "...", "phrases": [{"en": "...", "pos": "n/v/adj/adv/phr/colloc", "vi": "nghĩa chuẩn theo đúng ngữ cảnh bài"}]}';
+
+        const usrPrompt =
+          (art.title ? ('Bài Reading: ' + art.title + '\n') : '') +
+          'Ngữ cảnh cả đoạn văn:\n' + paraContext + '\n\n' +
+          'Câu cần dịch & phân tích từ vựng học thuật (Câu số ' + (sIdx + 1) + '):\n' + sent.en;
+
+        const parsed = await callReadingAiJson(sysPrompt, usrPrompt);
+        if (parsed) {
+          if (parsed.vi) {
+            sent.vi = String(parsed.vi).trim();
+            sent.transSource = 'ai';
+            sent.transModel = cfg.label;
+          }
           if (Array.isArray(parsed.phrases) && parsed.phrases.length > 0) {
             sent.phrases = parsed.phrases
               .filter(function(x) { return x && x.en && x.vi; })
-              .map(function(x) { return { en: String(x.en).trim(), vi: String(x.vi).trim() }; });
+              .map(function(x) {
+                return {
+                  en: String(x.en).trim(),
+                  pos: x.pos ? String(x.pos).trim() : '',
+                  vi: String(x.vi).trim()
+                };
+              });
             sent.phrasesLoaded = true;
           }
           art.updatedAt = Date.now();
           saveReadingArticles();
           renderReadingPracticeStage(art);
-          showNotice('🤖 AI đã dịch mượt & trích xuất các cụm từ hay chuẩn IELTS cho câu này!', 'success');
+          showNotice('✨ ' + cfg.label + ' đã dịch sát nghĩa, đúng logic & trích xuất từ vựng học thuật chuẩn ngữ cảnh!', 'success');
         }
       } catch (err) {
-        showNotice('Không gọi được AI (' + (err.message || 'lỗi mạng') + '). Web vẫn giữ bản dịch tự động sẵn có.', 'warning');
+        showNotice('⚠️ Không gọi được ' + cfg.label + ' (' + (err.message || 'lỗi mạng') + '). Web vẫn giữ bản dịch tự động sẵn có.', 'warning');
       } finally {
-        if (btn) { btn.disabled = false; btn.textContent = '🤖 Phân tích sâu AI'; }
+        if (btn) { btn.disabled = false; btn.textContent = '🤖 Dịch chuẩn AI (câu này)'; }
       }
     }
 
