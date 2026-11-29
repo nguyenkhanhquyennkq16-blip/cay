@@ -11374,7 +11374,7 @@
                   <div id="rdAiKeyWrap">
                     <label id="rdAiKeyLabel" for="rdAiKeyInput" style="font-size:11.5px;">🔑 API Key (lưu an toàn trên máy bạn)</label>
                     <div class="ipa-input-wrap">
-                      <input type="password" id="rdAiKeyInput" placeholder="Dán Gemini (AIza...), Groq (gsk_...) hoặc OpenAI key..." oninput="saveReadingAiPrefsFromForm(true)" />
+                      <input type="password" id="rdAiKeyInput" placeholder="Dán Gemini (AIza... / AQ....), Groq (gsk_...) hoặc OpenAI key..." oninput="saveReadingAiPrefsFromForm(true)" />
                       <button type="button" id="btnRdTestAiKey" class="btn-ipa-fetch" onclick="testReadingAiConnection()">🧪 Thử</button>
                     </div>
                   </div>
@@ -31898,7 +31898,7 @@
       if (keyInp && keyLbl) {
         if (prov === 'gemini') {
           keyLbl.textContent = '✨ Gemini API Key (miễn phí tại aistudio.google.com/apikey)';
-          keyInp.placeholder = 'Dán Gemini key (AIza...)...';
+          keyInp.placeholder = 'Dán Gemini key (AIza... hoặc AQ....)...';
           keyInp.value = readingAiPrefs.geminiKey || '';
         } else if (prov === 'groq') {
           keyLbl.textContent = '⚡ Groq API Key (miễn phí tại console.groq.com)';
@@ -31909,7 +31909,7 @@
           keyInp.placeholder = 'Dán OpenAI key (sk-...)...';
           keyInp.value = readingAiPrefs.openaiKey || '';
         } else {
-          keyLbl.textContent = '🔑 Dán Gemini (AIza...) / Groq (gsk_...) / OpenAI (sk-...) Key';
+          keyLbl.textContent = '🔑 Dán Gemini (AIza... / AQ....) / Groq (gsk_...) / OpenAI (sk-...) Key';
           keyInp.placeholder = 'Tự nhận diện loại Key khi bạn dán vào đây...';
           keyInp.value = readingAiPrefs.geminiKey || readingAiPrefs.groqKey || readingAiPrefs.openaiKey || '';
         }
@@ -31963,7 +31963,7 @@
             readingAiPrefs.geminiKey = '';
             readingAiPrefs.groqKey = '';
             readingAiPrefs.openaiKey = '';
-          } else if (rawKey.indexOf('AIza') === 0) {
+          } else if (rawKey.indexOf('AIza') === 0 || rawKey.indexOf('AQ.') === 0) {
             readingAiPrefs.geminiKey = rawKey;
           } else if (rawKey.indexOf('gsk_') === 0) {
             readingAiPrefs.groqKey = rawKey;
@@ -32013,40 +32013,114 @@
       return null;
     }
 
+    const geminiDiscoveredModelCache = {};
+
+    async function discoverBestGeminiFlashModel(apiKey) {
+      if (geminiDiscoveredModelCache[apiKey]) return geminiDiscoveredModelCache[apiKey];
+      try {
+        const listUrl = 'https://generativelanguage.googleapis.com/v1beta/models?key=' + encodeURIComponent(apiKey);
+        const resp = await fetch(listUrl);
+        if (!resp.ok) return '';
+        const data = await resp.json();
+        const items = Array.isArray(data && data.models) ? data.models : [];
+        const usable = items.filter(function(item) {
+          const methods = Array.isArray(item && item.supportedGenerationMethods) ? item.supportedGenerationMethods : [];
+          return methods.indexOf('generateContent') !== -1;
+        }).map(function(item) {
+          return String(item.name || '').replace(/^models\//, '');
+        }).filter(Boolean);
+
+        // Ưu tiên flash thế hệ mới nhất (3.8 -> 3 -> 2.5 -> bất kỳ flash/gemini nào)
+        const prefs = [/^gemini-3\.8-flash$/, /^gemini-3\.8-flash/, /^gemini-3-flash/, /^gemini-2\.5-flash$/, /flash/i, /^gemini-/i];
+        for (let p = 0; p < prefs.length; p++) {
+          const hit = usable.find(function(name) { return prefs[p].test(name) && !/embedding|tts|image|audio|vision|aqa/i.test(name); });
+          if (hit) {
+            geminiDiscoveredModelCache[apiKey] = hit;
+            return hit;
+          }
+        }
+      } catch (e) {}
+      return '';
+    }
+
+    async function tryGeminiModelOnce(modelName, apiKey, systemPrompt, userPrompt, useJsonMime) {
+      const url = 'https://generativelanguage.googleapis.com/v1beta/models/' + encodeURIComponent(modelName) + ':generateContent?key=' + encodeURIComponent(apiKey);
+      const genCfg = { temperature: 0.15 };
+      if (useJsonMime) genCfg.responseMimeType = 'application/json';
+      const resp = await fetch(url, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          systemInstruction: { parts: [{ text: systemPrompt }] },
+          contents: [{ role: 'user', parts: [{ text: userPrompt }] }],
+          generationConfig: genCfg
+        })
+      });
+      const data = await resp.json();
+      if (!resp.ok) {
+        const msg = (data && data.error && data.error.message) || ('HTTP ' + resp.status);
+        const err = new Error(msg);
+        err.httpStatus = resp.status;
+        throw err;
+      }
+      const txt = data && data.candidates && data.candidates[0] && data.candidates[0].content && data.candidates[0].content.parts
+        ? data.candidates[0].content.parts.map(function(p) { return p.text || ''; }).join('')
+        : '';
+      const parsed = parseJsonFromAiReply(txt);
+      if (parsed) return parsed;
+      throw new Error('Phản hồi AI không đúng định dạng JSON');
+    }
+
     async function callReadingAiJson(systemPrompt, userPrompt) {
       const cfg = getEffectiveReadingAiConfig();
       if (!cfg) throw new Error('NO_KEY');
 
       if (cfg.provider === 'gemini') {
-        const models = ['gemini-2.5-flash', 'gemini-2.0-flash'];
+        const candidateModels = [];
+        if (geminiDiscoveredModelCache[cfg.key]) {
+          candidateModels.push(geminiDiscoveredModelCache[cfg.key]);
+        }
+        ['gemini-3.8-flash', 'gemini-3-flash-preview', 'gemini-3.8-flash-lite', 'gemini-2.5-flash', 'gemini-flash-latest'].forEach(function(m) {
+          if (candidateModels.indexOf(m) === -1) candidateModels.push(m);
+        });
+
         let lastErr = null;
-        for (let m = 0; m < models.length; m++) {
+        let sawModelDeprecation = false;
+        for (let m = 0; m < candidateModels.length; m++) {
+          const modelName = candidateModels[m];
           try {
-            const url = 'https://generativelanguage.googleapis.com/v1beta/models/' + models[m] + ':generateContent?key=' + encodeURIComponent(cfg.key);
-            const resp = await fetch(url, {
-              method: 'POST',
-              headers: { 'Content-Type': 'application/json' },
-              body: JSON.stringify({
-                systemInstruction: { parts: [{ text: systemPrompt }] },
-                contents: [{ role: 'user', parts: [{ text: userPrompt }] }],
-                generationConfig: {
-                  temperature: 0.15,
-                  responseMimeType: 'application/json'
-                }
-              })
-            });
-            const data = await resp.json();
-            if (!resp.ok) {
-              throw new Error((data && data.error && data.error.message) || ('HTTP ' + resp.status));
-            }
-            const txt = data && data.candidates && data.candidates[0] && data.candidates[0].content && data.candidates[0].content.parts
-              ? data.candidates[0].content.parts.map(function(p) { return p.text || ''; }).join('')
-              : '';
-            const parsed = parseJsonFromAiReply(txt);
-            if (parsed) return parsed;
-            throw new Error('Phản hồi AI không đúng định dạng JSON');
+            const res = await tryGeminiModelOnce(modelName, cfg.key, systemPrompt, userPrompt, true);
+            geminiDiscoveredModelCache[cfg.key] = modelName;
+            return res;
           } catch (err) {
-            lastErr = err;
+            const msg = String((err && err.message) || '');
+            // Nếu lỗi do responseMimeType thì thử gọi lại ngay model này ở chế độ text thường
+            if (/responseMimeType|JSON/i.test(msg) && err.httpStatus === 400) {
+              try {
+                const resPlain = await tryGeminiModelOnce(modelName, cfg.key, systemPrompt, userPrompt, false);
+                geminiDiscoveredModelCache[cfg.key] = modelName;
+                return resPlain;
+              } catch (err2) {
+                lastErr = err2;
+              }
+            } else {
+              lastErr = err;
+            }
+            if (/no longer available|not found|not supported|models\//i.test(msg) || err.httpStatus === 404) {
+              sawModelDeprecation = true;
+            }
+            // Nếu sai API Key thì dừng ngay không cần thử model khác
+            if (/API key not valid|API_KEY_INVALID|permission denied/i.test(msg) || err.httpStatus === 401 || err.httpStatus === 403) {
+              throw err;
+            }
+          }
+        }
+
+        // Tự động dò danh sách model đang mở cho API Key này nếu các tên mặc định bị báo cũ/không tìm thấy
+        if (sawModelDeprecation) {
+          const discovered = await discoverBestGeminiFlashModel(cfg.key);
+          if (discovered && candidateModels.indexOf(discovered) === -1) {
+            return await tryGeminiModelOnce(discovered, cfg.key, systemPrompt, userPrompt, true);
           }
         }
         throw lastErr || new Error('Không gọi được Gemini API');
