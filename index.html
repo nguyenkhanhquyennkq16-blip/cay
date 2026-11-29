@@ -8655,16 +8655,391 @@
       .sh-interactive-box { font-size: 16px; padding: 16px 18px; line-height: 1.95; }
     }
 
+    /* ============================================================
+       TAB DỊCH BÀI READING (TẬP DỊCH 2 Ô + TỪ/CỤM HAY + FULL ĐOẠN + FULL BÀI)
+       ============================================================ */
+    .rd-desktop-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+    .rd-articles-list {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      max-height: 430px;
+      overflow-y: auto;
+      padding-right: 2px;
+    }
+    .rd-article-item {
+      background: #fffbfd;
+      border: 1.5px solid #f4d6e3;
+      border-left: 4px solid #f48fb1;
+      border-radius: 12px;
+      padding: 9px 10px;
+      cursor: pointer;
+      transition: all 0.14s;
+    }
+    .rd-article-item:hover {
+      background: #fff3f8;
+      border-color: #ec407a;
+    }
+    .rd-article-item.active {
+      background: #fce4ec;
+      border-color: #ec407a;
+      border-left-color: #ad1457;
+      box-shadow: 0 3px 10px rgba(236, 64, 122, 0.15);
+    }
+    .rd-article-item.done-all { border-left-color: #43a047; }
+    .rd-article-title {
+      font-size: 13px;
+      font-weight: 800;
+      color: #2d1f26;
+      line-height: 1.35;
+      margin-bottom: 4px;
+      word-break: break-word;
+    }
+    .rd-article-meta {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+      font-size: 10.5px;
+      font-weight: 700;
+      color: #8d6374;
+    }
+    .rd-prog-pill {
+      padding: 1.5px 7px;
+      border-radius: 999px;
+      font-size: 10px;
+      font-weight: 800;
+      background: #eef2ff;
+      color: #3949ab;
+    }
+    .rd-prog-pill.done {
+      background: #e8f5e9;
+      color: #2e7d32;
+    }
+
+    .rd-meta-top-row {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 8px;
+      margin-bottom: 9px;
+    }
+    .rd-mode-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+    }
+    .rd-para-pills {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+    }
+    .rd-para-chip {
+      border: 1.5px solid #f2bdd3;
+      background: #ffffff;
+      color: #880e4f;
+      font-size: 11.5px;
+      font-weight: 800;
+      padding: 5px 10px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.14s;
+    }
+    .rd-para-chip:hover { background: #fff0f5; border-color: #ec407a; }
+    .rd-para-chip.active {
+      background: #ec407a;
+      color: #ffffff;
+      border-color: #ec407a;
+      box-shadow: 0 2px 7px rgba(236, 64, 122, 0.28);
+    }
+    .rd-para-chip.para-done {
+      background: #e8f5e9;
+      border-color: #81c784;
+      color: #1b5e20;
+    }
+    .rd-para-chip.para-done.active {
+      background: #2e7d32;
+      border-color: #2e7d32;
+      color: #ffffff;
+    }
+
+    /* 2 Ô TẬP DỊCH TRÁI - PHẢI */
+    .rd-split-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 11px;
+      margin-bottom: 11px;
+    }
+    .rd-pane-box {
+      background: #fffbfd;
+      border: 1.5px solid #f2bdd3;
+      border-radius: 15px;
+      padding: 13px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .rd-pane-box.en-box {
+      background: linear-gradient(155deg, #ffffff 0%, #fff6fa 100%);
+      border-color: #f4a4c0;
+    }
+    .rd-pane-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .rd-pane-lbl {
+      font-size: 12px;
+      font-weight: 800;
+      color: #880e4f;
+    }
+    .rd-en-sentence {
+      font-size: 16.5px;
+      font-weight: 700;
+      color: #202124;
+      line-height: 1.65;
+      word-break: break-word;
+      flex: 1;
+    }
+    .rd-hl-phrase {
+      background: #fce4ec;
+      color: #ad1457;
+      padding: 1px 4px;
+      border-radius: 5px;
+      border-bottom: 2px solid #ec407a;
+    }
+    .rd-user-textarea {
+      width: 100%;
+      min-height: 116px;
+      padding: 11px 12px;
+      border: 1.5px solid #f2bdd3;
+      border-radius: 12px;
+      background: #ffffff;
+      color: #202124;
+      font-size: 15px;
+      font-weight: 600;
+      line-height: 1.55;
+      resize: vertical;
+      outline: none;
+      transition: border-color 0.15s, box-shadow 0.15s;
+    }
+    .rd-user-textarea:focus {
+      border-color: #ec407a;
+      box-shadow: 0 0 0 3px rgba(236, 64, 122, 0.14);
+    }
+    .rd-user-textarea.checked-ok {
+      border-color: #43a047;
+      background: #f6fcf7;
+    }
+
+    /* Hộp đáp án sau khi nhấn Enter: Bản dịch của web + Từ/Cụm từ hay */
+    .rd-reveal-box {
+      display: none;
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1.5px dashed #f2c6da;
+      animation: popIn 0.2s ease-out;
+    }
+    .rd-reveal-box.show { display: block; }
+    .rd-ref-trans-card {
+      background: linear-gradient(135deg, #f2fbf4 0%, #ffffff 100%);
+      border: 1.5px solid #a5d6a7;
+      border-left: 5px solid #43a047;
+      border-radius: 14px;
+      padding: 12px 14px;
+      margin-bottom: 11px;
+    }
+    .rd-ref-trans-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 6px;
+      font-size: 12px;
+      font-weight: 800;
+      color: #1b5e20;
+    }
+    .rd-ref-trans-body {
+      font-size: 15.5px;
+      font-weight: 700;
+      color: #1f2d23;
+      line-height: 1.58;
+      word-break: break-word;
+    }
+
+    .rd-phrases-card {
+      background: #fff9fc;
+      border: 1.5px solid #f4c8db;
+      border-radius: 14px;
+      padding: 12px 13px;
+    }
+    .rd-phrases-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 7px;
+      margin-top: 8px;
+      margin-bottom: 9px;
+    }
+    .rd-phrase-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      background: #ffffff;
+      border: 1px solid #f2d0e0;
+      border-left: 4px solid #ec407a;
+      border-radius: 11px;
+      padding: 8px 10px;
+    }
+    .rd-phrase-main {
+      flex: 1;
+      min-width: 0;
+    }
+    .rd-phrase-en {
+      font-size: 13.5px;
+      font-weight: 800;
+      color: #880e4f;
+      word-break: break-word;
+    }
+    .rd-phrase-vi {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: #2d1f26;
+      margin-top: 2px;
+      line-height: 1.38;
+    }
+    .rd-phrase-acts {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      flex-shrink: 0;
+    }
+
+    /* Giao diện Full Đoạn & Full Bài đọc song ngữ 2 cột */
+    .rd-complete-banner {
+      background: linear-gradient(135deg, #e8f5e9 0%, #fff0f6 100%);
+      border: 1.5px solid #81c784;
+      border-radius: 15px;
+      padding: 12px 14px;
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .rd-bilingual-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+    .rd-bilingual-pane {
+      background: #fffbfd;
+      border: 1.5px solid #f4d0e0;
+      border-radius: 14px;
+      padding: 14px 15px;
+      line-height: 1.78;
+      font-size: 14.5px;
+      color: #202124;
+    }
+    .rd-bilingual-pane.vi-pane {
+      background: #f7fcf8;
+      border-color: #c8e6c9;
+      color: #1e3324;
+    }
+    .rd-bilingual-pane-head {
+      font-size: 12px;
+      font-weight: 900;
+      color: #ad1457;
+      text-transform: uppercase;
+      letter-spacing: 0.35px;
+      padding-bottom: 7px;
+      margin-bottom: 10px;
+      border-bottom: 1.5px solid #f5cde0;
+    }
+    .rd-bilingual-pane.vi-pane .rd-bilingual-pane-head {
+      color: #2e7d32;
+      border-bottom-color: #c8e6c9;
+    }
+    .rd-bilingual-para {
+      margin: 0 0 11px 0;
+    }
+    .rd-bilingual-para:last-child { margin-bottom: 0; }
+    .rd-sent-hl {
+      display: inline;
+      padding: 1.5px 2px;
+      border-radius: 5px;
+      cursor: pointer;
+      transition: background 0.14s;
+    }
+    .rd-sent-hl:hover { background: rgba(236, 64, 122, 0.12); }
+    .rd-sent-hl.active-pair {
+      background: #fce4ec;
+      color: #880e4f;
+      font-weight: 700;
+      box-shadow: 0 0 0 1.5px rgba(236, 64, 122, 0.35);
+    }
+    .rd-bilingual-pane.vi-pane .rd-sent-hl.active-pair {
+      background: #c8e6c9;
+      color: #1b5e20;
+      box-shadow: 0 0 0 1.5px rgba(46, 125, 50, 0.35);
+    }
+
+    @media (min-width: 768px) {
+      .rd-desktop-grid {
+        grid-template-columns: 325px 1fr;
+        gap: 18px;
+        align-items: start;
+      }
+      .rd-col-left {
+        position: sticky;
+        top: 74px;
+      }
+      .rd-articles-list { max-height: calc(100vh - 300px); }
+      .rd-meta-top-row {
+        grid-template-columns: 1fr 165px;
+        gap: 10px;
+      }
+      .rd-split-grid {
+        grid-template-columns: 1fr 1fr;
+        gap: 14px;
+        align-items: stretch;
+      }
+      .rd-en-sentence { font-size: 18px; }
+      .rd-user-textarea { min-height: 140px; font-size: 16px; }
+      .rd-phrases-grid {
+        grid-template-columns: 1fr 1fr;
+        gap: 9px;
+      }
+      .rd-bilingual-grid {
+        grid-template-columns: 1fr 1fr;
+        gap: 16px;
+      }
+      .rd-bilingual-pane { font-size: 15px; padding: 16px 18px; }
+    }
+
     /* Màn hình laptop / màn hình rộng >= 1060px: tinh chỉnh thêm độ thoáng & nhiều cột */
     @media (min-width: 1060px) {
       .tab-btn {
         flex-direction: row;
         justify-content: center;
-        gap: 4px;
-        font-size: 11.5px;
-        padding: 9px 5px;
+        gap: 3.5px;
+        font-size: 11px;
+        padding: 9px 4px;
       }
-      .tab-btn .tab-ico { font-size: 14.5px; }
+      .tab-btn .tab-ico { font-size: 14px; }
       .timer-display { font-size: 78px; }
       .game-launcher-grid { grid-template-columns: repeat(4, 1fr); }
       .srec-folders-grid { grid-template-columns: repeat(4, 1fr); }
@@ -8686,7 +9061,7 @@
 </head>
 <body>
   <div class="app-shell">
-    <!-- Thanh 13 Tab chính + nút Cài đặt kết nối -->
+    <!-- Thanh 14 Tab chính + nút Cài đặt kết nối -->
     <div class="top-bar">
       <div class="tabs">
         <button id="tabBtnProfile" class="tab-btn active" onclick="switchTab('profile')"><span class="tab-ico">👤</span><span>Cá nhân</span></button>
@@ -8706,6 +9081,7 @@
           <span class="tab-ico">🗣️</span><span>Shadowing</span>
           <span id="shTabBadge" class="tab-due-badge">0</span>
         </button>
+        <button id="tabBtnReading" class="tab-btn" onclick="switchTab('reading')"><span class="tab-ico">🌐</span><span>Dịch bài</span></button>
         <button id="tabBtnRecord" class="tab-btn" onclick="switchTab('record')"><span class="tab-ico">📂</span><span>Bộ đề</span></button>
         <button id="tabBtnStats" class="tab-btn" onclick="switchTab('stats')"><span class="tab-ico">📊</span><span>Thống kê</span></button>
         <button id="tabBtnGarden" class="tab-btn" onclick="switchTab('garden')">
@@ -10607,6 +10983,281 @@
       </div>
     </div>
 
+    <!-- =========================================================
+         TAB 12: DỊCH BÀI READING (2 Ô TẬP DỊCH TỪNG CÂU + TỪ/CỤM HAY + FULL ĐOẠN + FULL BÀI)
+         ========================================================= -->
+    <div id="panelReading" class="tab-panel">
+      <div class="rd-desktop-grid">
+        <!-- Cột trái: Lịch học & Danh sách bài Reading theo ngày -->
+        <div class="rd-col-left">
+          <div class="card">
+            <div class="srec-section-head" style="margin-bottom:8px;">
+              <span class="srec-section-title">📅 Lịch dịch bài Reading</span>
+              <button type="button" class="btn-mini btn-mini-primary" onclick="createNewReadingArticle()">＋ Bài mới</button>
+            </div>
+
+            <div class="todo-date-bar" style="margin-bottom:8px;">
+              <div class="todo-date-nav">
+                <button type="button" class="todo-nav-btn" title="Ngày trước" onclick="shiftReadingDate(-1)">‹</button>
+                <input type="date" id="rdDatePicker" onchange="onReadingDateFilterChange()" />
+                <button type="button" class="todo-nav-btn" title="Ngày sau" onclick="shiftReadingDate(1)">›</button>
+                <button type="button" id="rdTodayBtn" class="todo-today-btn" onclick="jumpReadingToToday()">Hôm nay</button>
+              </div>
+            </div>
+
+            <div class="sh-date-filter-row">
+              <div class="todo-filter-chips">
+                <button type="button" id="rdModeByDateBtn" class="todo-filter-chip active" onclick="setReadingListMode('date')">Theo ngày</button>
+                <button type="button" id="rdModeAllBtn" class="todo-filter-chip" onclick="setReadingListMode('all')">Tất cả</button>
+              </div>
+              <span id="rdListCountPill" class="notebook-count-pill">0 bài</span>
+            </div>
+
+            <div id="rdRecentDatesBar" class="sh-recent-dates"></div>
+
+            <input
+              type="text"
+              id="rdSearchInput"
+              placeholder="🔍 Tìm tên bài Reading hoặc từ vựng..."
+              oninput="renderReadingSidebar()"
+              style="margin-bottom:9px;"
+            />
+
+            <div id="rdArticlesList" class="rd-articles-list"></div>
+          </div>
+        </div>
+
+        <!-- Cột phải: Thông tin bài & Paste Reading + Sân khấu Tập dịch 2 ô + Full Đoạn + Full Bài -->
+        <div class="rd-col-right">
+          <!-- Card 1: Tên bài Reading, Ngày học & Ô Paste bài Reading -->
+          <div class="card">
+            <div class="rd-meta-top-row">
+              <div>
+                <label for="rdTitleInput" style="font-size:12px;">📰 Tên bài Reading</label>
+                <input
+                  type="text"
+                  id="rdTitleInput"
+                  placeholder="VD: Cam 18 - Test 1 - Passage 1: Urban Farming..."
+                  oninput="onReadingMetaChanged()"
+                />
+              </div>
+              <div>
+                <label for="rdItemDateInput" style="font-size:12px;">📅 Ngày học</label>
+                <input type="date" id="rdItemDateInput" onchange="onReadingMetaChanged()" />
+              </div>
+            </div>
+
+            <details id="rdPasteDetails" open>
+              <summary>
+                <span>📋 Paste bài Reading tiếng Anh (tự tách từng đoạn &amp; từng câu)</span>
+                <span id="rdPasteToggleLbl" style="font-size:11.5px;color:#c2185b;">Thu gọn ▾</span>
+              </summary>
+              <div class="ringtone-body">
+                <div style="font-size:11.5px;color:#8d6374;line-height:1.4;">
+                  Dán 1 đoạn hoặc nguyên bài IELTS Reading vào đây (<b>mỗi đoạn cách nhau bằng Enter xuống dòng</b>). Web sẽ tự chia từng đoạn &amp; từng câu để bạn tập dịch và tự dịch sang tiếng Việt!
+                </div>
+                <textarea
+                  id="rdRawInput"
+                  style="min-height:140px;font-size:13.5px;line-height:1.55;"
+                  placeholder="Paste đoạn hoặc cả bài Reading tiếng Anh vào đây...&#10;&#10;Ví dụ:&#10;Urban farming has gained remarkable momentum in recent decades as cities seek sustainable ways to feed growing populations.&#10;&#10;By converting unused rooftops into productive green spaces, communities can cut down on food miles and lower carbon emissions."
+                ></textarea>
+                <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;">
+                  <div style="display:flex;gap:7px;flex-wrap:wrap;flex:1;">
+                    <button type="button" id="btnRdBuildPassage" class="btn-mini btn-mini-primary" style="padding:9px 14px;" onclick="buildReadingFromPaste()">
+                      ✨ Bắt đầu tập dịch &amp; Dịch sang Tiếng Việt
+                    </button>
+                    <button type="button" class="btn-mini btn-mini-soft" onclick="document.getElementById('rdRawInput').value='';">🧹 Xóa ô dán</button>
+                  </div>
+                  <button type="button" class="btn-mini btn-mini-soft" style="color:#c62828;" title="Xóa bài Reading đang mở" onclick="deleteCurrentReadingArticle()">🗑️ Xóa bài</button>
+                </div>
+              </div>
+            </details>
+          </div>
+
+          <!-- Thanh chuyển chế độ xem & Tiến độ bài Reading -->
+          <div id="rdWorkspaceWrap" style="display:none;">
+            <div class="rd-mode-bar">
+              <div class="dict-mode-tabs">
+                <button type="button" id="rdViewBtnPractice" class="dict-mode-btn active" onclick="switchReadingView('practice')">✍️ Tập dịch từng câu</button>
+                <button type="button" id="rdViewBtnParagraph" class="dict-mode-btn" onclick="switchReadingView('paragraph')">📄 Full đoạn hiện tại</button>
+                <button type="button" id="rdViewBtnFull" class="dict-mode-btn" onclick="switchReadingView('full')">📚 Full cả bài</button>
+              </div>
+              <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
+                <span id="rdOverallProgressPill" class="todo-stat-pill">0/0 câu</span>
+                <button type="button" id="btnRdPretranslateAll" class="btn-mini btn-mini-soft" onclick="pretranslateAllReadingSentences(true)" title="Dịch trước toàn bộ các câu còn lại sang tiếng Việt">🌐 Dịch sẵn cả bài</button>
+              </div>
+            </div>
+
+            <!-- Thanh chọn từng Đoạn văn trong bài Reading -->
+            <div id="rdParaPillsBar" class="rd-para-pills"></div>
+
+            <!-- CHẾ ĐỘ 1: TẬP DỊCH TỪNG CÂU (2 Ô TRÁI - PHẢI) -->
+            <div id="rdPracticeView">
+              <div class="card">
+                <div class="dict-nav-header" style="margin-bottom:10px;">
+                  <div class="dict-nav-group">
+                    <button type="button" id="rdBtnPrevSent" class="dict-nav-arrow" title="Câu trước" onclick="moveReadingSentence(-1)">←</button>
+                    <span id="rdSentCounterPill" class="dict-counter-btn" style="cursor:default;">Đoạn 1 • Câu 1/1</span>
+                    <button type="button" id="rdBtnNextSent" class="dict-nav-arrow" title="Câu tiếp theo" onclick="moveReadingSentence(1)">→</button>
+                  </div>
+                  <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
+                    <span id="rdParaProgressBadge" class="sh-part-badge">Đoạn 1: 0/1 câu</span>
+                  </div>
+                </div>
+
+                <div class="todo-progress-track" style="margin-bottom:12px;">
+                  <div id="rdOverallProgFill" class="todo-progress-fill"></div>
+                </div>
+
+                <!-- 2 Ô TRÁI (1 CÂU TIẾNG ANH) - PHẢI (BẠN GÕ BÀI DỊCH) -->
+                <div class="rd-split-grid">
+                  <!-- Ô bên trái: 1 câu trong bài Reading -->
+                  <div class="rd-pane-box en-box">
+                    <div class="rd-pane-head">
+                      <span class="rd-pane-lbl">🇬🇧 Câu gốc trong bài Reading</span>
+                      <button type="button" class="btn-speak" style="height:28px;font-size:12px;padding:0 10px;" onclick="speakCurrentReadingSentence(this)">🔊 Nghe</button>
+                    </div>
+                    <div id="rdCurrentEnSentence" class="rd-en-sentence"></div>
+                  </div>
+
+                  <!-- Ô bên phải: Người dùng gõ bài dịch tiếng Việt -->
+                  <div class="rd-pane-box">
+                    <div class="rd-pane-head">
+                      <span class="rd-pane-lbl">🇻🇳 Bài dịch của bạn</span>
+                      <span style="font-size:11px;font-weight:700;color:#9e6b7f;">Enter: Xem đáp án • Shift+Enter: Xuống dòng</span>
+                    </div>
+                    <textarea
+                      id="rdUserTransInput"
+                      class="rd-user-textarea"
+                      placeholder="Gõ bản dịch tiếng Việt của bạn vào đây rồi nhấn Enter..."
+                      oninput="onReadingUserDraftInput()"
+                      onkeydown="handleReadingInputKeydown(event)"
+                    ></textarea>
+                    <div style="display:flex;align-items:center;justify-content:space-between;gap:7px;flex-wrap:wrap;">
+                      <button type="button" id="btnRdSubmitSent" class="dict-btn dict-btn-check" onclick="submitReadingSentence()">
+                        ✓ Xem bản dịch &amp; Từ hay<kbd class="fc-kbd">Enter</kbd>
+                      </button>
+                      <button type="button" id="btnRdNextAction" class="dict-btn dict-btn-next" style="display:none;" onclick="advanceAfterReadingReveal()">
+                        Câu tiếp →<kbd class="fc-kbd">Enter</kbd>
+                      </button>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Khung hiện ra sau khi Enter: Bản dịch của web + Từ/Cụm từ tiếng Anh hay & Nghĩa -->
+                <div id="rdRevealBox" class="rd-reveal-box">
+                  <div class="rd-ref-trans-card">
+                    <div class="rd-ref-trans-head">
+                      <span>🌐 Bản dịch tiếng Việt tham khảo (Web)</span>
+                      <div style="display:flex;gap:8px;align-items:center;">
+                        <button type="button" class="btn-link-tag" style="color:#2e7d32;" onclick="editCurrentReadingRefTranslation()">✏️ Sửa bản dịch</button>
+                        <button type="button" class="btn-link-tag" style="color:#2e7d32;" onclick="retranslateCurrentReadingSentence()">🔄 Dịch lại</button>
+                      </div>
+                    </div>
+                    <div id="rdRefTransBody" class="rd-ref-trans-body">⏳ Đang dịch sang tiếng Việt...</div>
+                  </div>
+
+                  <div class="rd-phrases-card">
+                    <div class="srec-section-head" style="margin-bottom:4px;">
+                      <span class="srec-section-title" style="font-size:13px;">✨ Từ / Cụm từ tiếng Anh hay &amp; Nghĩa trong câu này</span>
+                      <div class="srec-head-actions">
+                        <button type="button" id="btnRdAiExtract" class="btn-mini btn-mini-soft" style="padding:4px 9px;font-size:11px;" title="Dùng Groq/OpenAI Key (nếu đã lưu ở tab Nghe chép) để phân tích sâu cụm C1-C2" onclick="analyzeCurrentReadingSentenceWithAi()">🤖 Phân tích sâu AI</button>
+                      </div>
+                    </div>
+                    <div id="rdSentencePhrasesGrid" class="rd-phrases-grid"></div>
+
+                    <div class="todo-add-row" style="margin-top:4px;">
+                      <input
+                        type="text"
+                        id="rdAddPhraseEn"
+                        placeholder="+ Thêm từ/cụm hay (VD: gain momentum)"
+                        style="flex:1;"
+                        onkeydown="if(event.key==='Enter'){ event.preventDefault(); addCustomReadingPhrase(); }"
+                      />
+                      <input
+                        type="text"
+                        id="rdAddPhraseVi"
+                        placeholder="Nghĩa tiếng Việt (bỏ trống để tự dịch)"
+                        style="flex:1;"
+                        onkeydown="if(event.key==='Enter'){ event.preventDefault(); addCustomReadingPhrase(); }"
+                      />
+                      <button type="button" class="btn-mini btn-mini-primary" style="white-space:nowrap;" onclick="addCustomReadingPhrase()">＋ Thêm</button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- CHẾ ĐỘ 2: FULL ĐOẠN VĂN VỪA DỊCH XONG (TIẾNG ANH + TIẾNG VIỆT) -->
+            <div id="rdParagraphView" style="display:none;">
+              <div class="card">
+                <div id="rdParaCompleteBanner" class="rd-complete-banner">
+                  <div>
+                    <div id="rdParaBannerTitle" class="dict-complete-title">🎉 Hoàn thành Đoạn 1!</div>
+                    <div id="rdParaBannerSub" class="dict-complete-sub">Đối chiếu toàn bộ đoạn tiếng Anh bên trái và bản dịch tiếng Việt bên phải nhé.</div>
+                  </div>
+                  <div style="display:flex;gap:7px;flex-wrap:wrap;">
+                    <button type="button" id="btnRdContinueNextPara" class="btn-mini btn-mini-primary" onclick="goToNextReadingParagraph()">▶ Dịch đoạn tiếp theo →</button>
+                    <button type="button" class="btn-mini btn-mini-soft" onclick="switchReadingView('practice')">✍️ Quay lại tập dịch</button>
+                  </div>
+                </div>
+
+                <div class="rd-mode-bar" style="margin-bottom:9px;">
+                  <div class="dict-mode-tabs">
+                    <button type="button" id="rdParaSrcWebBtn" class="dict-mode-btn active" onclick="setReadingBilingualSource('web')">🌐 Bản dịch của web</button>
+                    <button type="button" id="rdParaSrcUserBtn" class="dict-mode-btn" onclick="setReadingBilingualSource('user')">✍️ Bản dịch của tôi</button>
+                  </div>
+                  <span style="font-size:11.5px;color:#8d6374;font-weight:600;">👆 Chạm vào câu bất kỳ để làm nổi bật cặp câu Anh – Việt</span>
+                </div>
+
+                <div id="rdParaBilingualWrap" class="rd-bilingual-grid"></div>
+
+                <div class="rd-phrases-card">
+                  <div class="srec-section-head" style="margin-bottom:4px;">
+                    <span id="rdParaVocabTitle" class="srec-section-title" style="font-size:13px;">✨ Từ &amp; cụm từ hay trong đoạn này</span>
+                  </div>
+                  <div id="rdParaPhrasesGrid" class="rd-phrases-grid" style="margin-bottom:0;"></div>
+                </div>
+              </div>
+            </div>
+
+            <!-- CHẾ ĐỘ 3: FULL NGUYÊN BÀI READING (TIẾNG ANH + BẢN DỊCH TIẾNG VIỆT) -->
+            <div id="rdFullArticleView" style="display:none;">
+              <div class="card">
+                <div id="rdFullCompleteBanner" class="rd-complete-banner">
+                  <div>
+                    <div id="rdFullBannerTitle" class="dict-complete-title">🏆 Tuyệt vời! Bạn đã dịch xong toàn bộ bài Reading!</div>
+                    <div id="rdFullBannerSub" class="dict-complete-sub">Đọc lại trọn vẹn bản gốc tiếng Anh và bản dịch tiếng Việt song song bên dưới để thấm sâu cấu trúc &amp; từ vựng.</div>
+                  </div>
+                  <div style="display:flex;gap:7px;flex-wrap:wrap;">
+                    <button type="button" class="btn-mini btn-mini-primary" onclick="saveAllReadingPhrasesToVocab()">📖 Lưu toàn bộ cụm hay vào Từ vựng</button>
+                    <button type="button" class="btn-mini btn-mini-soft" onclick="switchReadingView('practice')">✍️ Tập dịch lại</button>
+                  </div>
+                </div>
+
+                <div class="rd-mode-bar" style="margin-bottom:9px;">
+                  <div class="dict-mode-tabs">
+                    <button type="button" id="rdFullSrcWebBtn" class="dict-mode-btn active" onclick="setReadingBilingualSource('web')">🌐 Bản dịch của web</button>
+                    <button type="button" id="rdFullSrcUserBtn" class="dict-mode-btn" onclick="setReadingBilingualSource('user')">✍️ Bản dịch của tôi</button>
+                  </div>
+                  <span style="font-size:11.5px;color:#8d6374;font-weight:600;">👆 Chạm vào câu bất kỳ để đối chiếu cặp câu Anh – Việt</span>
+                </div>
+
+                <div id="rdFullBilingualWrap" class="rd-bilingual-grid"></div>
+
+                <div class="rd-phrases-card">
+                  <div class="srec-section-head" style="margin-bottom:4px;">
+                    <span id="rdFullVocabTitle" class="srec-section-title" style="font-size:13px;">📚 Tổng hợp từ &amp; cụm từ hay của cả bài</span>
+                  </div>
+                  <div id="rdFullPhrasesGrid" class="rd-phrases-grid" style="margin-bottom:0;"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
 
   </div>
 
@@ -11120,6 +11771,9 @@
       if (shP) shP.value = todayIso;
       if (typeof renderShadowingSidebar === 'function') renderShadowingSidebar();
       if (typeof renderActiveShadowingSrPanel === 'function') renderActiveShadowingSrPanel();
+      const rdP = document.getElementById('rdDatePicker');
+      if (rdP) rdP.value = todayIso;
+      if (typeof renderReadingSidebar === 'function') renderReadingSidebar();
 
       const badge = document.getElementById('yptDayStartBadge');
       if (badge) badge.textContent = '🌅 ' + formatDayStartShort(h);
@@ -15485,7 +16139,7 @@
         '</div>' +
         '<div class="vsrs-rate-grid">' +
           '<button class="vsrs-rate-btn vsrs-btn-again" onclick="this.blur(); rateSrsCard(\'again\')">' +
-            '<span class="vsrs-rate-main">🔁 Quên<kbd class="fc-kbd">Shift</kbd></span>' +
+            '<span class="vsrs-rate-main">🔁 Quên<kbd class="fc-kbd">1</kbd></span>' +
             '<span class="vsrs-rate-sub">Ôn lại ngay • +1ng</span>' +
           '</button>' +
           '<button class="vsrs-rate-btn vsrs-btn-hard" onclick="this.blur(); rateSrsCard(\'hard\')">' +
@@ -15493,7 +16147,7 @@
             '<span class="vsrs-rate-sub">+' + hardDays + ' ngày</span>' +
           '</button>' +
           '<button class="vsrs-rate-btn vsrs-btn-good" onclick="this.blur(); rateSrsCard(\'good\')">' +
-            '<span class="vsrs-rate-main">✅ Nhớ tốt<kbd class="fc-kbd">Enter</kbd></span>' +
+            '<span class="vsrs-rate-main">✅ Nhớ tốt<kbd class="fc-kbd">3</kbd></span>' +
             '<span class="vsrs-rate-sub">+' + goodDays + ' ngày</span>' +
           '</button>' +
           '<button class="vsrs-rate-btn vsrs-btn-easy" onclick="this.blur(); rateSrsCard(\'easy\')">' +
@@ -15510,9 +16164,9 @@
           '⌨️ Phím tắt SRS: ' +
           '<kbd>Space</kbd> Lật & Đọc • ' +
           '<kbd>M</kbd> Đọc lại • ' +
-          '<kbd>Shift</kbd>/<kbd>1</kbd> Quên • ' +
+          '<kbd>1</kbd> Quên • ' +
           '<kbd>2</kbd> Khó • ' +
-          '<kbd>Enter</kbd>/<kbd>3</kbd> Nhớ tốt • ' +
+          '<kbd>3</kbd> Nhớ tốt • ' +
           '<kbd>4</kbd> Rất dễ • ' +
           '<kbd>←</kbd>/<kbd>→</kbd> Chuyển thẻ' +
         '</div>' +
@@ -17562,14 +18216,7 @@
           moveFlashcard(1);
         }
       } else if (vocabSubtab === 'srs' && srsQueue.length > 0 && srsIndex < srsQueue.length) {
-        if (e.key === 'Shift') {
-          if (!e.repeat && !e.ctrlKey && !e.altKey && !e.metaKey) {
-            fcShiftTapAlone = true;
-          }
-          return;
-        }
         fcShiftTapAlone = false;
-
         if (e.ctrlKey || e.altKey || e.metaKey) return;
 
         if (e.code === 'Space' || e.key === ' ') {
@@ -17577,19 +18224,19 @@
           if (e.repeat) return;
           blurFocusedButton();
           flipCurrentSrsCard(true);
-        } else if (e.key === 'Enter' || e.code === 'Enter' || e.code === 'NumpadEnter' || e.key === '3') {
-          e.preventDefault();
-          blurFocusedButton();
-          rateSrsCard('good');
-        } else if (e.key === '1') {
+        } else if (e.key === '1' || e.code === 'Digit1' || e.code === 'Numpad1') {
           e.preventDefault();
           blurFocusedButton();
           rateSrsCard('again');
-        } else if (e.key === '2') {
+        } else if (e.key === '2' || e.code === 'Digit2' || e.code === 'Numpad2') {
           e.preventDefault();
           blurFocusedButton();
           rateSrsCard('hard');
-        } else if (e.key === '4') {
+        } else if (e.key === '3' || e.code === 'Digit3' || e.code === 'Numpad3' || e.key === 'Enter' || e.code === 'Enter' || e.code === 'NumpadEnter') {
+          e.preventDefault();
+          blurFocusedButton();
+          rateSrsCard('good');
+        } else if (e.key === '4' || e.code === 'Digit4' || e.code === 'Numpad4') {
           e.preventDefault();
           blurFocusedButton();
           rateSrsCard('easy');
@@ -17682,10 +18329,6 @@
         e.preventDefault();
         blurFocusedButton();
         rateFlashcard(false);
-      } else if (vocabSubtab === 'srs' && srsQueue.length > 0 && srsIndex < srsQueue.length) {
-        e.preventDefault();
-        blurFocusedButton();
-        rateSrsCard('again');
       }
     });
 
@@ -25174,6 +25817,7 @@
       initStudyRecordModule();
       initDictationModule();
       initShadowingModule();
+      initReadingModule();
       document.getElementById('pomoNotesDatePicker').value = getLocalTodayIso();
       renderPomoNotesList();
       updatePomoElapsedStrip(0);
@@ -26216,6 +26860,7 @@
         record: 'tabBtnRecord',
         dictation: 'tabBtnDictation',
         shadowing: 'tabBtnShadowing',
+        reading: 'tabBtnReading',
         vocab: 'tabBtnVocab',
         garden: 'tabBtnGarden',
         todo: 'tabBtnTodo',
@@ -26231,6 +26876,7 @@
         record: 'panelRecord',
         dictation: 'panelDictation',
         shadowing: 'panelShadowing',
+        reading: 'panelReading',
         vocab: 'panelVocab',
         garden: 'panelGarden',
         todo: 'panelTodo',
@@ -26305,6 +26951,9 @@
         renderActiveShadowingSrPanel();
         renderShadowingInteractiveScript();
         renderShadowingMisWords();
+      } else if (tabName === 'reading') {
+        renderReadingSidebar();
+        renderReadingActiveView();
       }
     }
 
@@ -30308,6 +30957,1551 @@
       if (stopBtn) {
         stopBtn.style.display = shSpeechState.playing ? 'inline-block' : 'none';
       }
+    }
+
+
+    // =========================================================================
+    // TAB DỊCH BÀI READING (2 Ô TẬP DỊCH TỪNG CÂU + TỪ/CỤM HAY + FULL ĐOẠN + FULL BÀI)
+    // =========================================================================
+    const READING_STORE_KEY = 'POMO_READING_TRANSLATE_V1';
+
+    let readingArticles = [];
+    let activeReadingId = null;
+    let readingListMode = 'date'; // 'date' | 'all'
+    let readingViewMode = 'practice'; // 'practice' | 'paragraph' | 'full'
+    let readingBilingualSource = 'web'; // 'web' | 'user'
+    let readingPretranslateToken = 0;
+
+    // Kho collocation / cụm từ IELTS học thuật phổ biến kèm nghĩa chuẩn tiếng Việt
+    const READING_CURATED_PHRASES = [
+      ['play a crucial role', 'đóng vai trò then chốt'],
+      ['play a vital role', 'đóng vai trò thiết yếu'],
+      ['play a key role', 'đóng vai trò chủ chốt'],
+      ['play a significant role', 'đóng vai trò quan trọng'],
+      ['gain momentum', 'ngày càng phát triển mạnh / thu hút sự chú ý'],
+      ['remarkable momentum', 'đà phát triển đáng chú ý'],
+      ['in recent decades', 'trong những thập kỷ gần đây'],
+      ['in recent years', 'trong những năm gần đây'],
+      ['take into account', 'cân nhắc, tính đến'],
+      ['take into consideration', 'xem xét, cân nhắc'],
+      ['give rise to', 'gây ra, dẫn đến'],
+      ['pave the way for', 'mở đường cho'],
+      ['shed light on', 'làm sáng tỏ'],
+      ['pose a threat to', 'gây ra mối đe dọa cho'],
+      ['cut down on', 'cắt giảm'],
+      ['come up with', 'nghĩ ra, đề xuất'],
+      ['carry out', 'tiến hành, thực hiện'],
+      ['bring about', 'mang lại, gây ra'],
+      ['result in', 'dẫn đến'],
+      ['result from', 'bắt nguồn từ'],
+      ['stem from', 'bắt nguồn từ'],
+      ['lead to', 'dẫn đến'],
+      ['contribute to', 'góp phần vào'],
+      ['account for', 'chiếm (tỷ lệ) / giải thích cho'],
+      ['rely on', 'dựa vào, phụ thuộc vào'],
+      ['cope with', 'đối phó với'],
+      ['deal with', 'giải quyết, xử lý'],
+      ['adapt to', 'thích nghi với'],
+      ['point out', 'chỉ ra'],
+      ['turn out', 'hóa ra'],
+      ['end up', 'rốt cuộc, kết cục là'],
+      ['make use of', 'tận dụng'],
+      ['take advantage of', 'tận dụng'],
+      ['on the verge of', 'trên bờ vực của'],
+      ['to a large extent', 'ở một mức độ lớn'],
+      ['to some extent', 'ở một mức độ nào đó'],
+      ['in contrast to', 'trái ngược với'],
+      ['as a result of', 'như một kết quả của / do'],
+      ['in terms of', 'xét về mặt'],
+      ['prior to', 'trước khi'],
+      ['on the other hand', 'mặt khác'],
+      ['in addition to', 'ngoài ra, bên cạnh'],
+      ['be associated with', 'có liên quan đến'],
+      ['be attributed to', 'được cho là do'],
+      ['be vulnerable to', 'dễ bị tổn thương trước'],
+      ['be prone to', 'có xu hướng dễ bị'],
+      ['be capable of', 'có khả năng'],
+      ['be committed to', 'cam kết với'],
+      ['sustainable ways', 'những cách thức bền vững'],
+      ['sustainable development', 'phát triển bền vững'],
+      ['carbon emissions', 'khí thải carbon'],
+      ['greenhouse gases', 'khí nhà kính'],
+      ['climate change', 'biến đổi khí hậu'],
+      ['global warming', 'sự nóng lên toàn cầu'],
+      ['renewable energy', 'năng lượng tái tạo'],
+      ['urban farming', 'nông nghiệp đô thị'],
+      ['food miles', 'quãng đường vận chuyển thực phẩm'],
+      ['supply chain', 'chuỗi cung ứng'],
+      ['growing populations', 'dân số ngày càng tăng'],
+      ['productive green spaces', 'không gian xanh hiệu quả / sinh lời'],
+      ['environmental degradation', 'suy thoái môi trường'],
+      ['economic growth', 'tăng trưởng kinh tế'],
+      ['cutting-edge technology', 'công nghệ tiên tiến'],
+      ['artificial intelligence', 'trí tuệ nhân tạo'],
+      ['empirical evidence', 'bằng chứng thực nghiệm'],
+      ['scientific consensus', 'sự đồng thuận khoa học'],
+      ['adverse effects', 'tác động tiêu cực'],
+      ['far-reaching consequences', 'hậu quả sâu rộng'],
+      ['unprecedented scale', 'quy mô chưa từng có'],
+      ['a wide range of', 'một loạt các'],
+      ['a growing number of', 'ngày càng nhiều'],
+      ['at the expense of', 'đánh đổi bằng / gây thiệt hại cho'],
+      ['regardless of', 'bất kể'],
+      ['contrary to', 'trái với'],
+      ['in response to', 'nhằm đáp lại'],
+      ['draw attention to', 'thu hút sự chú ý vào'],
+      ['raise awareness of', 'nâng cao nhận thức về'],
+      ['bridge the gap', 'thu hẹp khoảng cách'],
+      ['strike a balance', 'tìm kiếm sự cân bằng'],
+      ['run the risk of', 'đối mặt với rủi ro'],
+      ['in the long run', 'về lâu dài'],
+      ['over the long term', 'trong dài hạn'],
+      ['mitigate', 'giảm nhẹ, làm dịu bớt'],
+      ['exacerbate', 'làm trầm trọng thêm'],
+      ['ubiquitous', 'phổ biến khắp nơi'],
+      ['unprecedented', 'chưa từng có tiền lệ'],
+      ['sustainable', 'bền vững'],
+      ['feasible', 'khả thi'],
+      ['viable', 'khả thi, có thể tồn tại'],
+      ['phenomenon', 'hiện tượng'],
+      ['hypothesis', 'giả thuyết'],
+      ['inevitable', 'không thể tránh khỏi'],
+      ['indispensable', 'không thể thiếu'],
+      ['profound', 'sâu sắc'],
+      ['resilient', 'kiên cường, có sức chống chịu'],
+      ['scarcity', 'sự khan hiếm'],
+      ['deteriorate', 'xuống cấp, trở nên tồi tệ hơn'],
+      ['fluctuate', 'dao động, biến động'],
+      ['incentive', 'động lực, sự khuyến khích'],
+      ['discrepancy', 'sự khác biệt, không nhất quán'],
+      ['implement', 'triển khai, thực hiện'],
+      ['allocate', 'phân bổ'],
+      ['foster', 'thúc đẩy, nuôi dưỡng'],
+      ['hamper', 'cản trở'],
+      ['hinder', 'cản trở, gây trở ngại'],
+      ['alleviate', 'làm giảm bớt'],
+      ['accelerate', 'đẩy nhanh, tăng tốc'],
+      ['diminish', 'giảm bớt, thu nhỏ'],
+      ['flourish', 'phát triển mạnh mẽ, hưng thịnh'],
+      ['thrive', 'phát triển thịnh vượng'],
+      ['predominantly', 'chủ yếu'],
+      ['consequently', 'do đó, kết quả là'],
+      ['nevertheless', 'tuy nhiên'],
+      ['furthermore', 'hơn nữa'],
+      ['conversely', 'ngược lại'],
+      ['subsequently', 'sau đó']
+    ];
+
+    const READING_STOPWORDS = new Set([
+      'the','be','to','of','and','a','in','that','have','i','it','for','not','on','with','he','as','you','do','at',
+      'this','but','his','by','from','they','we','say','her','she','or','an','will','my','one','all','would','there',
+      'their','what','so','up','out','if','about','who','get','which','go','me','when','make','can','like','time','no',
+      'just','him','know','take','people','into','year','your','good','some','could','them','see','other','than','then',
+      'now','look','only','come','its','over','think','also','back','after','use','two','how','our','work','first','well',
+      'way','even','new','want','because','any','these','give','day','most','us','is','are','was','were','been','being',
+      'had','has','did','does','doing','very','much','many','more','such','may','might','must','should','shall','can',
+      'cannot','could','between','through','during','before','under','above','around','while','where','since','until',
+      'both','each','every','few','own','same','too','still','often','always','never','sometimes','almost','already',
+      'however','therefore','although','though','without','within','across','along','among','toward','towards','against',
+      'upon','become','became','becomes','becoming','made','makes','making','used','using','found','find','finds',
+      'called','known','shown','shows','showed','given','gives','taken','takes','keep','kept','help','helps','helped',
+      'need','needs','needed','seem','seems','seemed','able','unable','high','low','large','small','long','short',
+      'great','little','old','young','early','late','next','last','different','important','possible','likely','certain',
+      'human','world','life','part','place','case','point','thing','things','number','group','area','areas','city','cities',
+      'country','countries','study','studies','research','example','examples','water','food','land','home','house','time','times'
+    ]);
+
+    function loadReadingArticles() {
+      try {
+        const raw = localStorage.getItem(READING_STORE_KEY);
+        if (raw) {
+          const arr = JSON.parse(raw);
+          if (Array.isArray(arr)) return arr;
+        }
+      } catch (e) {}
+      return null;
+    }
+
+    function saveReadingArticles() {
+      try {
+        localStorage.setItem(READING_STORE_KEY, JSON.stringify(readingArticles));
+      } catch (e) {}
+    }
+
+    function splitReadingParagraphIntoSentences(paraText) {
+      const text = String(paraText || '').replace(/\s+/g, ' ').trim();
+      if (!text) return [];
+      const out = [];
+      let start = 0;
+      const n = text.length;
+      for (let i = 0; i < n; i++) {
+        const ch = text[i];
+        if (ch === '.' || ch === '!' || ch === '?') {
+          let endPos = i + 1;
+          while (endPos < n && /["'”’)\]]/.test(text[endPos])) endPos++;
+          const nextCh = endPos < n ? text[endPos] : '';
+          const prevSlice = text.slice(Math.max(0, i - 6), i + 1).toLowerCase();
+          const isAbbr = /(?:^|[\s(])(?:mr|mrs|ms|dr|prof|sr|jr|st|vs|etc|fig|vol|no|e\.g|i\.e|u\.s|u\.k)\.$/.test(prevSlice);
+          const isDecimal = ch === '.' && i > 0 && /\d/.test(text[i - 1]) && endPos < n && /\d/.test(text[endPos]);
+          if (!isAbbr && !isDecimal && (!nextCh || /\s/.test(nextCh))) {
+            const s = text.slice(start, endPos).trim();
+            if (s) out.push(s);
+            let ns = endPos;
+            while (ns < n && /\s/.test(text[ns])) ns++;
+            start = ns;
+            i = Math.max(i, ns - 1);
+          }
+        }
+      }
+      if (start < n) {
+        const tail = text.slice(start).trim();
+        if (tail) out.push(tail);
+      }
+      return out;
+    }
+
+    function parseRawReadingTextToParagraphs(rawText) {
+      const normalized = String(rawText || '').replace(/\r\n/g, '\n').trim();
+      if (!normalized) return [];
+      const rawParas = normalized.split(/\n+/).map(function(p) { return p.trim(); }).filter(Boolean);
+      const paragraphs = [];
+      rawParas.forEach(function(pText) {
+        const sents = splitReadingParagraphIntoSentences(pText);
+        if (sents.length > 0) {
+          paragraphs.push({
+            sentences: sents.map(function(s) {
+              return {
+                en: s,
+                vi: '',
+                userVi: '',
+                checked: false,
+                phrases: [],
+                phrasesLoaded: false
+              };
+            })
+          });
+        }
+      });
+      return paragraphs;
+    }
+
+    function createSampleReadingArticle(dateIso) {
+      const sampleRaw =
+        'Urban farming has gained remarkable momentum in recent decades as cities seek sustainable ways to feed growing populations. ' +
+        'By converting unused rooftops into productive green spaces, communities can cut down on food miles and lower carbon emissions.\n\n' +
+        'Nevertheless, experts point out that high startup costs still hinder large-scale adoption in many densely populated regions. ' +
+        'To strike a balance between economic growth and environmental protection, governments must provide financial incentives to foster local initiatives.';
+
+      return {
+        id: 'rd_' + Date.now() + '_sample',
+        title: 'Mẫu Reading: Urban Farming (Nông nghiệp đô thị)',
+        dateIso: dateIso,
+        rawText: sampleRaw,
+        paragraphs: [
+          {
+            sentences: [
+              {
+                en: 'Urban farming has gained remarkable momentum in recent decades as cities seek sustainable ways to feed growing populations.',
+                vi: 'Nông nghiệp đô thị đã đạt được đà phát triển đáng chú ý trong những thập kỷ gần đây khi các thành phố tìm kiếm những cách thức bền vững để nuôi sống dân số ngày càng tăng.',
+                userVi: '',
+                checked: false,
+                phrasesLoaded: true,
+                phrases: [
+                  { en: 'urban farming', vi: 'nông nghiệp đô thị' },
+                  { en: 'remarkable momentum', vi: 'đà phát triển đáng chú ý' },
+                  { en: 'in recent decades', vi: 'trong những thập kỷ gần đây' },
+                  { en: 'sustainable ways', vi: 'những cách thức bền vững' },
+                  { en: 'growing populations', vi: 'dân số ngày càng tăng' }
+                ]
+              },
+              {
+                en: 'By converting unused rooftops into productive green spaces, communities can cut down on food miles and lower carbon emissions.',
+                vi: 'Bằng cách chuyển đổi những mái nhà chưa sử dụng thành không gian xanh hiệu quả, các cộng đồng có thể cắt giảm quãng đường vận chuyển thực phẩm và giảm lượng khí thải carbon.',
+                userVi: '',
+                checked: false,
+                phrasesLoaded: true,
+                phrases: [
+                  { en: 'productive green spaces', vi: 'không gian xanh hiệu quả' },
+                  { en: 'cut down on', vi: 'cắt giảm' },
+                  { en: 'food miles', vi: 'quãng đường vận chuyển thực phẩm' },
+                  { en: 'carbon emissions', vi: 'khí thải carbon' }
+                ]
+              }
+            ]
+          },
+          {
+            sentences: [
+              {
+                en: 'Nevertheless, experts point out that high startup costs still hinder large-scale adoption in many densely populated regions.',
+                vi: 'Tuy nhiên, các chuyên gia chỉ ra rằng chi phí khởi nghiệp cao vẫn cản trở việc áp dụng quy mô lớn ở nhiều khu vực đông dân cư.',
+                userVi: '',
+                checked: false,
+                phrasesLoaded: true,
+                phrases: [
+                  { en: 'nevertheless', vi: 'tuy nhiên' },
+                  { en: 'point out', vi: 'chỉ ra' },
+                  { en: 'hinder', vi: 'cản trở, gây trở ngại' },
+                  { en: 'large-scale adoption', vi: 'việc áp dụng quy mô lớn' },
+                  { en: 'densely populated regions', vi: 'các khu vực đông dân cư' }
+                ]
+              },
+              {
+                en: 'To strike a balance between economic growth and environmental protection, governments must provide financial incentives to foster local initiatives.',
+                vi: 'Để đạt được sự cân bằng giữa tăng trưởng kinh tế và bảo vệ môi trường, chính phủ phải cung cấp các ưu đãi tài chính nhằm thúc đẩy các sáng kiến địa phương.',
+                userVi: '',
+                checked: false,
+                phrasesLoaded: true,
+                phrases: [
+                  { en: 'strike a balance', vi: 'tìm kiếm / đạt được sự cân bằng' },
+                  { en: 'economic growth', vi: 'tăng trưởng kinh tế' },
+                  { en: 'financial incentives', vi: 'các ưu đãi / khuyến khích tài chính' },
+                  { en: 'foster', vi: 'thúc đẩy, nuôi dưỡng' },
+                  { en: 'local initiatives', vi: 'các sáng kiến địa phương' }
+                ]
+              }
+            ]
+          }
+        ],
+        curParaIdx: 0,
+        curSentIdx: 0,
+        createdAt: Date.now(),
+        updatedAt: Date.now()
+      };
+    }
+
+    function initReadingModule() {
+      const todayIso = getLocalTodayIso();
+      const loaded = loadReadingArticles();
+      if (loaded === null) {
+        readingArticles = [createSampleReadingArticle(todayIso)];
+        saveReadingArticles();
+      } else {
+        readingArticles = loaded;
+      }
+
+      const dp = document.getElementById('rdDatePicker');
+      if (dp) dp.value = todayIso;
+
+      const det = document.getElementById('rdPasteDetails');
+      if (det) {
+        det.addEventListener('toggle', function() {
+          const lbl = document.getElementById('rdPasteToggleLbl');
+          if (lbl) lbl.textContent = det.open ? 'Thu gọn ▾' : 'Mở để dán / sửa ▸';
+        });
+      }
+
+      const todayItems = readingArticles.filter(function(x) { return x.dateIso === todayIso; });
+      if (todayItems.length > 0) {
+        selectReadingArticle(todayItems[0].id, true);
+      } else if (readingArticles.length > 0) {
+        const sorted = readingArticles.slice().sort(function(a, b) {
+          return String(b.dateIso || '').localeCompare(String(a.dateIso || '')) || (b.updatedAt || 0) - (a.updatedAt || 0);
+        });
+        selectReadingArticle(sorted[0].id, true);
+      } else {
+        createNewReadingArticle(true);
+      }
+      renderReadingSidebar();
+    }
+
+    function getActiveReadingArticle() {
+      if (!activeReadingId) return null;
+      return readingArticles.find(function(x) { return x.id === activeReadingId; }) || null;
+    }
+
+    function getReadingArticleProgress(art) {
+      let total = 0;
+      let done = 0;
+      let paraDoneCount = 0;
+      const paras = (art && Array.isArray(art.paragraphs)) ? art.paragraphs : [];
+      paras.forEach(function(p) {
+        const sents = Array.isArray(p.sentences) ? p.sentences : [];
+        let pDone = 0;
+        sents.forEach(function(s) {
+          total++;
+          if (s.checked) { done++; pDone++; }
+        });
+        if (sents.length > 0 && pDone === sents.length) paraDoneCount++;
+      });
+      return {
+        total: total,
+        done: done,
+        paraCount: paras.length,
+        paraDoneCount: paraDoneCount,
+        isAllDone: total > 0 && done === total,
+        pct: total > 0 ? Math.round((done / total) * 100) : 0
+      };
+    }
+
+    function createNewReadingArticle(silent) {
+      const dp = document.getElementById('rdDatePicker');
+      const dateIso = (dp && dp.value) || getLocalTodayIso();
+      const art = {
+        id: 'rd_' + Date.now() + '_' + Math.floor(Math.random() * 10000),
+        title: '',
+        dateIso: dateIso,
+        rawText: '',
+        paragraphs: [],
+        curParaIdx: 0,
+        curSentIdx: 0,
+        createdAt: Date.now(),
+        updatedAt: Date.now()
+      };
+      readingArticles.unshift(art);
+      saveReadingArticles();
+      selectReadingArticle(art.id, true);
+      renderReadingSidebar();
+
+      const det = document.getElementById('rdPasteDetails');
+      if (det) det.open = true;
+      if (!silent) {
+        showNotice('✨ Đã tạo bài Reading mới — đặt tên và paste đoạn Reading vào nhé!', 'goal');
+        setTimeout(function() {
+          const tInp = document.getElementById('rdTitleInput');
+          if (tInp) tInp.focus();
+        }, 60);
+      }
+    }
+
+    function selectReadingArticle(artId, skipSidebar) {
+      const art = readingArticles.find(function(x) { return x.id === artId; });
+      if (!art) return;
+      activeReadingId = art.id;
+
+      const tInp = document.getElementById('rdTitleInput');
+      const dInp = document.getElementById('rdItemDateInput');
+      const rawTa = document.getElementById('rdRawInput');
+      const det = document.getElementById('rdPasteDetails');
+
+      if (tInp) tInp.value = art.title || '';
+      if (dInp) dInp.value = art.dateIso || getLocalTodayIso();
+      if (rawTa) rawTa.value = art.rawText || '';
+
+      const hasSents = getReadingArticleProgress(art).total > 0;
+      if (det) det.open = !hasSents;
+
+      readingViewMode = 'practice';
+      renderReadingActiveView();
+      if (!skipSidebar) renderReadingSidebar();
+    }
+
+    function onReadingMetaChanged() {
+      const art = getActiveReadingArticle();
+      if (!art) return;
+      const tInp = document.getElementById('rdTitleInput');
+      const dInp = document.getElementById('rdItemDateInput');
+      if (tInp) art.title = tInp.value;
+      if (dInp && dInp.value) {
+        art.dateIso = dInp.value;
+        const filterDp = document.getElementById('rdDatePicker');
+        if (filterDp && readingListMode === 'date') filterDp.value = art.dateIso;
+      }
+      art.updatedAt = Date.now();
+      saveReadingArticles();
+      renderReadingSidebar();
+    }
+
+    function deleteCurrentReadingArticle() {
+      const art = getActiveReadingArticle();
+      if (!art) return;
+      const name = (art.title || '').trim() || 'bài Reading này';
+      if (!confirm('Xóa bài Reading "' + name + '"?')) return;
+      deleteReadingArticleById(art.id);
+    }
+
+    function deleteReadingArticleById(artId) {
+      readingArticles = readingArticles.filter(function(x) { return x.id !== artId; });
+      saveReadingArticles();
+      if (activeReadingId === artId) {
+        activeReadingId = null;
+        if (readingArticles.length > 0) {
+          selectReadingArticle(readingArticles[0].id, true);
+        } else {
+          createNewReadingArticle(true);
+        }
+      }
+      renderReadingSidebar();
+      showNotice('🗑️ Đã xóa bài Reading.', 'warning');
+    }
+
+    function buildReadingFromPaste() {
+      const rawTa = document.getElementById('rdRawInput');
+      const rawText = (rawTa && rawTa.value || '').trim();
+      if (!rawText) {
+        showNotice('Bạn hãy paste đoạn hoặc bài Reading tiếng Anh vào ô trước nhé!', 'warning');
+        if (rawTa) rawTa.focus();
+        return;
+      }
+
+      const paras = parseRawReadingTextToParagraphs(rawText);
+      if (paras.length === 0) {
+        showNotice('Không tách được câu nào từ văn bản vừa dán. Hãy kiểm tra lại nhé!', 'warning');
+        return;
+      }
+
+      let art = getActiveReadingArticle();
+      const tInp = document.getElementById('rdTitleInput');
+      const dInp = document.getElementById('rdItemDateInput');
+      const dp = document.getElementById('rdDatePicker');
+
+      if (!art) {
+        art = {
+          id: 'rd_' + Date.now() + '_' + Math.floor(Math.random() * 10000),
+          title: '',
+          dateIso: (dInp && dInp.value) || (dp && dp.value) || getLocalTodayIso(),
+          rawText: rawText,
+          paragraphs: [],
+          curParaIdx: 0,
+          curSentIdx: 0,
+          createdAt: Date.now(),
+          updatedAt: Date.now()
+        };
+        readingArticles.unshift(art);
+        activeReadingId = art.id;
+      }
+
+      if (art.paragraphs && art.paragraphs.length > 0 && art.rawText && art.rawText.trim() !== rawText) {
+        if (!confirm('Thay nội dung bài Reading đang mở bằng đoạn mới vừa dán? (Nếu muốn giữ bài cũ, hãy bấm "＋ Bài mới" trước)')) {
+          return;
+        }
+      }
+
+      let titleVal = (tInp && tInp.value || '').trim();
+      if (!titleVal) {
+        const firstSent = paras[0].sentences[0].en;
+        titleVal = firstSent.length > 52 ? (firstSent.slice(0, 52) + '…') : firstSent;
+        if (tInp) tInp.value = titleVal;
+      }
+
+      art.title = titleVal;
+      art.dateIso = (dInp && dInp.value) || art.dateIso || getLocalTodayIso();
+      art.rawText = rawText;
+      art.paragraphs = paras;
+      art.curParaIdx = 0;
+      art.curSentIdx = 0;
+      art.updatedAt = Date.now();
+      saveReadingArticles();
+
+      const det = document.getElementById('rdPasteDetails');
+      if (det) det.open = false;
+
+      readingViewMode = 'practice';
+      renderReadingSidebar();
+      renderReadingActiveView();
+
+      const prog = getReadingArticleProgress(art);
+      showNotice('✨ Đã tách ' + prog.paraCount + ' đoạn (' + prog.total + ' câu) & đang tự động dịch sang Tiếng Việt ở nền!', 'success');
+
+      // Tự động dịch trước toàn bộ bài ở nền để khi Enter hiện kết quả tức thì
+      pretranslateAllReadingSentences(false);
+
+      setTimeout(function() {
+        const uInp = document.getElementById('rdUserTransInput');
+        if (uInp) uInp.focus();
+      }, 90);
+    }
+
+    // Điều hướng ngày & danh sách bài Reading bên cột trái
+    function onReadingDateFilterChange() {
+      readingListMode = 'date';
+      updateReadingListModeButtons();
+      renderReadingSidebar();
+      const dp = document.getElementById('rdDatePicker');
+      const selDate = (dp && dp.value) || getLocalTodayIso();
+      const dayItems = readingArticles.filter(function(x) { return x.dateIso === selDate; });
+      if (dayItems.length > 0 && (!activeReadingId || !dayItems.some(function(x) { return x.id === activeReadingId; }))) {
+        selectReadingArticle(dayItems[0].id, false);
+      }
+    }
+
+    function shiftReadingDate(delta) {
+      const dp = document.getElementById('rdDatePicker');
+      const cur = (dp && dp.value) || getLocalTodayIso();
+      if (dp) dp.value = offsetIsoDate(cur, delta);
+      onReadingDateFilterChange();
+    }
+
+    function jumpReadingToToday() {
+      const dp = document.getElementById('rdDatePicker');
+      if (dp) dp.value = getLocalTodayIso();
+      onReadingDateFilterChange();
+    }
+
+    function setReadingListMode(modeStr) {
+      readingListMode = (modeStr === 'all') ? 'all' : 'date';
+      updateReadingListModeButtons();
+      renderReadingSidebar();
+    }
+
+    function updateReadingListModeButtons() {
+      const bDate = document.getElementById('rdModeByDateBtn');
+      const bAll = document.getElementById('rdModeAllBtn');
+      if (bDate) bDate.classList.toggle('active', readingListMode === 'date');
+      if (bAll) bAll.classList.toggle('active', readingListMode === 'all');
+    }
+
+    function jumpReadingToSpecificDate(dateIso) {
+      const dp = document.getElementById('rdDatePicker');
+      if (dp) dp.value = dateIso;
+      readingListMode = 'date';
+      updateReadingListModeButtons();
+      const dayItems = readingArticles.filter(function(x) { return x.dateIso === dateIso; });
+      if (dayItems.length > 0) selectReadingArticle(dayItems[0].id, true);
+      renderReadingSidebar();
+    }
+
+    function renderReadingSidebar() {
+      const listEl = document.getElementById('rdArticlesList');
+      const chipsEl = document.getElementById('rdRecentDatesBar');
+      const countEl = document.getElementById('rdListCountPill');
+      const todayBtn = document.getElementById('rdTodayBtn');
+      if (!listEl) return;
+
+      const dp = document.getElementById('rdDatePicker');
+      const todayIso = getLocalTodayIso();
+      const selDate = (dp && dp.value) || todayIso;
+      if (todayBtn) todayBtn.style.display = (selDate !== todayIso) ? 'inline-block' : 'none';
+
+      const dateCountMap = {};
+      readingArticles.forEach(function(a) {
+        const d = a.dateIso || todayIso;
+        dateCountMap[d] = (dateCountMap[d] || 0) + 1;
+      });
+      const sortedDates = Object.keys(dateCountMap).sort(function(a, b) { return b.localeCompare(a); });
+      if (chipsEl) {
+        let cHtml = '';
+        sortedDates.slice(0, 8).forEach(function(dIso) {
+          const p = dIso.split('-');
+          const lbl = (dIso === todayIso) ? 'Hôm nay' : (p[2] + '/' + p[1]);
+          const isAct = (readingListMode === 'date' && dIso === selDate);
+          cHtml +=
+            '<button type="button" class="sh-date-chip' + (isAct ? ' active' : '') + '" onclick="jumpReadingToSpecificDate(\'' + escapeJs(dIso) + '\')">' +
+              escapeHtml(lbl) + ' (' + dateCountMap[dIso] + ')' +
+            '</button>';
+        });
+        chipsEl.innerHTML = cHtml;
+      }
+
+      const q = (document.getElementById('rdSearchInput') && document.getElementById('rdSearchInput').value || '').trim().toLowerCase();
+      let filtered = readingArticles.filter(function(a) {
+        if (readingListMode === 'date' && !q && a.dateIso !== selDate) return false;
+        if (!q) return true;
+        return String(a.title || '').toLowerCase().indexOf(q) !== -1 ||
+          String(a.rawText || '').toLowerCase().indexOf(q) !== -1 ||
+          String(a.dateIso || '').indexOf(q) !== -1;
+      });
+
+      filtered.sort(function(a, b) {
+        const cmp = String(b.dateIso || '').localeCompare(String(a.dateIso || ''));
+        if (cmp !== 0) return cmp;
+        return (b.updatedAt || 0) - (a.updatedAt || 0);
+      });
+
+      if (countEl) countEl.textContent = filtered.length + ' bài';
+
+      if (filtered.length === 0) {
+        listEl.innerHTML =
+          '<div class="todo-empty-card" style="padding:14px 10px;">' +
+            (q
+              ? 'Không tìm thấy bài Reading nào khớp từ khóa.'
+              : ('Chưa có bài Reading nào trong ngày <b>' + escapeHtml(formatFullDDMMYYYY(selDate)) + '</b>.<br/>Bấm <b>＋ Bài mới</b> để thêm bài tập dịch nhé!')) +
+          '</div>';
+        return;
+      }
+
+      let htmlOut = '';
+      let lastDateHdr = '';
+      filtered.forEach(function(art) {
+        if ((readingListMode === 'all' || q) && art.dateIso !== lastDateHdr) {
+          lastDateHdr = art.dateIso;
+          const lbl = (art.dateIso === todayIso)
+            ? ('📅 Hôm nay (' + formatFullDDMMYYYY(art.dateIso) + ')')
+            : ('📅 ' + formatVietnameseDateHeader(art.dateIso) + ' (' + formatFullDDMMYYYY(art.dateIso) + ')');
+          htmlOut += '<div class="sh-date-group-lbl">' + escapeHtml(lbl) + '</div>';
+        }
+
+        const prog = getReadingArticleProgress(art);
+        const isAct = art.id === activeReadingId;
+        const titleTxt = (art.title || '').trim() || '(Bài Reading chưa đặt tên)';
+
+        htmlOut +=
+          '<div class="rd-article-item' + (isAct ? ' active' : '') + (prog.isAllDone ? ' done-all' : '') + '" onclick="selectReadingArticle(\'' + escapeJs(art.id) + '\')">' +
+            '<div class="sh-lesson-head">' +
+              '<span class="rd-prog-pill' + (prog.isAllDone ? ' done' : '') + '">' + (prog.isAllDone ? '✅ Xong cả bài' : (prog.done + '/' + prog.total + ' câu')) + '</span>' +
+              '<button type="button" class="diary-del-btn" title="Xóa bài này" onclick="event.stopPropagation(); deleteReadingArticleById(\'' + escapeJs(art.id) + '\')">✕</button>' +
+            '</div>' +
+            '<div class="rd-article-title">' + escapeHtml(titleTxt) + '</div>' +
+            '<div class="rd-article-meta">' +
+              '<span>📅 ' + escapeHtml(formatFullDDMMYYYY(art.dateIso)) + '</span>' +
+              '<span>📄 ' + prog.paraCount + ' đoạn</span>' +
+              (prog.total > 0 ? '<span>' + prog.pct + '%</span>' : '') +
+            '</div>' +
+          '</div>';
+      });
+      listEl.innerHTML = htmlOut;
+    }
+
+    // =========================================================================
+    // TRÍCH XUẤT TỪ / CỤM TỪ TIẾNG ANH HAY + DỊCH TỰ ĐỘNG
+    // =========================================================================
+    function extractCandidatePhrasesFromSentence(sentenceEn) {
+      const raw = String(sentenceEn || '').trim();
+      if (!raw) return [];
+      const lower = raw.toLowerCase();
+      const found = [];
+      const usedKeys = new Set();
+
+      const addCandidate = function(enTxt, viTxt) {
+        const clean = String(enTxt || '').trim().replace(/^[^A-Za-z0-9]+|[^A-Za-z0-9]+$/g, '');
+        if (!clean || clean.length < 3) return;
+        const key = clean.toLowerCase();
+        if (usedKeys.has(key)) return;
+        // Không thêm từ đơn nếu đã nằm trọn trong cụm dài đã tìm thấy
+        for (let i = 0; i < found.length; i++) {
+          const existing = found[i].en.toLowerCase();
+          if (existing.indexOf(' ') !== -1 && (' ' + existing + ' ').indexOf(' ' + key + ' ') !== -1) return;
+        }
+        usedKeys.add(key);
+        found.push({ en: clean, vi: viTxt || '' });
+      };
+
+      // 1. Ưu tiên khớp kho collocation / cụm học thuật IELTS chuẩn (ưu tiên cụm dài trước)
+      const sortedCurated = READING_CURATED_PHRASES.slice().sort(function(a, b) { return b[0].length - a[0].length; });
+      sortedCurated.forEach(function(pair) {
+        const pat = pair[0].replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+        const re = new RegExp('\\b' + pat + '\\b', 'i');
+        const m = raw.match(re);
+        if (m && found.length < 6) {
+          addCandidate(m[0], pair[1]);
+        }
+      });
+
+      // 2. Bắt cụm từ ghép có dấu gạch nối học thuật (VD: large-scale, long-term, cost-effective, well-established)
+      const hyphenMatches = raw.match(/\b[A-Za-z]{2,}-[A-Za-z]{2,}(?:\s+[A-Za-z]{3,})?\b/g) || [];
+      hyphenMatches.forEach(function(hm) {
+        if (found.length < 6) addCandidate(hm, '');
+      });
+
+      // 3. Bắt cụm Động từ + Giới từ (phrasal verbs) phổ biến
+      const phrasalRe = /\b([A-Za-z]{3,})\s+(out|up|down|off|away|back|over|through|into|onto|upon|for|with|from|to)\b/gi;
+      const commonPvStems = new Set([
+        'carry','carried','carries','bring','brought','brings','cut','cuts','cutting','come','came','comes',
+        'point','points','pointed','set','sets','setting','break','broke','broken','lead','leads','led',
+        'result','results','resulted','stem','stems','stemmed','rely','relies','relied','cope','copes','coped',
+        'deal','deals','dealt','adapt','adapts','adapted','turn','turns','turned','end','ends','ended',
+        'contribute','contributes','contributed','account','accounts','accounted','draw','draws','drew',
+        'depend','depends','depended','focus','focuses','focused','consist','consists','refer','refers','referred',
+        'figure','find','found','give','gave','take','took','pick','put','look','wipe','phase','rule','stand','lay','opt'
+      ]);
+      let pm;
+      while ((pm = phrasalRe.exec(raw)) !== null && found.length < 6) {
+        const vLower = pm[1].toLowerCase();
+        if (commonPvStems.has(vLower)) {
+          addCandidate(pm[0], '');
+        }
+      }
+
+      // 4. Bắt cụm Tính từ/Trạng từ học thuật + Danh từ (VD: densely populated, rapid expansion, crucial factor)
+      const tokens = raw.match(/[A-Za-z]+(?:-[A-Za-z]+)*/g) || [];
+      const adjSuffixRe = /(?:al|ic|ive|ous|ful|less|able|ible|ary|ory|ent|ant|ed|ing|ly)$/i;
+      for (let i = 0; i < tokens.length - 1 && found.length < 6; i++) {
+        const w1 = tokens[i];
+        const w2 = tokens[i + 1];
+        const l1 = w1.toLowerCase();
+        const l2 = w2.toLowerCase();
+        if (l1.length >= 5 && l2.length >= 5 && !READING_STOPWORDS.has(l1) && !READING_STOPWORDS.has(l2) && adjSuffixRe.test(l1)) {
+          addCandidate(w1 + ' ' + w2, '');
+          i++;
+        }
+      }
+
+      // 5. Bổ sung các từ đơn học thuật nổi bật nhất (ưu tiên từ dài / đuôi học thuật C1-C2) cho đủ 4-6 mục
+      const scoredWords = [];
+      tokens.forEach(function(w) {
+        const lw = w.toLowerCase();
+        if (lw.length < 6 || READING_STOPWORDS.has(lw)) return;
+        let score = lw.length;
+        if (/(?:tion|sion|ment|ity|ance|ence|ology|ism|ist|ize|ise|ate|ify|ious|eous|able|ible)$/i.test(lw)) score += 4;
+        scoredWords.push({ w: w, score: score });
+      });
+      scoredWords.sort(function(a, b) { return b.score - a.score; });
+      for (let i = 0; i < scoredWords.length && found.length < 6; i++) {
+        addCandidate(scoredWords[i].w, '');
+      }
+
+      return found.slice(0, 6);
+    }
+
+    async function ensureReadingSentenceDataLoaded(art, pIdx, sIdx, forceRefreshTrans) {
+      if (!art || !art.paragraphs[pIdx] || !art.paragraphs[pIdx].sentences[sIdx]) return;
+      const sent = art.paragraphs[pIdx].sentences[sIdx];
+      let changed = false;
+
+      if (forceRefreshTrans || !String(sent.vi || '').trim()) {
+        const translated = await translateTextToVietnameseApi(sent.en);
+        if (translated) {
+          sent.vi = translated;
+          changed = true;
+        }
+      }
+
+      if (!sent.phrasesLoaded || !Array.isArray(sent.phrases) || sent.phrases.length === 0) {
+        const cands = extractCandidatePhrasesFromSentence(sent.en);
+        const needVi = cands.filter(function(c) { return !c.vi; });
+        if (needVi.length > 0) {
+          try {
+            const vis = await translateBatchToVietnamese(needVi.map(function(x) { return x.en; }));
+            needVi.forEach(function(item, idx) {
+              if (vis[idx]) item.vi = vis[idx];
+            });
+          } catch (e) {}
+        }
+        sent.phrases = cands;
+        sent.phrasesLoaded = true;
+        changed = true;
+      }
+
+      if (changed) {
+        art.updatedAt = Date.now();
+        saveReadingArticles();
+      }
+    }
+
+    async function pretranslateAllReadingSentences(showToast) {
+      const art = getActiveReadingArticle();
+      if (!art || !art.paragraphs || art.paragraphs.length === 0) return;
+      const myToken = ++readingPretranslateToken;
+      const btn = document.getElementById('btnRdPretranslateAll');
+      if (btn && showToast) { btn.disabled = true; btn.textContent = '⏳ Đang dịch...'; }
+
+      const missing = [];
+      art.paragraphs.forEach(function(p) {
+        p.sentences.forEach(function(s) {
+          if (!String(s.vi || '').trim()) missing.push(s);
+        });
+      });
+
+      if (missing.length === 0) {
+        if (btn && showToast) { btn.disabled = false; btn.textContent = '🌐 Dịch sẵn cả bài'; }
+        if (showToast) showNotice('✅ Toàn bộ các câu trong bài Reading này đã có bản dịch tiếng Việt!', 'success');
+        return;
+      }
+
+      const CHUNK = 6;
+      for (let i = 0; i < missing.length; i += CHUNK) {
+        if (readingPretranslateToken !== myToken) break;
+        const batch = missing.slice(i, i + CHUNK);
+        try {
+          const res = await translateBatchToVietnamese(batch.map(function(s) { return s.en; }));
+          batch.forEach(function(s, idx) {
+            if (res[idx] && !String(s.vi || '').trim()) s.vi = res[idx];
+          });
+          saveReadingArticles();
+          if (activeReadingId === art.id && readingViewMode !== 'practice') {
+            renderReadingActiveView();
+          }
+        } catch (e) {}
+      }
+
+      if (btn) { btn.disabled = false; btn.textContent = '🌐 Dịch sẵn cả bài'; }
+      if (activeReadingId === art.id) renderReadingActiveView();
+      if (showToast && readingPretranslateToken === myToken) {
+        showNotice('✅ Đã dịch xong toàn bộ ' + missing.length + ' câu sang Tiếng Việt!', 'success');
+      }
+    }
+
+    // =========================================================================
+    // RENDER & TƯƠNG TÁC CHÍNH (2 Ô TẬP DỊCH, FULL ĐOẠN, FULL BÀI)
+    // =========================================================================
+    function switchReadingView(viewName) {
+      readingViewMode = (viewName === 'paragraph' || viewName === 'full') ? viewName : 'practice';
+      renderReadingActiveView();
+    }
+
+    function setReadingBilingualSource(src) {
+      readingBilingualSource = (src === 'user') ? 'user' : 'web';
+      renderReadingActiveView();
+    }
+
+    function renderReadingActiveView() {
+      const wrap = document.getElementById('rdWorkspaceWrap');
+      const art = getActiveReadingArticle();
+      if (!wrap) return;
+
+      const prog = getReadingArticleProgress(art);
+      if (!art || prog.total === 0) {
+        wrap.style.display = 'none';
+        return;
+      }
+      wrap.style.display = 'block';
+
+      // Đảm bảo chỉ số đoạn/câu hợp lệ
+      if (art.curParaIdx < 0 || art.curParaIdx >= art.paragraphs.length) art.curParaIdx = 0;
+      const curPara = art.paragraphs[art.curParaIdx];
+      if (art.curSentIdx < 0 || art.curSentIdx >= curPara.sentences.length) art.curSentIdx = 0;
+
+      // Cập nhật nút mode
+      document.getElementById('rdViewBtnPractice').classList.toggle('active', readingViewMode === 'practice');
+      document.getElementById('rdViewBtnParagraph').classList.toggle('active', readingViewMode === 'paragraph');
+      document.getElementById('rdViewBtnFull').classList.toggle('active', readingViewMode === 'full');
+
+      document.getElementById('rdPracticeView').style.display = (readingViewMode === 'practice') ? 'block' : 'none';
+      document.getElementById('rdParagraphView').style.display = (readingViewMode === 'paragraph') ? 'block' : 'none';
+      document.getElementById('rdFullArticleView').style.display = (readingViewMode === 'full') ? 'block' : 'none';
+
+      // Tiến độ tổng
+      const progPill = document.getElementById('rdOverallProgressPill');
+      if (progPill) {
+        progPill.textContent = (prog.isAllDone ? '🎉 ' : '') + prog.done + '/' + prog.total + ' câu (' + prog.pct + '%)';
+        progPill.classList.toggle('all-done', prog.isAllDone);
+      }
+      const progFill = document.getElementById('rdOverallProgFill');
+      if (progFill) {
+        progFill.style.width = prog.pct + '%';
+        progFill.classList.toggle('all-done', prog.isAllDone);
+      }
+
+      // Thanh chọn từng đoạn
+      const pillsBar = document.getElementById('rdParaPillsBar');
+      if (pillsBar) {
+        let pHtml = '';
+        art.paragraphs.forEach(function(p, pIdx) {
+          const pTotal = p.sentences.length;
+          const pDone = p.sentences.filter(function(s) { return !!s.checked; }).length;
+          const isDone = pTotal > 0 && pDone === pTotal;
+          const isAct = pIdx === art.curParaIdx;
+          pHtml +=
+            '<button type="button" class="rd-para-chip' + (isDone ? ' para-done' : '') + (isAct ? ' active' : '') + '" onclick="jumpToReadingParagraph(' + pIdx + ')">' +
+              (isDone ? '✓ ' : '') + 'Đoạn ' + (pIdx + 1) + ' (' + pDone + '/' + pTotal + ')' +
+            '</button>';
+        });
+        pillsBar.innerHTML = pHtml;
+      }
+
+      if (readingViewMode === 'practice') {
+        renderReadingPracticeStage(art);
+      } else if (readingViewMode === 'paragraph') {
+        renderReadingParagraphSummary(art);
+      } else {
+        renderReadingFullArticleView(art);
+      }
+    }
+
+    function jumpToReadingParagraph(pIdx) {
+      const art = getActiveReadingArticle();
+      if (!art || !art.paragraphs[pIdx]) return;
+      art.curParaIdx = pIdx;
+      // Tìm câu chưa dịch đầu tiên trong đoạn (hoặc câu 0 nếu đã xong hết)
+      const firstUnchecked = art.paragraphs[pIdx].sentences.findIndex(function(s) { return !s.checked; });
+      art.curSentIdx = firstUnchecked >= 0 ? firstUnchecked : 0;
+      saveReadingArticles();
+      renderReadingActiveView();
+    }
+
+    function getFlatReadingPosition(art) {
+      let idx = 0;
+      let total = 0;
+      for (let p = 0; p < art.paragraphs.length; p++) {
+        const len = art.paragraphs[p].sentences.length;
+        if (p < art.curParaIdx) idx += len;
+        else if (p === art.curParaIdx) idx += art.curSentIdx;
+        total += len;
+      }
+      return { flatIdx: idx, total: total };
+    }
+
+    function setFlatReadingPosition(art, targetFlatIdx) {
+      let rem = Math.max(0, targetFlatIdx);
+      for (let p = 0; p < art.paragraphs.length; p++) {
+        const len = art.paragraphs[p].sentences.length;
+        if (rem < len) {
+          art.curParaIdx = p;
+          art.curSentIdx = rem;
+          return true;
+        }
+        rem -= len;
+      }
+      return false;
+    }
+
+    function moveReadingSentence(delta) {
+      const art = getActiveReadingArticle();
+      if (!art) return;
+      const pos = getFlatReadingPosition(art);
+      const next = pos.flatIdx + delta;
+      if (next < 0 || next >= pos.total) return;
+      setFlatReadingPosition(art, next);
+      saveReadingArticles();
+      renderReadingActiveView();
+      setTimeout(function() {
+        const ta = document.getElementById('rdUserTransInput');
+        if (ta) ta.focus();
+      }, 40);
+    }
+
+    function highlightPhrasesInEnglishSentence(enText, phrases) {
+      let htmlOut = escapeHtml(enText);
+      if (!Array.isArray(phrases) || phrases.length === 0) return htmlOut;
+      const sorted = phrases.slice().sort(function(a, b) { return String(b.en || '').length - String(a.en || '').length; });
+      sorted.forEach(function(ph) {
+        const term = String(ph.en || '').trim();
+        if (term.length < 3) return;
+        const escaped = escapeHtml(term).replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+        try {
+          const re = new RegExp('(?![^<]*>)\\b(' + escaped + ')\\b', 'i');
+          htmlOut = htmlOut.replace(re, '<span class="rd-hl-phrase">$1</span>');
+        } catch (e) {}
+      });
+      return htmlOut;
+    }
+
+    function renderReadingPracticeStage(art) {
+      const pIdx = art.curParaIdx;
+      const sIdx = art.curSentIdx;
+      const para = art.paragraphs[pIdx];
+      const sent = para.sentences[sIdx];
+      const pos = getFlatReadingPosition(art);
+
+      const counterEl = document.getElementById('rdSentCounterPill');
+      if (counterEl) {
+        counterEl.textContent = 'Đoạn ' + (pIdx + 1) + '/' + art.paragraphs.length + ' • Câu ' + (sIdx + 1) + '/' + para.sentences.length;
+      }
+      const pDone = para.sentences.filter(function(s) { return !!s.checked; }).length;
+      const paraBadge = document.getElementById('rdParaProgressBadge');
+      if (paraBadge) paraBadge.textContent = 'Đoạn ' + (pIdx + 1) + ': ' + pDone + '/' + para.sentences.length + ' câu';
+
+      const prevBtn = document.getElementById('rdBtnPrevSent');
+      const nextBtn = document.getElementById('rdBtnNextSent');
+      if (prevBtn) prevBtn.disabled = (pos.flatIdx <= 0);
+      if (nextBtn) nextBtn.disabled = (pos.flatIdx >= pos.total - 1);
+
+      const enEl = document.getElementById('rdCurrentEnSentence');
+      if (enEl) {
+        enEl.innerHTML = sent.checked
+          ? highlightPhrasesInEnglishSentence(sent.en, sent.phrases)
+          : escapeHtml(sent.en);
+      }
+
+      const ta = document.getElementById('rdUserTransInput');
+      if (ta) {
+        ta.value = sent.userVi || '';
+        ta.classList.toggle('checked-ok', !!sent.checked);
+      }
+
+      const revealBox = document.getElementById('rdRevealBox');
+      const nextActionBtn = document.getElementById('btnRdNextAction');
+      const submitBtn = document.getElementById('btnRdSubmitSent');
+
+      if (sent.checked) {
+        if (revealBox) revealBox.classList.add('show');
+        if (submitBtn) submitBtn.innerHTML = '✓ Cập nhật bài dịch';
+        if (nextActionBtn) {
+          nextActionBtn.style.display = 'inline-flex';
+          const isLastSentOfPara = (sIdx === para.sentences.length - 1);
+          const isLastPara = (pIdx === art.paragraphs.length - 1);
+          if (isLastSentOfPara && isLastPara) {
+            nextActionBtn.innerHTML = '🏆 Xem Full cả bài<kbd class="fc-kbd">Enter</kbd>';
+          } else if (isLastSentOfPara) {
+            nextActionBtn.innerHTML = '📄 Xem Full Đoạn ' + (pIdx + 1) + '<kbd class="fc-kbd">Enter</kbd>';
+          } else {
+            nextActionBtn.innerHTML = 'Câu tiếp theo →<kbd class="fc-kbd">Enter</kbd>';
+          }
+        }
+        renderReadingRevealContents(art, pIdx, sIdx);
+      } else {
+        if (revealBox) revealBox.classList.remove('show');
+        if (submitBtn) submitBtn.innerHTML = '✓ Xem bản dịch &amp; Từ hay<kbd class="fc-kbd">Enter</kbd>';
+        if (nextActionBtn) nextActionBtn.style.display = 'none';
+      }
+    }
+
+    function renderReadingRevealContents(art, pIdx, sIdx) {
+      const sent = art.paragraphs[pIdx].sentences[sIdx];
+      const refBody = document.getElementById('rdRefTransBody');
+      if (refBody) {
+        refBody.textContent = sent.vi ? sent.vi : '⏳ Đang dịch sang tiếng Việt...';
+      }
+      renderReadingPhrasesListHtml('rdSentencePhrasesGrid', sent.phrases || [], pIdx, sIdx, true);
+    }
+
+    function renderReadingPhrasesListHtml(containerId, phrasesArr, pIdx, sIdx, allowDelete) {
+      const grid = document.getElementById(containerId);
+      if (!grid) return;
+      if (!phrasesArr || phrasesArr.length === 0) {
+        grid.innerHTML = '<div style="font-size:12px;color:#9e6b7f;font-style:italic;grid-column:1/-1;">⏳ Đang trích xuất từ / cụm từ hay...</div>';
+        return;
+      }
+      let out = '';
+      phrasesArr.forEach(function(ph, idx) {
+        out +=
+          '<div class="rd-phrase-item">' +
+            '<div class="rd-phrase-main">' +
+              '<div class="rd-phrase-en">' + escapeHtml(ph.en) + '</div>' +
+              '<div class="rd-phrase-vi">' + escapeHtml(ph.vi || '(đang tra nghĩa...)') + '</div>' +
+            '</div>' +
+            '<div class="rd-phrase-acts">' +
+              '<button type="button" class="btn-speak" style="min-width:28px;height:28px;font-size:12px;padding:0;" title="Nghe phát âm" onclick="speakVocabWord(\'' + escapeJs(ph.en) + '\', this)">🔊</button>' +
+              '<button type="button" class="todo-act-btn focus-btn" title="Lưu vào mục Từ vựng" onclick="saveReadingPhraseToVocab(\'' + escapeJs(ph.en) + '\', \'' + escapeJs(ph.vi || '') + '\')">📖</button>' +
+              (allowDelete ? '<button type="button" class="todo-act-btn del-btn" title="Xóa cụm này" onclick="deleteReadingPhrase(' + pIdx + ', ' + sIdx + ', ' + idx + ')">✕</button>' : '') +
+            '</div>' +
+          '</div>';
+      });
+      grid.innerHTML = out;
+    }
+
+    function onReadingUserDraftInput() {
+      const art = getActiveReadingArticle();
+      if (!art) return;
+      const ta = document.getElementById('rdUserTransInput');
+      const sent = art.paragraphs[art.curParaIdx] && art.paragraphs[art.curParaIdx].sentences[art.curSentIdx];
+      if (!sent || !ta) return;
+      sent.userVi = ta.value;
+      saveReadingArticles();
+    }
+
+    function handleReadingInputKeydown(e) {
+      if (e.key === 'Enter' && !e.shiftKey) {
+        e.preventDefault();
+        const art = getActiveReadingArticle();
+        if (!art) return;
+        const sent = art.paragraphs[art.curParaIdx].sentences[art.curSentIdx];
+        const ta = document.getElementById('rdUserTransInput');
+        const typedNow = (ta && ta.value || '').trim();
+        // Nếu đã mở đáp án rồi và người dùng không sửa chữ nữa -> bấm Enter lần 2 để chuyển câu / hiện full đoạn / full bài!
+        if (sent.checked && typedNow === String(sent.lastSubmittedVi || '').trim()) {
+          advanceAfterReadingReveal();
+        } else {
+          submitReadingSentence();
+        }
+      }
+    }
+
+    async function submitReadingSentence() {
+      const art = getActiveReadingArticle();
+      if (!art) return;
+      const pIdx = art.curParaIdx;
+      const sIdx = art.curSentIdx;
+      const para = art.paragraphs[pIdx];
+      const sent = para.sentences[sIdx];
+      const ta = document.getElementById('rdUserTransInput');
+
+      sent.userVi = ta ? ta.value.trim() : (sent.userVi || '');
+      sent.lastSubmittedVi = sent.userVi;
+      sent.checked = true;
+      art.updatedAt = Date.now();
+      saveReadingArticles();
+
+      renderReadingActiveView();
+      renderReadingSidebar();
+
+      // Đảm bảo có bản dịch web + cụm từ hay (tải live nếu nền chưa kịp xong)
+      await ensureReadingSentenceDataLoaded(art, pIdx, sIdx, false);
+      if (activeReadingId === art.id && art.curParaIdx === pIdx && art.curSentIdx === sIdx && readingViewMode === 'practice') {
+        renderReadingPracticeStage(art);
+      }
+    }
+
+    function advanceAfterReadingReveal() {
+      const art = getActiveReadingArticle();
+      if (!art) return;
+      const pIdx = art.curParaIdx;
+      const sIdx = art.curSentIdx;
+      const para = art.paragraphs[pIdx];
+      const isLastSentOfPara = (sIdx === para.sentences.length - 1);
+      const isLastPara = (pIdx === art.paragraphs.length - 1);
+
+      if (isLastSentOfPara && isLastPara) {
+        // Dịch xong nguyên bài -> hiện full cả bài đọc tiếng Anh lẫn bản dịch tiếng Việt!
+        readingViewMode = 'full';
+        renderReadingActiveView();
+        showNotice('🏆 Tuyệt vời! Bạn đã hoàn thành dịch toàn bộ bài Reading "' + (art.title || '') + '"!', 'success');
+        pretranslateAllReadingSentences(false);
+        return;
+      }
+
+      if (isLastSentOfPara) {
+        // Dịch xong 1 đoạn -> hiện full bài đọc đoạn đó + bản dịch tiếng Việt của đoạn đó!
+        readingViewMode = 'paragraph';
+        renderReadingActiveView();
+        showNotice('🎉 Đã dịch xong Đoạn ' + (pIdx + 1) + '! Xem lại toàn bộ đoạn song ngữ bên dưới rồi tiếp tục Đoạn ' + (pIdx + 2) + ' nhé.', 'success');
+        return;
+      }
+
+      // Chuyển sang câu tiếp theo trong đoạn
+      art.curSentIdx = sIdx + 1;
+      saveReadingArticles();
+      renderReadingActiveView();
+      setTimeout(function() {
+        const ta = document.getElementById('rdUserTransInput');
+        if (ta) ta.focus();
+      }, 45);
+    }
+
+    function goToNextReadingParagraph() {
+      const art = getActiveReadingArticle();
+      if (!art) return;
+      if (art.curParaIdx + 1 < art.paragraphs.length) {
+        art.curParaIdx += 1;
+        art.curSentIdx = 0;
+        saveReadingArticles();
+        readingViewMode = 'practice';
+        renderReadingActiveView();
+        setTimeout(function() {
+          const ta = document.getElementById('rdUserTransInput');
+          if (ta) ta.focus();
+        }, 50);
+      } else {
+        readingViewMode = 'full';
+        renderReadingActiveView();
+      }
+    }
+
+    function speakCurrentReadingSentence(btnEl) {
+      const art = getActiveReadingArticle();
+      if (!art) return;
+      const sent = art.paragraphs[art.curParaIdx] && art.paragraphs[art.curParaIdx].sentences[art.curSentIdx];
+      if (!sent) return;
+      speakVocabWord(sent.en, btnEl);
+    }
+
+    function editCurrentReadingRefTranslation() {
+      const art = getActiveReadingArticle();
+      if (!art) return;
+      const sent = art.paragraphs[art.curParaIdx].sentences[art.curSentIdx];
+      const edited = prompt('Chỉnh sửa bản dịch tiếng Việt tham khảo cho câu này:', sent.vi || '');
+      if (edited === null) return;
+      sent.vi = edited.trim();
+      art.updatedAt = Date.now();
+      saveReadingArticles();
+      renderReadingPracticeStage(art);
+    }
+
+    async function retranslateCurrentReadingSentence() {
+      const art = getActiveReadingArticle();
+      if (!art) return;
+      const pIdx = art.curParaIdx;
+      const sIdx = art.curSentIdx;
+      const refBody = document.getElementById('rdRefTransBody');
+      if (refBody) refBody.textContent = '⏳ Đang dịch lại...';
+      await ensureReadingSentenceDataLoaded(art, pIdx, sIdx, true);
+      if (activeReadingId === art.id) renderReadingPracticeStage(art);
+    }
+
+    async function addCustomReadingPhrase() {
+      const art = getActiveReadingArticle();
+      if (!art) return;
+      const enInp = document.getElementById('rdAddPhraseEn');
+      const viInp = document.getElementById('rdAddPhraseVi');
+      const enVal = (enInp && enInp.value || '').trim();
+      if (!enVal) {
+        if (enInp) enInp.focus();
+        return;
+      }
+      let viVal = (viInp && viInp.value || '').trim();
+      const sent = art.paragraphs[art.curParaIdx].sentences[art.curSentIdx];
+      if (!Array.isArray(sent.phrases)) sent.phrases = [];
+      if (!viVal) {
+        viVal = (await translateTextToVietnameseApi(enVal)) || '(chưa có nghĩa)';
+      }
+      sent.phrases.push({ en: enVal, vi: viVal });
+      sent.phrasesLoaded = true;
+      art.updatedAt = Date.now();
+      saveReadingArticles();
+      if (enInp) enInp.value = '';
+      if (viInp) viInp.value = '';
+      renderReadingPracticeStage(art);
+      showNotice('✨ Đã thêm cụm "' + enVal + '" vào câu này!', 'success');
+    }
+
+    function deleteReadingPhrase(pIdx, sIdx, phIdx) {
+      const art = getActiveReadingArticle();
+      if (!art || !art.paragraphs[pIdx] || !art.paragraphs[pIdx].sentences[sIdx]) return;
+      const arr = art.paragraphs[pIdx].sentences[sIdx].phrases || [];
+      arr.splice(phIdx, 1);
+      saveReadingArticles();
+      renderReadingPracticeStage(art);
+    }
+
+    async function analyzeCurrentReadingSentenceWithAi() {
+      const art = getActiveReadingArticle();
+      if (!art) return;
+      const pIdx = art.curParaIdx;
+      const sIdx = art.curSentIdx;
+      const sent = art.paragraphs[pIdx].sentences[sIdx];
+      const groqKey = (typeof dictPrefs !== 'undefined' && dictPrefs && dictPrefs.groqKey) ? dictPrefs.groqKey.trim() : '';
+      const openaiKey = (typeof dictPrefs !== 'undefined' && dictPrefs && dictPrefs.openaiKey) ? dictPrefs.openaiKey.trim() : '';
+
+      if (!groqKey && !openaiKey) {
+        showNotice('💡 Bạn có thể dán Groq API key miễn phí (ở tab 🎧 Nghe chép → Groq Whisper) để bật phân tích sâu C1-C2 bằng AI. Hiện tại web vẫn tự động trích xuất & dịch cụm từ hay miễn phí!', 'warning');
+        return;
+      }
+
+      const btn = document.getElementById('btnRdAiExtract');
+      if (btn) { btn.disabled = true; btn.textContent = '⏳ AI đang phân tích...'; }
+
+      try {
+        const useGroq = !!groqKey;
+        const endpoint = useGroq ? 'https://api.groq.com/openai/v1/chat/completions' : 'https://api.openai.com/v1/chat/completions';
+        const model = useGroq ? 'llama-3.3-70b-versatile' : 'gpt-4o-mini';
+        const promptTxt =
+          'Translate this IELTS Reading sentence into natural, accurate Vietnamese and extract 4 to 6 high-value English words/collocations/phrases with concise Vietnamese meanings in context.\n' +
+          'Return ONLY valid JSON: {"vi": "...", "phrases": [{"en": "...", "vi": "..."}]}\n' +
+          'Sentence: ' + sent.en;
+
+        const resp = await fetch(endpoint, {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'Authorization': 'Bearer ' + (useGroq ? groqKey : openaiKey)
+          },
+          body: JSON.stringify({
+            model: model,
+            temperature: 0.2,
+            messages: [{ role: 'user', content: promptTxt }]
+          })
+        });
+        const data = await resp.json();
+        const raw = data && data.choices && data.choices[0] && data.choices[0].message && data.choices[0].message.content || '';
+        const jsonMatch = raw.match(/\{[\s\S]*\}/);
+        if (jsonMatch) {
+          const parsed = JSON.parse(jsonMatch[0]);
+          if (parsed.vi) sent.vi = String(parsed.vi).trim();
+          if (Array.isArray(parsed.phrases) && parsed.phrases.length > 0) {
+            sent.phrases = parsed.phrases
+              .filter(function(x) { return x && x.en && x.vi; })
+              .map(function(x) { return { en: String(x.en).trim(), vi: String(x.vi).trim() }; });
+            sent.phrasesLoaded = true;
+          }
+          art.updatedAt = Date.now();
+          saveReadingArticles();
+          renderReadingPracticeStage(art);
+          showNotice('🤖 AI đã dịch mượt & trích xuất các cụm từ hay chuẩn IELTS cho câu này!', 'success');
+        }
+      } catch (err) {
+        showNotice('Không gọi được AI (' + (err.message || 'lỗi mạng') + '). Web vẫn giữ bản dịch tự động sẵn có.', 'warning');
+      } finally {
+        if (btn) { btn.disabled = false; btn.textContent = '🤖 Phân tích sâu AI'; }
+      }
+    }
+
+    function saveReadingPhraseToVocab(enPhrase, viMeaning) {
+      const deck = (typeof getActiveVocabDeck === 'function') ? getActiveVocabDeck() : null;
+      if (!deck) {
+        showNotice('Chưa tìm thấy bộ từ vựng để lưu.', 'warning');
+        return;
+      }
+      const cleanEn = String(enPhrase || '').trim();
+      if (!cleanEn) return;
+      const dup = (deck.cards || []).some(function(c) { return String(c.term || '').trim().toLowerCase() === cleanEn.toLowerCase(); });
+      if (dup) {
+        showNotice('Cụm "' + cleanEn + '" đã có trong bộ từ "' + deck.name + '" rồi!', 'warning');
+        return;
+      }
+      const card = {
+        id: 'vc_' + Date.now() + '_' + Math.floor(Math.random() * 10000),
+        term: cleanEn,
+        ipa: '',
+        meaning: String(viMeaning || '').trim() || '(Từ hay bài Reading)',
+        example: '',
+        mastered: false,
+        createdAt: Date.now()
+      };
+      deck.cards.unshift(card);
+      if (typeof saveVocabData === 'function') saveVocabData();
+      if (typeof renderVocabDeckBar === 'function') renderVocabDeckBar();
+      if (typeof lookupAccurateIpa === 'function') {
+        lookupAccurateIpa(cleanEn, 'en-GB').then(function(info) {
+          if (info && info.ipa) {
+            card.ipa = info.ipa;
+            if (typeof saveVocabData === 'function') saveVocabData();
+          }
+        }).catch(function() {});
+      }
+      showNotice('📖 Đã lưu "' + cleanEn + '" vào bộ từ "' + deck.name + '"!', 'success');
+    }
+
+    function saveAllReadingPhrasesToVocab() {
+      const art = getActiveReadingArticle();
+      const deck = (typeof getActiveVocabDeck === 'function') ? getActiveVocabDeck() : null;
+      if (!art || !deck) return;
+      const allPhrases = collectReadingPhrases(art, -1);
+      if (allPhrases.length === 0) {
+        showNotice('Chưa có cụm từ hay nào để lưu.', 'warning');
+        return;
+      }
+      let added = 0;
+      allPhrases.forEach(function(ph) {
+        const dup = (deck.cards || []).some(function(c) { return String(c.term || '').trim().toLowerCase() === ph.en.toLowerCase(); });
+        if (!dup) {
+          deck.cards.unshift({
+            id: 'vc_' + Date.now() + '_' + Math.floor(Math.random() * 100000),
+            term: ph.en,
+            ipa: '',
+            meaning: ph.vi || '(Từ hay bài Reading)',
+            example: '',
+            mastered: false,
+            createdAt: Date.now()
+          });
+          added++;
+        }
+      });
+      if (typeof saveVocabData === 'function') saveVocabData();
+      if (typeof renderVocabDeckBar === 'function') renderVocabDeckBar();
+      showNotice(
+        added > 0
+          ? ('📖 Đã lưu ' + added + ' từ/cụm từ hay của bài Reading vào bộ "' + deck.name + '"!')
+          : 'Tất cả các từ/cụm từ hay của bài này đều đã có trong bộ từ vựng rồi!',
+        added > 0 ? 'success' : 'warning'
+      );
+    }
+
+    function collectReadingPhrases(art, onlyParaIdx) {
+      const seen = new Set();
+      const out = [];
+      (art.paragraphs || []).forEach(function(p, pIdx) {
+        if (onlyParaIdx >= 0 && pIdx !== onlyParaIdx) return;
+        (p.sentences || []).forEach(function(s) {
+          (s.phrases || []).forEach(function(ph) {
+            const k = String(ph.en || '').trim().toLowerCase();
+            if (k && !seen.has(k)) {
+              seen.add(k);
+              out.push(ph);
+            }
+          });
+        });
+      });
+      return out;
+    }
+
+    function highlightReadingBilingualPair(pairId) {
+      document.querySelectorAll('.rd-sent-hl.active-pair').forEach(function(el) {
+        el.classList.remove('active-pair');
+      });
+      document.querySelectorAll('[data-rd-pair="' + pairId + '"]').forEach(function(el) {
+        el.classList.add('active-pair');
+      });
+    }
+
+    // CHẾ ĐỘ 2: FULL ĐOẠN HIỆN TẠI (TIẾNG ANH + BẢN DỊCH TIẾNG VIỆT CỦA ĐOẠN ĐÓ)
+    function renderReadingParagraphSummary(art) {
+      const pIdx = art.curParaIdx;
+      const para = art.paragraphs[pIdx];
+      if (!para) return;
+
+      const isLastPara = (pIdx === art.paragraphs.length - 1);
+      const pDone = para.sentences.filter(function(s) { return !!s.checked; }).length;
+      const isParaDone = (pDone === para.sentences.length);
+
+      const tEl = document.getElementById('rdParaBannerTitle');
+      const sEl = document.getElementById('rdParaBannerSub');
+      const nextBtn = document.getElementById('btnRdContinueNextPara');
+      if (tEl) {
+        tEl.textContent = isParaDone
+          ? ('🎉 Bạn đã dịch xong Đoạn ' + (pIdx + 1) + ' / ' + art.paragraphs.length + '!')
+          : ('📄 Xem song ngữ Đoạn ' + (pIdx + 1) + ' (' + pDone + '/' + para.sentences.length + ' câu đã dịch)');
+      }
+      if (sEl) {
+        sEl.textContent = 'Đọc lại toàn bộ đoạn tiếng Anh bên trái và bản dịch tiếng Việt bên phải để nắm chắc mạch ý.';
+      }
+      if (nextBtn) {
+        nextBtn.textContent = isLastPara ? '🏆 Xem Full cả bài →' : ('▶ Dịch tiếp Đoạn ' + (pIdx + 2) + ' →');
+      }
+
+      document.getElementById('rdParaSrcWebBtn').classList.toggle('active', readingBilingualSource === 'web');
+      document.getElementById('rdParaSrcUserBtn').classList.toggle('active', readingBilingualSource === 'user');
+
+      let enHtml = '';
+      let viHtml = '';
+      para.sentences.forEach(function(s, sIdx) {
+        const pid = 'p' + pIdx + '_s' + sIdx;
+        enHtml += '<span class="rd-sent-hl" data-rd-pair="' + pid + '" onclick="highlightReadingBilingualPair(\'' + pid + '\')">' + escapeHtml(s.en) + '</span> ';
+        const viTxt = (readingBilingualSource === 'user')
+          ? (s.userVi || s.vi || '(Bạn chưa gõ bản dịch câu này)')
+          : (s.vi || '(Đang dịch...)');
+        viHtml += '<span class="rd-sent-hl" data-rd-pair="' + pid + '" onclick="highlightReadingBilingualPair(\'' + pid + '\')">' + escapeHtml(viTxt) + '</span> ';
+      });
+
+      const wrap = document.getElementById('rdParaBilingualWrap');
+      if (wrap) {
+        wrap.innerHTML =
+          '<div class="rd-bilingual-pane">' +
+            '<div class="rd-bilingual-pane-head">🇬🇧 FULL ĐOẠN ' + (pIdx + 1) + ' (TIẾNG ANH)</div>' +
+            '<p class="rd-bilingual-para">' + enHtml + '</p>' +
+          '</div>' +
+          '<div class="rd-bilingual-pane vi-pane">' +
+            '<div class="rd-bilingual-pane-head">🇻🇳 BẢN DỊCH TIẾNG VIỆT — ĐOẠN ' + (pIdx + 1) + (readingBilingualSource === 'user' ? ' (CỦA BẠN)' : ' (CỦA WEB)') + '</div>' +
+            '<p class="rd-bilingual-para">' + viHtml + '</p>' +
+          '</div>';
+      }
+
+      const pPhrases = collectReadingPhrases(art, pIdx);
+      const pvTitle = document.getElementById('rdParaVocabTitle');
+      if (pvTitle) pvTitle.textContent = '✨ Từ & cụm từ hay trong Đoạn ' + (pIdx + 1) + ' (' + pPhrases.length + ')';
+      renderReadingPhrasesListHtml('rdParaPhrasesGrid', pPhrases, pIdx, 0, false);
+
+      // Nếu đoạn còn câu chưa dịch từ web -> tự dịch bổ sung
+      if (para.sentences.some(function(s) { return !String(s.vi || '').trim(); })) {
+        pretranslateAllReadingSentences(false);
+      }
+    }
+
+    // CHẾ ĐỘ 3: FULL NGUYÊN BÀI READING (TIẾNG ANH + BẢN DỊCH TIẾNG VIỆT)
+    function renderReadingFullArticleView(art) {
+      const prog = getReadingArticleProgress(art);
+      const tEl = document.getElementById('rdFullBannerTitle');
+      const sEl = document.getElementById('rdFullBannerSub');
+      if (tEl) {
+        tEl.textContent = prog.isAllDone
+          ? ('🏆 Xuất sắc! Đã dịch xong toàn bộ bài "' + (art.title || 'Reading') + '"!')
+          : ('📚 Toàn bộ bài Reading "' + (art.title || '') + '" (' + prog.done + '/' + prog.total + ' câu đã tập dịch)');
+      }
+      if (sEl) {
+        sEl.textContent = 'Ngày học: ' + formatFullDDMMYYYY(art.dateIso) + ' • ' + prog.paraCount + ' đoạn văn • Chạm từng câu để đối chiếu song ngữ.';
+      }
+
+      document.getElementById('rdFullSrcWebBtn').classList.toggle('active', readingBilingualSource === 'web');
+      document.getElementById('rdFullSrcUserBtn').classList.toggle('active', readingBilingualSource === 'user');
+
+      let enAllHtml = '';
+      let viAllHtml = '';
+      art.paragraphs.forEach(function(para, pIdx) {
+        let pEn = '';
+        let pVi = '';
+        para.sentences.forEach(function(s, sIdx) {
+          const pid = 'full_p' + pIdx + '_s' + sIdx;
+          pEn += '<span class="rd-sent-hl" data-rd-pair="' + pid + '" onclick="highlightReadingBilingualPair(\'' + pid + '\')">' + escapeHtml(s.en) + '</span> ';
+          const viTxt = (readingBilingualSource === 'user')
+            ? (s.userVi || s.vi || '(Chưa dịch)')
+            : (s.vi || '(Đang dịch...)');
+          pVi += '<span class="rd-sent-hl" data-rd-pair="' + pid + '" onclick="highlightReadingBilingualPair(\'' + pid + '\')">' + escapeHtml(viTxt) + '</span> ';
+        });
+        enAllHtml += '<p class="rd-bilingual-para">' + pEn + '</p>';
+        viAllHtml += '<p class="rd-bilingual-para">' + pVi + '</p>';
+      });
+
+      const wrap = document.getElementById('rdFullBilingualWrap');
+      if (wrap) {
+        wrap.innerHTML =
+          '<div class="rd-bilingual-pane">' +
+            '<div class="rd-bilingual-pane-head">🇬🇧 FULL BÀI ĐỌC TIẾNG ANH</div>' +
+            enAllHtml +
+          '</div>' +
+          '<div class="rd-bilingual-pane vi-pane">' +
+            '<div class="rd-bilingual-pane-head">🇻🇳 FULL BẢN DỊCH TIẾNG VIỆT' + (readingBilingualSource === 'user' ? ' (CỦA BẠN)' : ' (CỦA WEB)') + '</div>' +
+            viAllHtml +
+          '</div>';
+      }
+
+      const allPhrases = collectReadingPhrases(art, -1);
+      const fvTitle = document.getElementById('rdFullVocabTitle');
+      if (fvTitle) fvTitle.textContent = '📚 Tổng hợp từ & cụm từ hay của cả bài (' + allPhrases.length + ')';
+      renderReadingPhrasesListHtml('rdFullPhrasesGrid', allPhrases, 0, 0, false);
+
+      // Nếu còn câu chưa có bản dịch web -> dịch tự động ngay
+      const anyMissing = art.paragraphs.some(function(p) {
+        return p.sentences.some(function(s) { return !String(s.vi || '').trim(); });
+      });
+      if (anyMissing) pretranslateAllReadingSentences(false);
     }
 
     function hideNotice() { document.getElementById('noticeBox').style.display = 'none'; }
