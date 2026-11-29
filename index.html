@@ -32013,13 +32013,74 @@
       return null;
     }
 
+    const GEMINI_BEST_MODEL_LS_KEY = 'rd_gemini_best_model_v2';
     const geminiDiscoveredModelCache = {};
+    const geminiNoThinkingModels = {};
+
+    function getGeminiKeyFingerprint(apiKey) {
+      const k = String(apiKey || '').trim();
+      if (!k) return '';
+      return k.slice(0, 8) + '_' + k.slice(-4) + '_' + k.length;
+    }
+
+    function loadSavedGeminiBestModel(apiKey) {
+      const fp = getGeminiKeyFingerprint(apiKey);
+      if (!fp) return '';
+      if (geminiDiscoveredModelCache[fp]) return geminiDiscoveredModelCache[fp];
+      try {
+        const raw = localStorage.getItem(GEMINI_BEST_MODEL_LS_KEY);
+        if (raw) {
+          const obj = JSON.parse(raw);
+          if (obj && obj[fp]) {
+            geminiDiscoveredModelCache[fp] = String(obj[fp]);
+            return geminiDiscoveredModelCache[fp];
+          }
+        }
+      } catch (e) {}
+      return '';
+    }
+
+    function saveGeminiBestModel(apiKey, modelName) {
+      const fp = getGeminiKeyFingerprint(apiKey);
+      if (!fp || !modelName) return;
+      geminiDiscoveredModelCache[fp] = modelName;
+      try {
+        let obj = {};
+        const raw = localStorage.getItem(GEMINI_BEST_MODEL_LS_KEY);
+        if (raw) obj = JSON.parse(raw) || {};
+        obj[fp] = modelName;
+        localStorage.setItem(GEMINI_BEST_MODEL_LS_KEY, JSON.stringify(obj));
+      } catch (e) {}
+    }
+
+    async function fetchWithTimeout(url, fetchOpts, timeoutMs) {
+      const ms = Number(timeoutMs) || 12000;
+      if (typeof AbortController === 'undefined') {
+        return await fetch(url, fetchOpts);
+      }
+      const ctrl = new AbortController();
+      const timer = setTimeout(function() { ctrl.abort(); }, ms);
+      try {
+        const merged = Object.assign({}, fetchOpts, { signal: ctrl.signal });
+        return await fetch(url, merged);
+      } catch (err) {
+        if (err && err.name === 'AbortError') {
+          const te = new Error('AI phản hồi quá lâu (' + Math.round(ms / 1000) + 's)');
+          te.isTimeout = true;
+          throw te;
+        }
+        throw err;
+      } finally {
+        clearTimeout(timer);
+      }
+    }
 
     async function discoverBestGeminiFlashModel(apiKey) {
-      if (geminiDiscoveredModelCache[apiKey]) return geminiDiscoveredModelCache[apiKey];
+      const saved = loadSavedGeminiBestModel(apiKey);
+      if (saved) return saved;
       try {
         const listUrl = 'https://generativelanguage.googleapis.com/v1beta/models?key=' + encodeURIComponent(apiKey);
-        const resp = await fetch(listUrl);
+        const resp = await fetchWithTimeout(listUrl, { method: 'GET' }, 7000);
         if (!resp.ok) return '';
         const data = await resp.json();
         const items = Array.isArray(data && data.models) ? data.models : [];
@@ -32030,12 +32091,11 @@
           return String(item.name || '').replace(/^models\//, '');
         }).filter(Boolean);
 
-        // Ưu tiên flash thế hệ mới nhất (3.8 -> 3 -> 2.5 -> bất kỳ flash/gemini nào)
         const prefs = [/^gemini-3\.8-flash$/, /^gemini-3\.8-flash/, /^gemini-3-flash/, /^gemini-2\.5-flash$/, /flash/i, /^gemini-/i];
         for (let p = 0; p < prefs.length; p++) {
           const hit = usable.find(function(name) { return prefs[p].test(name) && !/embedding|tts|image|audio|vision|aqa/i.test(name); });
           if (hit) {
-            geminiDiscoveredModelCache[apiKey] = hit;
+            saveGeminiBestModel(apiKey, hit);
             return hit;
           }
         }
@@ -32043,11 +32103,22 @@
       return '';
     }
 
-    async function tryGeminiModelOnce(modelName, apiKey, systemPrompt, userPrompt, useJsonMime) {
+    async function tryGeminiModelOnce(modelName, apiKey, systemPrompt, userPrompt, opts) {
+      const o = opts || {};
+      const useJsonMime = o.useJsonMime !== false;
+      const disableThinking = (o.disableThinking !== false) && !geminiNoThinkingModels[modelName];
+      const timeoutMs = o.timeoutMs || 12000;
+
       const url = 'https://generativelanguage.googleapis.com/v1beta/models/' + encodeURIComponent(modelName) + ':generateContent?key=' + encodeURIComponent(apiKey);
       const genCfg = { temperature: 0.15 };
       if (useJsonMime) genCfg.responseMimeType = 'application/json';
-      const resp = await fetch(url, {
+      if (o.maxOutputTokens) genCfg.maxOutputTokens = o.maxOutputTokens;
+      if (disableThinking) {
+        // Tắt chế độ suy nghĩ sâu (Thinking) giúp tốc độ tra từ / dịch nhanh hơn 5–10 lần!
+        genCfg.thinkingConfig = { thinkingBudget: 0 };
+      }
+
+      const resp = await fetchWithTimeout(url, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
@@ -32055,7 +32126,8 @@
           contents: [{ role: 'user', parts: [{ text: userPrompt }] }],
           generationConfig: genCfg
         })
-      });
+      }, timeoutMs);
+
       const data = await resp.json();
       if (!resp.ok) {
         const msg = (data && data.error && data.error.message) || ('HTTP ' + resp.status);
@@ -32071,16 +32143,18 @@
       throw new Error('Phản hồi AI không đúng định dạng JSON');
     }
 
-    async function callReadingAiJson(systemPrompt, userPrompt) {
+    async function callReadingAiJson(systemPrompt, userPrompt, opts) {
       const cfg = getEffectiveReadingAiConfig();
       if (!cfg) throw new Error('NO_KEY');
+      const o = opts || {};
+      const timeoutMs = o.timeoutMs || (o.fastMode ? 9500 : 22000);
+      const maxOutputTokens = o.maxOutputTokens || (o.fastMode ? 320 : 0);
 
       if (cfg.provider === 'gemini') {
         const candidateModels = [];
-        if (geminiDiscoveredModelCache[cfg.key]) {
-          candidateModels.push(geminiDiscoveredModelCache[cfg.key]);
-        }
-        ['gemini-3.8-flash', 'gemini-3-flash-preview', 'gemini-3.8-flash-lite', 'gemini-2.5-flash', 'gemini-flash-latest'].forEach(function(m) {
+        const savedBest = loadSavedGeminiBestModel(cfg.key);
+        if (savedBest) candidateModels.push(savedBest);
+        ['gemini-3.8-flash', 'gemini-2.5-flash', 'gemini-2.5-flash-lite', 'gemini-flash-latest'].forEach(function(m) {
           if (candidateModels.indexOf(m) === -1) candidateModels.push(m);
         });
 
@@ -32089,16 +32163,41 @@
         for (let m = 0; m < candidateModels.length; m++) {
           const modelName = candidateModels[m];
           try {
-            const res = await tryGeminiModelOnce(modelName, cfg.key, systemPrompt, userPrompt, true);
-            geminiDiscoveredModelCache[cfg.key] = modelName;
+            const res = await tryGeminiModelOnce(modelName, cfg.key, systemPrompt, userPrompt, {
+              useJsonMime: true,
+              disableThinking: true,
+              maxOutputTokens: maxOutputTokens,
+              timeoutMs: timeoutMs
+            });
+            saveGeminiBestModel(cfg.key, modelName);
             return res;
           } catch (err) {
             const msg = String((err && err.message) || '');
-            // Nếu lỗi do responseMimeType thì thử gọi lại ngay model này ở chế độ text thường
-            if (/responseMimeType|JSON/i.test(msg) && err.httpStatus === 400) {
+
+            // Nếu model không hỗ trợ thinkingConfig / thinkingBudget -> tắt riêng flag này và gọi lại ngay
+            if (/thinking|budget/i.test(msg) && err.httpStatus === 400) {
+              geminiNoThinkingModels[modelName] = true;
               try {
-                const resPlain = await tryGeminiModelOnce(modelName, cfg.key, systemPrompt, userPrompt, false);
-                geminiDiscoveredModelCache[cfg.key] = modelName;
+                const resNoThink = await tryGeminiModelOnce(modelName, cfg.key, systemPrompt, userPrompt, {
+                  useJsonMime: true,
+                  disableThinking: false,
+                  maxOutputTokens: maxOutputTokens,
+                  timeoutMs: timeoutMs
+                });
+                saveGeminiBestModel(cfg.key, modelName);
+                return resNoThink;
+              } catch (errNoThink) {
+                lastErr = errNoThink;
+              }
+            } else if (/responseMimeType|JSON/i.test(msg) && err.httpStatus === 400) {
+              try {
+                const resPlain = await tryGeminiModelOnce(modelName, cfg.key, systemPrompt, userPrompt, {
+                  useJsonMime: false,
+                  disableThinking: true,
+                  maxOutputTokens: maxOutputTokens,
+                  timeoutMs: timeoutMs
+                });
+                saveGeminiBestModel(cfg.key, modelName);
                 return resPlain;
               } catch (err2) {
                 lastErr = err2;
@@ -32106,21 +32205,32 @@
             } else {
               lastErr = err;
             }
-            if (/no longer available|not found|not supported|models\//i.test(msg) || err.httpStatus === 404) {
-              sawModelDeprecation = true;
-            }
-            // Nếu sai API Key thì dừng ngay không cần thử model khác
+
+            // Dừng ngay khi sai Key, hết quota / giới hạn tốc độ (429), hoặc timeout ở chế độ tra nhanh
             if (/API key not valid|API_KEY_INVALID|permission denied/i.test(msg) || err.httpStatus === 401 || err.httpStatus === 403) {
               throw err;
+            }
+            if (err.httpStatus === 429 || /quota|rate limit|resource_exhausted/i.test(msg)) {
+              throw err;
+            }
+            if (err.isTimeout && o.fastMode) {
+              throw err;
+            }
+            if (/no longer available|not found|not supported|models\//i.test(msg) || err.httpStatus === 404) {
+              sawModelDeprecation = true;
             }
           }
         }
 
-        // Tự động dò danh sách model đang mở cho API Key này nếu các tên mặc định bị báo cũ/không tìm thấy
         if (sawModelDeprecation) {
           const discovered = await discoverBestGeminiFlashModel(cfg.key);
           if (discovered && candidateModels.indexOf(discovered) === -1) {
-            return await tryGeminiModelOnce(discovered, cfg.key, systemPrompt, userPrompt, true);
+            return await tryGeminiModelOnce(discovered, cfg.key, systemPrompt, userPrompt, {
+              useJsonMime: true,
+              disableThinking: true,
+              maxOutputTokens: maxOutputTokens,
+              timeoutMs: timeoutMs
+            });
           }
         }
         throw lastErr || new Error('Không gọi được Gemini API');
@@ -32132,21 +32242,24 @@
         : 'https://api.openai.com/openai/v1/chat/completions';
       const model = useGroq ? 'llama-3.3-70b-versatile' : 'gpt-4o-mini';
 
-      const resp = await fetch(endpoint, {
+      const bodyObj = {
+        model: model,
+        temperature: 0.15,
+        messages: [
+          { role: 'system', content: systemPrompt },
+          { role: 'user', content: userPrompt }
+        ]
+      };
+      if (maxOutputTokens) bodyObj.max_tokens = maxOutputTokens;
+
+      const resp = await fetchWithTimeout(endpoint, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
           'Authorization': 'Bearer ' + cfg.key
         },
-        body: JSON.stringify({
-          model: model,
-          temperature: 0.15,
-          messages: [
-            { role: 'system', content: systemPrompt },
-            { role: 'user', content: userPrompt }
-          ]
-        })
-      });
+        body: JSON.stringify(bodyObj)
+      }, timeoutMs);
       const data = await resp.json();
       if (!resp.ok) {
         throw new Error((data && data.error && data.error.message) || ('HTTP ' + resp.status));
@@ -32167,12 +32280,15 @@
       const btn = document.getElementById('btnRdTestAiKey');
       if (btn) { btn.disabled = true; btn.textContent = '⏳...'; }
       try {
+        const t0 = Date.now();
         const res = await callReadingAiJson(
           'Return valid JSON only.',
-          'Translate "Empirical evidence corroborates this hypothesis." into academic Vietnamese. Return JSON: {"vi":"..."}'
+          'Translate "Empirical evidence corroborates this hypothesis." into academic Vietnamese. Return JSON: {"vi":"..."}',
+          { fastMode: true, maxOutputTokens: 120, timeoutMs: 10000 }
         );
+        const secStr = ((Date.now() - t0) / 1000).toFixed(1) + 's';
         if (res && res.vi) {
-          showNotice('✅ Kết nối ' + cfg.label + ' thành công! Dịch thử: "' + res.vi + '"', 'success');
+          showNotice('✅ Kết nối ' + cfg.label + ' thành công (' + secStr + ')! Dịch thử: "' + res.vi + '"', 'success');
         } else {
           showNotice('✅ Đã kết nối ' + cfg.label + '!', 'success');
         }
@@ -34841,7 +34957,27 @@
       'hinge on': { pos: 'phr. v', ipa: '/hɪndʒ ɒn/', vi: 'phụ thuộc hoàn toàn vào', note: 'Kết quả của một sự việc phụ thuộc cốt lõi vào yếu tố nào đó.' }
     };
 
-    const readingLookupCache = {};
+    const READING_LOOKUP_CACHE_KEY = 'rd_lookup_cache_v1';
+    const readingLookupCache = (function() {
+      try {
+        const raw = localStorage.getItem(READING_LOOKUP_CACHE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (parsed && typeof parsed === 'object') return parsed;
+        }
+      } catch (e) {}
+      return {};
+    })();
+
+    function persistReadingLookupCache() {
+      try {
+        const keys = Object.keys(readingLookupCache);
+        if (keys.length > 220) {
+          keys.slice(0, keys.length - 200).forEach(function(k) { delete readingLookupCache[k]; });
+        }
+        localStorage.setItem(READING_LOOKUP_CACHE_KEY, JSON.stringify(readingLookupCache));
+      } catch (e) {}
+    }
     let readingPendingSel = null;
     let readingActiveLookup = null;
     let readingLookupSeq = 0;
@@ -35085,15 +35221,28 @@
           '</div>';
       }
 
-      const aiTipHtml = !isAi
-        ? '<div class="rd-lk-ai-tip">' +
+      let aiTipHtml = '';
+      if (state.aiUpgrading) {
+        aiTipHtml =
+          '<div class="rd-lk-ai-tip" style="border-color:#ec407a;background:#fff0f6;">' +
+            '<span>⚡ Hiện nghĩa tức thì — <b>' + escapeHtml(state.aiUpgrading) + '</b> đang phân tích sâu ngữ cảnh câu...</span>' +
+          '</div>';
+      } else if (d.aiFallbackNote) {
+        aiTipHtml =
+          '<div class="rd-lk-ai-tip">' +
+            '<span>⚠️ ' + escapeHtml(d.aiFallbackNote) + '</span>' +
+            '<button type="button" class="btn-link-tag" style="white-space:nowrap;font-size:11px;" onclick="retryCurrentReadingLookup(true)">🔄 Thử lại AI</button>' +
+          '</div>';
+      } else if (!isAi) {
+        aiTipHtml =
+          '<div class="rd-lk-ai-tip">' +
             '<span>💡 Gắn <b>Gemini Key miễn phí</b> để AI tra siêu chuẩn theo ngữ cảnh câu!</span>' +
             '<div style="display:flex;gap:6px;align-items:center;flex-shrink:0;">' +
               '<button type="button" class="btn-link-tag" style="white-space:nowrap;font-size:11px;" onclick="copyCurrentReadingLookupPrompt()">📋 Hỏi AI</button>' +
               '<button type="button" class="btn-link-tag" style="white-space:nowrap;font-size:11px;" onclick="openReadingAiConfigFromLookup()">⚙️ Gắn Key</button>' +
             '</div>' +
-          '</div>'
-        : '';
+          '</div>';
+      }
 
       pop.innerHTML =
         '<div class="rd-lk-head">' +
@@ -35163,29 +35312,38 @@
       const cfg = getEffectiveReadingAiConfig();
       if (!cfg) return null;
 
+      // Prompt siêu gọn để giảm tối đa thời gian xử lý của AI nhưng vẫn chuẩn xác ngữ cảnh IELTS
       const sysPrompt =
-        'Bạn là từ điển học thuật Anh-Việt IELTS Band 9.0. ' +
-        'Nhiệm vụ: Tra cứu chính xác từ hoặc cụm từ tiếng Anh người dùng vừa bôi đen DỰA TRÊN ĐÚNG NGỮ CẢNH CỦA CÂU VÀ ĐOẠN VĂN.\n' +
-        'QUY TẮC BẮT BUỘC (KHÔNG ĐƯỢC DỊCH TÀO LAO):\n' +
-        '1. Nhận diện đúng đơn vị từ vựng (cụm động từ phrasal verb như "hand out" = phân phát/trao tay chứ KHÔNG dịch từng chữ "tay ngoài", thành ngữ idiom, collocation, danh từ ghép, thuật ngữ chuyên ngành).\n' +
-        '2. Nghĩa tiếng Việt ("meaningVi") PHẢI khớp chính xác 100% với cách từ/cụm này được dùng trong câu gốc, tự nhiên và chuẩn học thuật.\n' +
-        '3. "headword": giữ đúng cụm người dùng chọn (hoặc dạng nguyên mẫu chuẩn nếu cần, nhưng vẫn rõ ràng).\n' +
-        '4. "pos": loại từ chính xác trong câu này (n, v, phr. v, adj, adv, idiom, colloc, n. phr...).\n' +
-        '5. "ipa": phiên âm IPA Anh-Anh chuẩn (VD: /hænd aʊt/).\n' +
-        '6. "contextNote": giải thích ngắn gọn 1–2 câu bằng tiếng Việt về sắc thái / cách tác giả dùng cụm này trong câu.\n' +
-        '7. "otherMeanings": nếu từ/cụm đa nghĩa thì nêu ngắn 1 dòng nghĩa phổ biến khác, không thì để rỗng "".\n' +
-        '8. "synonyms": mảng 1–3 từ/cụm đồng nghĩa học thuật tiếng Anh thay thế được trong ngữ cảnh này.\n' +
-        'CHỈ trả về JSON hợp lệ: {"headword":"...","pos":"...","ipa":"...","meaningVi":"...","contextNote":"...","otherMeanings":"...","synonyms":["..."]}';
+        'Từ điển Anh-Việt IELTS Band 9.0. Tra nghĩa CHÍNH XÁC theo đúng ngữ cảnh câu (nhận đúng phrasal verb/idiom/collocation, cấm dịch từng chữ). ' +
+        'Trả JSON gọn: {"headword":"từ/cụm","pos":"n/v/phr. v/idiom/colloc/adj/adv","ipa":"/IPA UK/","meaningVi":"nghĩa chuẩn trong câu này","contextNote":"giải thích ngắn 1 câu","otherMeanings":"nghĩa khác nếu có, không thì để rỗng","synonyms":["1-3 paraphrase"]}';
+
+      const sentTxt = String(ctx.sentenceEn || '').trim();
+      let ctxSnippet = String(ctx.paragraphEn || '').trim();
+      if (ctxSnippet.length > 360) {
+        const pos = ctxSnippet.indexOf(sentTxt);
+        if (pos !== -1) {
+          const st = Math.max(0, pos - 120);
+          const en = Math.min(ctxSnippet.length, pos + sentTxt.length + 120);
+          ctxSnippet = ctxSnippet.slice(st, en);
+        } else {
+          ctxSnippet = ctxSnippet.slice(0, 360);
+        }
+      }
 
       const usrPrompt =
-        (ctx.articleTitle ? ('Chủ đề bài Reading: ' + ctx.articleTitle + '\n') : '') +
-        'Đoạn văn ngữ cảnh:\n' + ctx.paragraphEn + '\n\n' +
-        'Câu chứa từ cần tra:\n' + ctx.sentenceEn + '\n\n' +
-        'Từ / cụm từ người dùng đang bôi đen cần tra: "' + term + '"';
+        'Câu: ' + sentTxt + '\n' +
+        (ctxSnippet && ctxSnippet !== sentTxt ? ('Ngữ cảnh: ' + ctxSnippet + '\n') : '') +
+        'Cần tra: "' + term + '"';
 
-      const parsed = await callReadingAiJson(sysPrompt, usrPrompt);
+      const t0 = Date.now();
+      const parsed = await callReadingAiJson(sysPrompt, usrPrompt, {
+        fastMode: true,
+        maxOutputTokens: 300,
+        timeoutMs: 9500
+      });
       if (!parsed || !parsed.meaningVi) return null;
 
+      const sec = ((Date.now() - t0) / 1000).toFixed(1);
       return {
         headword: String(parsed.headword || term).trim(),
         pos: String(parsed.pos || '').trim(),
@@ -35195,8 +35353,89 @@
         otherMeanings: String(parsed.otherMeanings || '').trim(),
         synonyms: Array.isArray(parsed.synonyms) ? parsed.synonyms.map(function(x) { return String(x || '').trim(); }).filter(Boolean) : [],
         sourceType: 'ai',
-        sourceLabel: cfg.label
+        sourceLabel: cfg.label + ' • ' + sec + 's'
       };
+    }
+
+    function getInstantLocalReadingLookup(term, ctx) {
+      const lower = String(term || '').toLowerCase().replace(/\s+/g, ' ').trim();
+      if (!lower) return null;
+
+      // 1. Kho thành ngữ / biểu đạt thông minh
+      for (let i = 0; i < READING_SMART_EXPRESSIONS.length; i++) {
+        const exp = READING_SMART_EXPRESSIONS[i];
+        const m = term.match(exp.re);
+        if (m && m[0].trim().length >= Math.floor(term.length * 0.72)) {
+          return {
+            headword: exp.canonical,
+            pos: exp.pos || 'phr',
+            ipa: exp.ipa || '',
+            meaningVi: exp.vi,
+            contextNote: exp.note || 'Cụm từ / cách diễn đạt hay gặp trong IELTS Reading.',
+            otherMeanings: '',
+            synonyms: [],
+            sourceType: 'dict',
+            sourceLabel: 'Kho Cụm từ IELTS'
+          };
+        }
+      }
+
+      // 2. Kho Phrasal Verbs chuẩn
+      const normPhrasal = normalizeReadingVerbHeadForLookup(lower);
+      if (READING_PHRASAL_DICT[normPhrasal]) {
+        const entry = READING_PHRASAL_DICT[normPhrasal];
+        return {
+          headword: term,
+          pos: entry.pos,
+          ipa: entry.ipa,
+          meaningVi: entry.vi,
+          contextNote: entry.note,
+          otherMeanings: '',
+          synonyms: [],
+          sourceType: 'dict',
+          sourceLabel: 'Kho Phrasal Verb'
+        };
+      }
+
+      // 3. Từ vựng đã phân tích sẵn cho câu hiện tại
+      const art = getActiveReadingArticle();
+      const curSent = art && art.paragraphs[ctx.pIdx] && art.paragraphs[ctx.pIdx].sentences[ctx.sIdx];
+      if (curSent && Array.isArray(curSent.phrases)) {
+        const matched = curSent.phrases.find(function(p) {
+          return String(p.en || '').trim().toLowerCase() === lower;
+        });
+        if (matched && matched.vi) {
+          return {
+            headword: matched.en,
+            pos: matched.pos || '',
+            ipa: '',
+            meaningVi: matched.vi,
+            contextNote: 'Lấy tức thì từ bảng từ vựng học thuật của câu này.',
+            otherMeanings: '',
+            synonyms: [],
+            sourceType: 'dict',
+            sourceLabel: 'Từ vựng câu này'
+          };
+        }
+      }
+
+      // 4. Kho collocation học thuật IELTS
+      for (let i = 0; i < READING_CURATED_PHRASES.length; i++) {
+        if (READING_CURATED_PHRASES[i][0].toLowerCase() === lower) {
+          return {
+            headword: term,
+            pos: term.indexOf(' ') !== -1 ? 'colloc' : 'academic',
+            ipa: '',
+            meaningVi: READING_CURATED_PHRASES[i][1],
+            contextNote: 'Từ vựng / cụm từ học thuật IELTS Reading.',
+            otherMeanings: '',
+            synonyms: [],
+            sourceType: 'dict',
+            sourceLabel: 'Kho học thuật IELTS'
+          };
+        }
+      }
+      return null;
     }
 
     async function fetchGoogleDictDetailedVi(text) {
@@ -35433,6 +35672,7 @@
 
       pop.classList.add('open');
 
+      // 1. Có trong cache (kể cả từ lần học trước) -> mở TỨC THÌ 0 giây!
       if (!forceRefresh && readingLookupCache[cacheKey]) {
         readingActiveLookup.data = readingLookupCache[cacheKey];
         renderReadingLookupPopoverContent({ loading: false, term: selInfo.term, data: readingActiveLookup.data });
@@ -35440,33 +35680,62 @@
         return;
       }
 
-      renderReadingLookupPopoverContent({
-        loading: true,
-        term: selInfo.term,
-        loadingMsg: cfg
-          ? ('✨ ' + cfg.label + ' đang phân tích nghĩa chính xác theo ngữ cảnh câu...')
-          : '🔍 Đang tra từ điển chuẩn học thuật...'
-      });
-      positionReadingLookupPopover(selInfo.rect);
-
       const mySeq = ++readingLookupSeq;
+      const instantLocal = getInstantLocalReadingLookup(selInfo.term, selInfo.ctx);
+
+      // 2. Nếu có sẵn trong kho cụm IELTS/câu hiện tại -> HIỆN NGAY LẬP TỨC, đồng thời cho AI phân tích sâu ở nền!
+      if (instantLocal) {
+        readingActiveLookup.data = instantLocal;
+        renderReadingLookupPopoverContent({
+          loading: false,
+          term: selInfo.term,
+          data: instantLocal,
+          aiUpgrading: cfg ? cfg.label : ''
+        });
+        positionReadingLookupPopover(selInfo.rect);
+      } else {
+        renderReadingLookupPopoverContent({
+          loading: true,
+          term: selInfo.term,
+          loadingMsg: cfg
+            ? ('⚡ ' + cfg.label + ' đang tra nhanh theo ngữ cảnh câu...')
+            : '🔍 Đang tra từ điển chuẩn học thuật...'
+        });
+        positionReadingLookupPopover(selInfo.rect);
+      }
+
       let result = null;
+      let aiErrNote = '';
 
       if (cfg) {
         try {
           result = await lookupReadingSelectionWithAi(selInfo.term, selInfo.ctx);
         } catch (err) {
           result = null;
+          const em = String((err && err.message) || '');
+          if (err && (err.httpStatus === 429 || /quota|rate limit|resource_exhausted/i.test(em))) {
+            aiErrNote = 'AI đang tạm chạm giới hạn lượt/phút — đang dùng từ điển chuẩn.';
+          } else if (err && err.isTimeout) {
+            aiErrNote = 'AI phản hồi hơi chậm — đã chuyển sang từ điển tức thì.';
+          } else if (em) {
+            aiErrNote = 'AI tạm bận (' + em.slice(0, 65) + ') — đang dùng từ điển.';
+          }
         }
       }
+
       if (!result) {
-        result = await lookupReadingSelectionFree(selInfo.term, selInfo.ctx);
+        result = instantLocal || (await lookupReadingSelectionFree(selInfo.term, selInfo.ctx));
+        if (aiErrNote && result) result = Object.assign({}, result, { aiFallbackNote: aiErrNote });
       }
 
       if (mySeq !== readingLookupSeq) return;
       if (!pop.classList.contains('open')) return;
 
-      readingLookupCache[cacheKey] = result;
+      // Chỉ lưu vĩnh viễn vào cache nếu không phải fallback lỗi tạm thời
+      if (!aiErrNote) {
+        readingLookupCache[cacheKey] = result;
+        persistReadingLookupCache();
+      }
       readingActiveLookup.data = result;
       renderReadingLookupPopoverContent({ loading: false, term: selInfo.term, data: result });
       positionReadingLookupPopover(selInfo.rect);
