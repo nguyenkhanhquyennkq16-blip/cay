@@ -531,6 +531,37 @@
       border-top: 1px dashed #e8eaed;
       margin: 12px 0 11px 0;
     }
+    .break-modal-sections {
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+    }
+    .break-modal-sec {
+      display: flex;
+      flex-direction: column;
+    }
+    .break-modal-sec .time-range-box { margin-bottom: 0; }
+    .break-modal-sec .subject-tag-grid { margin-bottom: 0; }
+    .break-modal-sec.sec-time { order: 1; }
+    .break-modal-sec.sec-subject { order: 2; padding-top: 10px; border-top: 1px dashed #e8eaed; }
+    .break-modal-sec.sec-break { order: 3; padding-top: 10px; border-top: 1px dashed #e8eaed; }
+
+    /* Khi nhấn Bắt đầu học: đưa Gán thẻ giải lao lên CAO NHẤT để bấm 1 chạm học luôn */
+    .break-modal-card.prioritize-break .break-modal-sec.sec-break {
+      order: 1;
+      padding-top: 0;
+      border-top: none;
+    }
+    .break-modal-card.prioritize-break .break-modal-sec.sec-time {
+      order: 2;
+      padding-top: 10px;
+      border-top: 1px dashed #e8eaed;
+    }
+    .break-modal-card.prioritize-break .break-modal-sec.sec-subject {
+      order: 3;
+      padding-top: 10px;
+      border-top: 1px dashed #e8eaed;
+    }
     .break-tag-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -12812,66 +12843,72 @@
         <h3 id="breakModalTitle" class="break-modal-title">Gán thẻ theo giờ chi tiết</h3>
         <div id="breakModalSub" class="break-modal-sub">Chọn đúng khung giờ bạn muốn ghi</div>
 
-        <div class="time-range-box">
-          <div class="time-range-row">
-            <div class="time-range-field">
-              <span>Từ giờ : phút (24h)</span>
-              <div class="hm-picker-pair">
-                <select id="gapStartHourSel" class="hm-sel" aria-label="Giờ bắt đầu" onchange="onGapHmPickerChanged()"></select>
-                <span class="hm-colon">:</span>
-                <select id="gapStartMinSel" class="hm-sel" aria-label="Phút bắt đầu" onchange="onGapHmPickerChanged()"></select>
+        <div id="breakModalSections" class="break-modal-sections">
+          <div id="breakTimeSection" class="break-modal-sec sec-time">
+            <div class="time-range-box">
+              <div class="time-range-row">
+                <div class="time-range-field">
+                  <span>Từ giờ : phút (24h)</span>
+                  <div class="hm-picker-pair">
+                    <select id="gapStartHourSel" class="hm-sel" aria-label="Giờ bắt đầu" onchange="onGapHmPickerChanged()"></select>
+                    <span class="hm-colon">:</span>
+                    <select id="gapStartMinSel" class="hm-sel" aria-label="Phút bắt đầu" onchange="onGapHmPickerChanged()"></select>
+                  </div>
+                  <input type="hidden" id="gapStartTimeInput" value="09:00" />
+                </div>
+                <span class="time-range-arrow">→</span>
+                <div class="time-range-field">
+                  <span>Đến giờ : phút (24h)</span>
+                  <div class="hm-picker-pair">
+                    <select id="gapEndHourSel" class="hm-sel" aria-label="Giờ kết thúc" onchange="onGapHmPickerChanged()"></select>
+                    <span class="hm-colon">:</span>
+                    <select id="gapEndMinSel" class="hm-sel" aria-label="Phút kết thúc" onchange="onGapHmPickerChanged()"></select>
+                  </div>
+                  <input type="hidden" id="gapEndTimeInput" value="09:30" />
+                </div>
               </div>
-              <input type="hidden" id="gapStartTimeInput" value="09:00" />
-            </div>
-            <span class="time-range-arrow">→</span>
-            <div class="time-range-field">
-              <span>Đến giờ : phút (24h)</span>
-              <div class="hm-picker-pair">
-                <select id="gapEndHourSel" class="hm-sel" aria-label="Giờ kết thúc" onchange="onGapHmPickerChanged()"></select>
-                <span class="hm-colon">:</span>
-                <select id="gapEndMinSel" class="hm-sel" aria-label="Phút kết thúc" onchange="onGapHmPickerChanged()"></select>
+              <div class="time-quick-type-row">
+                <input
+                  type="text"
+                  id="gapQuickTypeInput"
+                  placeholder="⌨️ Hoặc gõ nhanh 24h: VD 09:15 - 10:42"
+                  oninput="onGapQuickTypeInput()"
+                />
               </div>
-              <input type="hidden" id="gapEndTimeInput" value="09:30" />
+              <div class="time-dur-chips">
+                <button type="button" class="time-dur-chip" onclick="applyQuickDurationFromStart(15)">+15p</button>
+                <button type="button" class="time-dur-chip" onclick="applyQuickDurationFromStart(30)">+30p</button>
+                <button type="button" class="time-dur-chip" onclick="applyQuickDurationFromStart(45)">+45p</button>
+                <button type="button" class="time-dur-chip" onclick="applyQuickDurationFromStart(50)">+50p</button>
+                <button type="button" class="time-dur-chip" onclick="applyQuickDurationFromStart(60)">+1 giờ</button>
+                <button type="button" class="time-dur-chip" onclick="applyQuickDurationFromStart(90)">+1g30</button>
+                <button type="button" class="time-dur-chip" onclick="applyQuickDurationFromStart(120)">+2 giờ</button>
+                <button type="button" class="time-dur-chip now-chip" onclick="setGapEndToNow()">Đến hiện tại</button>
+              </div>
+              <div id="gapDurationPill" class="time-range-dur">⏱️ 0 phút</div>
+            </div>
+
+            <div id="splitKeepRemainderBar" class="split-opt-bar" style="margin-top:8px;margin-bottom:0;">
+              <label for="chkKeepRemainder">
+                <input type="checkbox" id="chkKeepRemainder" checked />
+                <span id="lblKeepRemainder">Giữ thẻ cũ cho các phần giờ còn lại</span>
+              </label>
             </div>
           </div>
-          <div class="time-quick-type-row">
-            <input
-              type="text"
-              id="gapQuickTypeInput"
-              placeholder="⌨️ Hoặc gõ nhanh 24h: VD 09:15 - 10:42"
-              oninput="onGapQuickTypeInput()"
-            />
+
+          <div id="subjectTagSection" class="break-modal-sec sec-subject">
+            <div class="modal-section-label" style="justify-content:space-between;">
+              <span id="subjectTagSectionLabel">📚 Gán môn học (ghi bù vào Study_Log)</span>
+              <button type="button" class="btn-link-tag" style="font-size:11px;padding:0;" onclick="closeBreakModal(); openManageSubjectsSheet('timeline');">＋ Thêm môn mới</button>
+            </div>
+            <div id="subjectTagGrid" class="subject-tag-grid"></div>
           </div>
-          <div class="time-dur-chips">
-            <button type="button" class="time-dur-chip" onclick="applyQuickDurationFromStart(15)">+15p</button>
-            <button type="button" class="time-dur-chip" onclick="applyQuickDurationFromStart(30)">+30p</button>
-            <button type="button" class="time-dur-chip" onclick="applyQuickDurationFromStart(45)">+45p</button>
-            <button type="button" class="time-dur-chip" onclick="applyQuickDurationFromStart(50)">+50p</button>
-            <button type="button" class="time-dur-chip" onclick="applyQuickDurationFromStart(60)">+1 giờ</button>
-            <button type="button" class="time-dur-chip" onclick="applyQuickDurationFromStart(90)">+1g30</button>
-            <button type="button" class="time-dur-chip" onclick="applyQuickDurationFromStart(120)">+2 giờ</button>
-            <button type="button" class="time-dur-chip now-chip" onclick="setGapEndToNow()">Đến hiện tại</button>
+
+          <div id="breakTagSection" class="break-modal-sec sec-break">
+            <div id="breakTagSectionLabel" class="modal-section-label">☕ Hoặc gán thẻ giải lao</div>
+            <div id="breakTagGrid" class="break-tag-grid"></div>
           </div>
-          <div id="gapDurationPill" class="time-range-dur">⏱️ 0 phút</div>
         </div>
-
-        <div id="splitKeepRemainderBar" class="split-opt-bar">
-          <label for="chkKeepRemainder">
-            <input type="checkbox" id="chkKeepRemainder" checked />
-            <span id="lblKeepRemainder">Giữ thẻ cũ cho các phần giờ còn lại</span>
-          </label>
-        </div>
-
-        <div class="modal-section-label" style="justify-content:space-between;">
-          <span>📚 Gán môn học (ghi bù vào Study_Log)</span>
-          <button type="button" class="btn-link-tag" style="font-size:11px;padding:0;" onclick="closeBreakModal(); openManageSubjectsSheet('timeline');">＋ Thêm môn mới</button>
-        </div>
-        <div id="subjectTagGrid" class="subject-tag-grid"></div>
-
-        <div class="modal-section-divider"></div>
-
-        <div class="modal-section-label">☕ Hoặc gán thẻ giải lao</div>
-        <div id="breakTagGrid" class="break-tag-grid"></div>
 
         <div class="break-modal-footer" style="margin-top:12px;">
           <button class="break-footer-btn" onclick="openBreakTagEditor(true)">Chỉnh sửa thẻ</button>
@@ -27669,8 +27706,13 @@
         return;
       }
       const sec = Math.max(1, Math.floor((rng.endMs - rng.startMs) / 1000));
-      pill.textContent = '⏱️ ' + rng.sVal + ' → ' + rng.eVal + ' (' + formatBreakDurationVi(sec) + ')';
+      const durVi = formatBreakDurationVi(sec);
+      pill.textContent = '⏱️ ' + rng.sVal + ' → ' + rng.eVal + ' (' + durVi + ')';
       pill.className = 'time-range-dur';
+      if (activeTimeModalCtx && activeTimeModalCtx.mode === 'startStudy') {
+        const subEl = document.getElementById('breakModalSub');
+        if (subEl) subEl.textContent = '🕒 ' + rng.sVal + ' → ' + rng.eVal + ' (' + durVi + ') • Chọn thẻ để bắt đầu học ngay';
+      }
     }
 
     function handleStartStudyClick() {
@@ -27775,10 +27817,18 @@
       document.getElementById('breakEditView').style.display = 'none';
       document.getElementById('breakSelectView').style.display = 'block';
 
+      const cardEl = document.getElementById('breakModalCard');
       const titleEl = document.getElementById('breakModalTitle');
       const subEl = document.getElementById('breakModalSub');
       const skipBtn = document.getElementById('btnBreakSkip');
       const splitBar = document.getElementById('splitKeepRemainderBar');
+      const breakSecLbl = document.getElementById('breakTagSectionLabel');
+      const subjSecLbl = document.getElementById('subjectTagSectionLabel');
+      const isStartStudy = (ctx.mode === 'startStudy');
+
+      if (cardEl) cardEl.classList.toggle('prioritize-break', isStartStudy);
+      if (breakSecLbl) breakSecLbl.textContent = isStartStudy ? '☕ Gán thẻ giải lao' : '☕ Hoặc gán thẻ giải lao';
+      if (subjSecLbl) subjSecLbl.textContent = isStartStudy ? '📚 Hoặc gán môn học (ghi bù vào Study_Log)' : '📚 Gán môn học (ghi bù vào Study_Log)';
 
       if (ctx.mode === 'split' && ctx.splitBlock) {
         titleEl.textContent = '✂️ Tách khung giờ chi tiết';
@@ -27788,9 +27838,9 @@
         document.getElementById('chkKeepRemainder').checked = true;
         document.getElementById('lblKeepRemainder').textContent =
           'Giữ thẻ "' + ctx.splitBlock.tag + '" cho phần giờ còn lại (bỏ tích để để trống gán thẻ khác)';
-      } else if (ctx.mode === 'startStudy') {
-        titleEl.textContent = 'Gán thẻ trước khi học';
-        subEl.textContent = 'Bạn có thể chỉnh giờ phút để phân ra nhiều hoạt động nhỏ';
+      } else if (isStartStudy) {
+        titleEl.textContent = 'Gán thẻ giải lao trước khi học';
+        subEl.textContent = 'Chạm nhanh 1 thẻ giải lao bên dưới để bắt đầu học ngay';
         skipBtn.textContent = 'Bỏ qua & Học luôn';
         splitBar.style.display = 'none';
       } else {
@@ -27805,6 +27855,7 @@
       renderBreakTagButtons();
       renderSubjectTagButtons();
       document.getElementById('breakModalBackdrop').classList.add('open');
+      if (cardEl) cardEl.scrollTop = 0;
     }
 
     function renderBreakTagButtons() {
